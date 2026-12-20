@@ -108,3 +108,37 @@ it('excludes a removed archive action on replay without another resource detail 
     expect(requests).toEqual(['/users/renanfranca'])
   } finally { rmSync(directory, { recursive: true, force: true }) }
 })
+
+it('keeps full archive consultation with inherent limitations when later samples succeed or fail', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'archive-full-limited-'))
+  try {
+    const store = new SnapshotStore(join(directory, 'data'))
+    store.initialize()
+    const file = join(directory, 'events.ndjson')
+    const actor = { id: 6011616, login: 'renanfranca' }
+    const record = { id: '900', type: 'WatchEvent', actor, repo: { id: 42, name: 'example/project' },
+      created_at: '2026-11-01T03:00:00Z', payload: { action: 'started' } }
+    const client = () => new GitHubRest({ transport: async input => {
+      const path = new URL(String(input)).pathname
+      if (path === '/users/renanfranca') return new Response(JSON.stringify({ ...actor, created_at: '2013-11-22T16:03:44Z' }))
+      if (path === '/repos/example/project') return new Response(JSON.stringify({ id: 42, full_name: 'example/project', private: false, html_url: 'https://github.com/example/project' }))
+      return new Response(null, { status: 404 })
+    } })
+    writeFileSync(file, [record, { ...record, id: '901', type: 'UnsupportedEvent' }].map(row => JSON.stringify(row)).join('\n'))
+    const full = await importHistory(store, client(), file, '2026-11')
+    expect(full.failed).toBe(false)
+    const evidence = full.snapshot.manifest.months[0].coverage[0]
+    expect(evidence).toMatchObject({ status: 'partial', from: '2026-11-01', to: '2026-11-30', reasons: ['archive-declared-full', 'unsupported-event'] })
+    expect(full.snapshot.manifest.collector.settled.gharchive).toEqual([{ from: '2026-11-01', to: '2026-11-30' }])
+    writeFileSync(file, JSON.stringify(record))
+    const sampled = await importHistory(store, client(), file)
+    expect(sampled.snapshot.manifest.months[0].coverage).toContainEqual(evidence)
+    writeFileSync(file, JSON.stringify(record) + '\n{"truncated"\n')
+    const failed = await importHistory(store, client(), file)
+    expect(failed.failed).toBe(true)
+    expect(failed.snapshot.manifest.months[0].coverage).toContainEqual(evidence)
+    expect(failed.snapshot.manifest.months[0].coverage.some(coverage => coverage.reasons.includes('archive-invalid-record'))).toBe(true)
+    expect(failed.snapshot.events.map(row => row.id)).toEqual(['event:900'])
+    expect(failed.snapshot.manifest.collector.settled.gharchive).toEqual([{ from: '2026-11-01', to: '2026-11-30' }])
+  } finally { rmSync(directory, { recursive: true, force: true }) }
+})

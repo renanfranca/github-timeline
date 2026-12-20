@@ -43,3 +43,11 @@ it('intersects period, repository, title and action filters without hiding expli
   expect(() => parseSelection(new URLSearchParams('type=unknown'), '2026-11')).toThrow()
   expect(() => parseSelection(new URLSearchParams('repo=a&repo=b'), '2026-11')).toThrow()
 })
+
+it('makes yesterday eligible only from 08:00 in São Paulo, including leap days', async () => {
+  const { eligibleDay } = await import('../../src/timeline/calendar')
+  expect(eligibleDay('2026-12-20T10:59:59Z')).toBe('2026-12-18')
+  expect(eligibleDay('2026-12-20T11:00:00Z')).toBe('2026-12-19')
+  expect(eligibleDay('2024-03-01T11:00:00Z')).toBe('2024-02-29')
+  expect(eligibleDay('2018-11-05T10:00:00Z')).toBe('2018-11-04')
+})

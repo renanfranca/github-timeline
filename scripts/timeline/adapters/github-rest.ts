@@ -58,6 +58,7 @@ export class GitHubRest {
   private readonly token?: string
   private readonly details = new Map<string, Promise<JsonObject>>()
   private limitedUntil = 0
+  private pollingUntil = 0
 
   constructor(options: Options = {}) {
     this.transport = options.transport ?? fetch
@@ -69,11 +70,12 @@ export class GitHubRest {
 
   get retryAt(): number { return this.limitedUntil }
 
-  async request(path: string, etag?: string): Promise<GitHubResponse> {
+  get pollUntil(): number { return this.pollingUntil }
+
+  async request(path: string): Promise<GitHubResponse> {
     let url = new URL(path, apiOrigin)
     const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
     if (this.token) headers.Authorization = 'Bearer ' + this.token
-    if (etag) headers['If-None-Match'] = etag
     for (let attempt = 0; attempt < 3; attempt++) {
       if (url.origin !== apiOrigin || url.username || url.password) throw new Error('Invalid GitHub API URL')
       if (this.limitedUntil > this.now()) throw new GitHubError(429, this.limitedUntil)
@@ -85,13 +87,16 @@ export class GitHubRest {
         await this.sleep(250 * (attempt + 1))
         continue
       }
+      if (/\/events\/public$/.test(url.pathname)) {
+        const interval = Number(response.headers.get('x-poll-interval'))
+        if (Number.isFinite(interval) && interval > 0) this.pollingUntil = Math.max(this.pollingUntil, this.now() + interval * 1000)
+      }
       if (response.status === 301 || response.status === 302 || response.status === 307 || response.status === 308) {
         const location = response.headers.get('location')
         if (!location) throw new GitHubError(response.status)
         url = new URL(location, url)
         continue
       }
-      if (response.status === 304) return { status: 304, body: null, headers: response.headers }
       if (response.ok) {
         if (response.headers.get('x-ratelimit-remaining') === '0') {
           this.limitedUntil = Math.max(this.limitedUntil, Number(response.headers.get('x-ratelimit-reset')) * 1000)

@@ -17,9 +17,9 @@ npm run verify
 
 The development server listens on loopback. The build lives in `docs/.vitepress/dist`. Tests exercise the real base-relative routes and controlled collection failures. Neither normal development nor CI needs a collector token.
 
-The browser reads `data/manifest.json` and relevant `data/YYYY/YYYY-MM.json` files. These are generated from the validated content-addressed normalized dataset in `timeline-data/`. Raw inputs and optional polling metadata are ignored. Durable source checkpoints and manual exclusion hashes are versioned in the canonical manifest and omitted from the public data. Sync resumes with a 48-hour overlap and retains already accepted history. Use `npm run timeline:migrate` once for a legacy dataset and `npm run timeline:remove -- --id LOGICAL_EVENT_ID` for a targeted removal.
+The browser reads `data/manifest.json` and relevant `data/YYYY/YYYY-MM.json` files. These are generated from the validated content-addressed normalized dataset in `timeline-data/`. Raw inputs and optional polling metadata are ignored. Durable source day ranges and manual exclusion hashes are versioned in the canonical manifest and omitted from public data. Daily sync collects eligible closed days independently by source and retains accepted history. Optional history settings control backward Search and the published date floor. Use `npm run timeline:migrate` once for a legacy dataset and `npm run timeline:remove -- --id LOGICAL_EVENT_ID` for a targeted removal.
 
-See [OPERATIONS.md](OPERATIONS.md) for collection, coverage, historical imports, publication, and recovery. The first release is gated on independently verified real November 2026 GH Archive data and REST reconciliation.
+See [OPERATIONS.md](OPERATIONS.md) for collection, coverage, historical imports, publication, and recovery. A coherent validated snapshot can be published with its recorded coverage limits. GH Archive enrichment remains available through manual import.
 
 ## License
 

@@ -78,3 +78,12 @@ export function periodParams(period: Period): URLSearchParams {
   const length = period.kind === 'year' ? 4 : period.kind === 'month' ? 7 : 10
   return new URLSearchParams({ [period.kind]: period.from.slice(0, length) })
 }
+
+export function eligibleDay(instant: string): string {
+  const local = Temporal.Instant.from(instant).toZonedDateTimeISO(timeZone)
+  return local.toPlainDate().subtract({ days: local.hour >= 8 ? 1 : 2 }).toString()
+}
+
+export function shiftDay(day: string, days: number): string {
+  return civilDate(day).add({ days }).toString()
+}

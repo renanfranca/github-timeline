@@ -1,7 +1,8 @@
 name: Synchronize and publish
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 8 * * *'
+      timezone: America/Sao_Paulo
   workflow_dispatch:
   push:
     branches: [main]
@@ -39,6 +40,8 @@ jobs:
         id: snapshot
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          TIMELINE_HISTORY_ENABLED: ${{ vars.TIMELINE_HISTORY_ENABLED }}
+          TIMELINE_HISTORY_FROM: ${{ vars.TIMELINE_HISTORY_FROM }}
         run: |
           status=0
           npm run timeline:sync -- --recent || status=$?
@@ -63,7 +66,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run timeline:validate -- --release
+      - run: npm run timeline:validate
       - run: npm run timeline:prepare
       - run: npx --no-install tsx scripts/timeline/cli.ts validate-public
       - run: npm run docs:build
@@ -88,9 +91,6 @@ jobs:
     permissions:
       pages: write
       id-token: write
-    outputs:
-      url: ${{ steps.deployment.outputs.page_url }}
-      at: ${{ steps.completed.outputs.at }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -98,58 +98,29 @@ jobs:
       - name: Deploy validated snapshot
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-      - name: Record deployment completion time
-        id: completed
-        run: echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
-  receipt:
-    needs: [build, deploy]
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ needs.build.outputs.commit }}
-          fetch-depth: 0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - name: Record successful first publication
+      - name: Record validated deployment
         env:
           SNAPSHOT_COMMIT: ${{ needs.build.outputs.commit }}
           MANIFEST_DIGEST: ${{ needs.build.outputs.manifest_digest }}
-          DEPLOYED_AT: ${{ needs.deploy.outputs.at }}
-          DEPLOYED_URL: ${{ needs.deploy.outputs.url }}
+          DEPLOYED_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
-          test "$(git rev-parse HEAD)" = "$SNAPSHOT_COMMIT"
-          npm run timeline:prepare
-          npx --no-install tsx scripts/timeline/cli.ts record-publication --run-id "$GITHUB_RUN_ID" --commit "$SNAPSHOT_COMMIT" --manifest-digest "$MANIFEST_DIGEST" --at "$DEPLOYED_AT" --url "$DEPLOYED_URL"
-          git add -- timeline-data/release-evidence.json
-          if ! git diff --cached --quiet; then
-            git fetch origin main
-            test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'chore: record timeline publication'
-            git push origin HEAD:main
-          fi
-          echo "Publication receipt recorded." >> "$GITHUB_STEP_SUMMARY"
-      - name: Report recoverable receipt failure
-        if: failure()
-        run: echo "Pages deployment succeeded; publication receipt may be pending. Follow the recovery procedure in OPERATIONS.md." >> "$GITHUB_STEP_SUMMARY"
+          deployed_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          {
+            echo "Deployed commit $SNAPSHOT_COMMIT"
+            echo "Public manifest SHA-256 $MANIFEST_DIGEST"
+            echo "Pages URL $DEPLOYED_URL"
+            echo "GitHub Actions run $GITHUB_RUN_ID at $deployed_at"
+          } >> "$GITHUB_STEP_SUMMARY"
   acquisition-status:
-    needs: [collect, deploy, receipt]
+    needs: [collect, deploy]
     if: always() && needs.collect.result == 'success' && needs.collect.outputs.acquisition != '0'
     runs-on: ubuntu-24.04
     permissions: {}
     steps:
-      - name: Report incomplete acquisition
+      - name: Report incomplete acquisition or invalid settings
         env:
           ELIGIBLE: ${{ needs.collect.outputs.eligible }}
           DEPLOY_RESULT: ${{ needs.deploy.result }}
-          RECEIPT_RESULT: ${{ needs.receipt.result }}
         run: |
-          echo "Validated partial acquisition persisted; publication eligibility $ELIGIBLE, deployment $DEPLOY_RESULT, receipt $RECEIPT_RESULT." >> "$GITHUB_STEP_SUMMARY"
+          echo "Validated snapshot persisted; publication eligibility $ELIGIBLE, deployment $DEPLOY_RESULT." >> "$GITHUB_STEP_SUMMARY"
           exit 1

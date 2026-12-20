@@ -16,11 +16,34 @@ npm run timeline:sync -- --recent
 npm run timeline:validate
 ```
 
-The explicit interval is inclusive in the timeline's civil time zone. Recent collection resumes independently for REST Search and REST Events from their durable UTC checkpoints in the canonical manifest, with 48 hours of overlap. A source without a checkpoint initially consults the available recent 30 days. Search recovers longer interrupted intervals where supported; Events reports gaps outside its feed capacity. Partial boundary days are recorded separately from complete consultation. Poll and rate limit information in `.timeline-state/` is optional; losing that cache does not reset durable progress. A nonzero exit identifies incomplete acquisition. Verified additions, coverage and successfully completed source checkpoints remain in the validated snapshot. Inspect manifest coverage, retry deferred windows after the poll/rate limit expires, and reconcile longer gaps from a verified archive export. A successful command may still have source limitations.
+The explicit interval is inclusive in America/Sao_Paulo. Routine `--recent` processes through yesterday after 08:00 local, or through the day before yesterday before that time. Each source selects its oldest pending contiguous interval within one calendar month. Completely processed days, including empty days and terminal source limits, are settled durably. Incomplete Search, transient failures, missing pages and identity conflicts remain pending. The collector uses exact UTC Search timestamp qualifiers and bounded Events pagination, and compares qualifying new push ranges to discover author-verified commits, including older commits. Poll and rate limit deadlines in `.timeline-state/` are optional; losing that cache does not reopen settled days.
 
-For a legacy checkout, run `npm run timeline:migrate` before validation or collection. This offline operation preserves active monthly objects and source evidence, removes legacy visibility coverage and seeds the conservative Search checkpoint. Repeating it makes no material change. The canonical manifest uses `storageVersion: 2` and collector-only `checkpoints` and `exclusions`; the public projection remains version 1.
+### Owner history settings
+
+In repository **Settings → Secrets and variables → Actions → Variables**, set these repository variables:
+
+| Variable | Value |
+| --- | --- |
+| `TIMELINE_HISTORY_ENABLED` | `true` to enable backward Search; `false` or absent to pause it |
+| `TIMELINE_HISTORY_FROM` | Inclusive local date between `2013-11-22` and the latest eligible day; required when enabled |
+
+With history enabled, after forward work is settled and quota permits, each run consults one newest missing historical Search slice within a calendar month. Disabled history preserves progress and the daily collection continues. The date is also the public display floor even while disabled. Raising it hides older rows and monthly assets from the public view while retaining canonical Git objects. Lowering it makes retained visible rows available again, and clearing it while disabled restores all otherwise eligible dates. Dispatch the workflow on main after changing variables or wait for the morning schedule. Example local equivalent:
+
+```sh
+TIMELINE_HISTORY_ENABLED=true TIMELINE_HISTORY_FROM=2020-01-15 npm run timeline:sync -- --recent
+TIMELINE_HISTORY_ENABLED=false TIMELINE_HISTORY_FROM=2020-01-15 npm run timeline:sync -- --recent
+TIMELINE_HISTORY_ENABLED=false TIMELINE_HISTORY_FROM= npm run timeline:sync -- --recent
+```
+
+Invalid settings retain the previous public window while daily collection can still persist independently. Correct the variables before publication. For sync, exit status 0 indicates success (possibly with known terminal limitations), 2 indicates incomplete acquisition with valid partial progress, 3 indicates invalid history settings, and 1 indicates a fatal operation failure. Inspect per-source coverage and retry after poll/rate limits expire. Explicit targeted synchronization and manual archive imports are independent of the toggle and floor.
+
+For a legacy checkout, run `npm run timeline:migrate` before validation or collection. This offline operation composes the version 1 migration with the version 2 to 3 migration and preserves active monthly objects and acquisition evidence. Version 2 `collector.checkpoints` (UTC instants) are replaced by `collector.recentFrom` (the first forward civil day), `collector.settled` (source-specific inclusive date ranges), and retained `collector.exclusions`. Version 3 stores `window: { from, through }` and `recentThrough` separately. The public version 1 manifest includes only public fields and the persisted window and recent freshness. Preparation filters boundary months, recalculates public digests and omits hidden dates. Repeating migration is a no-op. A historical import or removal may change dataset lastUpdated while recentThrough remains unchanged.
 
 ## GH Archive and manual BigQuery Sandbox
+
+Automatic archive collection is currently unavailable. The bounded hourly probes did not corroborate known public occurrences for PR #468 or the second tested date, and historic Timeline API records lacked modern official event identity and demonstrated different timestamp representations. The public ClickHouse mirror lacks the required original identifiers and payload. No authorized no-billing BigQuery project or runner credentials were available to verify actual schema, quota and bounded API execution. Automatic historical Search continues while archive enrichment uses the manual procedure below. The [GH Archive documentation](https://www.gharchive.org/) describes hourly and BigQuery sources; [BigQuery Sandbox](https://docs.cloud.google.com/bigquery/docs/sandbox) describes the no-billing option. No worldwide month download or paid service is required.
+
+
 
 ```sh
 npm run timeline:query -- --month 2026-11
@@ -39,36 +62,23 @@ npm run timeline:sync -- --recent
 
 Use the first form for samples or partial batches, the second only for a complete successful monthly export (including a genuinely empty export). Keep raw files local. Import accepts bounded 64 MiB JSON arrays or NDJSON and limits individual NDJSON lines. A larger export can be imported in partial batches, with full coverage declared only after the complete export can be validated as such. Invalid records leave partial coverage and may return failure; repeat with a corrected export. Validate actual sample records against public GitHub resources, separately verify author-based merged PRs, compare archive and REST overlaps and document discrepancies. Historical expansion should proceed in monthly batches toward 2013-11-22.
 
-## First release evidence and publication
+## First publication and subsequent deployment
 
-Before enabling publication, finish the real November export and comparisons, including PR #468 in Rede-ENois/enois-design-system if still public. Record sanitized evidence in `timeline-data/release-evidence.json` according to the runtime schema in `scripts/timeline/release.ts`. It includes:
-
-- Query bounds and exact tables, actual schema confirmation, free quota and estimate, maximum bytes billed (or the actual reason it was unavailable), query/output SHA-256, complete record count and Renan's execution authorization.
-- Normalized November archive events, excluded records, source discrepancies and resolution, independently compared archive IDs/URLs/action timestamps, and REST overlap count and reconciliation time.
-- The actual PR verification or a documented current visibility exception, current public-resource privacy review, verification time, and maintainer approval with `approval.by`, `approval.at` and `approval.novemberDigest` for the active November object. The approval covers the November evidence and digest; later changes to December or source checkpoints do not invalidate it.
-
-Use the actual file digests and observed values. Do not use test evidence, sample exports or manufactured content. Before the first release, a change to the approved November object requires refreshing approval against the new validated data.
+Integrate the approved implementation on main, configure GitHub Pages source to GitHub Actions with owner approval, and confirm repository license and workflow permissions. The production workflow is restricted to main, scheduled daily at 08:17 America/Sao_Paulo and available through `workflow_dispatch` and main pushes. GitHub schedules may run late or be disabled after 60 days of inactivity in a public repository. Standard GitHub-hosted runners for public repositories are [free](https://docs.github.com/en/actions/concepts/billing-and-usage).
 
 ```sh
-npm run timeline:validate -- --release
+npm run timeline:validate
 npm run verify
 ```
 
-Until real evidence exists, the release check fails while ordinary validation may pass. Integrate the approved implementation and evidence on the authorized production branch, configure GitHub Pages source to GitHub Actions with owner approval, and confirm repository license and workflow permissions. The production workflow is restricted to main, scheduled at 17 minutes after every sixth UTC hour and available through workflow_dispatch. GitHub schedules may run late or be disabled after 60 days of inactivity in a public repository.
+The workflow persists validated additions and day progress even with incomplete acquisition. The resulting coherent snapshot is eligible for first publication without archive evidence. Invalid requested history settings block publication until corrected, and invalid canonical data, failed Git persistence or invalid public files prevent deployment. The build checks out the exact persisted commit and validates the prepared and built public data; the deployment job records the snapshot commit, built manifest SHA-256, Pages URL, run ID and UTC completion time in that run's summary. An incomplete acquisition is reported even if the valid partial or manually corrected snapshot was deployed. A bot push with GITHUB_TOKEN does not trigger another workflow. If branch protection prevents a direct update, use the ordinary authorized reviewed change mechanism. Start with the workflow GITHUB_TOKEN; verify actual endpoint access and rate limits before expanding credential permissions.
 
-The publishing workflow collects first, validates the coherent snapshot and commits material changes even when acquisition is incomplete. Only after persistence does it check release eligibility. Missing evidence skips build and deployment, while invalid supplied evidence fails the gate. If eligible, the workflow validates the exact committed snapshot, prepares and verifies the public files against the active objects, then builds and deploys in the same run. An incomplete acquisition remains a workflow failure even if a valid partial or manually corrected snapshot is deployed. A bot push with GITHUB_TOKEN will not trigger another workflow. A protected branch may require a reviewed data change mechanism; preserve protection and obtain authorization. Start with GITHUB_TOKEN; if actual workflow access is insufficient, document the endpoint and needed minimum permission before configuring another credential.
+To verify a successful deployment:
 
-After successful first deployment the receipt job records `publication.runId` (the actual GitHub Actions run number ID), `publication.commit` (the 40-character deployed snapshot commit), `publication.manifestDigest` (SHA-256 of the exact built public manifest bytes), `publication.at` (UTC completion timestamp), and `publication.url` (the Pages deployment URL). A separately permissioned job commits the receipt only if the authorized branch still accepts the update. Later coherent snapshots, including explicit removal of an original sample, remain eligible under the recorded first publication.
-
-If the deploy job succeeded but receipt recording failed, recover the receipt from the actual completed run:
-
-1. Inspect the run with `gh run view RUN_ID --repo renanfranca/github-timeline`. Confirm the official deployment step succeeded. Read the exact snapshot commit and manifest SHA-256 from that run's build summary, and the actual Pages URL and completion time from its deployment job. The workflow's triggering commit can differ from the built snapshot commit.
-2. Download that run's `github-pages` artifact to a temporary directory with `gh run download RUN_ID --name github-pages --dir DIRECTORY`. Inspect and extract the artifact tar there. Compute SHA-256 of its `data/manifest.json`; compare it with the build summary. Retrieve the deployed site's `data/manifest.json` anonymously and confirm its SHA-256 equals the same digest. If a later deployment changed it, establish the matching successful deployment and artifact evidence before proceeding.
-3. Use a temporary Git worktree at the recorded deployed commit, install locked dependencies and run `npm run timeline:validate -- --release` and `npm run timeline:prepare`. Verify the prepared manifest against the artifact digest using `npx --no-install tsx scripts/timeline/cli.ts validate-public`.
-4. In that worktree record the observed values using `npx --no-install tsx scripts/timeline/cli.ts record-publication --run-id RUN_ID --commit DEPLOYED_COMMIT --manifest-digest SHA256 --at UTC_TIMESTAMP --url PAGES_URL`. The command validates the checked-out commit, current approved evidence and prepared public manifest. It writes only the sanitized publication receipt.
-5. Review the receipt against any concurrent main changes. If main advanced, integrate only the verified publication record into compatible release evidence on the authorized branch via the ordinary reviewed change process. Validate again and commit without overwriting concurrent history. If first deployment evidence cannot be established, keep publication pending.
-
-Verify anonymous access to both the root and Portuguese calendar links, monthly public assets, filtering, local PR timestamps and native appearance controls. Workflow execution and deployed checks must be observed before claiming publication.
+1. Inspect the run with `gh run view RUN_ID --repo renanfranca/github-timeline`. Confirm the official deployment step succeeded and read the exact commit, manifest SHA-256, Pages URL and completion time. The triggering commit can differ from the built commit.
+2. Download the run's `github-pages` artifact to a temporary directory with `gh run download RUN_ID --name github-pages --dir DIRECTORY`. Verify the SHA-256 of its extracted `data/manifest.json` and the anonymous deployed manifest against the build summary. If a newer deployment exists, identify the matching run and artifact.
+3. Check out the recorded commit in a temporary worktree, install locked dependencies, run `npm run timeline:validate` and `npm run timeline:prepare`, then use `npx --no-install tsx scripts/timeline/cli.ts validate-public` to compare the exact projection with the observed digest.
+4. Verify anonymous access to the English and Portuguese routes on desktop and mobile, current date settings, public monthly assets, relative URLs, PR #468 if visible, filtering and theme controls. Record actual deployment evidence before claiming publication.
 
 ## Recovery and privacy
 

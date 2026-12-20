@@ -1,6 +1,11 @@
 {
   "version": 1,
   "lastUpdated": "2026-12-20T13:59:20.079Z",
+  "window": {
+    "from": null,
+    "through": "2026-12-19"
+  },
+  "recentThrough": null,
   "months": [
     {
       "month": "2026-12",
@@ -24,9 +29,19 @@
         {
           "source": "rest-search",
           "from": "2026-12-01",
-          "to": "2026-12-20",
+          "to": "2026-12-19",
           "status": "consulted",
           "reasons": [
+            "search-index-and-default-branch-limits"
+          ]
+        },
+        {
+          "source": "rest-search",
+          "from": "2026-12-20",
+          "to": "2026-12-20",
+          "status": "partial",
+          "reasons": [
+            "partial-day",
             "search-index-and-default-branch-limits"
           ]
         }
@@ -86,10 +101,16 @@
     }
   ],
   "gaps": [],
-  "storageVersion": 2,
+  "storageVersion": 3,
   "collector": {
-    "checkpoints": {
-      "rest-search": "2026-12-20T03:00:00Z"
+    "recentFrom": "2026-12-20",
+    "settled": {
+      "rest-search": [
+        {
+          "from": "2026-11-01",
+          "to": "2026-12-19"
+        }
+      ]
     },
     "exclusions": []
   }

@@ -3,8 +3,12 @@ set -euo pipefail
 
 status="${1:?acquisition exit status required}"
 echo "acquisition=$status" >> "$GITHUB_OUTPUT"
+case "$status" in
+  0|2|3) ;;
+  *) echo "Collection failed before a publishable snapshot could be established." >> "$GITHUB_STEP_SUMMARY"; exit 1 ;;
+esac
 if [ "$status" -ne 0 ]; then
-  echo "Acquisition incomplete; preserving the validated partial snapshot. Retry affected windows." >> "$GITHUB_STEP_SUMMARY"
+  echo "Acquisition incomplete; preserving the validated partial snapshot. Retry affected days." >> "$GITHUB_STEP_SUMMARY"
 fi
 
 npm run timeline:validate
@@ -27,10 +31,12 @@ test -z "$(git status --porcelain --untracked-files=all)"
 test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
 echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-if [ ! -e timeline-data/release-evidence.json ]; then
-  echo "Publication skipped: verified November 2026 GH Archive and REST evidence is missing." >> "$GITHUB_STEP_SUMMARY"
+if [ "$status" -eq 3 ]; then
+  echo "Publication blocked: correct the requested history variables and rerun." >> "$GITHUB_STEP_SUMMARY"
   echo "eligible=false" >> "$GITHUB_OUTPUT"
 else
-  npm run timeline:validate -- --release
   echo "eligible=true" >> "$GITHUB_OUTPUT"
+fi
+if [ "${TIMELINE_HISTORY_ENABLED:-}" = "true" ]; then
+  echo "Historical REST Search is enabled. GH Archive requires the manual query/import procedure in OPERATIONS.md." >> "$GITHUB_STEP_SUMMARY"
 fi

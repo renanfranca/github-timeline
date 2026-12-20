@@ -44,6 +44,10 @@ export async function importHistory(store: SnapshotStore, client: GitHubRest, fi
       }
     }
   }
+  if (declared && failed) {
+    reasons.delete('archive-declared-full')
+    reasons.add('archive-declared-incomplete')
+  }
   const coverage: Coverage[] = [...observedMonths].sort().map(month => {
     const period = parsePeriod(new URLSearchParams({ month }), '')
     return {
@@ -52,6 +56,9 @@ export async function importHistory(store: SnapshotStore, client: GitHubRest, fi
       reasons: [...reasons].sort(),
     }
   })
-  const snapshot = store.update({ events, coverage, preserveExisting: true, successful: !failed || events.length > 0 })
+  const snapshot = store.update({
+    events, coverage, preserveExisting: true, successful: !failed || events.length > 0,
+    settled: declared && !failed ? { gharchive: [{ from: declared.from, to: declared.to }] } : undefined,
+  })
   return { snapshot, failed: failed || snapshot.conflicts.length > 0, excluded, accepted: events.length }
 }

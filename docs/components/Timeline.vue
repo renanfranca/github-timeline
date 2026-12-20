@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { coverageForMonth, latestMonth, type Manifest, type MonthEntry } from '../../src/timeline/dataset'
-import { parsePeriod, periodMonths, periodParams, utcBounds } from '../../src/timeline/calendar'
+import { eligibleDay, parsePeriod, periodMonths, periodParams, shiftDay, utcBounds } from '../../src/timeline/calendar'
 import { filterEvents, parseSelection, selectionParams, type Selection } from '../../src/timeline/filters'
 import type { TimelineEvent } from '../../src/timeline/events'
 import { getManifest, getMonth } from './timeline/data-access'
@@ -24,7 +24,19 @@ const queryString = ref('')
 let controller: AbortController | undefined
 
 const otherLocale = computed(() => withBase(props.locale === 'en' ? '/pt/' : '/') + queryString.value)
-const relevant = computed(() => selection.value && manifest.value ? periodMonths(selection.value.period).map(month => ({
+const selectedVisiblePeriod = computed(() => {
+  const period = selection.value?.period
+  if (!period) return undefined
+  const window = manifest.value?.window
+  const from = window?.from && window.from > period.from ? window.from : period.from
+  const to = window?.through && window.through < period.to ? window.through : period.to
+  return from <= to ? { ...period, from, to } : undefined
+})
+const hiddenEarlier = computed(() => !!(manifest.value?.window?.from && selection.value && selection.value.period.from < manifest.value.window.from))
+const notYetEligible = computed(() => !!(manifest.value?.window && selection.value && selection.value.period.to > eligibleDay(new Date().toISOString())))
+const awaitingCollection = computed(() => !!(manifest.value?.window?.through && selection.value &&
+  selection.value.period.to > manifest.value.window.through && manifest.value.window.through < eligibleDay(new Date().toISOString())))
+const relevant = computed(() => selectedVisiblePeriod.value && manifest.value ? periodMonths(selectedVisiblePeriod.value).map(month => ({
   month, entry: manifest.value?.months.find(entry => entry.month === month),
 })) : [])
 const available = computed(() => relevant.value.flatMap(item => item.entry ? [item.entry] : []))
@@ -32,8 +44,8 @@ const remaining = computed(() => available.value.filter(entry => !loaded.value.i
 const visible = computed(() => selection.value ? filterEvents(events.value, selection.value) : [])
 const coverageState = computed(() => relevant.value.map(item => {
   const month = parsePeriod(new URLSearchParams({ month: item.month }), '')
-  const from = selection.value?.period.from ?? month.from
-  const to = selection.value?.period.to ?? month.to
+  const from = selectedVisiblePeriod.value?.from ?? month.from
+  const to = selectedVisiblePeriod.value?.to ?? month.to
   return { ...item, status: coverageForMonth(item.entry?.coverage ?? [], from > month.from ? from : month.from, to < month.to ? to : month.to) }
 }))
 const incomplete = computed(() => remaining.value.length > 0 || failure.value || coverageState.value.some(item => item.status !== 'consulted'))
@@ -126,8 +138,14 @@ const formattedUpdate = computed(() => manifest.value?.lastUpdated
   ? Intl.DateTimeFormat(props.locale === 'pt' ? 'pt-BR' : 'en', { dateStyle: 'medium', timeStyle: 'short', hourCycle: 'h23', timeZone: 'America/Sao_Paulo' }).format(new Date(manifest.value.lastUpdated))
   : copy.value.never)
 const stale = computed(() => {
-  if (!selection.value || !manifest.value?.lastUpdated) return false
+  if (!selection.value || !manifest.value) return false
   const now = Date.now()
+  if (manifest.value.recentThrough !== undefined) {
+    const day = eligibleDay(new Date(now).toISOString())
+    return selection.value.period.from <= day && selection.value.period.to >= shiftDay(day, -1) &&
+      (!manifest.value.recentThrough || manifest.value.recentThrough < day)
+  }
+  if (!manifest.value.lastUpdated) return false
   const bounds = utcBounds(selection.value.period)
   return now - Date.parse(manifest.value.lastUpdated) > 86400000 &&
     Date.parse(bounds.start) < now && Date.parse(bounds.end) > now - 2 * 86400000
@@ -164,7 +182,11 @@ onUnmounted(() => {
   <div class="timeline">
     <a :href="otherLocale" @click="switchLocale">{{ copy.language }}</a>
     <p class="subtle">{{ copy.zone }}</p>
-    <p v-if="manifest" class="subtle">{{ copy.updated }}: {{ formattedUpdate }} <span v-if="stale">· {{ copy.stale }}</span></p>
+    <p v-if="manifest" class="subtle">{{ copy.updated }}: {{ formattedUpdate }}</p>
+    <p v-if="manifest?.recentThrough !== undefined" class="subtle">
+      {{ manifest.recentThrough ? copy.recentThrough + ' ' + manifest.recentThrough : copy.noRecent }}
+    </p>
+    <p v-if="stale" class="subtle">{{ copy.stale }}</p>
     <div role="status" aria-live="polite">
       <p v-if="loading">{{ copy.loading }}</p>
       <p v-if="failure">{{ copy.error }} <button type="button" @click="retry">{{ copy.retry }}</button></p>
@@ -179,8 +201,11 @@ onUnmounted(() => {
       </div>
       <div role="status" aria-live="polite">
         <p class="subtle">{{ copy.progress }}: {{ loaded.length }} / {{ available.length }}</p>
-        <p v-if="incomplete">{{ copy.incomplete }}</p>
-        <p v-if="!loading && !failure && !visible.length && !invalid">
+        <p v-if="hiddenEarlier">{{ copy.hiddenEarlier }}</p>
+        <p v-if="notYetEligible">{{ copy.notYetEligible }}</p>
+        <p v-if="awaitingCollection">{{ copy.awaitingCollection }} {{ manifest?.window?.through }}.</p>
+        <p v-if="selectedVisiblePeriod && incomplete">{{ copy.incomplete }}</p>
+        <p v-if="selectedVisiblePeriod && !loading && !failure && !visible.length && !invalid">
           {{ events.length ? copy.noMatches : coverageState.every(item => item.status === 'unimported') ? copy.noCoverage : copy.noEvents }}
         </p>
       </div>
@@ -190,7 +215,7 @@ onUnmounted(() => {
           <li v-for="item in coverageState" :key="item.month">
             {{ item.month }} · {{ copy[item.status] }}
             <ul v-if="item.entry?.coverage.length">
-              <li v-for="record in item.entry.coverage" :key="record.source + record.from + record.to">
+              <li v-for="record in item.entry.coverage" :key="record.source + record.from + record.to + record.status + record.reasons.join()">
                 {{ sourceLabel(record.source) }} · {{ record.from }} – {{ record.to }} · {{ copy[record.status] }}
                 <ul v-if="record.reasons.length">
                   <li v-for="reason in record.reasons" :key="reason">{{ coverageReason(reason, locale) }}</li>

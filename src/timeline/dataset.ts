@@ -24,9 +24,14 @@ export function monthFilename(month: string): string {
   return month.slice(0, 4) + '/' + month + '.json'
 }
 
+export const windowSchema = z.strictObject({ from: daySchema.nullable(), through: daySchema.nullable() })
+  .refine(window => !window.from || !window.through || window.from <= window.through, 'Reversed display window')
+
 export const manifestSchema = z.strictObject({
   version: z.literal(1),
   lastUpdated: timestampSchema.nullable(),
+  window: windowSchema.optional(),
+  recentThrough: daySchema.nullable().optional(),
   months: z.array(monthEntrySchema),
   gaps: z.array(z.string().max(300)),
 }).refine(manifest => new Set(manifest.months.map(entry => entry.month)).size === manifest.months.length, 'Duplicate months')

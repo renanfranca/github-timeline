@@ -1,6 +1,6 @@
 import { localDate } from '../../src/timeline/calendar'
 import { eventSchema, logicalId, publicIdentity, subjectId, type TimelineEvent, type Source, type EventType, repositorySchema } from '../../src/timeline/events'
-import { type GitHubRest, type JsonObject, object, text, number } from './adapters/github-rest'
+import { type GitHubRest, type JsonObject, object, text, number, array, nextPage } from './adapters/github-rest'
 import { publicRepository, repositoryFromApiUrl, verifiedLink, WithheldResource, confirmedUnavailable } from './visibility'
 
 import { KnownEvents } from './known-events'
@@ -36,7 +36,7 @@ export async function normalizeSearch(client: GitHubRest, value: unknown, action
   const repoIdentity = repositorySchema.parse({ name: text(candidate.full_name), ...(candidate.id ? { id: number(candidate.id) } : {}) })
   const key = action === 'commit' ? text(hit.sha).toLowerCase() : String(number(hit.number))
   const candidateAuthor = action === 'commit' ? hit.author : hit.user
-  const actionTime = action === 'commit' ? undefined : action === 'pr_merged' ? object(hit.pull_request ?? {}).merged_at : hit.created_at
+  const actionTime = action === 'commit' ? object(object(hit.commit ?? {}).author ?? {}).date : action === 'pr_merged' ? object(hit.pull_request ?? {}).merged_at : hit.created_at
   const identityCandidate = {
     repository: repoIdentity, type: action, resourceKey: key,
     ref: { source: 'rest-search' as const, id: action + ':' + key },
@@ -91,6 +91,54 @@ export async function commitFromDetail(client: GitHubRest, repository: TimelineE
   })
 }
 
+async function comparePushCommits(client: GitHubRest, repository: TimelineEvent['repository'], payload: JsonObject, known: KnownEvents): Promise<NormalizedEvent> {
+  const before = payload.before
+  const head = payload.head
+  const usable = (value: unknown): value is string => typeof value === 'string' && /^[a-f0-9]{40,64}$/i.test(value) && !/^0+$/.test(value)
+  if (!usable(before) || !usable(head) || before === head) return { events: [], gaps: ['push-compare-unavailable'] }
+  const events: TimelineEvent[] = []
+  const gaps = new Set<string>()
+  const seen = new Set<string>()
+  try {
+    repository = await publicRepository(client, repository)
+    let next: string | undefined = '/repos/' + repository.name + '/compare/' + before + '...' + head + '?per_page=100'
+    let expected = 0
+    for (let page = 0; next && page < 3; page++) {
+      const response = await client.request(next)
+      const result = object(response.body)
+      if (typeof result.total_commits !== 'number' || !Number.isSafeInteger(result.total_commits) || result.total_commits < 0) throw new Error('Invalid comparison count')
+      expected = Math.max(expected, result.total_commits)
+      if (result.status !== 'ahead') gaps.add('push-compare-diverged')
+      for (const value of array(result.commits)) {
+        const detail = object(value)
+        const sha = text(detail.sha).toLowerCase()
+        if (!usable(sha) || seen.has(sha)) throw new Error('Invalid or duplicated comparison commit')
+        seen.add(sha)
+        if (!detail.author) { gaps.add('push-compare-unattributed'); continue }
+        const author = identity(detail.author)
+        if (author.id !== subjectId) continue
+        const candidate = { repository, type: 'commit' as const, resourceKey: sha, ref: { source: 'rest-events' as const, id: 'commit:' + sha }, authorId: subjectId }
+        if (known.excluded(candidate)) continue
+        const accepted = known.find(candidate)
+        if (accepted) { events.push(accepted); continue }
+        const commit = object(detail.commit)
+        events.push(normalized({
+          id: 'commit:' + sha, type: 'commit', timestamp: text(object(commit.author).date),
+          actor: author, author, relationship: 'author', repository, resource: { sha },
+          sourceRefs: [candidate.ref], url: verifiedLink(detail.html_url, repository),
+          subject: safeSubject(commit.message, 'Commit ' + sha),
+        }))
+      }
+      next = nextPage(response.headers)
+    }
+    if (expected > 300 && seen.size >= 300) gaps.add('push-compare-capacity-limit')
+    else if (next || seen.size !== expected || expected > 0 && !seen.has(head.toLowerCase())) gaps.add('unverified-commit-comparison')
+  } catch (error) {
+    gaps.add(confirmedUnavailable(error) ? 'push-compare-unavailable' : 'unverified-commit-comparison')
+  }
+  return { events, gaps: [...gaps] }
+}
+
 type EventSource = Exclude<Source, 'rest-search'>
 export type NormalizedEvent = { events: TimelineEvent[]; gaps: string[] }
 
@@ -105,7 +153,7 @@ export function sourceTimestamp(value: unknown): string {
   return timestamp.replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}(?:\.\d+)?) UTC$/, '$1T$2Z')
 }
 
-export async function normalizeEvent(client: GitHubRest, value: unknown, source: EventSource, known = new KnownEvents()): Promise<NormalizedEvent> {
+export async function normalizeEvent(client: GitHubRest, value: unknown, source: EventSource, known = new KnownEvents(), comparePush = false): Promise<NormalizedEvent> {
   const raw = object(value)
   const rawActor = object(raw.actor)
   let actor
@@ -189,6 +237,11 @@ export async function normalizeEvent(client: GitHubRest, value: unknown, source:
           if (!confirmedUnavailable(error)) gaps.push('unverified-commit')
         }
       }
+    }
+    if (comparePush && (!accepted || accepted.localDate === localDate(timestamp))) {
+      const compared = await comparePushCommits(client, repository, payload, known)
+      events.push(...compared.events)
+      gaps.push(...compared.gaps)
     }
     return { events, gaps }
   }
