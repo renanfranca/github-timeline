@@ -1,0 +1,75 @@
+import type { EventType } from '../../../src/timeline/events'
+
+const actionsEn: Record<EventType, string> = {
+  pr_opened: 'PR opened', pr_merged: 'PR merged', pr_closed: 'PR closed', pr_reopened: 'PR reopened',
+  review: 'Review submitted', review_comment: 'Review comment', issue_opened: 'Issue opened',
+  issue_closed: 'Issue closed', issue_reopened: 'Issue reopened', issue_comment: 'Issue comment',
+  commit: 'Commit authored', push: 'Push', release: 'Release', ref_created: 'Ref created',
+  ref_deleted: 'Ref deleted', fork: 'Fork', star: 'Star',
+}
+const actionsPt: Record<EventType, string> = {
+  pr_opened: 'PR aberto', pr_merged: 'PR mesclado', pr_closed: 'PR fechado', pr_reopened: 'PR reaberto',
+  review: 'Revisão enviada', review_comment: 'Comentário de revisão', issue_opened: 'Issue aberta',
+  issue_closed: 'Issue fechada', issue_reopened: 'Issue reaberta', issue_comment: 'Comentário na conversa',
+  commit: 'Commit criado', push: 'Push', release: 'Release', ref_created: 'Referência criada',
+  ref_deleted: 'Referência excluída', fork: 'Fork', star: 'Star',
+}
+export const messages = {
+  en: {
+    actions: actionsEn, accepted: 'PR accepted', language: 'Português', date: 'Day', month: 'Month', year: 'Year', interval: 'Interval',
+    period: 'Period', from: 'From', to: 'To', apply: 'Apply', previous: 'Previous', next: 'Next',
+    type: 'Activity type', standard: 'All except stars and forks', all: 'All actions', repo: 'Repository', query: 'Search titles',
+    clear: 'Clear filters', copy: 'Copy link', copied: 'Link copied', copyFailed: 'Copy this link from the address bar.',
+    loading: 'Loading activity…', error: 'Could not load all requested data.', retry: 'Retry', invalid: 'Invalid selection. Choose a valid period and filters.',
+    reset: 'Reset selection', more: 'Load older months', noMatches: 'No matching activity in the loaded data.',
+    noEvents: 'No events recorded in consulted data.', unimported: 'Unimported', partial: 'Partial coverage', consulted: 'Source consulted',
+    deferred: 'Verification deferred', coverage: 'Source coverage', updated: 'Dataset updated', never: 'No successful update yet',
+    zone: 'Time zone: America/Sao_Paulo', progress: 'Months loaded', stale: 'Dataset may be stale', incomplete: 'Results are incomplete.',
+    noCoverage: 'No source coverage has been recorded.', reasons: 'Known limitations',
+  },
+  pt: {
+    actions: actionsPt, accepted: 'PR aceito', language: 'English', date: 'Dia', month: 'Mês', year: 'Ano', interval: 'Intervalo',
+    period: 'Período', from: 'De', to: 'Até', apply: 'Aplicar', previous: 'Anterior', next: 'Próximo',
+    type: 'Tipo de atividade', standard: 'Tudo exceto stars e forks', all: 'Todas as ações', repo: 'Repositório', query: 'Buscar títulos',
+    clear: 'Limpar filtros', copy: 'Copiar link', copied: 'Link copiado', copyFailed: 'Copie o link da barra de endereços.',
+    loading: 'Carregando atividades…', error: 'Não foi possível carregar todos os dados solicitados.', retry: 'Tentar novamente', invalid: 'Seleção inválida. Escolha um período e filtros válidos.',
+    reset: 'Redefinir seleção', more: 'Carregar meses anteriores', noMatches: 'Nenhuma atividade corresponde aos filtros nos dados carregados.',
+    noEvents: 'Nenhum evento registrado nos dados consultados.', unimported: 'Não importado', partial: 'Cobertura parcial', consulted: 'Fonte consultada',
+    deferred: 'Verificação adiada', coverage: 'Cobertura das fontes', updated: 'Dados atualizados', never: 'Nenhuma atualização bem-sucedida',
+    zone: 'Fuso horário: America/Sao_Paulo', progress: 'Meses carregados', stale: 'Os dados podem estar desatualizados', incomplete: 'Os resultados estão incompletos.',
+    noCoverage: 'Nenhuma cobertura de fonte registrada.', reasons: 'Limitações conhecidas',
+  },
+}
+export type Locale = keyof typeof messages
+
+const reasons: Record<string, [string, string]> = {
+  'events-retention-limit': ['Events covers at most 30 days.', 'Events cobre até 30 dias.'],
+  'events-capacity-limit': ['Events reached its 300-record limit.', 'Events atingiu o limite de 300 registros.'],
+  'events-missed-window': ['Some dates are outside the available Events window.', 'Algumas datas estão fora da janela disponível do Events.'],
+  'events-poll-deferred': ['Events polling is deferred until the next permitted request.', 'A consulta ao Events foi adiada até a próxima requisição permitida.'],
+  'events-failed': ['Events acquisition failed.', 'A coleta do Events falhou.'],
+  'search-index-and-default-branch-limits': ['Search is limited to indexed public resources and default-branch commits.', 'Search se limita aos recursos públicos indexados e commits da branch padrão.'],
+  'search-incomplete': ['Search results were incomplete.', 'Os resultados de Search estavam incompletos.'],
+  'search-failed': ['Search acquisition failed.', 'A coleta de Search falhou.'],
+  'unsupported-event': ['Some event families are unsupported.', 'Algumas famílias de eventos ainda não são suportadas.'],
+  'unsupported-action': ['Some source actions are unsupported.', 'Algumas ações da fonte ainda não são suportadas.'],
+  'unverified-resource': ['Some resources could not be verified as eligible and public.', 'Não foi possível verificar a elegibilidade e visibilidade pública de alguns recursos.'],
+  'unverified-commit': ['Some commits could not be verified.', 'Não foi possível verificar alguns commits.'],
+  'unverified-pr-transition': ['Some PR transitions could not be verified.', 'Não foi possível verificar algumas transições de PR.'],
+  'archive-declared-full': ['The import was declared a complete query export.', 'A importação foi declarada uma exportação completa da consulta.'],
+  'archive-sample-only': ['The archive import covers a partial sample.', 'A importação do arquivo cobre uma amostra parcial.'],
+  'archive-invalid-record': ['Some archive lines were malformed.', 'Algumas linhas do arquivo estavam malformadas.'],
+  'archive-invalid-or-failed-record': ['Some archive records were invalid or failed verification.', 'Alguns registros do arquivo eram inválidos ou falharam na verificação.'],
+  'identity-or-acquisition-failed': ['Account identity or acquisition could not be verified.', 'Não foi possível verificar a identidade da conta ou concluir a coleta.'],
+  'visibility-revalidation-pending': ['Public-resource revalidation is pending for some rows.', 'A revalidação pública está pendente para algumas atividades.'],
+  'Unresolved event identity conflict': ['Some event identities could not be reconciled.', 'Não foi possível reconciliar algumas identidades de eventos.'],
+}
+export function coverageReason(reason: string, locale: Locale): string {
+  return reasons[reason]?.[locale === 'pt' ? 1 : 0] ?? (locale === 'pt' ? 'Limitação adicional registrada.' : 'Additional recorded limitation.')
+}
+export function sourceLabel(source: string, locale: Locale): string {
+  return ({
+    'rest-events': 'REST Events', 'rest-search': 'REST Search', gharchive: 'GH Archive',
+    visibility: locale === 'pt' ? 'Verificação de visibilidade' : 'Visibility verification',
+  } as Record<string, string>)[source] ?? source
+}

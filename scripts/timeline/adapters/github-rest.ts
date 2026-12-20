@@ -1,0 +1,118 @@
+import { z } from 'zod'
+
+export type JsonObject = Record<string, unknown>
+export function object(value: unknown): JsonObject {
+  return z.record(z.string(), z.unknown()).parse(value)
+}
+export function array(value: unknown): unknown[] {
+  return z.array(z.unknown()).parse(value)
+}
+export function text(value: unknown): string {
+  return z.string().min(1).max(2048).parse(value)
+}
+export function number(value: unknown): number {
+  return z.number().int().positive().safe().parse(typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : value)
+}
+
+const apiOrigin = 'https://api.github.com'
+export class GitHubError extends Error {
+  constructor(readonly status: number, readonly retryAt?: number) {
+    super(status === 0 ? 'GitHub transport failed' : `GitHub request failed (HTTP ${status})`)
+  }
+}
+type Options = {
+  token?: string
+  transport?: typeof fetch
+  now?: () => number
+  sleep?: (ms: number) => Promise<void>
+  retryAt?: number
+}
+export type GitHubResponse = { body: unknown; headers: Headers; status: number }
+
+export class GitHubRest {
+  private readonly transport: typeof fetch
+  private readonly now: () => number
+  private readonly sleep: (ms: number) => Promise<void>
+  private readonly token?: string
+  private readonly details = new Map<string, Promise<JsonObject>>()
+  private limitedUntil = 0
+
+  constructor(options: Options = {}) {
+    this.transport = options.transport ?? fetch
+    this.now = options.now ?? Date.now
+    this.sleep = options.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms)))
+    this.token = options.token
+    this.limitedUntil = options.retryAt ?? 0
+  }
+
+  get retryAt(): number { return this.limitedUntil }
+
+  async request(path: string, etag?: string): Promise<GitHubResponse> {
+    let url = new URL(path, apiOrigin)
+    const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
+    if (this.token) headers.Authorization = 'Bearer ' + this.token
+    if (etag) headers['If-None-Match'] = etag
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (url.origin !== apiOrigin || url.username || url.password) throw new Error('Invalid GitHub API URL')
+      if (this.limitedUntil > this.now()) throw new GitHubError(429, this.limitedUntil)
+      let response: Response
+      try {
+        response = await this.transport(url.href, { headers, redirect: 'manual', signal: AbortSignal.timeout(30000) })
+      } catch {
+        if (attempt === 2) throw new GitHubError(0)
+        await this.sleep(250 * (attempt + 1))
+        continue
+      }
+      if (response.status === 301 || response.status === 302 || response.status === 307 || response.status === 308) {
+        const location = response.headers.get('location')
+        if (!location) throw new GitHubError(response.status)
+        url = new URL(location, url)
+        continue
+      }
+      if (response.status === 304) return { status: 304, body: null, headers: response.headers }
+      if (response.ok) {
+        if (response.headers.get('x-ratelimit-remaining') === '0') {
+          this.limitedUntil = Math.max(this.limitedUntil, Number(response.headers.get('x-ratelimit-reset')) * 1000)
+        }
+        return { status: response.status, body: await response.json(), headers: response.headers }
+      }
+      const remaining = response.headers.get('x-ratelimit-remaining')
+      const retry = response.headers.get('retry-after')
+      const limited = response.status === 429 || (response.status === 403 && (remaining === '0' || retry !== null))
+      if (limited) {
+        const retryTime = retry && /^\d+$/.test(retry) ? this.now() + Number(retry) * 1000 : retry ? Date.parse(retry) : NaN
+        const reset = Number(response.headers.get('x-ratelimit-reset')) * 1000
+        const until = Number.isFinite(retryTime) ? retryTime : reset > this.now() ? reset : this.now() + 60000
+        this.limitedUntil = Math.max(this.now() + 1000, until)
+        if (attempt < 2 && this.limitedUntil - this.now() <= 5000) {
+          await this.sleep(this.limitedUntil - this.now())
+          continue
+        }
+        throw new GitHubError(response.status, this.limitedUntil)
+      }
+      if (response.status >= 500 && attempt < 2) {
+        await this.sleep(250 * (attempt + 1))
+        continue
+      }
+      throw new GitHubError(response.status)
+    }
+    throw new GitHubError(0)
+  }
+
+  detail(path: string): Promise<JsonObject> {
+    let pending = this.details.get(path)
+    if (!pending) {
+      pending = this.request(path).then(response => object(response.body))
+      this.details.set(path, pending)
+    }
+    return pending
+  }
+}
+
+export function nextPage(headers: Headers): string | undefined {
+  const matches = headers.get('link')?.match(/<([^>]+)>;\s*rel="next"/)
+  if (!matches) return undefined
+  const url = new URL(matches[1])
+  if (url.origin !== apiOrigin || url.username || url.password) throw new Error('Invalid pagination URL')
+  return url.href
+}

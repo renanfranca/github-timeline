@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "lastUpdated": "2026-12-20T13:59:20.079Z",
+  "months": [
+    {
+      "month": "2026-12",
+      "filename": "2026/2026-12.json",
+      "digest": "4ea3bfcfd8b52dd3d08c597ef6663641f2ac900e032e1fc3fe6220337625f3b2",
+      "count": 284,
+      "coverage": [
+        {
+          "source": "rest-events",
+          "from": "2026-12-01",
+          "to": "2026-12-20",
+          "status": "partial",
+          "reasons": [
+            "events-capacity-limit",
+            "events-retention-limit",
+            "unsupported-action",
+            "unsupported-event",
+            "unverified-resource"
+          ]
+        },
+        {
+          "source": "rest-search",
+          "from": "2026-12-01",
+          "to": "2026-12-20",
+          "status": "consulted",
+          "reasons": [
+            "search-index-and-default-branch-limits"
+          ]
+        },
+        {
+          "source": "visibility",
+          "from": "2026-12-01",
+          "to": "2026-12-31",
+          "status": "deferred",
+          "reasons": [
+            "visibility-revalidation-pending"
+          ]
+        }
+      ]
+    },
+    {
+      "month": "2026-11",
+      "filename": "2026/2026-11.json",
+      "digest": "dff52088bbcb8b4d2c011e2497815112fd53ce2c62884bffaefabe54c223d56d",
+      "count": 343,
+      "coverage": [
+        {
+          "source": "rest-events",
+          "from": "2026-11-01",
+          "to": "2026-11-20",
+          "status": "partial",
+          "reasons": [
+            "events-capacity-limit",
+            "events-missed-window",
+            "events-retention-limit",
+            "unsupported-action",
+            "unverified-resource"
+          ]
+        },
+        {
+          "source": "rest-events",
+          "from": "2026-11-21",
+          "to": "2026-11-30",
+          "status": "partial",
+          "reasons": [
+            "events-capacity-limit",
+            "events-retention-limit",
+            "unsupported-action",
+            "unsupported-event",
+            "unverified-resource"
+          ]
+        },
+        {
+          "source": "rest-search",
+          "from": "2026-11-01",
+          "to": "2026-11-20",
+          "status": "consulted",
+          "reasons": [
+            "search-index-and-default-branch-limits"
+          ]
+        },
+        {
+          "source": "rest-search",
+          "from": "2026-11-21",
+          "to": "2026-11-30",
+          "status": "consulted",
+          "reasons": [
+            "search-index-and-default-branch-limits"
+          ]
+        },
+        {
+          "source": "visibility",
+          "from": "2026-11-01",
+          "to": "2026-11-30",
+          "status": "deferred",
+          "reasons": [
+            "visibility-revalidation-pending"
+          ]
+        }
+      ]
+    }
+  ],
+  "gaps": []
+}

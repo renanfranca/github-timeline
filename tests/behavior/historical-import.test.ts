@@ -1,0 +1,82 @@
+import { expect, it } from 'vitest'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { GitHubRest } from '../../scripts/timeline/adapters/github-rest'
+import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
+import { importHistory } from '../../scripts/timeline/import-history'
+import { archiveQuery } from '../../scripts/timeline/adapters/gharchive'
+
+it('queries the exact local November interval with only the adjacent UTC boundary partition', () => {
+  const sql = archiveQuery('2026-11')
+  expect(sql).toContain('`githubarchive.month.202611`')
+  expect(sql).toContain('`githubarchive.day.20261201`')
+  expect(sql).toContain("created_at >= TIMESTAMP('2026-11-01T03:00:00Z')")
+  expect(sql).toContain("created_at < TIMESTAMP('2026-12-01T03:00:00Z')")
+  expect(sql).toContain('actor.id = 6011616')
+  expect(() => archiveQuery('2026-13')).toThrow()
+  expect(() => archiveQuery('2013-11')).toThrow()
+})
+
+it('imports bounded NDJSON with partial sample coverage, then replaces it with a declared month and stable output', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'archive-test-'))
+  try {
+    const store = new SnapshotStore(join(directory, 'data'))
+    store.initialize()
+    const file = join(directory, 'events.ndjson')
+    const actor = { login: 'renanfranca', id: 6011616 }
+    const record = { id: '100', type: 'WatchEvent', actor, repo: { id: 42, name: 'example/project' },
+      created_at: '2026-11-01 03:00:00 UTC', payload: JSON.stringify({ action: 'started' }) }
+    writeFileSync(file, JSON.stringify(record) + '\n')
+    const client = new GitHubRest({ transport: async input => {
+      const path = new URL(String(input)).pathname
+      if (path === '/users/renanfranca') return new Response(JSON.stringify({ ...actor, created_at: '2013-11-22T16:03:44Z' }))
+      if (path === '/repos/example/project') return new Response(JSON.stringify({ id: 42, full_name: 'example/project', private: false, visibility: 'public', html_url: 'https://github.com/example/project' }))
+      return new Response(null, { status: 404 })
+    } })
+    await importHistory(store, client, file)
+    expect(store.validate().manifest.months[0].coverage[0].status).toBe('partial')
+    const result = await importHistory(store, client, file, '2026-11')
+    expect(result.failed).toBe(false)
+    expect(result.snapshot.events.map(event => [event.type, event.localDate])).toEqual([['star', '2026-11-01']])
+    expect(result.snapshot.manifest.months[0].coverage[0].status).toBe('consulted')
+    const before = result.snapshot.manifest
+    expect((await importHistory(store, client, file, '2026-11')).snapshot.manifest).toEqual(before)
+    writeFileSync(file, JSON.stringify(record) + '\n{"truncated"\n')
+    expect((await importHistory(store, client, file, '2026-11')).failed).toBe(true)
+    expect(store.validate().events).toHaveLength(1)
+    expect(store.validate().manifest.months[0].coverage[0].status).toBe('partial')
+  } finally { rmSync(directory, { recursive: true, force: true }) }
+})
+
+it('excludes conflicting identity and out-of-period records, supports corroborated missing IDs and records an empty consulted month', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'archive-test-'))
+  try {
+    const store = new SnapshotStore(join(directory, 'data'))
+    store.initialize()
+    const file = join(directory, 'events.json')
+    const client = new GitHubRest({ transport: async input => {
+      const path = new URL(String(input)).pathname
+      if (path === '/users/renanfranca') return new Response(JSON.stringify({ login: 'renanfranca', id: 6011616, created_at: '2013-11-22T16:03:44Z' }))
+      if (path === '/repos/example/project') return new Response(JSON.stringify({ id: 42, full_name: 'example/project', private: false, visibility: 'public', html_url: 'https://github.com/example/project' }))
+      return new Response(null, { status: 404 })
+    } })
+    const record = { id: '100', type: 'WatchEvent', actor: { login: 'renanfranca' }, repo: { id: '42', name: 'example/project' }, created_at: '2026-11-01T03:00:00Z', payload: { action: 'started' } }
+    writeFileSync(file, JSON.stringify([
+      record,
+      { ...record, id: '101', actor: { login: 'renanfranca', id: 99 } },
+      { ...record, id: '102', created_at: '2026-11-01T02:59:59Z' },
+      { ...record, id: '103', version: 2 },
+    ]))
+    const result = await importHistory(store, client, file, '2026-11')
+    expect(result.failed).toBe(true)
+    expect(result.snapshot.events.map(event => event.id)).toEqual(['event:100'])
+    expect(result.excluded).toBe(3)
+    writeFileSync(file, '[]')
+    const empty = await importHistory(store, client, file, '2026-10')
+    expect(empty.snapshot.manifest.months.find(entry => entry.month === '2026-10')).toMatchObject({ count: 0, coverage: [{ status: 'consulted' }] })
+    writeFileSync(file, '[{"truncated":')
+    await expect(importHistory(store, client, file, '2026-10')).rejects.toThrow('Malformed')
+    expect(store.validate().events).toHaveLength(1)
+  } finally { rmSync(directory, { recursive: true, force: true }) }
+})
