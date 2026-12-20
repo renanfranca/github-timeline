@@ -160,7 +160,7 @@ After the validated branch commit is pushed, the owner can integrate the feature
 - [x] M4 existing valid snapshot eligible to publish, workflow and docs verified.
 - [x] M5 free source decision recorded with actual evidence, explicit manual fallback and coverage preservation verified.
 - [x] Final local validation and contract reconciliation completed.
-- [ ] Associated branch commit/push completed.
+- [x] Associated branch implementation commit/push completed and remote revision verified.
 
 ### Execution evidence through M5
 
@@ -247,3 +247,7 @@ The required commands completed successfully on Node 24.22.3 and npm 11.19.1.
 Independent artifact inspection compared every public row with the canonical rows filtered to the persisted window. Both generated and built manifests expose 626 events (343 November, 283 December) through 2026-12-19; the one December 20 row remains in the 627-event canonical history. The November public object matches the original digest. The projected December object's digest is `063d9eefe6d6992c0240bf5535dd8d8507d67e664f45561503651df8651ba57e`. Public fields are version, lastUpdated, window, recentThrough, months and gaps; no collector internals or fixture rows were found. The public and built manifest digest is identical. Both original canonical monthly SHA-256 values independently match the baseline. The real CLI's `validate --release` unsupported argument is rejected; the controlled persistence path is eligible without an evidence file, and no active receipt caller remains. The actual CLI also returned 3 for an invalid boolean, a missing required date and dates outside the allowed range in controlled fixtures, preserving the last valid view. A malformed date was exercised through the synchronization service.
 
 The source probes and controlled tests establish local behavior, not deployed completeness. Repository integration, owner Pages configuration, workflow-token REST/write capability and actual anonymous site verification remain rollout prerequisites. The source limitations in the archive pilot explain why no automatic GH Archive transport is deployed. No paid resources, real tracked activity acquisition, removal of real tracked events, or production deployment was performed.
+
+### Branch handoff
+
+The implementation commit `09b41a8f167789cae9623cb39f53f3884b018f97` (`feat: collect closed days and control timeline history`) was created on `feat/personal-github-timeline` using the established lowercase Conventional Commits pattern. HEAD was attached to the feature branch and the worktree was clean after committing. Normal `git push` completed successfully, advancing the branch from `3a71600` to `09b41a8`. A read-only `git ls-remote origin refs/heads/feat/personal-github-timeline` confirmed that exact remote revision. This documentation-only follow-up records the observed handoff; the final remote branch revision is reported after its push. Production integration and Pages authorization remain with the maintainer.
