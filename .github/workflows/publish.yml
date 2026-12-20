@@ -18,7 +18,8 @@ jobs:
       contents: write
     outputs:
       commit: ${{ steps.snapshot.outputs.commit }}
-      acquisition: ${{ steps.sync.outputs.status }}
+      acquisition: ${{ steps.snapshot.outputs.acquisition }}
+      eligible: ${{ steps.snapshot.outputs.eligible }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,49 +30,29 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - name: Require approved release evidence
-        run: npm run timeline:validate -- --release
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .timeline-state
           key: timeline-state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: timeline-state-
-      - name: Synchronize public activity
-        id: sync
+      - name: Synchronize and persist validated public activity
+        id: snapshot
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           status=0
           npm run timeline:sync -- --recent || status=$?
-          echo "status=$status" >> "$GITHUB_OUTPUT"
-          if [ "$status" -eq 2 ]; then
-            echo "Acquisition incomplete; confirmed privacy removals require a corrected deployment." >> "$GITHUB_STEP_SUMMARY"
-          elif [ "$status" -ne 0 ]; then
-            echo "Acquisition incomplete; previous deployment retained. Retry the affected windows." >> "$GITHUB_STEP_SUMMARY"
-            exit "$status"
-          fi
-      - run: npm run timeline:validate -- --release
-      - name: Commit and identify validated snapshot
-        id: snapshot
-        run: |
-          git fetch origin main
-          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
-          git add -A -- timeline-data
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'chore: update timeline data'
-            git push origin HEAD:main
-          fi
-          test -z "$(git status --porcelain --untracked-files=all)"
-          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
-          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          bash scripts/timeline/persist-snapshot.sh "$status"
   build:
     needs: collect
+    if: needs.collect.outputs.eligible == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       pages: read
+    outputs:
+      commit: ${{ steps.artifact.outputs.commit }}
+      manifest_digest: ${{ steps.artifact.outputs.manifest_digest }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -83,7 +64,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run timeline:validate -- --release
+      - run: npm run timeline:prepare
+      - run: npx --no-install tsx scripts/timeline/cli.ts validate-public
       - run: npm run docs:build
+      - name: Identify exact built data
+        id: artifact
+        env:
+          SNAPSHOT_COMMIT: ${{ needs.collect.outputs.commit }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SNAPSHOT_COMMIT"
+          digest=$(npx --no-install tsx scripts/timeline/cli.ts validate-public --target docs/.vitepress/dist/data)
+          echo "commit=$SNAPSHOT_COMMIT" >> "$GITHUB_OUTPUT"
+          echo "manifest_digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "Built commit $SNAPSHOT_COMMIT; public manifest SHA-256 $digest." >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
@@ -94,6 +88,9 @@ jobs:
     permissions:
       pages: write
       id-token: write
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
+      at: ${{ steps.completed.outputs.at }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -101,8 +98,58 @@ jobs:
       - name: Deploy validated snapshot
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-      - name: Report incomplete acquisition after privacy correction
-        if: needs.collect.outputs.acquisition == '2'
+      - name: Record deployment completion time
+        id: completed
+        run: echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+  receipt:
+    needs: [build, deploy]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.build.outputs.commit }}
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Record successful first publication
+        env:
+          SNAPSHOT_COMMIT: ${{ needs.build.outputs.commit }}
+          MANIFEST_DIGEST: ${{ needs.build.outputs.manifest_digest }}
+          DEPLOYED_AT: ${{ needs.deploy.outputs.at }}
+          DEPLOYED_URL: ${{ needs.deploy.outputs.url }}
         run: |
-          echo "The validated privacy correction was deployed. Acquisition remains incomplete." >> "$GITHUB_STEP_SUMMARY"
+          test "$(git rev-parse HEAD)" = "$SNAPSHOT_COMMIT"
+          npm run timeline:prepare
+          npx --no-install tsx scripts/timeline/cli.ts record-publication --run-id "$GITHUB_RUN_ID" --commit "$SNAPSHOT_COMMIT" --manifest-digest "$MANIFEST_DIGEST" --at "$DEPLOYED_AT" --url "$DEPLOYED_URL"
+          git add -- timeline-data/release-evidence.json
+          if ! git diff --cached --quiet; then
+            git fetch origin main
+            test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'chore: record timeline publication'
+            git push origin HEAD:main
+          fi
+          echo "Publication receipt recorded." >> "$GITHUB_STEP_SUMMARY"
+      - name: Report recoverable receipt failure
+        if: failure()
+        run: echo "Pages deployment succeeded; publication receipt may be pending. Follow the recovery procedure in OPERATIONS.md." >> "$GITHUB_STEP_SUMMARY"
+  acquisition-status:
+    needs: [collect, deploy, receipt]
+    if: always() && needs.collect.result == 'success' && needs.collect.outputs.acquisition != '0'
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Report incomplete acquisition
+        env:
+          ELIGIBLE: ${{ needs.collect.outputs.eligible }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          RECEIPT_RESULT: ${{ needs.receipt.result }}
+        run: |
+          echo "Validated partial acquisition persisted; publication eligibility $ELIGIBLE, deployment $DEPLOY_RESULT, receipt $RECEIPT_RESULT." >> "$GITHUB_STEP_SUMMARY"
           exit 1

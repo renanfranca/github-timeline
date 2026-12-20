@@ -1,14 +1,16 @@
 import { createHash, randomUUID } from 'node:crypto'
+import { z } from 'zod'
 import { spawnSync } from 'node:child_process'
 import {
   closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, readdirSync,
   renameSync, rmSync, writeFileSync,
 } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { coverageSchema, emptyManifest, manifestSchema, monthlySchema, monthFilename, serialize, type Coverage, type Manifest } from '../../../src/timeline/dataset'
-import { compareEvents, compareText, type TimelineEvent } from '../../../src/timeline/events'
+import { coverageSchema, digestSchema, emptyManifest, manifestSchema, monthEntrySchema, monthlySchema, monthFilename, serialize, type Coverage, type Manifest } from '../../../src/timeline/dataset'
+import { compareEvents, compareText, timestampSchema, type TimelineEvent } from '../../../src/timeline/events'
+import { exclusionHashes, logicalHash } from '../known-events'
 import { reconcile } from '../../../src/timeline/reconcile'
-import { civilDate, parsePeriod, periodMonths } from '../../../src/timeline/calendar'
+import { civilDate, localDate, parsePeriod, periodMonths, utcBounds } from '../../../src/timeline/calendar'
 
 export function digest(data: string | Buffer): string {
   return createHash('sha256').update(data).digest('hex')
@@ -33,11 +35,90 @@ function atomicWrite(file: string, contents: string): void {
   }
 }
 
-export type Snapshot = { manifest: Manifest; events: TimelineEvent[] }
+const collectorSchema = z.strictObject({
+  checkpoints: z.strictObject({
+    'rest-search': timestampSchema.optional(),
+    'rest-events': timestampSchema.optional(),
+  }),
+  exclusions: z.array(digestSchema).refine(values => new Set(values).size === values.length),
+})
+const storageSchema = manifestSchema.safeExtend({
+  storageVersion: z.literal(2),
+  collector: collectorSchema,
+})
+type StorageManifest = z.infer<typeof storageSchema>
+const emptyCollector: StorageManifest['collector'] = { checkpoints: {}, exclusions: [] }
+
+const legacyCoverage = z.strictObject({ ...coverageSchema.shape, source: z.union([coverageSchema.shape.source, z.literal('visibility')]) })
+  .refine(record => record.from <= record.to, 'Reversed coverage interval')
+const legacyMonth = z.strictObject({ ...monthEntrySchema.shape, coverage: z.array(legacyCoverage) })
+  .refine(entry => entry.filename === monthFilename(entry.month), 'Invalid monthly public path')
+const legacySchema = z.strictObject({ ...manifestSchema.shape, months: z.array(legacyMonth) })
+  .refine(manifest => new Set(manifest.months.map(entry => entry.month)).size === manifest.months.length, 'Duplicate months')
+
+function publicManifest(manifest: StorageManifest): Manifest {
+  const { version, lastUpdated, months, gaps } = manifest
+  return manifestSchema.parse({ version, lastUpdated, months, gaps })
+}
+
+function migrateManifest(raw: unknown): StorageManifest {
+  const legacy = legacySchema.parse(raw)
+  const months = legacy.months.map(entry => ({
+    ...entry,
+    coverage: entry.coverage.flatMap(record => record.source === 'visibility' ? [] : [coverageSchema.parse(record)]),
+  }))
+  const search = months.flatMap(entry => entry.coverage)
+    .filter(record => record.source === 'rest-search')
+    .sort((a, b) => a.from.localeCompare(b.from))
+  let end: string | undefined
+  for (const record of search) {
+    if (record.status !== 'consulted' || end && record.from > end) break
+    const next = civilDate(record.to).add({ days: 1 }).toString()
+    if (!end || next > end) end = next
+  }
+  if (end && legacy.lastUpdated && end > localDate(legacy.lastUpdated)) end = localDate(legacy.lastUpdated)
+  if (!legacy.lastUpdated) end = undefined
+  const checkpoints = end ? { 'rest-search': utcBounds({ kind: 'date', from: end, to: end }).start } : {}
+  return storageSchema.parse({ ...legacy, months, storageVersion: 2, collector: { checkpoints, exclusions: [] } })
+}
+
+function subtractCoverage(record: Coverage, interval: Coverage): Coverage[] {
+  if (record.source !== interval.source || record.to < interval.from || record.from > interval.to) return [record]
+  const remaining: Coverage[] = []
+  if (record.from < interval.from) remaining.push({ ...record, to: civilDate(interval.from).subtract({ days: 1 }).toString() })
+  if (record.to > interval.to) remaining.push({ ...record, from: civilDate(interval.to).add({ days: 1 }).toString() })
+  return remaining
+}
+
+function mergeCoverage(records: Coverage[], incoming: Coverage): Coverage[] {
+  let additions = [incoming]
+  if (incoming.status !== 'consulted') {
+    for (const consulted of records.filter(record => record.status === 'consulted')) {
+      additions = additions.flatMap(record => subtractCoverage(record, consulted))
+    }
+  }
+  let remaining = records
+  for (const addition of additions) remaining = remaining.flatMap(record => subtractCoverage(record, addition))
+  const ordered = [...remaining, ...additions].sort((a, b) => compareText(a.source + a.from + a.to, b.source + b.from + b.to))
+  const merged: Coverage[] = []
+  for (const record of ordered) {
+    const previous = merged.at(-1)
+    if (previous && previous.source === record.source && previous.status === record.status &&
+        serialize(previous.reasons) === serialize(record.reasons) &&
+        civilDate(previous.to).add({ days: 1 }).toString() === record.from) {
+      merged[merged.length - 1] = { ...previous, to: record.to }
+    } else merged.push(record)
+  }
+  return merged
+}
+
+export type Snapshot = { manifest: StorageManifest; events: TimelineEvent[] }
 export type Update = {
   events?: TimelineEvent[]
+  preserveExisting?: boolean
+  checkpoints?: StorageManifest['collector']['checkpoints']
   coverage?: Coverage[]
-  removeIds?: string[]
+  removeId?: string
   gaps?: string[]
   successful?: boolean
 }
@@ -65,12 +146,14 @@ export class SnapshotStore {
   initialize(): void {
     this.locked(() => {
       mkdirSync(this.objectsPath, { recursive: true })
-      if (!existsSync(this.manifestPath)) atomicWrite(this.manifestPath, serialize(emptyManifest))
+      if (!existsSync(this.manifestPath)) atomicWrite(this.manifestPath, serialize(storageSchema.parse({ ...emptyManifest, storageVersion: 2, collector: emptyCollector })))
     })
   }
 
-  private readUnlocked(requireClean = false): Snapshot {
-    const manifest = manifestSchema.parse(JSON.parse(readFileSync(this.manifestPath, 'utf8')))
+  private readUnlocked(requireClean = false, migrate = false): Snapshot {
+    const raw = JSON.parse(readFileSync(this.manifestPath, 'utf8'))
+    if (raw.storageVersion === undefined && !migrate) throw new Error('Legacy dataset; run npm run timeline:migrate')
+    const manifest = raw.storageVersion === undefined ? migrateManifest(raw) : storageSchema.parse(raw)
     const events: TimelineEvent[] = []
     const ids = new Set<string>()
     const active = new Set<string>()
@@ -83,6 +166,7 @@ export class SnapshotStore {
       if (monthly.month !== entry.month || monthly.events.length !== entry.count) throw new Error('Monthly manifest mismatch: ' + entry.month)
       for (const event of monthly.events) {
         if (ids.has(event.id)) throw new Error('Duplicate event ID across months')
+        if (exclusionHashes(event).some(hash => manifest.collector.exclusions.includes(hash))) throw new Error('Excluded event present in active snapshot')
         ids.add(event.id)
         events.push(event)
       }
@@ -90,6 +174,18 @@ export class SnapshotStore {
     if (manifest.months.some((entry, index) => index > 0 && manifest.months[index - 1].month <= entry.month)) throw new Error('Manifest months out of order')
     if (requireClean && existsSync(this.objectsPath) && readdirSync(this.objectsPath).some(name => !active.has(name))) throw new Error('Unreferenced snapshot objects; prepare or recover the store')
     return { manifest, events: events.sort(compareEvents) }
+  }
+
+  migrate(checkpoint?: (phase: 'staged' | 'committed') => void): Snapshot {
+    return this.locked(() => {
+      const snapshot = this.readUnlocked(false, true)
+      const contents = serialize(snapshot.manifest)
+      checkpoint?.('staged')
+      if (contents !== readFileSync(this.manifestPath, 'utf8')) atomicWrite(this.manifestPath, contents)
+      checkpoint?.('committed')
+      this.prune(snapshot.manifest)
+      return snapshot
+    })
   }
 
   read(): Snapshot {
@@ -119,30 +215,38 @@ export class SnapshotStore {
     })
   }
 
-  update(update: Update, checkpoint?: (phase: 'staged' | 'committed') => void): Snapshot {
+  remove(id: string, checkpoint?: (phase: 'staged' | 'committed') => void): Snapshot {
+    return this.update({ removeId: id }, checkpoint)
+  }
+
+  update(update: Update, checkpoint?: (phase: 'staged' | 'committed') => void): Snapshot & { conflicts: string[] } {
     return this.locked(() => {
       const previous = this.readUnlocked()
       this.prune(previous.manifest)
-      const removed = new Set(update.removeIds ?? [])
-      const result = reconcile(previous.events.filter(event => !removed.has(event.id)), (update.events ?? []).filter(event => !removed.has(event.id)))
+      const exclusions = new Set(previous.manifest.collector.exclusions)
+      if (update.removeId) {
+        const selected = previous.events.find(event => event.id === update.removeId)
+        if (!selected) {
+          if (exclusions.has(logicalHash(update.removeId))) return { ...previous, conflicts: [] }
+          throw new Error('Unknown logical event ID; inspect the active monthly data and retry')
+        }
+        exclusionHashes(selected).forEach(hash => exclusions.add(hash))
+      }
+      const eligible = (event: TimelineEvent) => !exclusionHashes(event).some(hash => exclusions.has(hash))
+      const result = reconcile(previous.events.filter(eligible), (update.events ?? []).filter(eligible), update.preserveExisting)
       const coverages = new Map<string, Coverage[]>()
       for (const entry of previous.manifest.months) {
-        if (entry.coverage.length) coverages.set(entry.month, entry.coverage)
+        if (entry.coverage.length || entry.count === 0 || update.removeId && previous.events.some(event => event.id === update.removeId && event.localDate.startsWith(entry.month))) coverages.set(entry.month, entry.coverage)
       }
       for (const item of update.coverage ?? []) {
-        const coverage = coverageSchema.parse(item)
+        const coverage = coverageSchema.parse(result.conflictSources.has(item.source) ? {
+          ...item, status: 'partial', reasons: [...new Set([...item.reasons, 'identity-conflict'])].sort(),
+        } : item)
         for (const month of periodMonths(parsePeriod(new URLSearchParams({ from: coverage.from, to: coverage.to }), ''))) {
           const old = coverages.get(month) ?? []
           const period = parsePeriod(new URLSearchParams({ month }), '')
           const clipped = { ...coverage, from: coverage.from > period.from ? coverage.from : period.from, to: coverage.to < period.to ? coverage.to : period.to }
-          const preserved = old.flatMap(other => {
-            if (other.source !== clipped.source || other.to < clipped.from || other.from > clipped.to) return [other]
-            const remaining: Coverage[] = []
-            if (other.from < clipped.from) remaining.push({ ...other, to: civilDate(clipped.from).subtract({ days: 1 }).toString() })
-            if (other.to > clipped.to) remaining.push({ ...other, from: civilDate(clipped.to).add({ days: 1 }).toString() })
-            return remaining
-          })
-          coverages.set(month, [...preserved, clipped])
+          coverages.set(month, mergeCoverage(old, clipped))
         }
       }
       const groups = new Map<string, TimelineEvent[]>()
@@ -162,13 +266,35 @@ export class SnapshotStore {
         return { month, filename: monthFilename(month), digest: hash, count: events.length, coverage }
       })
       const gaps = [...new Set([...(update.gaps ?? previous.manifest.gaps), ...result.conflicts.map(() => 'Unresolved event identity conflict')])].sort()
-      const unchanged = serialize(months) === serialize(previous.manifest.months) && serialize(gaps) === serialize(previous.manifest.gaps)
-      const manifest = manifestSchema.parse({ version: 1, months, gaps, lastUpdated: unchanged || update.successful === false ? previous.manifest.lastUpdated : this.clock() })
+      const checkpoints = { ...previous.manifest.collector.checkpoints }
+      for (const source of ['rest-events', 'rest-search'] as const) {
+        const next = update.checkpoints?.[source]
+        const old = checkpoints[source]
+        if (next && !result.conflictSources.has(source) && (!old || Date.parse(next) > Date.parse(old))) checkpoints[source] = next
+      }
+      const collector = { checkpoints, exclusions: [...exclusions].sort() }
+      const unchanged = serialize(collector) === serialize(previous.manifest.collector) && serialize(months) === serialize(previous.manifest.months) && serialize(gaps) === serialize(previous.manifest.gaps)
+      const manifest = storageSchema.parse({ ...previous.manifest, collector, months, gaps, lastUpdated: unchanged || update.successful === false ? previous.manifest.lastUpdated : this.clock() })
       checkpoint?.('staged')
       if (!unchanged) atomicWrite(this.manifestPath, serialize(manifest))
       checkpoint?.('committed')
       this.prune(manifest)
-      return this.readUnlocked(true)
+      return { ...this.readUnlocked(true), conflicts: result.conflicts }
+    })
+  }
+
+  validatePublic(target = 'docs/public/data'): string {
+    return this.locked(() => {
+      const snapshot = this.readUnlocked(true)
+      const manifest = readFileSync(join(target, 'manifest.json'))
+      if (!manifest.equals(Buffer.from(serialize(publicManifest(snapshot.manifest))))) throw new Error('Public manifest differs from active snapshot')
+      for (const entry of snapshot.manifest.months) {
+        const bytes = readFileSync(join(target, entry.filename))
+        if (digest(bytes) !== entry.digest || !bytes.equals(readFileSync(join(this.objectsPath, entry.digest + '.json')))) {
+          throw new Error('Public monthly object differs from active snapshot: ' + entry.month)
+        }
+      }
+      return digest(manifest)
     })
   }
 
@@ -178,7 +304,7 @@ export class SnapshotStore {
       this.prune(snapshot.manifest)
       const staging = target + '.' + randomUUID() + '.tmp'
       try {
-        atomicWrite(join(staging, 'manifest.json'), serialize(snapshot.manifest))
+        atomicWrite(join(staging, 'manifest.json'), serialize(publicManifest(snapshot.manifest)))
         for (const entry of snapshot.manifest.months) {
           atomicWrite(join(staging, entry.filename), readFileSync(join(this.objectsPath, entry.digest + '.json'), 'utf8'))
         }

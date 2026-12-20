@@ -29,6 +29,28 @@ type Options = {
 }
 export type GitHubResponse = { body: unknown; headers: Headers; status: number }
 
+async function secondaryLimit(response: Response): Promise<boolean> {
+  const reader = response.body?.getReader()
+  if (!reader) return false
+  const decoder = new TextDecoder()
+  let bytes = 0
+  let message = ''
+  try {
+    while (bytes < 8192) {
+      const { done, value } = await reader.read()
+      if (done) {
+        const data = JSON.parse(message + decoder.decode())
+        return typeof data.message === 'string' && /secondary rate limit/i.test(data.message)
+      }
+      bytes += value.length
+      if (bytes > 8192) return false
+      message += decoder.decode(value, { stream: true })
+    }
+  } catch { return false }
+  finally { await reader.cancel().catch(() => {}) }
+  return false
+}
+
 export class GitHubRest {
   private readonly transport: typeof fetch
   private readonly now: () => number
@@ -78,11 +100,11 @@ export class GitHubRest {
       }
       const remaining = response.headers.get('x-ratelimit-remaining')
       const retry = response.headers.get('retry-after')
-      const limited = response.status === 429 || (response.status === 403 && (remaining === '0' || retry !== null))
+      const limited = response.status === 429 || (response.status === 403 && (remaining === '0' || retry !== null || await secondaryLimit(response)))
       if (limited) {
         const retryTime = retry && /^\d+$/.test(retry) ? this.now() + Number(retry) * 1000 : retry ? Date.parse(retry) : NaN
         const reset = Number(response.headers.get('x-ratelimit-reset')) * 1000
-        const until = Number.isFinite(retryTime) ? retryTime : reset > this.now() ? reset : this.now() + 60000
+        const until = Number.isFinite(retryTime) ? retryTime : remaining === '0' && reset > this.now() ? reset : this.now() + 60000
         this.limitedUntil = Math.max(this.now() + 1000, until)
         if (attempt < 2 && this.limitedUntil - this.now() <= 5000) {
           await this.sleep(this.limitedUntil - this.now())

@@ -1,0 +1,84 @@
+import { expect, it } from 'vitest'
+import { execFileSync } from 'node:child_process'
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
+import { GitHubRest } from '../../scripts/timeline/adapters/github-rest'
+import { synchronize } from '../../scripts/timeline/synchronize'
+
+it('persists an actual partially acquired snapshot before checking release eligibility, with no redundant commit', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'timeline-workflow-'))
+  try {
+    const repository = join(root, 'checkout')
+    mkdirSync(repository)
+    const source = process.cwd()
+    for (const directory of ['scripts', 'src']) cpSync(join(source, directory), join(repository, directory), { recursive: true })
+    copyFileSync(join(source, 'package.json'), join(repository, 'package.json'))
+    symlinkSync(join(source, 'node_modules'), join(repository, 'node_modules'))
+    writeFileSync(join(repository, '.gitignore'), 'node_modules\n.timeline-state\ntimeline-data/.lock\n')
+    const git = (...args: string[]) => execFileSync('git', args, { cwd: repository, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+    git('init', '-b', 'main')
+    git('config', 'user.name', 'Test')
+    git('config', 'user.email', 'test@example.test')
+    const store = new SnapshotStore(join(repository, 'timeline-data'))
+    store.initialize()
+    git('add', '.')
+    git('commit', '-m', 'initial')
+    git('init', '--bare', join(root, 'remote.git'))
+    git('remote', 'add', 'origin', join(root, 'remote.git'))
+    git('push', 'origin', 'main')
+    const original = git('rev-parse', 'HEAD')
+    const actor = { id: 6011616, login: 'renanfranca' }
+    const json = (data: unknown) => new Response(JSON.stringify(data))
+    let failSearch = true
+    const client = () => new GitHubRest({ sleep: async () => {}, transport: async input => {
+      const path = new URL(String(input)).pathname
+      if (path === '/users/renanfranca') return json({ ...actor, created_at: '2013-11-22T16:03:44Z' })
+      if (path.endsWith('/events/public')) return json([{ id: '900', type: 'WatchEvent', actor, repo: { id: 42, name: 'example/project' }, created_at: '2026-12-20T11:00:00Z', payload: { action: 'started' } }])
+      if (path === '/repos/example/project') return json({ id: 42, full_name: 'example/project', private: false, html_url: 'https://github.com/example/project' })
+      if (!failSearch && path.startsWith('/search/')) return json({ total_count: 0, incomplete_results: false, items: [] })
+      return new Response(null, { status: 503 })
+    } })
+    const acquisition = await synchronize(store, client(), 'recent', {}, Date.parse('2026-12-20T12:00:00Z'))
+    expect(acquisition.failed).toBe(true)
+    expect(acquisition.snapshot.events).toHaveLength(1)
+    const output = join(root, 'output')
+    const summary = join(root, 'summary')
+    const persist = (status: number) => execFileSync('bash', [join(source, 'scripts/timeline/persist-snapshot.sh'), String(status)], {
+      cwd: repository, encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: summary }, stdio: ['ignore', 'pipe', 'pipe'],
+    })
+
+    persist(acquisition.failed ? 1 : 0)
+    const committed = git('rev-parse', 'HEAD')
+    expect(committed).not.toBe(original)
+    expect(git('rev-parse', 'origin/main')).toBe(committed)
+    expect(git('show', 'HEAD:timeline-data/manifest.json')).toContain('"rest-events": "2026-12-20T12:00:00.000Z"')
+    expect(readFileSync(output, 'utf8')).toContain('eligible=false')
+    expect(readFileSync(output, 'utf8')).toContain('acquisition=1')
+    expect(readFileSync(summary, 'utf8')).toContain('Publication skipped')
+    failSearch = false
+    const recovered = await synchronize(new SnapshotStore(store.root), client(), 'recent', {}, Date.parse('2026-12-20T18:00:00Z'))
+    expect(recovered.failed).toBe(false)
+    expect(recovered.snapshot.events).toHaveLength(1)
+    expect(recovered.snapshot.manifest.collector.checkpoints['rest-search']).toBe('2026-12-20T18:00:00.000Z')
+    persist(0)
+    const recoveredCommit = git('rev-parse', 'HEAD')
+    expect(recoveredCommit).not.toBe(committed)
+    persist(0)
+    expect(git('rev-parse', 'HEAD')).toBe(recoveredCommit)
+    expect(readFileSync(summary, 'utf8')).toContain('no material snapshot change')
+
+    writeFileSync(join(store.root, 'manifest.json'), '{}')
+    expect(() => persist(1)).toThrow()
+    expect(git('rev-parse', 'origin/main')).toBe(recoveredCommit)
+    git('restore', 'timeline-data/manifest.json')
+    store.update({ checkpoints: { 'rest-search': '2026-12-21T00:00:00Z' } })
+    const hook = join(root, 'remote.git/hooks/pre-receive')
+    writeFileSync(hook, '#!/bin/sh\nexit 1\n', { mode: 0o755 })
+    writeFileSync(output, '')
+    expect(() => persist(1)).toThrow()
+    expect(readFileSync(output, 'utf8')).not.toContain('eligible=')
+    expect(git('rev-parse', 'origin/main')).toBe(recoveredCommit)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+}, 15000)

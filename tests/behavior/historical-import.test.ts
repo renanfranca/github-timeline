@@ -45,7 +45,8 @@ it('imports bounded NDJSON with partial sample coverage, then replaces it with a
     writeFileSync(file, JSON.stringify(record) + '\n{"truncated"\n')
     expect((await importHistory(store, client, file, '2026-11')).failed).toBe(true)
     expect(store.validate().events).toHaveLength(1)
-    expect(store.validate().manifest.months[0].coverage[0].status).toBe('partial')
+    expect(store.validate().manifest.months[0].coverage[0].status).toBe('consulted')
+    expect((await importHistory(store, client, file)).snapshot.manifest.months[0].coverage[0].status).toBe('consulted')
   } finally { rmSync(directory, { recursive: true, force: true }) }
 })
 
@@ -78,5 +79,32 @@ it('excludes conflicting identity and out-of-period records, supports corroborat
     writeFileSync(file, '[{"truncated":')
     await expect(importHistory(store, client, file, '2026-10')).rejects.toThrow('Malformed')
     expect(store.validate().events).toHaveLength(1)
+  } finally { rmSync(directory, { recursive: true, force: true }) }
+})
+
+it('excludes a removed archive action on replay without another resource detail request', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'archive-exclusion-'))
+  try {
+    const store = new SnapshotStore(join(directory, 'data'))
+    store.initialize()
+    const actor = { id: 6011616, login: 'renanfranca' }
+    const record = { id: '900', type: 'WatchEvent', actor, repo: { id: 42, name: 'example/project' }, created_at: '2026-11-01T03:00:00Z', payload: { action: 'started' } }
+    const file = join(directory, 'events.ndjson')
+    writeFileSync(file, JSON.stringify(record) + '\n')
+    const requests: string[] = []
+    const client = () => new GitHubRest({ transport: async input => {
+      const path = new URL(String(input)).pathname
+      requests.push(path)
+      if (path === '/users/renanfranca') return new Response(JSON.stringify({ ...actor, created_at: '2013-11-22T16:03:44Z' }))
+      if (path === '/repos/example/project') return new Response(JSON.stringify({ id: 42, full_name: 'example/project', private: false, html_url: 'https://github.com/example/project' }))
+      return new Response(null, { status: 404 })
+    } })
+    const imported = await importHistory(store, client(), file, '2026-11')
+    store.remove(imported.snapshot.events[0].id)
+    requests.length = 0
+    const replay = await importHistory(new SnapshotStore(store.root), client(), file, '2026-11')
+    expect(replay.snapshot.events).toEqual([])
+    expect(replay.failed).toBe(false)
+    expect(requests).toEqual(['/users/renanfranca'])
   } finally { rmSync(directory, { recursive: true, force: true }) }
 })

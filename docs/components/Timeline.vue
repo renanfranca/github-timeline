@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { coverageForMonth, latestMonth, type Manifest, type MonthEntry } from '../../src/timeline/dataset'
-import { parsePeriod, periodMonths, periodParams } from '../../src/timeline/calendar'
+import { parsePeriod, periodMonths, periodParams, utcBounds } from '../../src/timeline/calendar'
 import { filterEvents, parseSelection, selectionParams, type Selection } from '../../src/timeline/filters'
 import type { TimelineEvent } from '../../src/timeline/events'
 import { getManifest, getMonth } from './timeline/data-access'
@@ -125,7 +125,13 @@ const clipboardStatus = ref('')
 const formattedUpdate = computed(() => manifest.value?.lastUpdated
   ? Intl.DateTimeFormat(props.locale === 'pt' ? 'pt-BR' : 'en', { dateStyle: 'medium', timeStyle: 'short', hourCycle: 'h23', timeZone: 'America/Sao_Paulo' }).format(new Date(manifest.value.lastUpdated))
   : copy.value.never)
-const stale = computed(() => !!manifest.value?.lastUpdated && Date.now() - Date.parse(manifest.value.lastUpdated) > 24 * 60 * 60 * 1000)
+const stale = computed(() => {
+  if (!selection.value || !manifest.value?.lastUpdated) return false
+  const now = Date.now()
+  const bounds = utcBounds(selection.value.period)
+  return now - Date.parse(manifest.value.lastUpdated) > 86400000 &&
+    Date.parse(bounds.start) < now && Date.parse(bounds.end) > now - 2 * 86400000
+})
 async function copyLink() {
   try {
     await navigator.clipboard.writeText(window.location.href)
@@ -185,7 +191,7 @@ onUnmounted(() => {
             {{ item.month }} · {{ copy[item.status] }}
             <ul v-if="item.entry?.coverage.length">
               <li v-for="record in item.entry.coverage" :key="record.source + record.from + record.to">
-                {{ sourceLabel(record.source, locale) }} · {{ record.from }} – {{ record.to }} · {{ copy[record.status] }}
+                {{ sourceLabel(record.source) }} · {{ record.from }} – {{ record.to }} · {{ copy[record.status] }}
                 <ul v-if="record.reasons.length">
                   <li v-for="reason in record.reasons" :key="reason">{{ coverageReason(reason, locale) }}</li>
                 </ul>

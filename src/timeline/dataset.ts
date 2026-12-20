@@ -4,7 +4,7 @@ import { compareEvents, daySchema, eventSchema, monthSchema, sourceSchema, times
 
 export const digestSchema = z.string().regex(/^[a-f0-9]{64}$/)
 export const coverageSchema = z.strictObject({
-  source: z.union([sourceSchema, z.literal('visibility')]),
+  source: sourceSchema,
   from: daySchema,
   to: daySchema,
   status: z.enum(['consulted', 'partial', 'deferred']),

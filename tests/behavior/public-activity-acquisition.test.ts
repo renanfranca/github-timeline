@@ -1,5 +1,10 @@
 import { expect, it } from 'vitest'
-import { acquireSearch, acquireEvents } from '../../scripts/timeline/synchronize'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
+import { KnownEvents } from '../../scripts/timeline/known-events'
+import { acquireSearch, acquireEvents, synchronize } from '../../scripts/timeline/synchronize'
 import { collectorStateSchema } from '../../scripts/timeline/collector-state'
 import { normalizeEvent } from '../../scripts/timeline/normalize'
 import { reconcile } from '../../src/timeline/reconcile'
@@ -176,4 +181,157 @@ it('respects a long GitHub Retry-After without additional HTTP calls', async () 
   await expect(client.request('/search/issues')).rejects.toThrow('HTTP 429')
   await expect(client.request('/search/commits')).rejects.toThrow('HTTP 429')
   expect(calls).toBe(1)
+})
+
+it('retains a known push and known child commit while verifying an archived new child with an empty message', async () => {
+  const sha = 'a'.repeat(40)
+  const nextSha = 'b'.repeat(40)
+  const source = { id: '100', type: 'PushEvent', actor: renan, repo: { id: 42, name: 'example/project' }, created_at: '2026-11-30T13:00:00Z', payload: { ref: 'refs/heads/main', head: sha, commits: [{ sha }] } }
+  const requests: string[] = []
+  const transport: typeof fetch = async input => {
+    const path = new URL(String(input)).pathname
+    requests.push(path)
+    if (path === '/repos/example/project') return json(repo)
+    const hash = path.split('/').at(-1)
+    if (hash === sha || hash === nextSha) return json({
+      sha: hash, author: renan, html_url: 'https://github.com/example/project/commit/' + hash,
+      commit: { author: { date: '2026-11-29T12:00:00Z' }, message: hash === sha ? 'Known subject' : '' },
+    })
+    return new Response(null, { status: 404 })
+  }
+  const original = await normalizeEvent(new GitHubRest({ transport }), source, 'rest-events')
+  requests.length = 0
+  const result = await normalizeEvent(new GitHubRest({ transport }), {
+    ...source, payload: { ...source.payload, commits: [{ sha }, { sha: nextSha }] },
+  }, 'gharchive', new KnownEvents(original.events))
+  expect(requests).toEqual(['/repos/example/project', '/repos/example/project/commits/' + nextSha])
+  expect(result.events.map(event => [event.type, event.subject])).toEqual([
+    ['push', 'refs/heads/main'], ['commit', 'Known subject'], ['commit', 'Commit ' + nextSha],
+  ])
+  expect(result.events[0].sourceRefs).toEqual([{ source: 'gharchive', id: '100' }, { source: 'rest-events', id: '100' }])
+})
+
+it('resumes recent synchronization from persisted independent checkpoints with exact overlap and retries only unfinished progress', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'timeline-incremental-'))
+  try {
+    const store = new SnapshotStore(root)
+    store.initialize()
+    const queries: string[] = []
+    let failSearch = false
+    const client = () => new GitHubRest({ sleep: async () => {}, transport: async input => {
+      const url = new URL(String(input))
+      if (url.pathname === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (url.pathname.endsWith('/events/public')) return json([])
+      if (url.pathname.startsWith('/search/')) {
+        queries.push(url.searchParams.get('q') ?? '')
+        if (failSearch && url.pathname === '/search/commits') return new Response(null, { status: 503 })
+        return json({ total_count: 0, incomplete_results: false, items: [] })
+      }
+      return new Response(null, { status: 404 })
+    } })
+    const initial = await synchronize(store, client(), 'recent', {}, Date.parse('2026-12-20T12:00:00Z'))
+    expect(initial.failed).toBe(false)
+    expect(initial.snapshot.manifest.collector.checkpoints).toEqual({
+      'rest-search': '2026-12-20T12:00:00.000Z', 'rest-events': '2026-12-20T12:00:00.000Z',
+    })
+    queries.length = 0
+    failSearch = true
+    const second = await synchronize(new SnapshotStore(root), client(), 'recent', {}, Date.parse('2026-12-20T18:00:00Z'))
+    expect(second.failed).toBe(true)
+    expect(queries.some(query => query.includes('created:2026-12-18..2026-12-20'))).toBe(true)
+    expect(queries.every(query => !query.includes('2026-11'))).toBe(true)
+    expect(second.snapshot.manifest.collector.checkpoints).toEqual({
+      'rest-search': '2026-12-20T12:00:00.000Z', 'rest-events': '2026-12-20T18:00:00.000Z',
+    })
+    failSearch = false
+    const recovered = await synchronize(new SnapshotStore(root), client(), 'recent', {}, Date.parse('2026-12-21T00:00:00Z'))
+    expect(recovered.failed).toBe(false)
+    expect(recovered.snapshot.manifest.collector.checkpoints['rest-search']).toBe('2026-12-21T00:00:00.000Z')
+    const oldPeriod = parsePeriod(new URLSearchParams('month=2026-11'), '')
+    const explicit = await synchronize(store, client(), oldPeriod, {}, Date.parse('2026-12-21T00:00:00Z'))
+    expect(explicit.snapshot.manifest.collector.checkpoints).toEqual(recovered.snapshot.manifest.collector.checkpoints)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+it('backs off secondary 403 responses without exhausting transport and distinguishes an access denial', async () => {
+  let now = 1000
+  let calls = 0
+  const client = new GitHubRest({ now: () => now, transport: async () => {
+    calls++
+    if (calls === 1) return new Response(JSON.stringify({ message: 'You have exceeded a secondary rate limit.' }), { status: 403, headers: { 'x-ratelimit-remaining': '40' } })
+    return json([])
+  } })
+  await expect(client.request('/search/issues')).rejects.toThrow('HTTP 403')
+  expect(client.retryAt).toBe(61000)
+  await expect(client.request('/search/commits')).rejects.toThrow('HTTP 429')
+  expect(calls).toBe(1)
+  now = 61000
+  await client.request('/search/commits')
+  expect(calls).toBe(2)
+
+  const denied = new GitHubRest({ transport: async () => new Response(JSON.stringify({ message: 'Resource not accessible' }), { status: 403 }) })
+  await expect(denied.request('/search/issues')).rejects.toThrow('HTTP 403')
+  expect(denied.retryAt).toBe(0)
+})
+
+it('post-filters widened recent Search qualifiers by exact UTC instants and reuses accepted actions after cache loss', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'timeline-overlap-'))
+  try {
+    const store = new SnapshotStore(root)
+    store.initialize()
+    store.update({ checkpoints: { 'rest-search': '2026-12-20T12:00:00Z', 'rest-events': '2026-11-01T12:00:00Z' } })
+    const timestamps = ['2026-12-18T11:59:59Z', '2026-12-18T12:00:00Z', '2026-12-20T17:59:59Z', '2026-12-20T18:00:00Z']
+    const hits = timestamps.map((created_at, index) => ({
+      number: index + 1, user: renan, created_at, repository_url: 'https://api.github.com/repos/example/project',
+    }))
+    const calls: string[] = []
+    const client = () => new GitHubRest({ transport: async input => {
+      const url = new URL(String(input))
+      calls.push(url.pathname)
+      if (url.pathname === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (url.pathname.endsWith('/events/public')) return json([])
+      if (url.pathname.startsWith('/search/')) {
+        const items = url.searchParams.get('q')?.includes('is:pr') && url.searchParams.get('q')?.includes('created:') ? hits : []
+        return json({ total_count: items.length, incomplete_results: false, items })
+      }
+      if (url.pathname === '/repos/example/project') return json(repo)
+      const hit = hits[Number(url.pathname.split('/').at(-1)) - 1]
+      return json({ ...hit, title: 'Verified title', html_url: 'https://github.com/example/project/pull/' + hit.number })
+    } })
+    const now = Date.parse('2026-12-20T18:00:00Z')
+    const result = await synchronize(store, client(), 'recent', {}, now)
+    expect(result.snapshot.events.map(event => event.timestamp)).toEqual([timestamps[2], timestamps[1]])
+    expect(result.snapshot.manifest.months.flatMap(month => month.coverage).some(record => record.reasons.includes('events-missed-window'))).toBe(true)
+    expect(result.snapshot.manifest.months.flatMap(month => month.coverage).some(record => record.source === 'rest-search' && record.from === '2026-12-20' && record.status === 'partial')).toBe(true)
+    calls.length = 0
+    const repeated = await synchronize(new SnapshotStore(root), client(), 'recent', {}, now + 3600000)
+    expect(repeated.snapshot.events.map(event => event.timestamp)).toEqual([timestamps[3], timestamps[2], timestamps[1]])
+    expect(calls).not.toContain('/repos/example/project/pulls/3')
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+it('reports unresolved conflicting official identity and holds the affected checkpoint while preserving another successful source', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'timeline-identity-conflict-'))
+  try {
+    const store = new SnapshotStore(root)
+    store.initialize()
+    const original = { id: '900', type: 'WatchEvent', actor: renan, repo: { id: 42, name: 'example/project' }, created_at: '2026-12-20T10:00:00Z', payload: { action: 'started' } }
+    const client = (conflict: boolean) => new GitHubRest({ transport: async input => {
+      const path = new URL(String(input)).pathname
+      if (path === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (path.endsWith('/events/public')) return json([conflict ? { ...original, repo: { id: 43, name: 'example/other' } } : original])
+      if (path === '/repos/example/project') return json(repo)
+      if (path === '/repos/example/other') return json({ ...repo, id: 43, full_name: 'example/other', html_url: 'https://github.com/example/other' })
+      return json({ total_count: 0, incomplete_results: false, items: [] })
+    } })
+    await synchronize(store, client(false), 'recent', {}, Date.parse('2026-12-20T12:00:00Z'))
+
+    const result = await synchronize(store, client(true), 'recent', {}, Date.parse('2026-12-20T18:00:00Z'))
+    expect(result.failed).toBe(true)
+    expect(result.snapshot.events.map(event => event.repository.id)).toEqual([42])
+    expect(result.snapshot.manifest.gaps).toContain('Unresolved event identity conflict')
+    expect(result.snapshot.manifest.collector.checkpoints).toEqual({
+      'rest-events': '2026-12-20T12:00:00.000Z', 'rest-search': '2026-12-20T18:00:00.000Z',
+    })
+  } finally { rmSync(root, { recursive: true, force: true }) }
 })

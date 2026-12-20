@@ -23,8 +23,8 @@ export const messages = {
     loading: 'Loading activity…', error: 'Could not load all requested data.', retry: 'Retry', invalid: 'Invalid selection. Choose a valid period and filters.',
     reset: 'Reset selection', more: 'Load older months', noMatches: 'No matching activity in the loaded data.',
     noEvents: 'No events recorded in consulted data.', unimported: 'Unimported', partial: 'Partial coverage', consulted: 'Source consulted',
-    deferred: 'Verification deferred', coverage: 'Source coverage', updated: 'Dataset updated', never: 'No successful update yet',
-    zone: 'Time zone: America/Sao_Paulo', progress: 'Months loaded', stale: 'Dataset may be stale', incomplete: 'Results are incomplete.',
+    deferred: 'Acquisition deferred', coverage: 'Source coverage', updated: 'Dataset updated', never: 'No successful update yet',
+    zone: 'Time zone: America/Sao_Paulo', progress: 'Months loaded', stale: 'Recent synchronization may be delayed', incomplete: 'Results are incomplete.',
     noCoverage: 'No source coverage has been recorded.', reasons: 'Known limitations',
   },
   pt: {
@@ -35,8 +35,8 @@ export const messages = {
     loading: 'Carregando atividades…', error: 'Não foi possível carregar todos os dados solicitados.', retry: 'Tentar novamente', invalid: 'Seleção inválida. Escolha um período e filtros válidos.',
     reset: 'Redefinir seleção', more: 'Carregar meses anteriores', noMatches: 'Nenhuma atividade corresponde aos filtros nos dados carregados.',
     noEvents: 'Nenhum evento registrado nos dados consultados.', unimported: 'Não importado', partial: 'Cobertura parcial', consulted: 'Fonte consultada',
-    deferred: 'Verificação adiada', coverage: 'Cobertura das fontes', updated: 'Dados atualizados', never: 'Nenhuma atualização bem-sucedida',
-    zone: 'Fuso horário: America/Sao_Paulo', progress: 'Meses carregados', stale: 'Os dados podem estar desatualizados', incomplete: 'Os resultados estão incompletos.',
+    deferred: 'Coleta adiada', coverage: 'Cobertura das fontes', updated: 'Dados atualizados', never: 'Nenhuma atualização bem-sucedida',
+    zone: 'Fuso horário: America/Sao_Paulo', progress: 'Meses carregados', stale: 'A sincronização recente pode estar atrasada', incomplete: 'Os resultados estão incompletos.',
     noCoverage: 'Nenhuma cobertura de fonte registrada.', reasons: 'Limitações conhecidas',
   },
 }
@@ -61,15 +61,15 @@ const reasons: Record<string, [string, string]> = {
   'archive-invalid-record': ['Some archive lines were malformed.', 'Algumas linhas do arquivo estavam malformadas.'],
   'archive-invalid-or-failed-record': ['Some archive records were invalid or failed verification.', 'Alguns registros do arquivo eram inválidos ou falharam na verificação.'],
   'identity-or-acquisition-failed': ['Account identity or acquisition could not be verified.', 'Não foi possível verificar a identidade da conta ou concluir a coleta.'],
-  'visibility-revalidation-pending': ['Public-resource revalidation is pending for some rows.', 'A revalidação pública está pendente para algumas atividades.'],
+  'partial-day': ['Only part of the calendar day was consulted.', 'Apenas parte do dia foi consultada.'],
+  'identity-conflict': ['Some source identities could not be reconciled.', 'Não foi possível reconciliar algumas identidades da fonte.'],
   'Unresolved event identity conflict': ['Some event identities could not be reconciled.', 'Não foi possível reconciliar algumas identidades de eventos.'],
 }
 export function coverageReason(reason: string, locale: Locale): string {
   return reasons[reason]?.[locale === 'pt' ? 1 : 0] ?? (locale === 'pt' ? 'Limitação adicional registrada.' : 'Additional recorded limitation.')
 }
-export function sourceLabel(source: string, locale: Locale): string {
+export function sourceLabel(source: string): string {
   return ({
     'rest-events': 'REST Events', 'rest-search': 'REST Search', gharchive: 'GH Archive',
-    visibility: locale === 'pt' ? 'Verificação de visibilidade' : 'Visibility verification',
   } as Record<string, string>)[source] ?? source
 }

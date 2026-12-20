@@ -5,12 +5,15 @@ import { readArchive } from './adapters/gharchive'
 import { GitHubRest, object } from './adapters/github-rest'
 import { SnapshotStore } from './adapters/snapshot-store'
 import { normalizeEvent, sourceTimestamp } from './normalize'
+import { KnownEvents } from './known-events'
 import { confirmedUnavailable } from './visibility'
 
 export async function importHistory(store: SnapshotStore, client: GitHubRest, file: string, declaredMonth?: string) {
   const declared = declaredMonth ? parsePeriod(new URLSearchParams({ month: declaredMonth }), '') : undefined
   if (declaredMonth && declaredMonth < '2015-01') throw new Error('Pre-2015 archive schema requires separate verification')
   const input = readArchive(file)
+  const previous = store.recover()
+  const known = new KnownEvents(previous.events, previous.manifest.collector.exclusions)
   const events: TimelineEvent[] = []
   const reasons = new Set<string>([declaredMonth ? 'archive-declared-full' : 'archive-sample-only'])
   const observedMonths = new Set<string>(declaredMonth ? [declaredMonth] : [])
@@ -26,8 +29,9 @@ export async function importHistory(store: SnapshotStore, client: GitHubRest, fi
       const day = localDate(sourceTimestamp(raw.created_at))
       if (day.slice(0, 7) < '2015-01' || declared && (day < declared.from || day > declared.to)) throw new Error('Archive record outside supported declared period')
       observedMonths.add(day.slice(0, 7))
-      const result = await normalizeEvent(client, raw, 'gharchive')
+      const result = await normalizeEvent(client, raw, 'gharchive', known)
       events.push(...result.events)
+      known.add(result.events)
       result.gaps.forEach(reason => reasons.add(reason))
       if (!result.events.length) excluded++
       if (result.gaps.some(reason => reason.startsWith('unverified'))) failed = true
@@ -48,6 +52,6 @@ export async function importHistory(store: SnapshotStore, client: GitHubRest, fi
       reasons: [...reasons].sort(),
     }
   })
-  const snapshot = store.update({ events, coverage, successful: !failed || events.length > 0 })
-  return { snapshot, failed, excluded, accepted: events.length }
+  const snapshot = store.update({ events, coverage, preserveExisting: true, successful: !failed || events.length > 0 })
+  return { snapshot, failed: failed || snapshot.conflicts.length > 0, excluded, accepted: events.length }
 }

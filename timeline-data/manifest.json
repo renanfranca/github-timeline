@@ -29,15 +29,6 @@
           "reasons": [
             "search-index-and-default-branch-limits"
           ]
-        },
-        {
-          "source": "visibility",
-          "from": "2026-12-01",
-          "to": "2026-12-31",
-          "status": "deferred",
-          "reasons": [
-            "visibility-revalidation-pending"
-          ]
         }
       ]
     },
@@ -90,18 +81,16 @@
           "reasons": [
             "search-index-and-default-branch-limits"
           ]
-        },
-        {
-          "source": "visibility",
-          "from": "2026-11-01",
-          "to": "2026-11-30",
-          "status": "deferred",
-          "reasons": [
-            "visibility-revalidation-pending"
-          ]
         }
       ]
     }
   ],
-  "gaps": []
+  "gaps": [],
+  "storageVersion": 2,
+  "collector": {
+    "checkpoints": {
+      "rest-search": "2026-12-20T03:00:00Z"
+    },
+    "exclusions": []
+  }
 }

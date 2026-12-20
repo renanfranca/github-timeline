@@ -1,7 +1,9 @@
 import { localDate } from '../../src/timeline/calendar'
-import { eventSchema, logicalId, publicIdentity, subjectId, type TimelineEvent, type Source } from '../../src/timeline/events'
+import { eventSchema, logicalId, publicIdentity, subjectId, type TimelineEvent, type Source, type EventType, repositorySchema } from '../../src/timeline/events'
 import { type GitHubRest, type JsonObject, object, text, number } from './adapters/github-rest'
 import { publicRepository, repositoryFromApiUrl, verifiedLink, WithheldResource, confirmedUnavailable } from './visibility'
+
+import { KnownEvents } from './known-events'
 
 export function identity(value: unknown) {
   const raw = object(value)
@@ -13,9 +15,11 @@ export function authored(value: unknown) {
   return author
 }
 
-export function safeSubject(value: unknown): string {
+export function safeSubject(value: unknown, fallback?: string): string {
+  if (fallback && (value == null || typeof value === 'string' && !value.trim())) return fallback
   if (typeof value !== 'string' || value.length > 1000000) throw new WithheldResource()
   const subject = value.split(/\r?\n/, 1)[0].trim().slice(0, 1000)
+  if (!subject && fallback) return fallback
   if (!subject || /[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{12,}/.test(subject)) throw new WithheldResource()
   return subject
 }
@@ -26,10 +30,26 @@ export function normalized(raw: Omit<TimelineEvent, 'id' | 'localDate'> & { id: 
 }
 
 type SearchAction = 'pr_opened' | 'pr_merged' | 'issue_opened' | 'commit'
-export async function normalizeSearch(client: GitHubRest, value: unknown, action: SearchAction): Promise<TimelineEvent> {
+export async function normalizeSearch(client: GitHubRest, value: unknown, action: SearchAction, known = new KnownEvents()): Promise<TimelineEvent | undefined> {
   const hit = object(value)
   const candidate = action === 'commit' ? object(hit.repository) : { full_name: repositoryFromApiUrl(hit.repository_url) }
-  const repository = await publicRepository(client, { name: text(candidate.full_name), ...(candidate.id ? { id: number(candidate.id) } : {}) })
+  const repoIdentity = repositorySchema.parse({ name: text(candidate.full_name), ...(candidate.id ? { id: number(candidate.id) } : {}) })
+  const key = action === 'commit' ? text(hit.sha).toLowerCase() : String(number(hit.number))
+  const candidateAuthor = action === 'commit' ? hit.author : hit.user
+  const actionTime = action === 'commit' ? undefined : action === 'pr_merged' ? object(hit.pull_request ?? {}).merged_at : hit.created_at
+  const identityCandidate = {
+    repository: repoIdentity, type: action, resourceKey: key,
+    ref: { source: 'rest-search' as const, id: action + ':' + key },
+    authorId: candidateAuthor ? number(object(candidateAuthor).id) : undefined,
+    timestamp: typeof actionTime === 'string' ? actionTime : undefined,
+  }
+  if (known.excluded(identityCandidate)) return
+  const accepted = known.find(identityCandidate)
+  if (accepted) return accepted
+  const repository = await publicRepository(client, repoIdentity)
+  if (known.excluded({ ...identityCandidate, repository })) return
+  const resolved = known.find({ ...identityCandidate, repository })
+  if (resolved) return resolved
   const prefix = '/repos/' + repository.name
   if (action === 'commit') {
     return commitFromDetail(client, repository, text(hit.sha), 'rest-search')
@@ -45,12 +65,20 @@ export async function normalizeSearch(client: GitHubRest, value: unknown, action
     relationship: actor.id === subjectId ? 'actor' : 'accepted_pr',
     repository, resource: { number: resourceNumber },
     sourceRefs: [{ source: 'rest-search', id: action + ':' + resourceNumber }],
-    url: verifiedLink(detail.html_url, repository), subject: safeSubject(detail.title),
+    url: verifiedLink(detail.html_url, repository), subject: safeSubject(detail.title, (action === 'issue_opened' ? 'Issue #' : 'PR #') + resourceNumber),
   })
 }
 
-export async function commitFromDetail(client: GitHubRest, repository: TimelineEvent['repository'], sha: string, source: Source): Promise<TimelineEvent> {
+export async function commitFromDetail(client: GitHubRest, repository: TimelineEvent['repository'], sha: string, source: Source, known = new KnownEvents()): Promise<TimelineEvent | undefined> {
   if (!/^[a-f0-9]{40,64}$/i.test(sha)) throw new WithheldResource()
+  const candidate = { repository, type: 'commit' as const, resourceKey: sha.toLowerCase(), ref: { source, id: 'commit:' + sha }, authorId: subjectId }
+  if (known.excluded(candidate)) return
+  const accepted = known.find(candidate)
+  if (accepted) return accepted
+  repository = await publicRepository(client, repository)
+  if (known.excluded({ ...candidate, repository })) return
+  const resolved = known.find({ ...candidate, repository })
+  if (resolved) return resolved
   const detail: JsonObject = await client.detail('/repos/' + repository.name + '/commits/' + sha)
   if (text(detail.sha).toLowerCase() !== sha.toLowerCase()) throw new WithheldResource()
   const author = authored(detail.author)
@@ -59,7 +87,7 @@ export async function commitFromDetail(client: GitHubRest, repository: TimelineE
     id: 'commit:' + sha, type: 'commit', timestamp: text(object(commit.author).date),
     actor: author, author, relationship: 'author', repository, resource: { sha },
     sourceRefs: [{ source, id: 'commit:' + sha }], url: verifiedLink(detail.html_url, repository),
-    subject: safeSubject(commit.message),
+    subject: safeSubject(commit.message, 'Commit ' + sha),
   })
 }
 
@@ -77,7 +105,7 @@ export function sourceTimestamp(value: unknown): string {
   return timestamp.replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}(?:\.\d+)?) UTC$/, '$1T$2Z')
 }
 
-export async function normalizeEvent(client: GitHubRest, value: unknown, source: EventSource): Promise<NormalizedEvent> {
+export async function normalizeEvent(client: GitHubRest, value: unknown, source: EventSource, known = new KnownEvents()): Promise<NormalizedEvent> {
   const raw = object(value)
   const rawActor = object(raw.actor)
   let actor
@@ -89,10 +117,55 @@ export async function normalizeEvent(client: GitHubRest, value: unknown, source:
     actor = authored(rawActor)
   }
   const repo = object(raw.repo)
-  const repository = await publicRepository(client, { name: text(repo.name), ...(repo.id ? { id: number(repo.id) } : {}) })
+  const repoIdentity = repositorySchema.parse({ name: text(repo.name), ...(repo.id ? { id: number(repo.id) } : {}) })
   const timestamp = sourceTimestamp(raw.created_at)
   const id = eventId(raw.id)
   const payload = object(typeof raw.payload === 'string' ? JSON.parse(raw.payload) : raw.payload)
+  let type: EventType | undefined
+  let key: string | undefined
+  if (raw.type === 'PullRequestEvent') {
+    if (payload.action === 'opened') type = 'pr_opened'
+    if (payload.action === 'reopened') type = 'pr_reopened'
+    if (payload.action === 'closed') {
+      const merged = object(payload.pull_request).merged
+      if (merged === true) type = 'pr_merged'
+      if (merged === false) type = 'pr_closed'
+    }
+    if (type === 'pr_opened' || type === 'pr_merged') key = String(number(payload.number ?? object(payload.pull_request).number))
+  } else if (raw.type === 'IssuesEvent') {
+    if (payload.action === 'opened') {
+      type = 'issue_opened'
+      key = String(number(object(payload.issue).number))
+    }
+    if (payload.action === 'closed') type = 'issue_closed'
+    if (payload.action === 'reopened') type = 'issue_reopened'
+  } else if (raw.type === 'PullRequestReviewEvent' && payload.action === 'submitted') {
+    type = 'review'
+    key = String(number(object(payload.review).id))
+  } else if (raw.type === 'PullRequestReviewCommentEvent' && payload.action === 'created') {
+    type = 'review_comment'
+    key = String(number(object(payload.comment).id))
+  } else if (raw.type === 'IssueCommentEvent' && payload.action === 'created') {
+    type = 'issue_comment'
+    key = String(number(object(payload.comment).id))
+  } else if (raw.type === 'PushEvent') type = 'push'
+  else if (raw.type === 'ReleaseEvent') type = 'release'
+  else if (raw.type === 'CreateEvent') type = 'ref_created'
+  else if (raw.type === 'DeleteEvent') type = 'ref_deleted'
+  else if (raw.type === 'ForkEvent') type = 'fork'
+  else if (raw.type === 'WatchEvent' && payload.action === 'started') type = 'star'
+  const candidate = type ? {
+    repository: repoIdentity, type, resourceKey: key, ref: { source, id }, actorId: actor.id, timestamp,
+  } : undefined
+  const excluded = candidate ? known.excluded(candidate) : false
+  if (excluded && type !== 'push') return { events: [], gaps: [] }
+  let accepted = candidate ? known.find(candidate) : undefined
+  if (accepted && type !== 'push') return { events: [accepted], gaps: [] }
+  const repository = accepted?.repository ?? (excluded ? repoIdentity : await publicRepository(client, repoIdentity))
+  const suppressed = excluded || (candidate ? known.excluded({ ...candidate, repository }) : false)
+  if (suppressed && type !== 'push') return { events: [], gaps: [] }
+  if (!accepted && !suppressed && candidate) accepted = known.find({ ...candidate, repository })
+  if (accepted && type !== 'push') return { events: [accepted], gaps: [] }
   const base = {
     id: 'event:' + id,
     timestamp, actor, relationship: 'actor' as const, repository,
@@ -101,14 +174,17 @@ export async function normalizeEvent(client: GitHubRest, value: unknown, source:
   }
   if (raw.type === 'PushEvent') {
     const ref = safeSubject(payload.ref)
-    const events = [normalized({
+    const events = suppressed ? [] : [accepted ?? normalized({
       ...base, type: 'push', resource: { ref, before: payload.before ? text(payload.before) : undefined, head: payload.head ? text(payload.head) : undefined },
       subject: ref,
     })]
     const gaps: string[] = []
     if (Array.isArray(payload.commits)) {
       for (const rawCommit of payload.commits) {
-        try { events.push(await commitFromDetail(client, repository, text(object(rawCommit).sha), source)) }
+        try {
+          const commit = await commitFromDetail(client, accepted || suppressed ? repoIdentity : repository, text(object(rawCommit).sha), source, known)
+          if (commit) events.push(commit)
+        }
         catch (error) {
           if (!confirmedUnavailable(error)) gaps.push('unverified-commit')
         }
@@ -149,7 +225,7 @@ export async function normalizeEvent(client: GitHubRest, value: unknown, source:
     return { events: [normalized({
       ...base, type, actor: actionActor, author, timestamp: actionTime,
       relationship: actionActor.id === subjectId ? 'actor' : 'accepted_pr',
-      resource: { number: resourceNumber }, subject: safeSubject(detail.title), url: verifiedLink(detail.html_url, repository),
+      resource: { number: resourceNumber }, subject: safeSubject(detail.title, 'PR #' + resourceNumber), url: verifiedLink(detail.html_url, repository),
     })], gaps: [] }
   }
   const prefix = '/repos/' + repository.name
@@ -163,7 +239,7 @@ export async function normalizeEvent(client: GitHubRest, value: unknown, source:
     if (type === 'issue_opened' && authored(detail.user).id !== actor.id) throw new WithheldResource()
     return { events: [normalized({
       ...base, type, timestamp: type === 'issue_opened' ? text(detail.created_at) : timestamp,
-      resource: { number: resourceNumber }, subject: safeSubject(detail.title), url: verifiedLink(detail.html_url, repository),
+      resource: { number: resourceNumber }, subject: safeSubject(detail.title, 'Issue #' + resourceNumber), url: verifiedLink(detail.html_url, repository),
     })], gaps: [] }
   }
   if (raw.type === 'PullRequestReviewEvent' || raw.type === 'PullRequestReviewCommentEvent' || raw.type === 'IssueCommentEvent') {
@@ -181,7 +257,7 @@ export async function normalizeEvent(client: GitHubRest, value: unknown, source:
       ...base, type: review ? 'review' : issue ? 'issue_comment' : 'review_comment',
       timestamp: text(review ? detail.submitted_at : detail.created_at),
       resource: { number: resourceNumber, id: resourceId, ...(review && detail.state ? { outcome: text(detail.state) } : {}) },
-      subject: safeSubject(parent.title), url: verifiedLink(detail.html_url, repository),
+      subject: safeSubject(parent.title, (issue ? 'Issue #' : 'PR #') + resourceNumber), url: verifiedLink(detail.html_url, repository),
     })], gaps: [] }
   }
   if (raw.type === 'ReleaseEvent') {
@@ -190,7 +266,7 @@ export async function normalizeEvent(client: GitHubRest, value: unknown, source:
     if (number(detail.id) !== releaseId || detail.draft === true) throw new WithheldResource()
     return { events: [normalized({
       ...base, type: 'release', resource: { id: releaseId, tag: detail.tag_name ? safeSubject(detail.tag_name) : undefined },
-      subject: safeSubject(detail.name || detail.tag_name), url: verifiedLink(detail.html_url, repository),
+      subject: safeSubject(detail.name || detail.tag_name, 'Release #' + releaseId), url: verifiedLink(detail.html_url, repository),
     })], gaps: [] }
   }
   if (raw.type === 'CreateEvent' || raw.type === 'DeleteEvent') {

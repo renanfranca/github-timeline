@@ -1,12 +1,44 @@
-import { civilDate, localDate, parsePeriod, utcBounds, type Period } from '../../src/timeline/calendar'
+import { civilDate, localDate, utcBounds, type Period } from '../../src/timeline/calendar'
 import type { Coverage } from '../../src/timeline/dataset'
-import { compareText, type TimelineEvent } from '../../src/timeline/events'
+import { type TimelineEvent } from '../../src/timeline/events'
 import { array, GitHubRest, nextPage, object } from './adapters/github-rest'
 import { normalizeEvent, normalizeSearch, sourceTimestamp } from './normalize'
-import { confirmedUnavailable, revalidatePublished } from './visibility'
+import { confirmedUnavailable } from './visibility'
+import { KnownEvents } from './known-events'
 import { SnapshotStore } from './adapters/snapshot-store'
 
 export type Acquisition = { events: TimelineEvent[]; coverage: Coverage[]; failed: boolean }
+type Bounds = { start: string; end: string }
+const dayMs = 86400000
+
+function periodOf(bounds: Bounds): Period {
+  return { kind: 'interval', from: localDate(bounds.start), to: localDate(new Date(Date.parse(bounds.end) - 1).toISOString()) }
+}
+
+function inBounds(event: TimelineEvent, bounds: Bounds): boolean {
+  const instant = Date.parse(event.timestamp)
+  return instant >= Date.parse(bounds.start) && instant < Date.parse(bounds.end)
+}
+
+function acquisitionCoverage(source: Coverage['source'], bounds: Bounds, status: Coverage['status'], reasons: string[]): Coverage[] {
+  const period = periodOf(bounds)
+  if (status !== 'consulted') return [{ source, from: period.from, to: period.to, status, reasons }]
+  const full = utcBounds(period)
+  const records: Coverage[] = []
+  let { from, to } = period
+  const partial = (day: string): Coverage => ({ source, from: day, to: day, status: 'partial', reasons: [...reasons, 'partial-day'] })
+  if (Date.parse(bounds.start) > Date.parse(full.start)) {
+    records.push(partial(from))
+    from = civilDate(from).add({ days: 1 }).toString()
+  }
+  if (from <= to && Date.parse(bounds.end) < Date.parse(full.end)) {
+    records.push(partial(to))
+    to = civilDate(to).subtract({ days: 1 }).toString()
+  }
+  if (from <= to) records.push({ source, from, to, status, reasons })
+  return records
+}
+
 const searches = [
   { action: 'pr_opened', path: '/search/issues', qualifier: 'is:pr', field: 'created' },
   { action: 'pr_merged', path: '/search/issues', qualifier: 'is:pr is:merged', field: 'merged' },
@@ -42,19 +74,18 @@ async function searchWindow(client: GitHubRest, query: typeof searches[number], 
   return complete && !next && seen >= expected
 }
 
-export async function acquireSearch(client: GitHubRest, period: Period): Promise<Acquisition> {
+export async function acquireSearch(client: GitHubRest, period: Period, known = new KnownEvents(), bounds = utcBounds(period)): Promise<Acquisition> {
   const events: TimelineEvent[] = []
   const reasons = new Set<string>(['search-index-and-default-branch-limits'])
   let failed = false
-  const bounds = utcBounds(period)
   for (const query of searches) {
     try {
       const from = query.action === 'commit' ? civilDate(bounds.start.slice(0, 10)).subtract({ days: 1 }).toString() : bounds.start.slice(0, 10)
       const to = query.action === 'commit' ? civilDate(bounds.end.slice(0, 10)).add({ days: 1 }).toString() : bounds.end.slice(0, 10)
       const complete = await searchWindow(client, query, from, to, async hit => {
         try {
-          const event = await normalizeSearch(client, hit, query.action)
-          if (localDate(event.timestamp) >= period.from && localDate(event.timestamp) <= period.to) events.push(event)
+          const event = await normalizeSearch(client, hit, query.action, known)
+          if (event && inBounds(event, bounds)) { events.push(event); known.add([event]) }
         } catch (error) {
           if (!confirmedUnavailable(error)) failed = true
           reasons.add('unverified-resource')
@@ -69,13 +100,13 @@ export async function acquireSearch(client: GitHubRest, period: Period): Promise
       reasons.add('search-failed')
     }
   }
-  return { events, failed, coverage: [{ source: 'rest-search', from: period.from, to: period.to, status: failed || reasons.size > 1 ? 'partial' : 'consulted', reasons: [...reasons].sort() }] }
+  return { events, failed, coverage: acquisitionCoverage('rest-search', bounds, failed || reasons.size > 1 ? 'partial' : 'consulted', [...reasons].sort()) }
 }
 
 type PollPage = { url: string; etag?: string; next?: string; count: number; reasons: string[] }
-export type PollState = { from: string; to: string; pages: PollPage[]; nextPollAt: number; lastSuccessfulAt: number }
+export type PollState = { from: string; to: string; start: string; end: string; pages: PollPage[]; nextPollAt: number; lastSuccessfulAt: number }
 
-export async function acquireEvents(client: GitHubRest, period: Period, previous: PollState | undefined, now = Date.now()): Promise<Acquisition & { state?: PollState }> {
+export async function acquireEvents(client: GitHubRest, period: Period, previous: PollState | undefined, now = Date.now(), known = new KnownEvents(), bounds = utcBounds(period), recent = false): Promise<Acquisition & { state?: PollState; completed?: boolean }> {
   const events: TimelineEvent[] = []
   const reasons = new Set<string>(['events-retention-limit'])
   let failed = false
@@ -83,15 +114,15 @@ export async function acquireEvents(client: GitHubRest, period: Period, previous
   let next: string | undefined = 'https://api.github.com/users/renanfranca/events/public?per_page=100'
   const pages: PollPage[] = []
   let nextPollAt = now
-  const oldest = now - 30 * 86400000
-  if (Date.parse(utcBounds(period).start) < oldest || (previous && now - previous.lastSuccessfulAt > 30 * 86400000)) reasons.add('events-missed-window')
+  const oldest = now - 30 * dayMs
+  const missed = Date.parse(bounds.start) < oldest
   if (previous && now < previous.nextPollAt) {
-    return { events, failed: false, coverage: [{ source: 'rest-events', from: period.from, to: period.to, status: 'deferred', reasons: ['events-poll-deferred'] }], state: previous }
+    return { events, failed: true, coverage: [{ source: 'rest-events', from: period.from, to: period.to, status: 'deferred', reasons: ['events-poll-deferred'] }], state: previous }
   }
   try {
     while (next && pages.length < 3) {
       const url: string = next
-      const cached = previous?.from === period.from && previous.to === period.to ? previous.pages.find(page => page.url === url) : undefined
+      const cached = previous?.start === bounds.start && previous.end === bounds.end ? previous.pages.find(page => page.url === url) : undefined
       const response = await client.request(url, cached?.etag)
       const interval = Number(response.headers.get('x-poll-interval'))
       if (Number.isFinite(interval) && interval > 0) nextPollAt = Math.max(nextPollAt, now + interval * 1000)
@@ -112,9 +143,12 @@ export async function acquireEvents(client: GitHubRest, period: Period, previous
           const lower = civilDate(period.from).subtract({ days: 1 }).toString()
           const upper = civilDate(period.to).add({ days: 1 }).toString()
           const hasCommitList = raw.type === 'PushEvent' && Array.isArray(object(raw.payload).commits)
-          if (!hasCommitList && (day < lower || day > upper)) continue
-          const result = await normalizeEvent(client, item, 'rest-events')
-          events.push(...result.events.filter(event => event.localDate >= period.from && event.localDate <= period.to))
+          if (!recent && !hasCommitList && (day < lower || day > upper)) continue
+          if (recent && (Date.parse(sourceTimestamp(raw.created_at)) < oldest || Date.parse(sourceTimestamp(raw.created_at)) >= now)) continue
+          const result = await normalizeEvent(client, item, 'rest-events', known)
+          const selected = result.events.filter(event => recent ? Date.parse(event.timestamp) < now : inBounds(event, bounds))
+          events.push(...selected)
+          known.add(selected)
           result.gaps.forEach(reason => pageReasons.add(reason))
           if (result.gaps.some(reason => reason.startsWith('unverified'))) failed = true
         } catch (error) {
@@ -132,64 +166,66 @@ export async function acquireEvents(client: GitHubRest, period: Period, previous
     reasons.add('events-failed')
   }
   if (count >= 300 || next) reasons.add('events-capacity-limit')
-  const state = failed ? previous : { from: period.from, to: period.to, pages, nextPollAt, lastSuccessfulAt: now }
-  return {
-    events, failed, state,
-    coverage: [{ source: 'rest-events', from: period.from, to: period.to, status: reasons.size > 1 || failed ? 'partial' : 'consulted', reasons: [...reasons].sort() }],
+  const state = failed ? previous : { from: period.from, to: period.to, ...bounds, pages, nextPollAt, lastSuccessfulAt: now }
+  const coverage: Coverage[] = []
+  if (missed) {
+    const gapEnd = new Date(Math.min(oldest, Date.parse(bounds.end))).toISOString()
+    coverage.push(...acquisitionCoverage('rest-events', { start: bounds.start, end: gapEnd }, 'partial', ['events-missed-window', 'events-retention-limit']))
   }
+  if (Date.parse(bounds.end) > oldest) {
+    const available = { ...bounds, start: missed ? new Date(oldest).toISOString() : bounds.start }
+    const limitations = [...reasons].sort()
+    if (missed && localDate(available.start) === coverage.at(-1)?.to) limitations.push('events-missed-window')
+    coverage.push(...acquisitionCoverage('rest-events', available, reasons.size > 1 || failed ? 'partial' : 'consulted', limitations))
+  }
+  return { events, failed, state, completed: !failed, coverage }
 }
 
-export type CollectorState = { poll?: PollState; visibilityCursor?: string; visibilityChecked?: string[]; retryAt?: number }
-export async function synchronize(store: SnapshotStore, client: GitHubRest, period: Period, state: CollectorState = {}, now = Date.now()) {
+export type CollectorState = { poll?: PollState; retryAt?: number }
+export async function synchronize(store: SnapshotStore, client: GitHubRest, period: Period | 'recent', state: CollectorState = {}, now = Date.now()) {
   const previous = store.recover()
-  const ordered = [...previous.events].sort((a, b) => compareText(a.id, b.id))
-  const cursor = ordered.findIndex(event => event.id > (state.visibilityCursor ?? ''))
-  const start = cursor === -1 ? 0 : cursor
-  const batch = ordered.slice(start, start + 200)
-  const visibility = await revalidatePublished(client, batch)
-  const removed = new Set(visibility.removeIds)
-  const deferred = new Set(visibility.deferredIds)
-  const activeIds = new Set(ordered.map(event => event.id))
-  const checked = new Set((state.visibilityChecked ?? []).filter(id => activeIds.has(id)))
-  for (const event of batch) {
-    if (!deferred.has(event.id)) checked.add(event.id)
-    else checked.delete(event.id)
+  const known = new KnownEvents(previous.events, previous.manifest.collector.exclusions)
+  const recent = period === 'recent'
+  const end = new Date(now).toISOString()
+  const boundsFor = (source: 'rest-events' | 'rest-search'): Bounds => {
+    if (period !== 'recent') {
+      const bounds = utcBounds(period)
+      if (Date.parse(bounds.start) >= now) throw new Error('Acquisition interval is in the future')
+      return { start: bounds.start, end: Date.parse(bounds.end) > now ? end : bounds.end }
+    }
+    const checkpoint = previous.manifest.collector.checkpoints[source]
+    const start = checkpoint ? Math.min(Date.parse(checkpoint), now) - 2 * dayMs : now - 30 * dayMs
+    return { start: new Date(start).toISOString(), end }
   }
-  const privacyCoverage: Coverage[] = previous.manifest.months.filter(entry => entry.count > 0).map(entry => {
-    const month = parsePeriod(new URLSearchParams({ month: entry.month }), '')
-    const affected = previous.events.filter(event => event.localDate.startsWith(entry.month))
-    const incomplete = affected.some(event => !checked.has(event.id) || deferred.has(event.id))
-    return { source: 'visibility', from: month.from, to: month.to, status: incomplete ? 'deferred' : 'consulted', reasons: incomplete ? ['visibility-revalidation-pending'] : [] }
-  })
-  if (removed.size) store.update({ removeIds: visibility.removeIds, coverage: privacyCoverage })
-  let result: Acquisition & { state?: PollState }
+  const eventsBounds = boundsFor('rest-events')
+  const searchBounds = boundsFor('rest-search')
+  let result: Acquisition & { state?: PollState; completed?: boolean }
   let search: Acquisition
   try {
     const identity = await client.detail('/users/renanfranca')
     if (identity.login !== 'renanfranca' || identity.id !== 6011616 || identity.created_at !== '2013-11-22T16:03:44Z') throw new Error('GitHub account identity mismatch')
-    result = await acquireEvents(client, period, state.poll, now)
-    search = await acquireSearch(client, period)
+    result = await acquireEvents(client, periodOf(eventsBounds), state.poll, now, known, eventsBounds, recent)
+    search = await acquireSearch(client, periodOf(searchBounds), known, searchBounds)
   } catch {
-    const failedCoverage = (source: 'rest-events' | 'rest-search'): Coverage => ({
-      source, from: period.from, to: period.to, status: 'deferred', reasons: ['identity-or-acquisition-failed'],
-    })
-    result = { events: [], failed: true, coverage: [failedCoverage('rest-events')], state: state.poll }
-    search = { events: [], failed: true, coverage: [failedCoverage('rest-search')] }
+    const failedCoverage = (source: 'rest-events' | 'rest-search', bounds: Bounds) => acquisitionCoverage(source, bounds, 'deferred', ['identity-or-acquisition-failed'])
+    result = { events: [], failed: true, coverage: failedCoverage('rest-events', eventsBounds), state: state.poll }
+    search = { events: [], failed: true, coverage: failedCoverage('rest-search', searchBounds) }
   }
   const snapshot = store.update({
     events: [...result.events, ...search.events],
-    coverage: [...privacyCoverage, ...result.coverage, ...search.coverage],
-    removeIds: visibility.removeIds,
-    successful: !result.failed || !search.failed || result.events.length > 0 || search.events.length > 0 || removed.size > 0,
+    preserveExisting: true,
+    checkpoints: recent ? {
+      ...(!search.failed ? { 'rest-search': end } : {}),
+      ...(result.completed ? { 'rest-events': end } : {}),
+    } : undefined,
+    coverage: [...result.coverage, ...search.coverage],
+    successful: !result.failed || !search.failed || result.events.length > 0 || search.events.length > 0,
   })
   return {
     snapshot,
-    failed: result.failed || search.failed || deferred.size > 0,
-    privacyRemoved: removed.size,
+    failed: result.failed || search.failed || snapshot.conflicts.length > 0,
     state: {
       poll: result.state,
-      visibilityCursor: batch.length === 200 ? batch.at(-1)?.id : undefined,
-      visibilityChecked: activeIds.size === checked.size ? undefined : [...checked].sort(),
       retryAt: client.retryAt || undefined,
     },
   }

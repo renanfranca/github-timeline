@@ -71,3 +71,14 @@ test('a mismatched monthly response is rejected until a fresh verified copy is a
   await page.getByRole('button', { name: 'Retry' }).click()
   await expect(page.getByRole('link', { name: 'Seed opening' })).toBeVisible()
 })
+
+test('shows a recent synchronization delay without warning about retained historical months', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-23T12:00:00Z'))
+  await fixtureData(page)
+  await page.goto('./?month=2026-11')
+  await expect(page.getByRole('link', { name: 'Seed opening' })).toBeVisible()
+  await expect(page.getByText('Dataset may be stale')).toHaveCount(0)
+  await page.goto('./?month=2026-12')
+  await expect(page.getByRole('link', { name: 'December activity' })).toBeVisible()
+  await expect(page.getByText('Recent synchronization may be delayed')).toBeVisible()
+})

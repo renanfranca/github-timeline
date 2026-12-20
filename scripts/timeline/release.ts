@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { z } from 'zod'
-import { coverageForMonth, digestSchema } from '../../src/timeline/dataset'
+import { coverageForMonth, digestSchema, serialize, type Manifest } from '../../src/timeline/dataset'
 import { eventTypeSchema, timestampSchema } from '../../src/timeline/events'
 import { archiveQuery } from './adapters/gharchive'
-import { digest, type Snapshot } from './adapters/snapshot-store'
+import { digest, SnapshotStore, type Snapshot } from './adapters/snapshot-store'
 
 const count = z.number().int().nonnegative().safe()
 const description = z.string().min(1).max(1500)
@@ -55,12 +55,12 @@ export const releaseEvidenceSchema = z.strictObject({
   approval: z.strictObject({
     by: z.literal('renanfranca'),
     at: timestampSchema,
-    manifestDigest: digestSchema,
     novemberDigest: digestSchema,
   }),
   publication: z.strictObject({
     runId: count.positive(),
     commit: z.string().regex(/^[a-f0-9]{40}$/),
+    manifestDigest: digestSchema,
     at: timestampSchema,
     url: z.literal('https://renanfranca.github.io/github-timeline/'),
   }).optional(),
@@ -72,7 +72,7 @@ export function readReleaseEvidence(root: string): unknown {
   catch { throw new Error('Release blocked: verified November 2026 GH Archive and REST evidence is missing or unreadable.') }
 }
 
-export function validateRelease(snapshot: Snapshot, raw: unknown): ReleaseEvidence {
+export function validateRelease(snapshot: { manifest: Manifest; events: Snapshot['events'] }, raw: unknown): ReleaseEvidence {
   const parsed = releaseEvidenceSchema.safeParse(raw)
   if (!parsed.success) throw new Error('Release blocked: November 2026 GH Archive schema, complete export, REST reconciliation and maintainer approval evidence required.')
   const evidence = parsed.data
@@ -91,7 +91,8 @@ export function validateRelease(snapshot: Snapshot, raw: unknown): ReleaseEviden
   if (!november || november.digest !== approval.novemberDigest) throw new Error('Release blocked: November snapshot does not match the approved evidence.')
   const archiveCoverage = november.coverage.filter(record => record.source === 'gharchive')
   if (!archiveCoverage.some(record => record.from === '2026-11-01' && record.to === '2026-11-30' &&
-      record.reasons.includes('archive-declared-full') && !record.reasons.some(reason => reason.startsWith('archive-invalid') || reason.startsWith('unverified-pr') || reason.startsWith('unverified-commit')))) {
+      record.reasons.includes('archive-declared-full') && record.status !== 'deferred' &&
+      record.reasons.every(reason => ['archive-declared-full', 'unsupported-event', 'unsupported-action', 'unverified-resource'].includes(reason)))) {
     throw new Error('Release blocked: complete November archive consultation with resolved gaps required.')
   }
   const restCoverage = november.coverage.filter(record => record.source === 'rest-search')
@@ -118,4 +119,17 @@ export function validateRelease(snapshot: Snapshot, raw: unknown): ReleaseEviden
   }
   if (evidence.realPr.status === 'withheld' && prEvents.length) throw new Error('Release blocked: withheld PR still present in snapshot.')
   return evidence
+}
+
+export function recordPublication(store: SnapshotStore, raw: unknown): ReleaseEvidence {
+  const evidence = validateRelease(store.validate(), readReleaseEvidence(store.root))
+  const publication = releaseEvidenceSchema.shape.publication.unwrap().parse(raw)
+  if (store.validatePublic() !== publication.manifestDigest) throw new Error('Publication receipt does not match the validated public manifest')
+  if (evidence.publication) return evidence
+  const completed = validateRelease(store.validate(), { ...evidence, publication })
+  const path = join(store.root, 'release-evidence.json')
+  const temporary = path + '.' + process.pid + '.tmp'
+  writeFileSync(temporary, serialize(completed), { flag: 'wx' })
+  renameSync(temporary, path)
+  return completed
 }

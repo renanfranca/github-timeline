@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { z } from 'zod'
 import type { CollectorState } from './synchronize'
 
@@ -18,11 +18,9 @@ const page = z.strictObject({
 })
 const schema = z.strictObject({
   poll: z.strictObject({
-    from: z.iso.date(), to: z.iso.date(), pages: z.array(page).max(3),
+    from: z.iso.date(), to: z.iso.date(), start: z.iso.datetime(), end: z.iso.datetime(), pages: z.array(page).max(3),
     nextPollAt: z.number(), lastSuccessfulAt: z.number(),
   }).optional(),
-  visibilityCursor: z.string().max(250).optional(),
-  visibilityChecked: z.array(z.string().max(250)).optional(),
   retryAt: z.number().nonnegative().optional(),
 })
 export const collectorStateSchema = schema
@@ -30,6 +28,19 @@ const path = '.timeline-state/state.json'
 export function readCollectorState(): CollectorState {
   try { return schema.parse(JSON.parse(readFileSync(path, 'utf8'))) } catch { return {} }
 }
+
+export function migrateCollectorState(): void {
+  if (!existsSync(path)) return
+  let state: CollectorState = {}
+  try {
+    const raw = JSON.parse(readFileSync(path, 'utf8'))
+    const poll = schema.shape.poll.safeParse(raw.poll)
+    const retry = schema.shape.retryAt.safeParse(raw.retryAt)
+    state = { poll: poll.success ? poll.data : undefined, retryAt: retry.success ? retry.data : undefined }
+  } catch { /* An unusable optional cache can be discarded. */ }
+  saveCollectorState(state)
+}
+
 export function saveCollectorState(state: CollectorState) {
   mkdirSync('.timeline-state', { recursive: true })
   const temporary = path + '.' + process.pid + '.tmp'
