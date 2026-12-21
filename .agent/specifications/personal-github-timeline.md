@@ -6,7 +6,7 @@
 
 ## 1. Purpose and release scope
 
-The site presents Renan França's public GitHub activity as a chronological sequence of individual events. GitHub's Contribution activity groups contributions by repository and activity type, making it difficult to reconstruct what happened on a particular day. The timeline must combine activity across personal and third-party repositories, including projects such as Seed4J, Seed4J CLI, JHipster, and Énóis, with links to the original public resources.
+The site presents Renan Franca's public GitHub activity as a chronological sequence of individual events. GitHub's Contribution activity groups contributions by repository and activity type, making it difficult to reconstruct what happened on a particular day. The timeline must combine activity across personal and third-party repositories, including projects such as Seed4J, Seed4J CLI, JHipster, and Énóis, with links to the original public resources.
 
 | Item | Decision |
 | --- | --- |
