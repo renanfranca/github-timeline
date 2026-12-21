@@ -1,0 +1,126 @@
+name: Synchronize and publish
+on:
+  schedule:
+    - cron: '17 8 * * *'
+      timezone: America/Sao_Paulo
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: timeline-production
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'renanfranca/github-timeline' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.snapshot.outputs.commit }}
+      acquisition: ${{ steps.snapshot.outputs.acquisition }}
+      eligible: ${{ steps.snapshot.outputs.eligible }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .timeline-state
+          key: timeline-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: timeline-state-
+      - name: Synchronize and persist validated public activity
+        id: snapshot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TIMELINE_HISTORY_ENABLED: ${{ vars.TIMELINE_HISTORY_ENABLED }}
+          TIMELINE_HISTORY_FROM: ${{ vars.TIMELINE_HISTORY_FROM }}
+        run: |
+          status=0
+          npm run timeline:sync -- --recent || status=$?
+          bash scripts/timeline/persist-snapshot.sh "$status"
+  build:
+    needs: collect
+    if: needs.collect.outputs.eligible == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      commit: ${{ steps.artifact.outputs.commit }}
+      manifest_digest: ${{ steps.artifact.outputs.manifest_digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.collect.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run timeline:validate
+      - run: npm run timeline:prepare
+      - run: npx --no-install tsx scripts/timeline/cli.ts validate-public
+      - run: npm run docs:build
+      - name: Identify exact built data
+        id: artifact
+        env:
+          SNAPSHOT_COMMIT: ${{ needs.collect.outputs.commit }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SNAPSHOT_COMMIT"
+          digest=$(npx --no-install tsx scripts/timeline/cli.ts validate-public --target docs/.vitepress/dist/data)
+          echo "commit=$SNAPSHOT_COMMIT" >> "$GITHUB_OUTPUT"
+          echo "manifest_digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "Built commit $SNAPSHOT_COMMIT; public manifest SHA-256 $digest." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: docs/.vitepress/dist
+  deploy:
+    needs: [collect, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy validated snapshot
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Record validated deployment
+        env:
+          SNAPSHOT_COMMIT: ${{ needs.build.outputs.commit }}
+          MANIFEST_DIGEST: ${{ needs.build.outputs.manifest_digest }}
+          DEPLOYED_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          deployed_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          {
+            echo "Deployed commit $SNAPSHOT_COMMIT"
+            echo "Public manifest SHA-256 $MANIFEST_DIGEST"
+            echo "Pages URL $DEPLOYED_URL"
+            echo "GitHub Actions run $GITHUB_RUN_ID at $deployed_at"
+          } >> "$GITHUB_STEP_SUMMARY"
+  acquisition-status:
+    needs: [collect, deploy]
+    if: always() && needs.collect.result == 'success' && needs.collect.outputs.acquisition != '0'
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Report incomplete acquisition or invalid settings
+        env:
+          ELIGIBLE: ${{ needs.collect.outputs.eligible }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+        run: |
+          echo "Validated snapshot persisted; publication eligibility $ELIGIBLE, deployment $DEPLOY_RESULT." >> "$GITHUB_STEP_SUMMARY"
+          exit 1

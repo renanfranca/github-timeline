@@ -1,1 +1,16 @@
 /.codex-attachments/
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+docs/public/data/
+imports/
+.timeline-state/
+timeline-data/.lock
+timeline-data/*.tmp
+timeline-data/objects/*.tmp
+*.log
+test-results/
+playwright-report/
+docs/public/data.*.tmp/
+timeline-data/source-objects/*.tmp
+timeline-data/source-indexes/*.tmp
