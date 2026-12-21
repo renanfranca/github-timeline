@@ -1,3 +1,4 @@
+import { parseSourceJson } from './source-store'
 import { readFileSync, statSync } from 'node:fs'
 import { parsePeriod, utcBounds } from '../../../src/timeline/calendar'
 
@@ -7,7 +8,7 @@ export function archiveQuery(month: string): string {
   const { start, end } = utcBounds(period)
   const utcMonth = month.replace('-', '')
   const adjacent = end.slice(0, 10).replaceAll('-', '')
-  const columns = 'id, type, created_at, actor, repo, payload'
+  const columns = '*'
   return [
     '-- Confirm the actual BigQuery schemas and dry-run cost before execution.',
     'WITH source AS (',
@@ -31,7 +32,7 @@ export function readArchive(file: string): { records: unknown[]; invalid: number
   if (!contents) return { records: [], invalid: 0 }
   if (contents.startsWith('[')) {
     let parsed: unknown
-    try { parsed = JSON.parse(contents) } catch { throw new Error('Malformed or truncated JSON archive') }
+    try { parsed = parseSourceJson(contents) } catch { throw new Error('Malformed or truncated JSON archive') }
     if (!Array.isArray(parsed)) throw new Error('Expected JSON array or NDJSON records')
     return { records: parsed, invalid: 0 }
   }
@@ -41,7 +42,7 @@ export function readArchive(file: string): { records: unknown[]; invalid: number
     if (!line.trim()) continue
     try {
       if (Buffer.byteLength(line) > maxLineBytes) throw new Error('Oversized record')
-      records.push(JSON.parse(line))
+      records.push(parseSourceJson(line))
     } catch { invalid++ }
   }
   return { records, invalid }

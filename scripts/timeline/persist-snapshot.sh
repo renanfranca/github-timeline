@@ -15,6 +15,11 @@ npm run timeline:validate
 git fetch origin main
 test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
 git add -- timeline-data/manifest.json
+for directory in source-objects source-indexes; do
+  if [ -n "$(git status --porcelain --untracked-files=all -- "timeline-data/$directory")" ]; then
+    git add -A -- "timeline-data/$directory"
+  fi
+done
 if [ -n "$(git status --porcelain --untracked-files=all -- timeline-data/objects)" ]; then
   git add -A -- timeline-data/objects
 fi

@@ -21,6 +21,14 @@ try {
   } else if (command === 'validate-public') {
     const { values } = parseArgs({ args, options: { target: { type: 'string' } } })
     console.log(store.validatePublic(values.target))
+  } else if (command === 'export') {
+    const { values } = parseArgs({ args, options: { date: { type: 'string' }, month: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' } } })
+    const period = parsePeriod(new URLSearchParams(Object.entries(values).filter((entry): entry is [string, string] => typeof entry[1] === 'string')), '')
+    console.log(JSON.stringify(store.export(period), null, 2))
+  } else if (command === 'rebuild' && args.length === 0) {
+    const snapshot = store.rebuild()
+    store.prepare()
+    console.log(`Rebuilt ${snapshot.events.length} events from local evidence and retained facts.`)
   } else if (command === 'remove') {
     const { values } = parseArgs({ args, options: { id: { type: 'string' } } })
     if (!values.id) throw new Error('Use --id LOGICAL_EVENT_ID')
@@ -63,7 +71,7 @@ try {
       process.exitCode = 2
     }
   } else {
-    throw new Error('Expected migrate, validate, validate-public, prepare, query, import, sync, or remove with valid arguments')
+    throw new Error('Expected migrate, validate, validate-public, prepare, query, import, sync, export, rebuild, or remove with valid arguments')
   }
 } catch (error) {
   console.error(error instanceof Error ? error.message : 'Timeline operation failed')

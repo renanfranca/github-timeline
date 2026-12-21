@@ -14,6 +14,8 @@
     "docs:build": "npm run timeline:prepare && vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "timeline:validate": "tsx scripts/timeline/cli.ts validate",
+    "timeline:export": "tsx scripts/timeline/cli.ts export",
+    "timeline:rebuild": "tsx scripts/timeline/cli.ts rebuild",
     "timeline:remove": "tsx scripts/timeline/cli.ts remove",
     "timeline:migrate": "tsx scripts/timeline/cli.ts migrate",
     "timeline:prepare": "tsx scripts/timeline/cli.ts prepare",

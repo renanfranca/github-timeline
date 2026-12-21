@@ -53,6 +53,19 @@ it('persists an actual partially acquired snapshot and permits publication witho
     const committed = git('rev-parse', 'HEAD')
     expect(committed).not.toBe(original)
     expect(git('rev-parse', 'origin/main')).toBe(committed)
+    const raw = acquisition.snapshot.sources[0]
+    const rawPath = 'timeline-data/source-objects/' + raw.digest + '.json'
+    const rawBytes = git('show', 'HEAD:' + rawPath)
+    expect(JSON.parse(rawBytes)).toEqual(raw.record)
+    expect(git('ls-tree', '-r', '--name-only', 'HEAD')).toContain('timeline-data/source-indexes/')
+    writeFileSync(join(repository, rawPath), '{}')
+    expect(() => persist(2)).toThrow()
+    expect(git('rev-parse', 'origin/main')).toBe(committed)
+    git('restore', rawPath)
+    const unexpected = join(store.root, 'source-objects', 'unknown.json')
+    writeFileSync(unexpected, '{}')
+    expect(() => persist(2)).toThrow()
+    rmSync(unexpected)
     expect(JSON.parse(git('show', 'HEAD:timeline-data/manifest.json')).collector.settled['rest-events']).toEqual([{ from: '2026-12-19', to: '2026-12-19' }])
     expect(readFileSync(output, 'utf8')).toContain('eligible=true')
     expect(readFileSync(output, 'utf8')).toContain('acquisition=2')
@@ -68,6 +81,10 @@ it('persists an actual partially acquired snapshot and permits publication witho
     persist(0)
     expect(git('rev-parse', 'HEAD')).toBe(recoveredCommit)
     expect(readFileSync(summary, 'utf8')).toContain('no material snapshot change')
+    store.remove(acquisition.snapshot.events[0].id)
+    persist(2)
+    expect(git('show', 'HEAD:' + rawPath)).toBe(rawBytes)
+    expect(store.validate().events).toEqual([])
 
     store.update({ settled: { 'rest-search': [{ from: '2026-12-20', to: '2026-12-20' }] } })
     writeFileSync(output, '')
@@ -90,4 +107,4 @@ it('persists an actual partially acquired snapshot and permits publication witho
     expect(readFileSync(output, 'utf8')).not.toContain('eligible=')
     expect(git('rev-parse', 'origin/main')).toBe(invalidConfigCommit)
   } finally { rmSync(root, { recursive: true, force: true }) }
-}, 15000)
+}, 20000)

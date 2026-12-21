@@ -22,7 +22,7 @@ it('withholds initially private resources even with authenticated transport', as
     return new Response(null, { status: 404 })
   } })
   await expect(normalizeEvent(client, {
-    type: 'WatchEvent', id: '1', actor: { id: 6011616, login: 'renanfranca' },
+    type: 'WatchEvent', id: '1', public: false, actor: { id: 6011616, login: 'renanfranca' },
     repo: { id: 43, name: 'example/private' }, created_at: '2026-11-30T00:00:00Z', payload: { action: 'started' },
   }, 'gharchive')).rejects.toThrow('Public resource')
 })
@@ -85,13 +85,13 @@ it('reuses known Search and Events identities without details while verifying a 
       ...previous, sourceRefs: [{ source: 'rest-events', id: '900' }, { source: 'rest-search', id: 'pr_opened:7' }],
     })
     expect(result.snapshot.events.find(event => event.type === 'pr_merged')).toMatchObject({ actor: { id: 99 }, relationship: 'accepted_pr' })
-    expect(requests.filter(path => path.startsWith('/repos/'))).toEqual(['/repos/example/project', '/repos/example/project/pulls/7'])
+    expect(requests.filter(path => path.startsWith('/repos/'))).toEqual(['/repos/example/project/pulls/7'])
 
     store.remove(previous.id)
     requests.length = 0
     const replay = await synchronize(new SnapshotStore(root), client(), period, {}, Date.parse('2026-12-01T10:00:00Z'))
     expect(replay.failed).toBe(false)
     expect(replay.snapshot.events.map(event => event.type)).toEqual(['pr_merged'])
-    expect(requests.filter(path => path.startsWith('/repos/'))).toEqual(['/repos/example/project'])
+    expect(requests.filter(path => path.startsWith('/repos/'))).toEqual([])
   } finally { rmSync(root, { recursive: true, force: true }) }
 })

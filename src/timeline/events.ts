@@ -13,8 +13,7 @@ export const eventTypeSchema = z.enum(eventTypes)
 export type EventType = z.infer<typeof eventTypeSchema>
 export const sourceSchema = z.enum(['rest-events', 'rest-search', 'gharchive'])
 export type Source = z.infer<typeof sourceSchema>
-const sensitiveText = /[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{12,}/
-const identifier = z.string().min(1).max(250).refine(value => !sensitiveText.test(value), 'Sensitive content is not publishable')
+const identifier = z.string().min(1).max(250)
 const positiveId = z.number().int().positive().safe()
 const sha = z.string().regex(/^[a-f0-9]{40,64}$/i)
 export const publicIdentity = z.strictObject({
@@ -40,7 +39,7 @@ const base = {
   repository: repositorySchema,
   sourceRefs: z.array(z.strictObject({ source: sourceSchema, id: identifier })).min(1),
   url: z.url().max(2048),
-  subject: z.string().min(1).max(1000).refine(value => !sensitiveText.test(value), 'Sensitive content is not publishable'),
+  subject: z.string().min(1).max(1000),
 }
 const numbered = z.strictObject({ number: positiveId })
 const comment = z.strictObject({ number: positiveId, id: positiveId })

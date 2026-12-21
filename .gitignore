@@ -12,3 +12,5 @@ timeline-data/objects/*.tmp
 test-results/
 playwright-report/
 docs/public/data.*.tmp/
+timeline-data/source-objects/*.tmp
+timeline-data/source-indexes/*.tmp

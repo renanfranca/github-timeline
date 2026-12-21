@@ -2,13 +2,17 @@ import { civilDate, eligibleDay, localDate, shiftDay, utcBounds, type Period } f
 import type { Coverage } from '../../src/timeline/dataset'
 import type { TimelineEvent } from '../../src/timeline/events'
 import { array, GitHubRest, nextPage, object } from './adapters/github-rest'
-import { normalizeEvent, normalizeSearch, sourceTimestamp } from './normalize'
-import { confirmedUnavailable } from './visibility'
+import { normalizeEvent, normalizeSearch, sourceTimestamp, identity } from './normalize'
+import { confirmedUnavailable, explicitlyPrivate } from './visibility'
+import { recoverLegacy } from './recover-legacy'
+import { Evidence } from './evidence'
+import { isSourceObject, type Capture } from './adapters/source-store'
+import { subjectId } from '../../src/timeline/events'
 import { KnownEvents } from './known-events'
 import { SnapshotStore } from './adapters/snapshot-store'
 import { historyConfig, missingRanges, pendingSlice, unionRanges, type DayRange } from './day-progress'
 
-export type Acquisition = { events: TimelineEvent[]; coverage: Coverage[]; failed: boolean; settled: DayRange[] }
+export type Acquisition = { events: TimelineEvent[]; captures: Capture[]; coverage: Coverage[]; failed: boolean; settled: DayRange[] }
 type Bounds = { start: string; end: string }
 type RestSource = 'rest-events' | 'rest-search'
 const dayMs = 86400000
@@ -33,12 +37,13 @@ const searches = [
 // be fully processed despite an inherent source limitation.
 class Outcomes {
   private readonly days = new Map<string, { reasons: Set<string>; failed: boolean; partial: boolean }>()
-  constructor(private readonly source: RestSource, bounds: Bounds, limitation: string) {
-    const period = periodOf(bounds)
-    for (let day = period.from; day <= period.to; day = shiftDay(day, 1)) {
-      const full = utcBounds({ kind: 'date', from: day, to: day })
-      const partial = Date.parse(bounds.start) > Date.parse(full.start) || Date.parse(bounds.end) < Date.parse(full.end)
-      this.days.set(day, { reasons: new Set([limitation, ...(partial ? ['partial-day'] : [])]), failed: false, partial })
+  constructor(private readonly source: RestSource, bounds: Bounds, limitation: string, ranges: DayRange[] = [periodOf(bounds)]) {
+    for (const range of unionRanges(ranges)) {
+      for (let day = range.from; day <= range.to; day = shiftDay(day, 1)) {
+        const full = utcBounds({ kind: 'date', from: day, to: day })
+        const partial = Date.parse(bounds.start) > Date.parse(full.start) || Date.parse(bounds.end) < Date.parse(full.end)
+        this.days.set(day, { reasons: new Set([limitation, ...(partial ? ['partial-day'] : [])]), failed: false, partial })
+      }
     }
   }
 
@@ -50,7 +55,7 @@ class Outcomes {
     }
   }
 
-  finish(events: TimelineEvent[]): Acquisition {
+  finish(events: TimelineEvent[], captures: Capture[]): Acquisition {
     const coverage: Coverage[] = []
     const settled: DayRange[] = []
     let failed = false
@@ -58,18 +63,18 @@ class Outcomes {
       const reasons = [...outcome.reasons].sort()
       const status = outcome.failed || outcome.partial || reasons.length > 1 ? 'partial' : 'consulted'
       const last = coverage.at(-1)
-      if (last && last.status === status && last.reasons.join() === reasons.join()) last.to = day
+      if (last && shiftDay(last.to, 1) === day && last.status === status && last.reasons.join() === reasons.join()) last.to = day
       else coverage.push({ source: this.source, from: day, to: day, status, reasons })
       if (!outcome.failed && !outcome.partial) settled.push({ from: day, to: day })
       failed ||= outcome.failed
     }
-    return { events, coverage, settled: unionRanges(settled), failed }
+    return { events, captures, coverage, settled: unionRanges(settled), failed }
   }
 }
 
 async function searchWindow(
   client: GitHubRest, query: typeof searches[number], bounds: Bounds,
-  consume: (item: unknown, bounds: Bounds) => Promise<void>, outcomes: Outcomes,
+  consume: (item: unknown, bounds: Bounds, capturedAt: string) => Promise<void>, outcomes: Outcomes,
 ): Promise<void> {
   const period = periodOf(bounds)
   const from = bounds.start.replace(/\.\d+Z$/, 'Z')
@@ -97,8 +102,8 @@ async function searchWindow(
       const items = array(result.items)
       expected = Math.max(expected, result.total_count)
       seen += items.length
-      for (const item of items) await consume(item, bounds)
-      next = nextPage(response.headers)
+      for (const item of items) await consume(item, bounds, response.capturedAt)
+      next = nextPage(response.headers, next)
     }
     if (!complete || next || seen < expected) outcomes.note(period, 'search-incomplete', true)
   } catch {
@@ -115,22 +120,57 @@ function candidateTimestamp(value: unknown, action: typeof searches[number]['act
 
 export async function acquireSearch(client: GitHubRest, period: Period, known = new KnownEvents(), bounds = utcBounds(period)): Promise<Acquisition> {
   const events: TimelineEvent[] = []
+  const captures: Capture[] = []
   const outcomes = new Outcomes('rest-search', bounds, 'search-index-and-default-branch-limits')
   for (const query of searches) {
-    await searchWindow(client, query, bounds, async (hit, selected) => {
+    await searchWindow(client, query, bounds, async (hit, selected, capturedAt) => {
       let affected: DayRange = periodOf(selected)
+      const evidence = new Evidence(client, capturedAt)
+      let relevant = false
+      let timestamp: string | undefined
+      let candidate: TimelineEvent | undefined
+      let retryable = false
+      known.suppressed = false
       try {
+        const raw = object(hit)
+        if (explicitlyPrivate(raw)) return
+        const account = query.action === 'commit' ? raw.author : raw.user
+        relevant = !account || identity(account).id === subjectId
+        if (!relevant) return
         const candidateTime = candidateTimestamp(hit, query.action)
-        if (candidateTime && !inBounds(candidateTime, selected)) return
+        if (candidateTime && !inBounds(candidateTime, selected)) { relevant = false; return }
         if (candidateTime) affected = { from: localDate(candidateTime), to: localDate(candidateTime) }
-        const event = await normalizeSearch(client, hit, query.action, known)
-        if (event && inBounds(event.timestamp, selected)) { events.push(event); known.add([event]) }
+        timestamp = candidateTime
+        candidate = await normalizeSearch(client, hit, query.action, known, evidence)
+        if (candidate && inBounds(candidate.timestamp, selected)) {
+          relevant = true
+          timestamp ??= candidate.timestamp
+          events.push(candidate)
+          known.add([candidate])
+          if (evidence.optionalFailure) outcomes.note(affected, 'optional-detail-unavailable')
+        }
+        if (relevant && !candidate && !known.suppressed) {
+          retryable = true
+          outcomes.note(affected, 'unverified-resource', true)
+        }
       } catch (error) {
-        outcomes.note(affected, 'unverified-resource', !confirmedUnavailable(error))
+        retryable = relevant || !confirmedUnavailable(error)
+        outcomes.note(affected, 'unverified-resource', retryable)
+      } finally {
+        if (relevant && (!timestamp || inBounds(timestamp, selected))) {
+          const raw = object(hit)
+          const rawKey = raw.id ?? raw.sha ?? raw.number
+          const key = typeof rawKey === 'string' || typeof rawKey === 'number' ? String(rawKey) : 'unresolved'
+          const rawScope = candidate?.repository.name ?? raw.repository_url ?? (isSourceObject(raw.repository) ? raw.repository.full_name : undefined)
+          const scope = typeof rawScope === 'string' ? rawScope : 'unresolved'
+          const records = evidence.captures('rest-search', query.action + ':' + scope + ':' + key, timestamp ?? selected.start, raw, candidate ? [candidate] : [], known.suppressed, retryable,
+            retryable ? ['unverified-resource'] : evidence.optionalFailure ? ['optional-detail-unavailable'] : [])
+          captures.push(...records.map(record => timestamp ? record : { ...record, actionRange: periodOf(selected), dateUnknown: true }))
+        }
       }
     }, outcomes)
   }
-  return outcomes.finish(events)
+  return outcomes.finish(events, captures)
 }
 
 export type PollState = { nextPollAt: number }
@@ -138,18 +178,19 @@ export type CollectorState = { poll?: PollState; retryAt?: number }
 
 export async function acquireEvents(
   client: GitHubRest, period: Period, previous: PollState | undefined, now = Date.now(),
-  known = new KnownEvents(), bounds = utcBounds(period),
+  known = new KnownEvents(), bounds = utcBounds(period), ranges: DayRange[] = [periodOf(bounds)],
 ): Promise<Acquisition & { state?: PollState }> {
   const events: TimelineEvent[] = []
-  const outcomes = new Outcomes('rest-events', bounds, 'events-retention-limit')
+  const captures: Capture[] = []
+  const outcomes = new Outcomes('rest-events', bounds, 'events-retention-limit', ranges)
   const retention = now - 30 * dayMs
   if (Date.parse(bounds.start) < retention) {
     outcomes.note({ from: period.from, to: localDate(new Date(retention).toISOString()) }, 'events-missed-window')
   }
-  if (Date.parse(bounds.end) <= retention) return { ...outcomes.finish(events), state: previous }
+  if (Date.parse(bounds.end) <= retention) return { ...outcomes.finish(events, captures), state: previous }
   if (previous && now < previous.nextPollAt) {
     outcomes.note(period, 'events-poll-deferred', true)
-    return { ...outcomes.finish(events), state: previous }
+    return { ...outcomes.finish(events, captures), state: previous }
   }
   let oldest: string | undefined
   let count = 0
@@ -161,24 +202,43 @@ export async function acquireEvents(
       if (page > 0 && !items.length) throw new Error('Missing Events page')
       for (const item of items) {
         let affected: DayRange = period
+        const evidence = new Evidence(client, response.capturedAt)
+        let relevant = false
+        let timestamp: string | undefined
+        let projected: TimelineEvent[] = []
+        let retryable = false
+        let gaps: string[] = []
+        known.suppressed = false
         try {
           const raw = object(item)
-          const timestamp = sourceTimestamp(raw.created_at)
+          timestamp = sourceTimestamp(raw.created_at)
           const day = localDate(timestamp)
           if (!oldest || day < oldest) oldest = day
-          if (!inBounds(timestamp, bounds)) continue
+          if (!inBounds(timestamp, bounds) || !ranges.some(range => day >= range.from && day <= range.to)) continue
           affected = { from: day, to: day }
-          const result = await normalizeEvent(client, item, 'rest-events', known, true)
+          if (explicitlyPrivate(raw) || identity(raw.actor).id !== subjectId) continue
+          relevant = true
+          const result = await normalizeEvent(client, item, 'rest-events', known, true, evidence)
           const selected = result.events.filter(event => Date.parse(event.timestamp) < Date.parse(bounds.end))
+          projected = selected
           events.push(...selected)
           known.add(selected)
+          gaps = result.gaps
+          retryable = gaps.some(reason => reason.startsWith('unverified'))
           result.gaps.forEach(reason => outcomes.note(affected, reason, reason.startsWith('unverified')))
         } catch (error) {
-          outcomes.note(affected, 'unverified-resource', !confirmedUnavailable(error))
+          retryable = relevant || !confirmedUnavailable(error)
+          gaps = ['unverified-resource']
+          outcomes.note(affected, 'unverified-resource', retryable)
+        } finally {
+          if (relevant && timestamp) {
+            const id = object(item).id
+            captures.push(...evidence.captures('rest-events', typeof id === 'string' || typeof id === 'number' ? String(id) : 'unresolved', timestamp, item, projected, known.suppressed, retryable, gaps))
+          }
         }
       }
       count += items.length
-      next = nextPage(response.headers)
+      next = nextPage(response.headers, next)
       if (oldest && oldest < period.from) { next = undefined; break }
     }
     if ((count >= 300 || next) && (!oldest || oldest >= period.from)) {
@@ -188,7 +248,7 @@ export async function acquireEvents(
     outcomes.note({ from: period.from, to: oldest ?? period.to }, 'events-failed', true)
   }
   const nextPollAt = Math.max(previous?.nextPollAt ?? 0, client.pollUntil)
-  return { ...outcomes.finish(events), state: nextPollAt ? { nextPollAt } : undefined }
+  return { ...outcomes.finish(events, captures), state: nextPollAt ? { nextPollAt } : undefined }
 }
 
 export async function synchronize(
@@ -213,23 +273,27 @@ export async function synchronize(
       successful: false,
     })
   }
-  const runLane = async (source: RestSource, range: DayRange, bounds = utcBounds({ kind: 'interval', ...range }), forward = false) => {
+  const runLane = async (source: RestSource, range: DayRange, bounds = utcBounds({ kind: 'interval', ...range }), forward = false, ranges = [range]) => {
     const selected: Period = { kind: 'interval', ...range }
     const known = new KnownEvents(snapshot.events, snapshot.manifest.collector.exclusions)
+    for (const capture of snapshot.sources) {
+      if (capture.source === 'rest-events' && capture.kind === 'original' && capture.record.type === 'PushEvent' && !capture.retryable) known.completedPushes.add(capture.identity)
+    }
     let result: Acquisition
     try {
       const identity = await client.detail('/users/renanfranca')
       if (identity.login !== 'renanfranca' || identity.id !== 6011616 || identity.created_at !== '2013-11-22T16:03:44Z') throw new Error('GitHub account identity mismatch')
       if (source === 'rest-events') {
-        const acquired = await acquireEvents(client, selected, poll, now, known, bounds)
+        const acquired = await acquireEvents(client, selected, poll, now, known, bounds, ranges)
         poll = acquired.state
         result = acquired
       } else result = await acquireSearch(client, selected, known, bounds)
     } catch {
-      result = { events: [], failed: true, settled: [], coverage: [{ source, ...range, status: 'deferred', reasons: ['identity-or-acquisition-failed'] }] }
+      result = { events: [], captures: [], failed: true, settled: [], coverage: ranges.map(item => ({ source, ...item, status: 'deferred', reasons: ['identity-or-acquisition-failed'] })) }
     }
     const updated = store.update({
       events: result.events,
+      captures: result.captures,
       preserveExisting: true,
       coverage: result.coverage,
       settled: { [source]: result.settled },
@@ -241,10 +305,19 @@ export async function synchronize(
   }
   const sources: RestSource[] = ['rest-events', 'rest-search']
   if (automatic) {
-    for (const source of sources) {
-      const range = pendingSlice({ from: anchor, to: through }, snapshot.manifest.collector.settled[source])
-      if (range) await runLane(source, range, undefined, true)
+    const latestDay = { from: through, to: through }
+    const dailyRange = (source: RestSource) => through >= anchor && missingRanges(latestDay, snapshot.manifest.collector.settled[source]).length ? latestDay : undefined
+    const recoveryRange = (source: RestSource) => pendingSlice({ from: anchor, to: shiftDay(through, -1) }, snapshot.manifest.collector.settled[source])
+    const searchDay = dailyRange('rest-search')
+    if (searchDay) await runLane('rest-search', searchDay, undefined, true)
+
+    const eventsRanges = [recoveryRange('rest-events'), dailyRange('rest-events')].filter((range): range is DayRange => range !== undefined)
+    if (eventsRanges.length) {
+      const combined = { from: eventsRanges[0].from, to: eventsRanges[eventsRanges.length - 1].to }
+      await runLane('rest-events', combined, undefined, true, eventsRanges)
     }
+    const searchRecovery = recoveryRange('rest-search')
+    if (searchRecovery) await runLane('rest-search', searchRecovery, undefined, true)
     const forwardPending = sources.some(source => missingRanges({ from: anchor, to: through }, snapshot.manifest.collector.settled[source]).length > 0)
     if (!failed && !forwardPending && client.retryAt <= now && history.enabled && history.from) {
       const range = pendingSlice({ from: history.from, to: shiftDay(anchor, -1) }, snapshot.manifest.collector.settled['rest-search'], true)
@@ -258,6 +331,12 @@ export async function synchronize(
           })
         }
         await runLane('rest-search', range)
+      }
+      if (client.retryAt <= now) {
+        const recovery = await recoverLegacy(store, snapshot, client, history.from, through, now, poll, acquireSearch, acquireEvents)
+        snapshot = recovery.snapshot
+        poll = recovery.poll
+        failed ||= recovery.failed
       }
     }
   } else {

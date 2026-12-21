@@ -39,16 +39,31 @@ export function exclusionHashes(event: TimelineEvent): string[] {
   return [logicalHash(logicalId(event)), ...event.sourceRefs.map(ref => scopedHash(event.repository, event.type, ref))]
 }
 
+export function removalHashes(event: TimelineEvent): string[] {
+  const nameOnly = { ...event, repository: { name: event.repository.name } }
+  return [...new Set([...exclusionHashes(event), ...exclusionHashes(nameOnly)])]
+}
+
 export class KnownEvents {
   private readonly events = new Map<string, TimelineEvent>()
 
   constructor(events: TimelineEvent[] = [], private readonly exclusions: readonly string[] = []) { this.add(events) }
 
+  suppressed = false
+  readonly completedPushes = new Set<string>()
+
+  repository(name: string): Repository | undefined {
+    const matches = [...this.events.values()].filter(event => event.repository.name.toLowerCase() === name.toLowerCase())
+    const ids = new Set(matches.map(event => event.repository.id))
+    return ids.size === 1 ? matches[0]?.repository : undefined
+  }
+
   excluded(candidate: Candidate): boolean {
     const { repository, type, resourceKey, ref } = candidate
-    if (repository.id === undefined) return false
-    const id = resourceKey === undefined ? 'event:' + ref.id : 'repo:' + repository.id + ':' + type + ':' + resourceKey
-    return this.exclusions.includes(logicalHash(id)) || this.exclusions.includes(scopedHash(repository, type, ref))
+    const id = resourceKey === undefined ? 'event:' + ref.id : 'repo:' + (repository.id ?? repository.name.toLowerCase()) + ':' + type + ':' + resourceKey
+    const excluded = this.exclusions.includes(logicalHash(id)) || this.exclusions.includes(scopedHash(repository, type, ref))
+    this.suppressed ||= excluded
+    return excluded
   }
 
   add(events: TimelineEvent[]) {
