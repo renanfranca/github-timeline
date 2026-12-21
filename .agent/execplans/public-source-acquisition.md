@@ -84,7 +84,7 @@ Ensure same-run validated snapshot commit persists the new raw objects/indexes a
 - [x] M3 offline projection/analysis and one-time original recovery. Added offline export/rebuild commands, content-based analysis suppression, hashed legacy statuses and last attempts, grouped bounded recovery using current public Search/Events and anonymous details, and terminal gap handling. Fixture recovery verifies disabled/enabled history, current observation metadata, 404 terminal state, transient retry, unchanged accepted facts and no repeated recovered-resource lookup.
 - [x] M4 publication integration and complete validation. Snapshot staging includes both source pools, and the temporary bare-remote test verifies persisted raw content, corrupt/unknown file rejection, no-op persistence, corrected removal, invalid settings and failed push. Public output is derived-only. Final checks and offline proof are recorded below.
 - [x] Reviewed implementation against the approved decisions and retained the five preflight changes. Commit and push are authorized on the existing feature branch.
-- [ ] Record the implementation commit and successful branch push.
+- [x] Implementation committed as `dc14781444b9cd8f2e0d3efe62df76378cb65c76` (`feat: retain original public activity evidence`) and pushed successfully to `origin/feat/personal-github-timeline`. The branch was attached, neither main nor master, and the worktree was clean after the commit. The remote tracking ref matched the implementation commit.
 - [ ] Actual first Pages rollout remains separate (integrate into main, verify owner settings and runner access, and validate deployed URL/artifact).
 
 ## Validation
