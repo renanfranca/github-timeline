@@ -7,3 +7,6 @@
 .timeline button { color: var(--vp-c-text-1); background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); border-radius: 5px; padding: 4px 10px; font-size: 14px; }
 .timeline button.primary { background: var(--vp-c-brand-3); color: var(--vp-c-white); border-color: var(--vp-c-brand-3); }
 .timeline button:focus-visible, .timeline input:focus-visible, .timeline select:focus-visible, .timeline a:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
+.vp-doc > div > h1 + p { margin: 8px 0; }
+.timeline button[aria-disabled="true"] { opacity: 0.65; cursor: default; }
+.timeline .coverage summary:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }

@@ -1,42 +1,52 @@
 import { expect, test } from '@playwright/test'
+import { opening } from '../fixtures/activity'
 import { fixtureData } from '../fixtures/browser-data'
 
-test('long periods load one month at a time and missing months can be retried', async ({ page }) => {
+test('long periods preserve verified matches when an older request fails and retry resumes', async ({ page }) => {
   await fixtureData(page)
   const requests: string[] = []
   page.on('request', request => {
     if (/\/data\/\d{4}\//.test(request.url())) requests.push(new URL(request.url()).pathname.split('/data/')[1])
   })
-  await page.goto('./?year=2026')
-  await expect(page.getByRole('link', { name: 'December activity' })).toBeVisible()
-  expect(requests).toEqual(['2026/2026-12.json'])
-  await expect(page.getByText('Results are incomplete.')).toBeVisible()
   await page.route('**/data/2026/2026-11.json', route => route.fulfill({ status: 404 }))
-  await page.getByRole('button', { name: 'Load older months' }).click()
+  await page.goto('./?year=2026')
   await expect(page.getByText('Could not load all requested data.')).toBeVisible()
   await expect(page.getByRole('link', { name: 'December activity' })).toBeVisible()
+  await expect(page.getByText('Source coverage is incomplete.')).toBeVisible()
+  await expect(page.getByText('End of available results.')).toHaveCount(0)
+  expect(requests).toEqual(['2026/2026-12.json', '2026/2026-11.json'])
   await page.unroute('**/data/2026/2026-11.json')
   await page.getByRole('button', { name: 'Retry' }).click()
+  await expect(page.getByText('End of available results.')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Seed opening' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'December activity' })).toBeVisible()
-  expect(requests).toEqual(['2026/2026-12.json', '2026/2026-11.json', '2026/2026-11.json'])
+  expect(requests).toEqual(['2026/2026-12.json', '2026/2026-11.json', '2026/2026-11.json', '2026/2026-10.json'])
 })
 
 test('a delayed older response cannot replace a new selection and invalid periods are actionable', async ({ page }) => {
   await fixtureData(page)
   await page.goto('./?month=2026-12')
   await expect(page.getByRole('link', { name: 'December activity' })).toBeVisible()
+  let started!: () => void
+  const requested = new Promise<void>(resolve => { started = resolve })
+  let settled!: () => void
+  const completed = new Promise<void>(resolve => { settled = resolve })
   let release!: () => void
   const delayed = new Promise<void>(resolve => { release = resolve })
   await page.route('**/data/2026/2026-11.json', async route => {
+    started()
     await delayed
     await route.fallback().catch(() => {})
+    settled()
   })
-  await page.getByRole('button', { name: 'Previous' }).click()
+  await page.getByLabel('Month', { exact: true }).fill('2026-11')
+  await page.getByRole('button', { name: 'Apply', exact: true }).click()
+  await requested
   await expect(page).toHaveURL(/month=2026-11/)
   await page.goBack()
   await expect(page.getByRole('link', { name: 'December activity' })).toBeVisible()
   release()
+  await completed
   await expect(page.getByRole('link', { name: 'Seed opening' })).toHaveCount(0)
   await page.goto('./?date=2026-02-30')
   await expect(page.getByText('Invalid selection. Choose a valid period and filters.')).toBeVisible()
@@ -55,7 +65,7 @@ test('distinguishes consulted empty, unimported and partial data in Portuguese',
   await page.getByText('Cobertura das fontes', { exact: true }).click()
   await expect(page.getByText('2026-09 · Não importado')).toBeVisible()
   await page.goto('pt/?month=2026-12')
-  await expect(page.getByText('Os resultados estão incompletos.')).toBeVisible()
+  await expect(page.getByText('A cobertura das fontes está incompleta.')).toBeVisible()
   await expect(page.getByRole('link', { name: 'December activity' })).toBeVisible()
 })
 
@@ -77,7 +87,7 @@ test('shows a recent synchronization delay without warning about retained histor
   await fixtureData(page)
   await page.goto('./?month=2026-11')
   await expect(page.getByRole('link', { name: 'Seed opening' })).toBeVisible()
-  await expect(page.getByText('Dataset may be stale')).toHaveCount(0)
+  await expect(page.getByText('Recent synchronization may be delayed')).toHaveCount(0)
   await page.goto('./?month=2026-12')
   await expect(page.getByRole('link', { name: 'December activity' })).toBeVisible()
   await expect(page.getByText('Recent synchronization may be delayed')).toBeVisible()
@@ -107,4 +117,49 @@ test('explains hidden and not yet eligible dates, with freshness independent of 
   await page.goto('./?date=2026-12-01')
   await expect(page.getByRole('link', { name: 'December activity' })).toBeVisible()
   await expect(page.getByText('Recent synchronization may be delayed')).toHaveCount(0)
+})
+
+test('manifest failure is recoverable and an empty published history has usable controls', async ({ page }) => {
+  await fixtureData(page, undefined, {})
+  await page.route('**/data/manifest.json', route => route.fulfill({ status: 404 }))
+  await page.goto('pt/')
+  await expect(page.getByText('Não foi possível carregar todos os dados solicitados.')).toBeVisible()
+  await expect(page.getByLabel('Buscar títulos')).toBeVisible()
+  await expect(page.getByText('Fim dos resultados disponíveis.')).toHaveCount(0)
+  await page.unroute('**/data/manifest.json')
+  await page.getByRole('button', { name: 'Tentar novamente' }).click()
+  await expect(page.getByText('Nenhuma cobertura de fonte registrada.')).toBeVisible()
+  await expect(page.getByText('Fim dos resultados disponíveis.')).toBeVisible()
+  await page.getByLabel('Buscar títulos').fill('seed')
+  await page.getByRole('button', { name: 'Buscar', exact: true }).click()
+  await expect(page.getByText('Nenhuma atividade corresponde aos filtros nos dados publicados.')).toBeVisible()
+})
+
+test('unrestricted scope clips both monthly requests and boundary rows to the published window', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-23T12:00:00Z'))
+  const row = (id: string, date: string) => opening({ id: id.replaceAll(' ', '-'), subject: id, localDate: date, timestamp: date + 'T12:00:00Z' })
+  const files = await fixtureData(page, undefined, {
+    '2026-10': [row('hidden month', '2026-10-31')],
+    '2026-11': [row('visible november', '2026-11-30'), row('hidden day', '2026-11-01')],
+    '2026-12': [row('future day', '2026-12-22'), row('visible december', '2026-12-19')],
+    '2027-01': [row('future month', '2027-01-01')],
+  })
+  const manifest = JSON.parse(files.get('manifest.json')!)
+  manifest.window = { from: '2026-11-15', through: '2026-12-19' }
+  manifest.recentThrough = '2026-12-19'
+  files.set('manifest.json', JSON.stringify(manifest))
+  const requests: string[] = []
+  page.on('request', request => {
+    if (/\/data\/\d{4}\//.test(request.url())) requests.push(new URL(request.url()).pathname.split('/data/')[1])
+  })
+
+  await page.goto('./')
+  await expect(page.locator('.event-row a')).toHaveText(['visible december', 'visible november'])
+  expect(requests).toEqual(['2026/2026-12.json', '2026/2026-11.json'])
+  await expect(page.getByText('Earlier dates are hidden by the timeline settings.')).toBeVisible()
+  await expect(page.getByText('Recent synchronization may be delayed')).toBeVisible()
+  await expect(page.getByText('The published window currently extends through 2026-12-19.')).toBeVisible()
+  await page.goto('./?from=2026-11-30&to=2026-12-01')
+  await expect(page.locator('.event-row a')).toHaveText(['visible november'])
+  expect(requests).toEqual(['2026/2026-12.json', '2026/2026-11.json', '2026/2026-12.json', '2026/2026-11.json'])
 })
