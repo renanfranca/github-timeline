@@ -17,7 +17,7 @@ const actionsPt: Record<EventType, string> = {
 export const messages = {
   en: {
     actions: actionsEn, accepted: 'PR accepted', language: 'Português', date: 'Day', month: 'Month', year: 'Year', interval: 'Interval',
-    period: 'Period', from: 'From', to: 'To', apply: 'Apply', search: 'Search', entireHistory: 'Entire published history',
+    period: 'Period', from: 'From', to: 'To', filters: 'Filters', search: 'Search', entireHistory: 'Entire published history',
     type: 'Activity type', standard: 'My contributions', all: 'All actions', repo: 'Repository', query: 'Search titles',
     clear: 'Clear filters', copy: 'Copy link', copied: 'Link copied', copyFailed: 'Copy this link from the address bar.',
     loading: 'Loading activity…', error: 'Could not load all requested data.', retry: 'Retry', invalid: 'Invalid selection. Choose a valid period and filters.',
@@ -33,7 +33,7 @@ export const messages = {
   },
   pt: {
     actions: actionsPt, accepted: 'PR aceito', language: 'English', date: 'Dia', month: 'Mês', year: 'Ano', interval: 'Intervalo',
-    period: 'Período', from: 'De', to: 'Até', apply: 'Aplicar', search: 'Buscar', entireHistory: 'Todo o histórico publicado',
+    period: 'Período', from: 'De', to: 'Até', filters: 'Filtros', search: 'Buscar', entireHistory: 'Todo o histórico publicado',
     type: 'Tipo de atividade', standard: 'Minhas contribuições', all: 'Todas as ações', repo: 'Repositório', query: 'Buscar títulos',
     clear: 'Limpar filtros', copy: 'Copiar link', copied: 'Link copiado', copyFailed: 'Copie o link da barra de endereços.',
     loading: 'Carregando atividades…', error: 'Não foi possível carregar todos os dados solicitados.', retry: 'Tentar novamente', invalid: 'Seleção inválida. Escolha um período e filtros válidos.',

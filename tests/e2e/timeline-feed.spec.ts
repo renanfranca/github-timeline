@@ -51,6 +51,44 @@ test('automatically appends bounded batches, consuming cached rows before older 
   expect(new URL(page.url()).search).toBe('')
 })
 
+test('automatically continues after a rapid second scroll between rendered batches', async ({ page }) => {
+  const december = monthRows('2026-12', 65)
+  const november = monthRows('2026-11', 8)
+  await fixtureData(page, undefined, { '2026-11': november, '2026-12': [...december, opening({ id: 'star', type: 'star', resource: {}, timestamp: '2026-12-14T12:00:00Z', localDate: '2026-12-14', subject: 'Hidden star' })] })
+  const requests = monthlyRequests(page)
+  const rows = page.locator('.timeline-day li')
+  const subjects = rows.locator('a:last-child')
+
+  await page.goto('./')
+  await expect(rows).toHaveCount(30)
+  expect(requests).toEqual(['2026/2026-12.json'])
+  await expect(subjects).toHaveText(december.slice(0, 30).map(row => row.subject))
+  const rapidScroll = await page.evaluate(() => new Promise<{ rows: number; moved: boolean }>(resolve => {
+    const feed = document.querySelector('.timeline')!
+    const observer = new MutationObserver(() => {
+      const count = feed.querySelectorAll('.timeline-day li').length
+      if (count !== 60) return
+      observer.disconnect()
+      queueMicrotask(() => queueMicrotask(() => {
+        const before = window.scrollY
+        window.scrollTo(0, document.body.scrollHeight)
+        resolve({ rows: count, moved: window.scrollY > before })
+      }))
+    })
+    observer.observe(feed, { childList: true, subtree: true })
+    window.scrollTo(0, document.body.scrollHeight)
+  }))
+  expect(rapidScroll).toEqual({ rows: 60, moved: true })
+  await expect(rows).toHaveCount(73)
+  expect(requests).toEqual(['2026/2026-12.json', '2026/2026-11.json'])
+  await expect(subjects).toHaveText([...december, ...november].map(row => row.subject))
+  expect(await subjects.evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual([...december, ...november].map(row => row.url))
+  await expect(page.locator('.timeline-day h2')).toHaveCount(2)
+  await expect(page.getByText('End of available results.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Load more' })).toHaveCount(0)
+  expect(new URL(page.url()).search).toBe('')
+})
+
 for (const locale of ['en', 'pt'] as const) {
   const pt = locale === 'pt'
   const route = pt ? 'pt/' : './'
@@ -94,6 +132,7 @@ for (const locale of ['en', 'pt'] as const) {
     expect(requests).toHaveLength(6)
     await expect(page.getByText(pt ? 'A cobertura das fontes está incompleta.' : 'Source coverage is incomplete.')).toBeVisible()
     await page.getByLabel(search).fill('needle')
+    await page.getByRole('button', { name: pt ? 'Filtros' : 'Filters', exact: true }).click()
     await page.getByLabel(pt ? 'Tipo de atividade' : 'Activity type').selectOption('star')
     await page.getByRole('button', { name: searchButton, exact: true }).click()
     await expect(page.getByRole('link', { name: star.subject })).toBeVisible()
@@ -186,6 +225,7 @@ test('an older in-flight batch cannot add rows or errors after a new search', as
   await expect(page.locator('.event-row a')).toHaveCount(30)
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
   await requested
+  await page.getByRole('button', { name: 'Filters', exact: true }).click()
   await page.getByLabel('Period').selectOption('month')
   await page.getByLabel('Month', { exact: true }).fill('2026-12')
   await page.getByLabel('Search titles').fill('activity 001')

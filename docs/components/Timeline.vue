@@ -16,9 +16,16 @@ const copy = computed(() => messages[props.locale])
 const manifest = ref<Manifest>()
 const selection = ref<Selection>()
 const batchSize = 30
-const events = ref<TimelineEvent[]>([])
+const matches = ref<TimelineEvent[]>([])
+const seen = new Set<string>()
+const hadEvents = ref(false)
 const displayedCount = ref(0)
 const sentinel = ref<HTMLElement>()
+const timeline = ref<HTMLElement>()
+const retryButton = ref<HTMLButtonElement>()
+const moreButton = ref<HTMLButtonElement>()
+const feedStatus = ref<HTMLElement>()
+const retrying = ref(false)
 const moreFocused = ref(false)
 const cache = new Map<string, { entry: MonthEntry; rows: TimelineEvent[] }>()
 let target = batchSize
@@ -53,17 +60,11 @@ const relevant = computed(() => selectedVisiblePeriod.value && manifest.value ? 
   month, entry: manifest.value?.months.find(entry => entry.month === month),
 })) : [])
 const available = computed(() => relevant.value.flatMap(item => item.entry ? [item.entry] : []))
-const remaining = computed(() => available.value.filter(entry => !loaded.value.includes(entry.month)))
-const matches = computed(() => {
-  if (!selection.value || !selectedVisiblePeriod.value) return []
-  const rows = filterEvents(events.value, { ...selection.value, period: selectedVisiblePeriod.value })
-  const seen = new Set<string>()
-  return rows.filter(row => {
-    if (seen.has(row.id)) return false
-    seen.add(row.id)
-    return true
-  })
-})
+const scopeKey = computed(() => JSON.stringify([
+  selectedVisiblePeriod.value?.from, selectedVisiblePeriod.value?.to,
+  available.value.map(entry => [entry.month, entry.digest, entry.count]),
+]))
+const remaining = computed(() => available.value.slice(loaded.value.length))
 const visible = computed(() => matches.value.slice(0, displayedCount.value))
 const hasMore = computed(() => remaining.value.length > 0 || matches.value.length > displayedCount.value)
 const exhausted = computed(() => !!manifest.value && !loading.value && !failure.value && !invalid.value && !hasMore.value)
@@ -84,6 +85,13 @@ const grouped = computed(() => {
   return [...groups.entries()]
 })
 
+function resetPrefix() {
+  matches.value = []
+  seen.clear()
+  hadEvents.value = false
+  loaded.value = []
+}
+
 async function loadBatch(active: AbortController, refresh: boolean) {
   loading.value = true
   failure.value = false
@@ -91,10 +99,9 @@ async function loadBatch(active: AbortController, refresh: boolean) {
     if (refresh || !manifest.value) {
       const updated = await getManifest(active.signal)
       if (active.signal.aborted) return
+      const previousScope = scopeKey.value
       manifest.value = updated
-      // Rebuild the chronological prefix using only files verified against this manifest.
-      events.value = []
-      loaded.value = []
+      if (scopeKey.value !== previousScope) resetPrefix()
     }
     while (remaining.value.length && matches.value.length < target) {
       const entry = remaining.value[0]
@@ -103,8 +110,13 @@ async function loadBatch(active: AbortController, refresh: boolean) {
         ? cached.rows : await getMonth(entry, active.signal)
       if (active.signal.aborted) return
       cache.set(entry.month, { entry, rows })
-      events.value = [...events.value, ...rows]
-      loaded.value = [...loaded.value, entry.month]
+      hadEvents.value ||= rows.length > 0
+      for (const row of filterEvents(rows, { ...selection.value, period: selectedVisiblePeriod.value })) {
+        if (seen.has(row.id)) continue
+        seen.add(row.id)
+        matches.value.push(row)
+      }
+      loaded.value.push(entry.month)
     }
   } catch {
     if (!active.signal.aborted) failure.value = true
@@ -113,7 +125,7 @@ async function loadBatch(active: AbortController, refresh: boolean) {
       displayedCount.value = Math.min(target, matches.value.length)
       loading.value = false
       await nextTick()
-      if (!active.signal.aborted) checkNearEnd()
+      resumeAutomaticLoading(active)
     }
   }
 }
@@ -125,10 +137,10 @@ async function readSelection() {
   loading.value = true
   invalid.value = false
   failure.value = false
+  retrying.value = false
   manifest.value = undefined
   selection.value = undefined
-  loaded.value = []
-  events.value = []
+  resetPrefix()
   displayedCount.value = 0
   target = batchSize
   cache.clear()
@@ -145,7 +157,7 @@ async function readSelection() {
 }
 
 function loadMore() {
-  if (!controller || loading.value || failure.value || invalid.value || !hasMore.value) return
+  if (!controller || loading.value || retrying.value || failure.value || invalid.value || !hasMore.value) return
   target = displayedCount.value + batchSize
   void loadBatch(controller, false)
 }
@@ -153,8 +165,30 @@ function checkNearEnd() {
   const bounds = sentinel.value?.getBoundingClientRect()
   if (bounds && bounds.top <= window.innerHeight + 200 && bounds.bottom >= 0) loadMore()
 }
-function retry() {
-  if (controller && failure.value && !loading.value) void loadBatch(controller, true)
+function resumeAutomaticLoading(active: AbortController) {
+  if (active.signal.aborted || loading.value || retrying.value || failure.value || invalid.value || !hasMore.value) return
+  if (observer && sentinel.value) {
+    observer.unobserve(sentinel.value)
+    observer.observe(sentinel.value)
+  }
+  checkNearEnd()
+}
+async function retry() {
+  if (!controller || !failure.value || loading.value || retrying.value) return
+  const active = controller
+  const previousIds = new Set(visible.value.map(row => row.id))
+  retrying.value = true
+  await loadBatch(active, true)
+  if (active.signal.aborted) return
+  if (!failure.value && document.activeElement === retryButton.value) {
+    const firstNew = visible.value.findIndex(row => !previousIds.has(row.id))
+    const nextLink = timeline.value?.querySelectorAll<HTMLElement>('.event-row a')[firstNew]
+    const continuation = nextLink ?? (hasMore.value ? moreButton.value : feedStatus.value)
+    continuation?.focus({ preventScroll: true })
+  }
+  retrying.value = false
+  await nextTick()
+  resumeAutomaticLoading(active)
 }
 function navigate(next: Selection) {
   const query = selectionParams(next).toString()
@@ -214,7 +248,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="timeline">
+  <div ref="timeline" class="timeline">
     <div class="selection-actions">
       <a :href="otherLocale" @click="switchLocale">{{ copy.language }}</a>
       <button v-if="selection" type="button" @click="copyLink">{{ copy.copy }}</button>
@@ -239,7 +273,7 @@ onUnmounted(() => {
         <p v-if="awaitingCollection" class="subtle">{{ copy.awaitingCollection }} {{ manifest?.window?.through }}.</p>
         <p v-if="incomplete" class="subtle">{{ copy.incomplete }}</p>
         <p v-if="exhausted && !visible.length && (selectedVisiblePeriod || !selection.period)">
-          {{ selection.q || selection.repo || selection.type || events.length ? copy.noMatches : coverageState.every(item => item.status === 'unimported') ? copy.noCoverage : copy.noEvents }}
+          {{ selection.q || selection.repo || selection.type || hadEvents ? copy.noMatches : coverageState.every(item => item.status === 'unimported') ? copy.noCoverage : copy.noEvents }}
         </p>
       </div>
       <details class="coverage">
@@ -262,13 +296,16 @@ onUnmounted(() => {
         </ul>
       </details>
       <TimelineDay v-for="[day, rows] in grouped" :key="day" :day="day" :events="rows" :locale="locale" />
-      <button v-if="(hasMore && !failure) || moreFocused" type="button" :aria-disabled="loading || failure || !hasMore" @focus="moreFocused = true" @blur="moreFocused = false" @click="loadMore()">{{ copy.more }}</button>
+      <button v-if="(hasMore && !failure) || moreFocused" ref="moreButton" type="button" :aria-disabled="loading || failure || !hasMore" @focus="moreFocused = true" @blur="moreFocused = false" @click="loadMore()">{{ copy.more }}</button>
     </template>
-    <div class="feed-status" role="status" aria-live="polite">
-      <p v-if="loading">{{ copy.loading }} <span v-if="manifest" class="subtle">{{ copy.progress }}: {{ loaded.length }} / {{ available.length }}</span></p>
-      <p v-else-if="failure">{{ copy.error }} <button type="button" @click="retry">{{ copy.retry }}</button></p>
-      <p v-else-if="exhausted">{{ copy.end }}</p>
-      <p v-else-if="hasMore">{{ copy.additional }}</p>
+    <div ref="feedStatus" class="feed-status" role="status" aria-live="polite" tabindex="-1">
+      <p v-if="loading || failure || retrying || exhausted || hasMore">
+        <template v-if="loading">{{ copy.loading }} <span v-if="manifest" class="subtle">{{ copy.progress }}: {{ loaded.length }} / {{ available.length }}</span></template>
+        <template v-else-if="failure">{{ copy.error }}</template>
+        <template v-else-if="exhausted">{{ copy.end }}</template>
+        <template v-else-if="hasMore">{{ copy.additional }}</template>
+        <button v-if="failure || retrying" ref="retryButton" type="button" :aria-disabled="retrying" @click="retry">{{ copy.retry }}</button>
+      </p>
     </div>
     <div ref="sentinel" aria-hidden="true"></div>
   </div>
@@ -276,7 +313,7 @@ onUnmounted(() => {
 
 <style scoped>
 .timeline { min-width: 0; }
-.metadata { display: flex; flex-wrap: wrap; column-gap: 12px; row-gap: 2px; margin: 8px 0; }
+.metadata { display: flex; flex-wrap: wrap; column-gap: 12px; row-gap: 2px; margin: 4px 0; }
 .timeline .metadata .subtle { margin: 0; }
 .feed-status { color: var(--vp-c-text-2); font-size: 14px; }
 .coverage { font-size: 13px; color: var(--vp-c-text-2); }
