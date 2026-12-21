@@ -1,3 +1,4 @@
+import { Temporal } from '@js-temporal/polyfill'
 import { localDate } from '../../src/timeline/calendar'
 import { eventSchema, logicalId, publicIdentity, subjectId, type TimelineEvent, type Source, type EventType, repositorySchema } from '../../src/timeline/events'
 import { type GitHubRest, type JsonObject, object, text, number, array, nextPage } from './adapters/github-rest'
@@ -158,8 +159,8 @@ function eventId(value: unknown): string {
 }
 
 export function sourceTimestamp(value: unknown): string {
-  const timestamp = text(value)
-  return timestamp.replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}(?:\.\d+)?) UTC$/, '$1T$2Z')
+  const timestamp = text(value).replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}(?:\.\d+)?) UTC$/, '$1T$2Z')
+  return timestamp.endsWith('Z') ? timestamp : Temporal.Instant.from(timestamp).toString()
 }
 
 export async function normalizeEvent(client: GitHubRest, value: unknown, source: EventSource, known = new KnownEvents(), comparePush = false, evidence = new Evidence(client)): Promise<NormalizedEvent> {
