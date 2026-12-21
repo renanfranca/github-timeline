@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto'
-import { compareText, logicalId, type EventType, type TimelineEvent } from '../../src/timeline/events'
+import { Temporal } from '@js-temporal/polyfill'
+import { reconcile, resourceConflicts } from '../../src/timeline/reconcile'
+import { compareText, logicalId, actionIdentity, sameAction, sameOfficial, participantsAgree, withRepositoryId, type ActionIdentity, type EventType, type TimelineEvent } from '../../src/timeline/events'
 
 type Repository = TimelineEvent['repository']
 type SourceRef = TimelineEvent['sourceRefs'][number]
@@ -7,23 +9,11 @@ type Candidate = {
   repository: Repository
   type: EventType
   resourceKey?: string
+  resource?: Record<string, unknown>
   ref: SourceRef
   actorId?: number
   authorId?: number
   timestamp?: string
-}
-
-export function resourceKey(event: TimelineEvent): string | undefined {
-  switch (event.type) {
-    case 'pr_opened':
-    case 'pr_merged':
-    case 'issue_opened': return String(event.resource.number)
-    case 'review':
-    case 'review_comment':
-    case 'issue_comment': return String(event.resource.id)
-    case 'commit': return event.resource.sha.toLowerCase()
-    default: return undefined
-  }
 }
 
 const hash = (identity: string) => createHash('sha256').update(identity).digest('hex')
@@ -35,63 +25,95 @@ function scopedHash(repository: Repository, type: EventType, ref: SourceRef): st
   return hash(JSON.stringify([repo, type, source, ref.id]))
 }
 
+export const removedIdHash = (id: string) => hash('removed:' + id)
+
+function exactHashes(identity: ActionIdentity, id: string): string[] {
+  return [logicalHash(id), ...identity.sourceRefs.map(ref => scopedHash(identity.repository, identity.type, ref))]
+}
+
+export function bridgeHashes(identity: ActionIdentity, scope: 'provisional' | 'missing'): string[] {
+  const { repository, type, resourceKey, timestamp, actorId, authorId, sourceRefs } = identity
+  const participant = type === 'commit' ? authorId : actorId
+  const keys = sourceRefs.filter(ref => ref.source !== 'rest-search' && /^\d+$/.test(ref.id))
+    .map(ref => hash(JSON.stringify([scope, 'official', type, ref.id, resourceKey])))
+  if (resourceKey !== undefined && timestamp && Number.isFinite(Date.parse(timestamp)) && participant !== undefined) {
+    keys.push(hash(JSON.stringify([scope, repository.name.toLowerCase(), type, resourceKey, Temporal.Instant.from(timestamp).toString(), participant])))
+  }
+  return keys
+}
+
+function identityHashes(identity: ActionIdentity, id: string): string[] {
+  return [...exactHashes(identity, id), ...bridgeHashes(identity, 'provisional'),
+    ...(identity.repository.id === undefined ? bridgeHashes(identity, 'missing') : [])]
+}
+
 export function exclusionHashes(event: TimelineEvent): string[] {
-  return [logicalHash(logicalId(event)), ...event.sourceRefs.map(ref => scopedHash(event.repository, event.type, ref))]
+  return identityHashes(actionIdentity(event), logicalId(event))
 }
 
 export function removalHashes(event: TimelineEvent): string[] {
-  const nameOnly = { ...event, repository: { name: event.repository.name } }
-  return [...new Set([...exclusionHashes(event), ...exclusionHashes(nameOnly)])]
+  const identity = actionIdentity(event)
+  const exact = exactHashes(identity, logicalId(event))
+  return [...new Set([removedIdHash(event.id), ...exact,
+    ...bridgeHashes(identity, event.repository.id === undefined ? 'provisional' : 'missing')])]
 }
 
 export class KnownEvents {
   private readonly events = new Map<string, TimelineEvent>()
 
-  constructor(events: TimelineEvent[] = [], private readonly exclusions: readonly string[] = []) { this.add(events) }
+  constructor(events: TimelineEvent[] = [], private readonly exclusions: readonly string[] = []) {
+    for (const event of events) this.events.set(logicalId(event), event)
+  }
 
   suppressed = false
   readonly completedPushes = new Set<string>()
 
   repository(name: string): Repository | undefined {
     const matches = [...this.events.values()].filter(event => event.repository.name.toLowerCase() === name.toLowerCase())
-    const ids = new Set(matches.map(event => event.repository.id))
-    return ids.size === 1 ? matches[0]?.repository : undefined
+    const ids = new Set(matches.flatMap(event => event.repository.id === undefined ? [] : [event.repository.id]))
+    return ids.size <= 1 ? matches[0]?.repository : undefined
   }
 
   excluded(candidate: Candidate): boolean {
     const { repository, type, resourceKey, ref } = candidate
     const id = resourceKey === undefined ? 'event:' + ref.id : 'repo:' + (repository.id ?? repository.name.toLowerCase()) + ':' + type + ':' + resourceKey
-    const excluded = this.exclusions.includes(logicalHash(id)) || this.exclusions.includes(scopedHash(repository, type, ref))
+    const identity = { ...candidate, sourceRefs: [ref] }
+    // A newly observed numeric identity must reach the atomic snapshot update
+    // before a provisional exclusion can become bound to that repository.
+    const hashes = repository.id === undefined ? identityHashes(identity, id) : exactHashes(identity, id)
+    const excluded = hashes.some(hash => this.exclusions.includes(hash))
     this.suppressed ||= excluded
     return excluded
   }
 
   add(events: TimelineEvent[]) {
-    for (const event of events) this.events.set(logicalId(event), event)
+    for (const event of events) {
+      const identity = actionIdentity(event)
+      const related = [...this.events.values()].filter(old => old.id === event.id ||
+        sameOfficial(actionIdentity(old), identity) || sameAction(actionIdentity(old), identity))
+      const result = reconcile(related, [event], true)
+      if (result.conflicts.length) continue
+      related.forEach(old => this.events.delete(old.id))
+      result.events.forEach(accepted => this.events.set(accepted.id, accepted))
+    }
   }
 
   find(candidate: Candidate): TimelineEvent | undefined {
-    const { repository, type, ref, actorId, authorId, timestamp } = candidate
-    const byName = [...this.events.values()].filter(event => event.repository.name.toLowerCase() === repository.name.toLowerCase())
-    if (repository.id === undefined && new Set(byName.map(event => event.repository.id)).size !== 1) return
+    const { repository, ref } = candidate
+    const identity = { ...candidate, sourceRefs: [ref] }
     const matches = [...this.events.values()].filter(event => {
-      if (event.type !== type || (repository.id !== undefined ? event.repository.id !== repository.id : !byName.includes(event))) return false
-      if (actorId !== undefined && event.actor.id !== actorId || authorId !== undefined && (event.author ?? event.actor).id !== authorId) return false
-      const official = ref.source !== 'rest-search' && /^\d+$/.test(ref.id) &&
-        event.sourceRefs.some(other => other.source !== 'rest-search' && other.id === ref.id)
-      const stable = candidate.resourceKey !== undefined && candidate.resourceKey === resourceKey(event)
-      if (!official && !stable) return false
-      if (candidate.resourceKey !== undefined && candidate.resourceKey !== resourceKey(event)) return false
-      if (repository.id === undefined && (!timestamp || Date.parse(timestamp) !== Date.parse(event.timestamp) || actorId === undefined && authorId === undefined)) return false
-      return true
+      const accepted = actionIdentity(event)
+      return participantsAgree(accepted, identity) && sameAction(accepted, identity) && !resourceConflicts(event, candidate)
     })
     if (matches.length !== 1) return
     const event = matches[0]
-    if (ref.source !== 'rest-search' && /^\d+$/.test(ref.id) &&
-        [...this.events.values()].some(other => other.id !== event.id &&
-          other.sourceRefs.some(existing => existing.source !== 'rest-search' && existing.id === ref.id))) return
+    if ([...this.events.values()].some(other => other.id !== event.id && sameOfficial(actionIdentity(other), identity))) return
     const sourceRefs = [...new Map([...event.sourceRefs, ref].map(item => [item.source + ':' + item.id, item])).values()]
       .sort((a, b) => compareText(a.source + ':' + a.id, b.source + ':' + b.id))
-    return { ...event, sourceRefs }
+    if (event.repository.id !== repository.id) {
+      const projected = { ...event, repository: { name: event.repository.name, id: repository.id }, sourceRefs: [ref] }
+      return { ...projected, id: logicalId(projected) }
+    }
+    return { ...withRepositoryId(event, repository.id), sourceRefs }
   }
 }

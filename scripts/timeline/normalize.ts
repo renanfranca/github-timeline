@@ -39,17 +39,19 @@ export async function normalizeSearch(client: GitHubRest, value: unknown, action
   const repoIdentity = repositorySchema.parse({ name: text(candidate.full_name), ...(candidate.id ? { id: number(candidate.id) } : {}) })
   const key = action === 'commit' ? text(hit.sha).toLowerCase() : String(number(hit.number))
   const candidateAuthor = action === 'commit' ? hit.author : hit.user
+  const candidateActor = action === 'pr_merged' ? object(hit.pull_request ?? {}).merged_by : candidateAuthor
   const actionTime = action === 'commit' ? object(object(hit.commit ?? {}).author ?? {}).date : action === 'pr_merged' ? object(hit.pull_request ?? {}).merged_at : hit.created_at
   const identityCandidate = {
     repository: repoIdentity, type: action, resourceKey: key,
     ref: { source: 'rest-search' as const, id: action + ':' + key },
     authorId: candidateAuthor ? number(object(candidateAuthor).id) : undefined,
+    actorId: candidateActor ? number(object(candidateActor).id) : undefined,
     timestamp: typeof actionTime === 'string' ? actionTime : undefined,
   }
   if (known.excluded(identityCandidate)) return
   const accepted = known.find(identityCandidate)
   if (accepted) return accepted
-  const repository = repoIdentity.id ? repoIdentity : known.repository(repoIdentity.name) ?? await publicRepository(client, repoIdentity, evidence).catch(() => repoIdentity)
+  const repository = repoIdentity.id ? repoIdentity : (known.repository(repoIdentity.name) ? repoIdentity : await publicRepository(client, repoIdentity, evidence).catch(() => repoIdentity))
   if (known.excluded({ ...identityCandidate, repository })) return
   const resolved = known.find({ ...identityCandidate, repository })
   if (resolved) return resolved
@@ -81,13 +83,14 @@ function sourceLink(value: unknown, repository: TimelineEvent['repository']): st
 function commitFromRecord(detail: JsonObject, repository: TimelineEvent['repository'], source: Source, known: KnownEvents): TimelineEvent | undefined {
   const sha = text(detail.sha).toLowerCase()
   const author = authored(detail.author)
-  const candidate = { repository, type: 'commit' as const, resourceKey: sha, ref: { source, id: 'commit:' + sha }, authorId: subjectId }
+  const commit = object(detail.commit)
+  const timestamp = sourceTimestamp(object(commit.author).date)
+  const candidate = { repository, type: 'commit' as const, resourceKey: sha, ref: { source, id: 'commit:' + sha }, authorId: subjectId, timestamp }
   if (known.excluded(candidate)) return
   const accepted = known.find(candidate)
   if (accepted) return accepted
-  const commit = object(detail.commit)
   return normalized({
-    id: 'commit:' + sha, type: 'commit', timestamp: sourceTimestamp(object(commit.author).date),
+    id: 'commit:' + sha, type: 'commit', timestamp,
     actor: author, author, relationship: 'author', repository, resource: { sha },
     sourceRefs: [candidate.ref], url: sourceLink(detail.html_url, repository),
     subject: safeSubject(typeof commit.message === 'string' ? commit.message.split(/\r?\n/, 1)[0] : commit.message, 'Commit ' + sha),
@@ -209,8 +212,24 @@ export async function normalizeEvent(client: GitHubRest, value: unknown, source:
   else if (raw.type === 'DeleteEvent') type = 'ref_deleted'
   else if (raw.type === 'ForkEvent') type = 'fork'
   else if (raw.type === 'WatchEvent' && payload.action === 'started') type = 'star'
+  const parent = object(payload.pull_request ?? payload.issue ?? {})
+  const resource = object(type === 'review' ? payload.review ?? {} :
+    type === 'review_comment' || type === 'issue_comment' ? payload.comment ?? {} : type === 'release' ? payload.release ?? {} : parent)
+  const parentNumber = payload.number ?? parent.number
+  const resourceIdentity = {
+    number: parentNumber === undefined ? undefined : number(parentNumber),
+    id: resource.id !== undefined && (type === 'review' || type === 'review_comment' || type === 'issue_comment' || type === 'release') ? number(resource.id) : undefined,
+    ref: typeof payload.ref === 'string' ? payload.ref : undefined,
+    kind: typeof payload.ref_type === 'string' ? payload.ref_type : undefined,
+    before: typeof payload.before === 'string' ? payload.before : undefined,
+    head: typeof payload.head === 'string' ? payload.head : undefined,
+  }
+  const actionTime = type === 'pr_merged' ? resource.merged_at : type === 'review' ? resource.submitted_at
+    : key === undefined ? undefined : resource.created_at
   const candidate = type ? {
-    repository: repoIdentity, type, resourceKey: key, ref: { source, id }, actorId: actor.id, timestamp,
+    repository: repoIdentity, type, resourceKey: key, resource: resourceIdentity, ref: { source, id }, actorId: actor.id,
+    authorId: resource.user ? identity(resource.user).id : undefined,
+    timestamp: typeof actionTime === 'string' ? sourceTimestamp(actionTime) : timestamp,
   } : undefined
   const excluded = candidate ? known.excluded(candidate) : false
   if (excluded && type !== 'push') return { events: [], gaps: [] }

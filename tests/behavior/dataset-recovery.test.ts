@@ -385,3 +385,89 @@ it('exports retained evidence by action date and excludes shared originals after
   expect(store.validate().sources).toHaveLength(2)
   expect(store.validate().events.map(event => event.id).sort()).toEqual([second.id, other.id].sort())
 })
+
+it('preserves an existing version 4 name-only exclusion and bridges replay using retained original associations', () => {
+  const root = temporaryRoot()
+  const store = new SnapshotStore(root)
+  store.initialize()
+  const provisional = opening({ id: 'repo:example/project:pr_opened:7', repository: { name: 'example/project' } })
+  const capture = { source: 'rest-search' as const, kind: 'original' as const, identity: 'pr:7', day: '2026-11-30',
+    capturedAt: '2026-12-20T12:00:00Z', record: { number: 7, body: 'Original body' }, events: [provisional] }
+  const acquired = store.update({ events: [provisional], captures: [capture] })
+  const removed = store.remove(provisional.id)
+  // Recreate the original v4 exact hashes, which predate corroborated bridges.
+  const oldExclusions = [digest('logical:' + provisional.id), digest(JSON.stringify(['example/project', 'pr_opened', 'rest-search', 'pr:7:opened']))].sort()
+  const manifest = { ...removed.manifest, collector: { ...removed.manifest.collector, exclusions: oldExclusions } }
+  const manifestPath = join(root, 'manifest.json')
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
+  store.migrate()
+  const migrated = readFileSync(manifestPath, 'utf8')
+  store.migrate()
+  expect(readFileSync(manifestPath, 'utf8')).toBe(migrated)
+  expect(store.validate().manifest.collector.exclusions).toEqual(oldExclusions)
+
+  const numeric = opening({ sourceRefs: [{ source: 'gharchive', id: '777' }] })
+  const replay = new SnapshotStore(root).update({ events: [numeric], captures: [
+    { ...capture, source: 'gharchive', identity: '777', record: { id: '777', body: 'New original' }, events: [numeric] },
+  ] })
+  expect(replay.events).toEqual([])
+  expect(replay.manifest.collector.exclusions).toEqual(expect.arrayContaining(oldExclusions))
+  expect(replay.sources.map(source => source.digest)).toContain(acquired.sources[0].digest)
+  expect(replay.sources).toHaveLength(2)
+  expect(store.rebuild().events).toEqual([])
+  expect(store.export({ from: '2026-11-30', to: '2026-11-30' }).records).toEqual([])
+})
+
+it('moves the legacy evidence status onto a proved numeric identity in the same snapshot transaction', () => {
+  const root = temporaryRoot()
+  const store = new SnapshotStore(root)
+  store.initialize()
+  const provisional = opening({ id: 'repo:example/project:pr_opened:7', repository: { name: 'example/project' } })
+  const initial = store.update({ events: [provisional] })
+  const { version, lastUpdated, window, recentThrough, months, gaps, collector } = initial.manifest
+  writeFileSync(join(root, 'manifest.json'), JSON.stringify({ version, lastUpdated, window, recentThrough, months, gaps, collector, storageVersion: 3 }))
+  store.migrate()
+  const numeric = opening({ subject: 'Later subject', sourceRefs: [{ source: 'gharchive', id: '777' }] })
+  const result = store.update({ events: [numeric], preserveExisting: true, captures: [{
+    source: 'gharchive', identity: '777', kind: 'original', day: numeric.localDate, capturedAt: '2026-12-20T12:00:00Z',
+    record: { id: '777', payload: { body: 'Complete original' } }, events: [numeric],
+  }] })
+  expect(result.events).toHaveLength(1)
+  expect(result.events[0]).toMatchObject({ id: numeric.id, subject: provisional.subject, timestamp: provisional.timestamp })
+  expect(result.manifest.legacySources).toEqual({ [digest('logical:' + numeric.id)]: 'recovered' })
+  expect(new SnapshotStore(root).rebuild().events).toEqual(result.events)
+  expect(store.export({ from: '2026-11-30', to: '2026-11-30' }).legacy).toEqual([{ id: numeric.id, status: 'recovered' }])
+})
+
+it('omits related name-only raw evidence after numeric removal while keeping a separate normalized action', () => {
+  const root = temporaryRoot()
+  const store = new SnapshotStore(root)
+  store.initialize()
+  const first = opening()
+  const merge = opening({ id: 'repo:example/project:pr_merged:7', type: 'pr_merged',
+    repository: { name: 'example/project' }, sourceRefs: [{ source: 'rest-search', id: 'pr_merged:7' }] })
+  store.update({ events: [first, merge], captures: [{
+    source: 'rest-search', identity: 'pr:7:merged', kind: 'original', day: merge.localDate,
+    capturedAt: '2026-12-20T12:00:00Z', record: { number: 7, title: 'Related PR opening and merge' }, events: [merge],
+  }] })
+  store.remove(first.id)
+  const exported = new SnapshotStore(root).export({ from: '2026-11-30', to: '2026-11-30' })
+  expect(exported.events).toEqual([merge])
+  expect(exported.records).toEqual([])
+  expect(store.validate().sources).toHaveLength(1)
+})
+
+it('keeps a removed provisional PR merge excluded when the official feed omits the PR author', () => {
+  const root = temporaryRoot()
+  const store = new SnapshotStore(root)
+  store.initialize()
+  const provisional = opening({
+    id: 'repo:example/project:pr_merged:7', type: 'pr_merged', repository: { name: 'example/project' },
+    author: { id: 6011616, login: 'renanfranca' }, sourceRefs: [{ source: 'rest-search', id: 'pr_merged:7' }],
+  })
+  store.update({ events: [provisional] })
+  store.remove(provisional.id)
+  const numeric = opening({ ...provisional, id: 'repo:42:pr_merged:7', repository: { id: 42, name: 'example/project' },
+    author: undefined, sourceRefs: [{ source: 'rest-events', id: '777' }] })
+  expect(store.update({ events: [numeric] }).events).toEqual([])
+})

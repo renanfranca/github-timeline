@@ -37,3 +37,51 @@ it('does not collapse repeated release actions or conflicting official IDs for d
   expect(result.events.filter(event => event.type === 'pr_opened').map(event => event.resource)).toEqual([{ number: 7 }])
   expect(result.events.filter(event => event.type === 'release').map(event => event.id)).toEqual(['event:200', 'event:201'])
 })
+
+it('keeps known numeric repositories distinct when a provisional action cannot be assigned uniquely', () => {
+  const first = opening()
+  const second = opening({
+    id: 'repo:43:pr_opened:7', repository: { id: 43, name: 'example/project' },
+    sourceRefs: [{ source: 'rest-events', id: '901' }],
+  })
+  const provisional = opening({
+    id: 'repo:example/project:pr_opened:7', repository: { name: 'Example/Project' },
+    sourceRefs: [{ source: 'rest-search', id: 'pr_opened:7' }],
+  })
+  const result = reconcile([first, second], [provisional], true)
+  expect(result.events).toEqual([first, second])
+  expect(result.conflicts).toEqual([provisional.id])
+  expect(result.conflictSources).toEqual(new Set(['rest-search']))
+})
+
+it('proves stable commit identity across repository representations without changing accepted facts', () => {
+  const sha = 'a'.repeat(40)
+  const provisional = opening({
+    id: 'repo:example/project:commit:' + sha, repository: { name: 'example/project' }, type: 'commit',
+    resource: { sha }, sourceRefs: [{ source: 'rest-search', id: 'commit:' + sha }],
+  })
+  const archive = opening({
+    ...provisional, id: 'repo:42:commit:' + sha, repository: { id: 42, name: 'Example/Project' },
+    subject: 'Changed subject', sourceRefs: [{ source: 'gharchive', id: 'commit:' + sha }],
+  })
+  const result = reconcile([provisional], [archive], true)
+  expect(result.conflicts).toEqual([])
+  expect(result.events).toEqual([{
+    ...provisional, id: archive.id, repository: { id: 42, name: 'example/project' },
+    sourceRefs: [{ source: 'gharchive', id: 'commit:' + sha }, ...provisional.sourceRefs],
+  }])
+})
+
+it('does not assign accepted provisional provenance to the first of two equally corroborated numeric repositories', () => {
+  const provisional = opening({
+    id: 'repo:example/project:pr_opened:7', repository: { name: 'example/project' },
+  })
+  const first = opening({ sourceRefs: [{ source: 'rest-events', id: '900' }] })
+  const second = opening({
+    id: 'repo:43:pr_opened:7', repository: { id: 43, name: 'example/project' },
+    sourceRefs: [{ source: 'rest-events', id: '901' }],
+  })
+  const result = reconcile([provisional], [first, second], true)
+  expect(result.conflicts).toContain(provisional.id)
+  expect(result.events).toEqual([first, second, provisional])
+})

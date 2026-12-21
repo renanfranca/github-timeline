@@ -7,15 +7,15 @@ import {
 } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { coverageSchema, digestSchema, emptyManifest, manifestSchema, monthEntrySchema, monthlySchema, monthFilename, serialize, windowSchema, type Coverage, type Manifest } from '../../../src/timeline/dataset'
-import { compareEvents, compareText, daySchema, timestampSchema, type TimelineEvent, type Source } from '../../../src/timeline/events'
-import { exclusionHashes, logicalHash, removalHashes } from '../known-events'
-import { reconcile } from '../../../src/timeline/reconcile'
+import { actionIdentity, sameAction, withRepositoryId, compareEvents, compareText, daySchema, timestampSchema, type TimelineEvent, type Source } from '../../../src/timeline/events'
+import { bridgeHashes, exclusionHashes, logicalHash, removalHashes, removedIdHash } from '../known-events'
+import { reconcile, resourceConflicts } from '../../../src/timeline/reconcile'
 import { civilDate, eligibleDay, localDate, parsePeriod, periodMonths, shiftDay, utcBounds } from '../../../src/timeline/calendar'
 
 import { analysisHashes, exportEvidence } from '../analysis-export'
 import { SourceStore, sourceIndexesSchema, legacySourcesSchema, type Capture, type StoredCapture } from './source-store'
 
-import { consultationThrough, settledSchema, unionRanges, type Settled } from '../day-progress'
+import { consultationThrough, settledSchema, unionRanges, missingRanges, type Settled } from '../day-progress'
 
 export function digest(data: string | Buffer): string {
   return createHash('sha256').update(data).digest('hex')
@@ -70,6 +70,7 @@ const storageSchema = manifestSchema.safeExtend({
   sourceIndexes: sourceIndexesSchema,
   legacySources: legacySourcesSchema,
   legacyAttempts: z.record(digestSchema, timestampSchema),
+  legacyRecovery: z.strictObject({ settled: settledSchema, pending: settledSchema }).optional(),
   analysisExclusions: z.array(digestSchema),
 })
 type StorageManifest = z.infer<typeof storageSchema>
@@ -200,6 +201,7 @@ export type Update = {
   rebuild?: boolean
   legacySources?: StorageManifest['legacySources']
   legacyAttempts?: StorageManifest['legacyAttempts']
+  recoveryConsultation?: { source: Source; day: string; complete: boolean }
   preserveExisting?: boolean
   recentFrom?: string
   settled?: Settled
@@ -322,20 +324,54 @@ export class SnapshotStore {
       this.prune(previous.manifest)
       const exclusions = new Set(previous.manifest.collector.exclusions)
       const analysisExclusions = new Set(previous.manifest.analysisExclusions)
+      // Older v4 removals can have source-linked projections but only exact
+      // exclusion hashes. Recover their scoped evidence once, when available.
+      for (const capture of previous.sources) {
+        for (const event of capture.events) {
+          if (exclusions.has(removedIdHash(event.id)) || !exclusions.has(logicalHash(event.id))) continue
+          removalHashes(event).forEach(hash => exclusions.add(hash))
+        }
+      }
       if (update.removeId) {
         const selected = previous.events.find(event => event.id === update.removeId)
         if (!selected) {
-          if (exclusions.has(logicalHash(update.removeId))) return { ...previous, conflicts: [] }
+          if (exclusions.has(logicalHash(update.removeId)) || exclusions.has(removedIdHash(update.removeId))) return { ...previous, conflicts: [] }
           throw new Error('Unknown logical event ID; inspect the active monthly data and retry')
         }
         removalHashes(selected).forEach(hash => exclusions.add(hash))
         analysisHashes(selected).forEach(hash => analysisExclusions.add(hash))
       }
-      const eligible = (event: TimelineEvent) => !exclusionHashes(event).some(hash => exclusions.has(hash))
       const incoming = update.rebuild ? previous.sources.flatMap(capture => capture.events) : update.events ?? []
-      const result = incoming.length || update.removeId
+      const bindingConflicts = new Set<Source>()
+      const bindings = new Map<string, TimelineEvent[]>()
+      for (const event of incoming) {
+        if (event.repository.id === undefined) continue
+        for (const hash of bridgeHashes(actionIdentity(event), 'provisional')) {
+          if (!exclusions.has(hash)) continue
+          const candidates = bindings.get(hash) ?? []
+          candidates.push(event)
+          bindings.set(hash, candidates)
+        }
+      }
+      for (const [hash, candidates] of bindings) {
+        if (new Set(candidates.map(event => event.repository.id)).size > 1) {
+          candidates.forEach(event => event.sourceRefs.forEach(ref => bindingConflicts.add(ref.source)))
+          continue
+        }
+        exclusions.delete(hash)
+        candidates.forEach(event => {
+          removalHashes(event).forEach(key => exclusions.add(key))
+          analysisHashes(event).forEach(key => analysisExclusions.add(key))
+        })
+      }
+      const eligible = (event: TimelineEvent) => !exclusionHashes(event).some(hash => exclusions.has(hash))
+      const result = incoming.length || update.removeId || exclusions.size !== previous.manifest.collector.exclusions.length
         ? reconcile(previous.events.filter(eligible), incoming.filter(eligible), update.rebuild || update.preserveExisting)
         : { events: previous.events, conflicts: [], conflictSources: new Set<Source>() }
+      if (bindingConflicts.size) {
+        result.conflicts.push('Ambiguous excluded repository identity')
+        bindingConflicts.forEach(source => result.conflictSources.add(source))
+      }
       const coverages = new Map<string, Coverage[]>()
       for (const entry of previous.manifest.months) {
         if (entry.coverage.length || entry.count === 0 || update.removeId && previous.events.some(event => event.id === update.removeId && event.localDate.startsWith(entry.month))) coverages.set(entry.month, entry.coverage)
@@ -393,31 +429,83 @@ export class SnapshotStore {
       const recentThrough = recentFrom && update.recentEligible
         ? consultationThrough(recentFrom, update.recentEligible, settled)
         : previous.manifest.recentThrough
-      const accepted = new Set(result.events.map(event => event.id))
-      const captures = update.captures?.map(capture => {
-        const conflicted = capture.events.some(event => !accepted.has(event.id) && eligible(event))
-        return conflicted ? { ...capture, retryable: true, events: capture.events.filter(event => accepted.has(event.id) || !eligible(event)) } : capture
-      }) ?? []
-      const sourceIndexes = captures.length ? this.sourceStore.stage(previous.sources, captures) : previous.manifest.sourceIndexes
+      const activeById = new Map(result.events.map(event => [event.id, event]))
+      const accepted = (event: TimelineEvent) => {
+        const matches = (active: TimelineEvent) => sameAction(actionIdentity(active), actionIdentity(event)) &&
+          !resourceConflicts(active, event)
+        const exact = activeById.get(event.id)
+        if (exact && matches(exact)) return exact
+        const equivalents = result.events.filter(matches)
+        return equivalents.length === 1 ? equivalents[0] : undefined
+      }
+      const associate = (event: TimelineEvent) => {
+        const active = accepted(event)
+        return active ? { ...withRepositoryId(event, active.repository.id), id: active.id } : undefined
+      }
+      const captures = (update.captures ?? []).map(capture => {
+        const events = capture.events.flatMap(event => {
+          if (!eligible(event)) return [event]
+          const associated = associate(event)
+          return associated ? [associated] : []
+        })
+        return { ...capture, events, ...(events.length < capture.events.length ? { retryable: true } : {}),
+          ...(capture.events.some(event => !eligible(event)) ? { suppressed: true } : {}) }
+      })
+      const previousSources = previous.sources.map(capture => ({
+        ...capture, events: capture.events.map(event => eligible(event) ? associate(event) ?? event : event),
+      }))
+      const sourceIndexes = captures.length || serialize(previousSources.map(capture => capture.events)) !== serialize(previous.sources.map(capture => capture.events))
+        ? this.sourceStore.stage(previousSources, captures) : previous.manifest.sourceIndexes
       this.sourceStore.read(sourceIndexes)
       const legacySources = { ...previous.manifest.legacySources }
+      const legacyAttempts = { ...previous.manifest.legacyAttempts }
+      for (const event of previous.events) {
+        const active = accepted(event)
+        if (!active || active.id === event.id) continue
+        const old = logicalHash(event.id)
+        const key = logicalHash(active.id)
+        if (legacySources[old] !== undefined) {
+          if (legacySources[key] === undefined || legacySources[old] === 'recovered' ||
+              legacySources[key] === 'missing' && legacySources[old] === 'unavailable') legacySources[key] = legacySources[old]
+          delete legacySources[old]
+        }
+        if (legacyAttempts[old] !== undefined) {
+          if (!legacyAttempts[key] || legacyAttempts[old] > legacyAttempts[key]) legacyAttempts[key] = legacyAttempts[old]
+          delete legacyAttempts[old]
+        }
+      }
       for (const [key, status] of Object.entries(update.legacySources ?? {})) {
         if (legacySources[key] === 'missing') legacySources[key] = status
       }
       for (const capture of captures) {
         for (const event of capture.events) {
           const key = logicalHash(event.id)
-          if (legacySources[key] !== undefined) legacySources[key] = 'recovered'
+          if (eligible(event) && legacySources[key] !== undefined) legacySources[key] = 'recovered'
         }
       }
-      const legacyAttempts = { ...previous.manifest.legacyAttempts }
       for (const [key, timestamp] of Object.entries(update.legacyAttempts ?? {})) {
         if (!legacyAttempts[key] || timestamp > legacyAttempts[key]) legacyAttempts[key] = timestamp
       }
       for (const key of Object.keys(legacyAttempts)) {
         if (legacySources[key] !== 'missing') delete legacyAttempts[key]
       }
-      const next = { ...previous.manifest, collector, months, gaps, window, recentThrough, sourceIndexes, legacySources, legacyAttempts, analysisExclusions: [...analysisExclusions].sort() }
+      let legacyRecovery = previous.manifest.legacyRecovery
+      if (update.recoveryConsultation) {
+        const { source, day, complete } = update.recoveryConsultation
+        const range = { from: day, to: day }
+        const recovered = { ...legacyRecovery?.settled }
+        const pending = { ...legacyRecovery?.pending }
+        if (complete && !result.conflictSources.has(source)) {
+          recovered[source] = unionRanges([...(recovered[source] ?? []), range])
+          const remaining = (pending[source] ?? []).flatMap(item => missingRanges(item, [range]))
+          if (remaining.length) pending[source] = remaining
+          else delete pending[source]
+        } else if (missingRanges(range, recovered[source]).length) {
+          pending[source] = unionRanges([...(pending[source] ?? []), range])
+        }
+        legacyRecovery = { settled: recovered, pending }
+      }
+      const next = { ...previous.manifest, collector, months, gaps, window, recentThrough, sourceIndexes, legacySources, legacyAttempts, ...(legacyRecovery ? { legacyRecovery } : {}), analysisExclusions: [...analysisExclusions].sort() }
       const unchanged = serialize(next) === serialize(previous.manifest)
       const manifest = storageSchema.parse({ ...next, lastUpdated: unchanged || update.successful === false ? previous.manifest.lastUpdated : this.clock() })
       checkpoint?.('staged')

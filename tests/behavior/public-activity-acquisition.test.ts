@@ -648,6 +648,7 @@ it('recovers legacy evidence only with enabled history and persists later public
     const client = () => new GitHubRest({ transport: async (input, init) => {
       const path = new URL(String(input)).pathname
       calls.push(path)
+      if (path.endsWith('/events/public')) return json([])
       if (path.startsWith('/repos/')) expect(new Headers(init?.headers).has('authorization')).toBe(false)
       if (path === '/repos/example/project') return json(repo)
       if (path === '/repos/example/project/pulls/7') return json({ ...pr, body: 'Later public observation' })
@@ -658,6 +659,7 @@ it('recovers legacy evidence only with enabled history and persists later public
     await synchronize(store, client(), 'recent', {}, now, { enabled: 'false' })
     expect(calls).toEqual([])
     const recovered = await synchronize(store, client(), 'recent', {}, now, { enabled: 'true', from: '2026-11-30' })
+    expect(recovered.failed).toBe(false)
     expect(recovered.snapshot.events).toEqual(baseline.events)
     expect(recovered.snapshot.manifest.collector.settled).toEqual(baseline.manifest.collector.settled)
     expect(recovered.snapshot.sources.some(source => source.kind === 'later-recovery' && source.record.body === 'Later public observation')).toBe(true)
@@ -770,5 +772,367 @@ it('records terminal legacy gaps, retries transient failures and preserves other
     calls.length = 0
     await synchronize(store, client(), 'recent', {}, now + 7200000, config)
     expect(calls).toEqual([])
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+it.each(['together', 'search-first', 'events-first'])('reconciles an issue with unavailable repository metadata (%s)', async order => {
+  const root = mkdtempSync(join(tmpdir(), 'timeline-provisional-'))
+  try {
+    const store = new SnapshotStore(root)
+    store.initialize()
+    const timestamp = '2026-12-19T12:00:00Z'
+    const hit = { number: 8, user: renan, title: 'Search title', created_at: timestamp, repository_url: 'https://api.github.com/repos/example/project', body: 'Original search body' }
+    const raw = { id: '800', type: 'IssuesEvent', actor: renan, repo: { id: 42, name: 'Example/Project' }, created_at: timestamp,
+      payload: { action: 'opened', issue: { number: 8, title: 'Events title', created_at: timestamp, body: 'Original feed body' } } }
+    const calls: string[] = []
+    const client = (search: boolean, events: boolean) => new GitHubRest({ token: 'fixture-token', transport: async (input, init) => {
+      const url = new URL(String(input))
+      calls.push(url.pathname)
+      if (url.pathname === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (url.pathname.endsWith('/events/public')) return json(events ? [raw] : [])
+      if (url.pathname.startsWith('/search/')) {
+        const items = search && url.searchParams.get('q')?.includes('is:issue') ? [hit] : []
+        return json({ total_count: items.length, incomplete_results: false, items })
+      }
+      expect(new Headers(init?.headers).has('authorization')).toBe(false)
+      return new Response(null, { status: 429, headers: { 'retry-after': '3600' } })
+    } })
+    const now = Date.parse('2026-12-20T12:00:00Z')
+    const period = parsePeriod(new URLSearchParams('date=2026-12-19'), '')
+    const first = await synchronize(store, client(order !== 'events-first', order !== 'search-first'), 'recent', {}, now)
+    expect(first.failed).toBe(false)
+    if (order !== 'events-first') expect(calls).toContain('/repos/example/project')
+    const result = order === 'together' ? first : await synchronize(new SnapshotStore(root), client(order === 'events-first', order === 'search-first'), period, {}, now)
+    expect(result.failed).toBe(false)
+    expect(result.snapshot.events).toHaveLength(1)
+    expect(result.snapshot.events[0]).toMatchObject({ id: 'repo:42:issue_opened:8', subject: order === 'events-first' ? 'Events title' : 'Search title', timestamp,
+      sourceRefs: [{ source: 'rest-events', id: '800' }, { source: 'rest-search', id: 'issue_opened:8' }] })
+    expect(result.snapshot.sources.map(capture => capture.record)).toEqual(expect.arrayContaining([hit, raw]))
+    expect(result.snapshot.sources).toHaveLength(2)
+    const restarted = new SnapshotStore(root)
+    expect(restarted.rebuild().events).toEqual(result.snapshot.events)
+    expect(restarted.export({ from: period.from, to: period.to }).records.every(record => record.provenance.every(value =>
+      (value as { logicalIds: string[] }).logicalIds.includes('repo:42:issue_opened:8')))).toBe(true)
+    const target = join(root, 'public')
+    restarted.prepare(target)
+    const { readFileSync } = await import('node:fs')
+    expect(JSON.parse(readFileSync(join(target, 'manifest.json'), 'utf8')).months[0].count).toBe(1)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+it.each(['search-first', 'events-first'])('keeps removed provisional or numeric issues excluded across source replay (%s)', async order => {
+  const root = mkdtempSync(join(tmpdir(), 'timeline-provisional-removal-'))
+  try {
+    const store = new SnapshotStore(root)
+    store.initialize()
+    const timestamp = '2026-12-19T12:00:00Z'
+    const hit = { number: 8, user: renan, title: 'Removed issue', created_at: timestamp, repository_url: 'https://api.github.com/repos/example/project' }
+    const raw = { id: '800', type: 'IssuesEvent', actor: renan, repo: { id: 42, name: 'example/project' }, created_at: timestamp,
+      payload: { action: 'opened', issue: { number: 8, title: 'Removed issue', created_at: timestamp } } }
+    const other = { ...raw, id: '801', payload: { ...raw.payload, issue: { ...raw.payload.issue, number: 9, title: 'Other issue' } } }
+    const reusedName = { ...raw, id: '802', repo: { ...raw.repo, id: 43 }, created_at: '2026-12-19T13:00:00Z',
+      payload: { ...raw.payload, issue: { ...raw.payload.issue, title: 'Different repository', created_at: '2026-12-19T13:00:00Z' } } }
+    const client = (search: boolean, events: unknown[]) => new GitHubRest({ token: 'fixture-token', transport: async input => {
+      const url = new URL(String(input))
+      if (url.pathname === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (url.pathname.endsWith('/events/public')) return json(events)
+      if (url.pathname.startsWith('/search/')) {
+        const items = search && url.searchParams.get('q')?.includes('is:issue') ? [hit] : []
+        return json({ total_count: items.length, incomplete_results: false, items })
+      }
+      return new Response(null, { status: 429, headers: { 'retry-after': '3600' } })
+    } })
+    const now = Date.parse('2026-12-20T12:00:00Z')
+    const period = parsePeriod(new URLSearchParams('date=2026-12-19'), '')
+    const first = await synchronize(store, client(order === 'search-first', order === 'events-first' ? [raw] : []), 'recent', {}, now)
+    expect(first.failed).toBe(false)
+    expect(first.snapshot.events).toHaveLength(1)
+    const removed = first.snapshot.events[0].id
+    expect(removed).toBe(order === 'search-first' ? 'repo:example/project:issue_opened:8' : 'repo:42:issue_opened:8')
+    store.remove(removed)
+
+    const replay = await synchronize(new SnapshotStore(root), client(order === 'events-first', order === 'search-first' ? [raw, other, reusedName] : [other, reusedName]), period, {}, now)
+    expect(replay.failed).toBe(false)
+    const restarted = new SnapshotStore(root)
+    const expected = ['repo:42:issue_opened:9', 'repo:43:issue_opened:8']
+    expect(restarted.rebuild().events.map(event => event.id).sort()).toEqual(expected)
+    expect(restarted.remove(removed).events.map(event => event.id).sort()).toEqual(expected)
+    expect(restarted.validate().sources.map(source => source.record)).toEqual(expect.arrayContaining([hit, raw, other, reusedName]))
+    const exported = restarted.export({ from: period.from, to: period.to })
+    expect(exported.events.map(event => event.id).sort()).toEqual(expected)
+    expect(exported.records.map(record => record.record)).toEqual(expect.arrayContaining([other, reusedName]))
+    expect(exported.records.map(record => record.record)).not.toContainEqual(hit)
+    expect(exported.records.map(record => record.record)).not.toContainEqual(raw)
+    const target = join(root, 'public')
+    restarted.prepare(target)
+    const { readFileSync } = await import('node:fs')
+    expect(JSON.parse(readFileSync(join(target, 'manifest.json'), 'utf8')).months[0].count).toBe(2)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+it('retains all complete Search records from a legacy day even when more than twelve actions lack originals', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'timeline-legacy-complete-day-'))
+  try {
+    const { opening } = await import('../fixtures/activity')
+    const { writeFileSync } = await import('node:fs')
+    const now = Date.parse('2026-12-20T12:00:00Z')
+    const store = new SnapshotStore(root)
+    store.initialize()
+    const events = Array.from({ length: 13 }, (_, index) => opening({
+      id: 'repo:42:pr_opened:' + (index + 1), resource: { number: index + 1 }, url: 'https://github.com/example/project/pull/' + (index + 1),
+      sourceRefs: [{ source: 'rest-search', id: 'pr_opened:' + (index + 1) }],
+    }))
+    const initial = store.update({ events, recentFrom: '2026-12-19', recentEligible: '2026-12-19', settled: {
+      'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }],
+      'rest-search': [{ from: '2026-11-30', to: '2026-12-19' }],
+    } })
+    const { version, lastUpdated, window, recentThrough, months, gaps, collector } = initial.manifest
+    writeFileSync(join(root, 'manifest.json'), JSON.stringify({ version, lastUpdated, window, recentThrough, months, gaps, collector, storageVersion: 3 }))
+    store.migrate()
+    const records = events.map((_, index) => ({ number: index + 1, user: renan, created_at: pr.created_at,
+      title: 'Later title ' + index, repository_url: 'https://api.github.com/repos/example/project',
+      pull_request: { html_url: 'https://github.com/example/project/pull/' + (index + 1) },
+      body: 'Complete public description ' + index, labels: [{ name: 'bug', color: 'abcdef' }], nested: { values: [index, null, true] },
+    }))
+    const calls: string[] = []
+    const client = new GitHubRest({ transport: async input => {
+      const url = new URL(String(input))
+      const query = url.searchParams.get('q') ?? url.pathname
+      calls.push(query)
+      if (url.pathname.startsWith('/search/')) {
+        const items = query.includes('is:pr') && query.includes('created:') ? records : []
+        return json({ total_count: items.length, incomplete_results: false, items })
+      }
+      throw new Error('Unexpected detail lookup')
+    } })
+    const config = { enabled: 'true', from: '2026-11-30' }
+    const before = Date.now()
+    const result = await synchronize(store, client, 'recent', {}, now, config)
+    expect(result.failed).toBe(false)
+    expect(calls).toHaveLength(4)
+    expect(calls.every(query => query.includes('2026-11-30T03:00:00Z..2026-12-01T02:59:59Z'))).toBe(true)
+    expect(result.snapshot.events).toEqual(initial.events)
+    expect(Object.values(result.snapshot.manifest.legacySources)).toEqual(Array(13).fill('recovered'))
+    expect(result.snapshot.sources.map(source => source.record)).toEqual(expect.arrayContaining(records))
+    expect(new Set(result.snapshot.sources.map(source => source.digest)).size).toBe(13)
+    expect(result.snapshot.sources.every(source => source.kind === 'later-recovery' && Date.parse(source.capturedAt) >= before && Date.parse(source.capturedAt) <= Date.now())).toBe(true)
+    expect(result.snapshot.manifest.collector.settled).toEqual(collector.settled)
+    expect(result.snapshot.manifest.recentThrough).toBe(recentThrough)
+    const forbiddenCalls: string[] = []
+    const restarted = await synchronize(new SnapshotStore(root), new GitHubRest({ transport: async input => {
+      forbiddenCalls.push(String(input))
+      throw new Error('Network forbidden')
+    }, sleep: async () => {} }), 'recent', {}, now, config)
+    expect(restarted.failed).toBe(false)
+    expect(forbiddenCalls).toEqual([])
+    expect(restarted.snapshot.sources).toEqual(result.snapshot.sources)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+it.each([false, true])('keeps discoveries, removed originals and unresolved evidence from a settled legacy Search day (incomplete=%s)', async incomplete => {
+  const root = mkdtempSync(join(tmpdir(), 'timeline-legacy-discovery-'))
+  try {
+    const { opening } = await import('../fixtures/activity')
+    const { writeFileSync, readFileSync } = await import('node:fs')
+    const store = new SnapshotStore(root)
+    store.initialize()
+    const initial = store.update({ events: [opening(), opening({
+      id: 'repo:42:pr_opened:9', resource: { number: 9 }, url: 'https://github.com/example/project/pull/9',
+      sourceRefs: [{ source: 'rest-search', id: 'pr_opened:9' }],
+    })], recentFrom: '2026-12-19', recentEligible: '2026-12-19', settled: {
+      'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }],
+      'rest-search': [{ from: '2026-11-30', to: '2026-12-19' }],
+    } })
+    const { version, lastUpdated, window, recentThrough, months, gaps, collector } = initial.manifest
+    writeFileSync(join(root, 'manifest.json'), JSON.stringify({ version, lastUpdated, window, recentThrough, months, gaps, collector, storageVersion: 3 }))
+    store.migrate()
+    if (incomplete) store.remove('repo:42:pr_opened:9')
+    let removedDuringQuery = incomplete
+    const records = [7, 8, 9].map(number => ({ ...pr, number, title: 'Later title ' + number,
+      repository_url: 'https://api.github.com/repos/example/project', html_url: 'https://github.com/example/project/pull/' + number,
+      body: 'Full body ' + number, pull_request: { html_url: 'https://github.com/example/project/pull/' + number } }))
+    const unresolved = { user: renan, created_at: pr.created_at, title: 'Missing stable resource identity', nested: { full: true } }
+    const calls: string[] = []
+    let broken = incomplete
+    const client = () => new GitHubRest({ sleep: async () => {}, transport: async input => {
+      const url = new URL(String(input))
+      const query = url.searchParams.get('q') ?? url.pathname
+      calls.push(query)
+      if (url.pathname.startsWith('/search/')) {
+        if (!removedDuringQuery) {
+          new SnapshotStore(root).remove('repo:42:pr_opened:9')
+          removedDuringQuery = true
+        }
+        const items = query.includes('is:pr') && query.includes('created:') ? [...records, ...(broken ? [unresolved] : [])] : []
+        return json({ total_count: items.length, incomplete_results: false, items })
+      }
+      throw new Error('Unexpected detail request')
+    } })
+    const config = { enabled: 'true', from: '2026-11-30' }
+    const now = Date.parse('2026-12-20T12:00:00Z')
+    const result = await synchronize(store, client(), 'recent', {}, now, config)
+    expect(result.failed).toBe(incomplete)
+    expect(calls).toHaveLength(4)
+    expect(result.snapshot.events.map(event => event.id).sort()).toEqual(['repo:42:pr_opened:7', 'repo:example/project:pr_opened:8'])
+    expect(result.snapshot.events.find(event => event.id === 'repo:42:pr_opened:7')).toMatchObject({ subject: 'Add timeline', timestamp: pr.created_at })
+    expect(result.snapshot.sources.map(source => source.record)).toEqual(expect.arrayContaining(records))
+    if (incomplete) expect(result.snapshot.sources.find(source => source.record.title === unresolved.title)).toMatchObject({ record: unresolved, events: [], retryable: true, gaps: ['unverified-resource'] })
+    expect(result.snapshot.manifest.collector.settled).toEqual(collector.settled)
+    expect(result.snapshot.manifest.recentThrough).toBe(recentThrough)
+    const restarted = new SnapshotStore(root)
+    expect(restarted.rebuild().events).toEqual(result.snapshot.events)
+    const exported = restarted.export({ from: '2026-11-30', to: '2026-11-30' })
+    expect(exported.records.map(record => record.record)).toEqual(expect.arrayContaining(records.slice(0, 2)))
+    expect(exported.records.map(record => record.record)).not.toContainEqual(records[2])
+    const target = join(root, 'public')
+    restarted.prepare(target)
+    expect(JSON.parse(readFileSync(join(target, 'manifest.json'), 'utf8')).months[0].count).toBe(2)
+    calls.length = 0
+    broken = false
+    const retry = await synchronize(restarted, client(), 'recent', {}, now + 3600000, config)
+    expect(retry.failed).toBe(false)
+    expect(calls).toHaveLength(incomplete ? 4 : 0)
+    expect(retry.snapshot.events).toEqual(result.snapshot.events)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+it('continues bounded complementary legacy resource lookups after a completed source consultation', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'timeline-legacy-bounded-details-'))
+  try {
+    const { opening } = await import('../fixtures/activity')
+    const { writeFileSync } = await import('node:fs')
+    const store = new SnapshotStore(root)
+    store.initialize()
+    const events = Array.from({ length: 15 }, (_, index) => opening({
+      id: 'repo:42:pr_opened:' + (index + 1), resource: { number: index + 1 },
+      sourceRefs: [{ source: 'rest-search', id: 'pr_opened:' + (index + 1) }],
+      url: 'https://github.com/example/project/pull/' + (index + 1),
+    }))
+    const initial = store.update({ events, recentFrom: '2026-12-19', recentEligible: '2026-12-19', settled: {
+      'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }],
+      'rest-search': [{ from: '2026-11-30', to: '2026-12-19' }],
+    } })
+    const { version, lastUpdated, window, recentThrough, months, gaps, collector } = initial.manifest
+    writeFileSync(join(root, 'manifest.json'), JSON.stringify({ version, lastUpdated, window, recentThrough, months, gaps, collector, storageVersion: 3 }))
+    store.migrate()
+    const record = { ...pr, number: 1, repository_url: 'https://api.github.com/repos/example/project', body: 'Complete Search record' }
+    let transient = true
+    const calls: string[] = []
+    const client = () => new GitHubRest({ sleep: async () => {}, transport: async input => {
+      const url = new URL(String(input))
+      calls.push(url.pathname)
+      if (url.pathname.startsWith('/search/')) {
+        const query = url.searchParams.get('q') ?? ''
+        const items = query.includes('is:pr') && query.includes('created:') ? [record] : []
+        return json({ total_count: items.length, incomplete_results: false, items })
+      }
+      if (url.pathname === '/repos/example/project') return json(repo)
+      const number = Number(url.pathname.split('/').at(-1))
+      if (number === 10) return new Response(null, { status: 404 })
+      if (number === 11 && transient) return new Response(null, { status: 503 })
+      return json({ ...pr, number, body: 'Detail ' + number })
+    } })
+    const config = { enabled: 'true', from: '2026-11-30' }
+    const now = Date.parse('2026-12-20T12:00:00Z')
+    const first = await synchronize(store, client(), 'recent', {}, now, config)
+    expect(first.failed).toBe(true)
+    expect(calls.filter(path => path.startsWith('/search/'))).toHaveLength(4)
+    const details = [...new Set(calls.filter(path => path.includes('/pulls/')))]
+    expect(details).toHaveLength(12)
+    expect(details).not.toContain('/repos/example/project/pulls/1')
+    expect(first.snapshot.sources.map(source => source.record)).toContainEqual(record)
+    expect(Object.values(first.snapshot.manifest.legacySources).filter(status => status === 'missing')).toHaveLength(3)
+    transient = false
+    calls.length = 0
+    const second = await synchronize(new SnapshotStore(root), client(), 'recent', {}, now + 3600000, config)
+    expect(second.failed).toBe(false)
+    expect(calls.filter(path => path.startsWith('/search/'))).toEqual([])
+    expect(calls.filter(path => path.includes('/pulls/'))).toHaveLength(3)
+    expect(calls).toContain('/repos/example/project/pulls/11')
+    expect(calls).not.toContain('/repos/example/project/pulls/10')
+    expect(Object.values(second.snapshot.manifest.legacySources).sort()).toEqual([...Array(14).fill('recovered'), 'unavailable'])
+    expect(second.snapshot.events).toEqual(initial.events)
+    expect(second.snapshot.manifest.collector.settled).toEqual(collector.settled)
+    expect(second.snapshot.manifest.recentThrough).toBe(recentThrough)
+    calls.length = 0
+    await synchronize(new SnapshotStore(root), client(), 'recent', {}, now + 7200000, config)
+    expect(calls).toEqual([])
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+it('retains all relevant Events recovery records and their eligible older child actions without reopening settled days', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'timeline-legacy-feed-'))
+  try {
+    const { writeFileSync } = await import('node:fs')
+    const store = new SnapshotStore(root)
+    store.initialize()
+    const star = { id: '901', type: 'WatchEvent', actor: renan, repo: { id: 42, name: 'example/project' },
+      created_at: '2026-11-30T13:00:00Z', payload: { action: 'started', nested: { public: true } } }
+    const legacy = await normalizeEvent(new GitHubRest({ transport: async () => { throw new Error('Network forbidden') } }), star, 'gharchive')
+    const initial = store.update({ events: legacy.events, recentFrom: '2026-12-19', recentEligible: '2026-12-19', settled: {
+      'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }],
+      'rest-search': [{ from: '2026-11-29', to: '2026-12-19' }],
+    } })
+    const { version, lastUpdated, window, recentThrough, months, gaps, collector } = initial.manifest
+    writeFileSync(join(root, 'manifest.json'), JSON.stringify({ version, lastUpdated, window, recentThrough, months, gaps, collector, storageVersion: 3 }))
+    store.migrate()
+    const commit = (sha: string, date: string) => ({ sha, author: renan, commit: { author: { date }, message: 'Original commit', nested: [1, 2] } })
+    const push = { ...star, id: '902', type: 'PushEvent', payload: { ref: 'refs/heads/main', commits: [
+      commit('a'.repeat(40), '2026-11-29T12:00:00Z'),
+      commit('b'.repeat(40), '2026-11-28T12:00:00Z'),
+    ] } }
+    const calls: string[] = []
+    const client = () => new GitHubRest({ sleep: async () => {}, transport: async input => {
+      const path = new URL(String(input)).pathname
+      calls.push(path)
+      if (path.endsWith('/events/public')) return new Response(JSON.stringify([star, push]), { headers: { 'x-poll-interval': '3600' } })
+      throw new Error('Unexpected lookup')
+    } })
+    const config = { enabled: 'true', from: '2026-11-29' }
+    const now = Date.parse('2026-12-20T12:00:00Z')
+    const deferred = await synchronize(store, client(), 'recent', { poll: { nextPollAt: now + 1000 } }, now, config)
+    expect(deferred.snapshot.sources).toEqual([])
+    expect(calls).toEqual([])
+    const recovered = await synchronize(new SnapshotStore(root), client(), 'recent', {}, now + 2000, config)
+    expect(recovered.failed).toBe(false)
+    expect(calls).toEqual(['/users/renanfranca/events/public'])
+    expect(recovered.snapshot.events.map(event => event.id).sort()).toEqual(['event:901', 'event:902', 'repo:42:commit:' + 'a'.repeat(40)])
+    expect(recovered.snapshot.events.find(event => event.type === 'commit')?.localDate).toBe('2026-11-29')
+    expect(recovered.snapshot.sources.map(source => source.record)).toEqual(expect.arrayContaining([star, push]))
+    expect(Object.values(recovered.snapshot.manifest.legacySources)).toEqual(['recovered'])
+    expect(recovered.snapshot.manifest.collector.settled).toEqual(collector.settled)
+    expect(recovered.snapshot.manifest.recentThrough).toBe(recentThrough)
+    expect(new SnapshotStore(root).rebuild().events).toEqual(recovered.snapshot.events)
+    calls.length = 0
+    await synchronize(new SnapshotStore(root), client(), 'recent', {}, now + 3600000, config)
+    expect(calls).toEqual([])
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+it('reports a conflicting repeatable transition even when the two records claim the same official occurrence', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'timeline-transition-conflict-'))
+  try {
+    const store = new SnapshotStore(root)
+    store.initialize()
+    const raw = { id: '800', type: 'IssuesEvent', actor: renan, repo: { id: 42, name: 'example/project' }, created_at: '2026-12-19T12:00:00Z',
+      payload: { action: 'closed', issue: { number: 8, title: 'Issue 8' } } }
+    const conflict = { ...raw, payload: { ...raw.payload, issue: { number: 9, title: 'Issue 9' } } }
+    const client = (record: unknown) => new GitHubRest({ transport: async input => {
+      const path = new URL(String(input)).pathname
+      if (path === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (path.endsWith('/events/public')) return json([record])
+      if (path.startsWith('/search/')) return json({ total_count: 0, incomplete_results: false, items: [] })
+      throw new Error('Unexpected detail request')
+    } })
+    const period = parsePeriod(new URLSearchParams('date=2026-12-19'), '')
+    const now = Date.parse('2026-12-20T12:00:00Z')
+    const first = await synchronize(store, client(raw), period, {}, now)
+    expect(first.failed).toBe(false)
+    const result = await synchronize(new SnapshotStore(root), client(conflict), period, {}, now)
+    expect(result.failed).toBe(true)
+    expect(result.snapshot.events).toEqual(first.snapshot.events)
+    expect(result.snapshot.sources.map(source => source.record)).toEqual(expect.arrayContaining([raw, conflict]))
+    expect(result.snapshot.sources.find(source => (source.record.payload as { issue: { number: number } }).issue.number === 9))
+      .toMatchObject({ events: [], retryable: true })
   } finally { rmSync(root, { recursive: true, force: true }) }
 })

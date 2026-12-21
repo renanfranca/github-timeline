@@ -5,7 +5,8 @@ import { GitHubRest, object } from './adapters/github-rest'
 import { logicalHash, KnownEvents } from './known-events'
 import { publicRepository, confirmedUnavailable, WithheldResource } from './visibility'
 import type { Acquisition, PollState } from './synchronize'
-import type { Period } from '../../src/timeline/calendar'
+import { utcBounds, type Period } from '../../src/timeline/calendar'
+import { missingRanges } from './day-progress'
 
 function pathFor(event: TimelineEvent): string | undefined {
   switch (event.type) {
@@ -35,57 +36,68 @@ export async function recoverLegacy(
   search: (client: GitHubRest, period: Period, known: KnownEvents) => Promise<Acquisition>,
   feed: (client: GitHubRest, period: Period, poll: PollState | undefined, now: number, known: KnownEvents) => Promise<Acquisition & { state?: PollState }>,
 ): Promise<{ snapshot: Snapshot; failed: boolean; poll?: PollState }> {
-  const missing = snapshot.events.filter(event => event.localDate >= from && event.localDate <= through &&
+  const eligible = (event: TimelineEvent) => event.localDate >= from && event.localDate <= through
+  const missingEvents = () => snapshot.events.filter(event => eligible(event) &&
     snapshot.manifest.legacySources[logicalHash(event.id)] === 'missing')
     .sort((a, b) => (snapshot.manifest.legacyAttempts[logicalHash(a.id)] ?? '').localeCompare(snapshot.manifest.legacyAttempts[logicalHash(b.id)] ?? ''))
-  if (!missing.length) return { snapshot, failed: false, poll }
-  const day = missing[0].localDate
-  const selected = missing.filter(event => event.localDate === day).slice(0, 12)
-  const selectedIds = new Set(selected.map(event => event.id))
-  const captured = new Set<string>()
-  const captures: Capture[] = []
+  const feedEligible = (day: string) => Date.parse(utcBounds({ kind: 'date', from: day, to: day }).end) > now - 30 * 86400000
+  const pendingDay = (source: 'rest-search' | 'rest-events') => snapshot.manifest.legacyRecovery?.pending[source]
+    ?.map(range => ({ from: range.from < from ? from : range.from, to: range.to > through ? through : range.to }))
+    .filter(range => range.from <= range.to && (source !== 'rest-events' || feedEligible(range.to)))
+    .map(range => source === 'rest-events' && !feedEligible(range.from) ? range.to : range.from)[0]
+  const day = missingEvents()[0]?.localDate ?? pendingDay('rest-search') ?? pendingDay('rest-events')
+  if (!day) return { snapshot, failed: false, poll }
+  const period = { kind: 'date' as const, from: day, to: day }
+  const consulted = (source: 'rest-search' | 'rest-events') => !missingRanges(period, snapshot.manifest.legacyRecovery?.settled[source]).length
+  const pending = (source: 'rest-search' | 'rest-events') => !missingRanges(period, snapshot.manifest.legacyRecovery?.pending[source]).length
   let failed = false
+  const captures: Capture[] = []
   const notes: Snapshot['manifest']['legacySources'] = {}
 
-  function retain(records: Capture[]): void {
-    for (const capture of records) {
-      const events = capture.events.filter(event => selectedIds.has(event.id)).map(event => selected.find(old => old.id === event.id)!)
-      if (!events.length) continue
-      events.forEach(event => captured.add(event.id))
-      captures.push({ ...capture, events, kind: 'later-recovery' })
-    }
+  function retain(source: 'rest-search' | 'rest-events', result: Acquisition): void {
+    const records = result.captures.map(capture => ({
+      ...capture, events: capture.events.filter(eligible), kind: 'later-recovery' as const,
+    }))
+    const complete = !result.failed && !missingRanges(period, result.settled).length
+    const updated = store.update({
+      events: result.events.filter(eligible), captures: records, preserveExisting: true,
+      recoveryConsultation: { source, day, complete },
+      successful: records.length > 0 || complete,
+    })
+    snapshot = updated
+    failed ||= result.failed || updated.conflicts.length > 0
   }
 
-  const period = { kind: 'date' as const, from: day, to: day }
-  if (selected.some(event => ['commit', 'pr_opened', 'pr_merged', 'issue_opened'].includes(event.type))) {
-    const result = await search(client, period, new KnownEvents(snapshot.events, snapshot.manifest.collector.exclusions))
-    retain(result.captures)
-    failed ||= result.failed
+  const sameDay = () => missingEvents().filter(event => event.localDate === day)
+  if (!consulted('rest-search') && (pending('rest-search') ||
+      sameDay().some(event => ['commit', 'pr_opened', 'pr_merged', 'issue_opened'].includes(event.type)))) {
+    retain('rest-search', await search(client, period, new KnownEvents(snapshot.events, snapshot.manifest.collector.exclusions)))
   }
-  const feedEligible = Date.parse(day + 'T23:59:59Z') >= now - 30 * 86400000
-  const feedNeeded = selected.some(event => !captured.has(event.id) && event.sourceRefs.some(ref => ref.source !== 'rest-search' && /^\d+$/.test(ref.id)))
-  const feedDeferred = feedEligible && feedNeeded && (Math.max(client.pollUntil, poll?.nextPollAt ?? 0) > now || client.retryAt > now)
-  if (feedEligible && feedNeeded && !feedDeferred) {
+  const feedNeeded = !consulted('rest-events') && (pending('rest-events') ||
+    sameDay().some(event => event.sourceRefs.some(ref => ref.source !== 'rest-search' && /^\d+$/.test(ref.id))))
+  const feedDeferred = feedEligible(day) && feedNeeded && (Math.max(client.pollUntil, poll?.nextPollAt ?? 0) > now || client.retryAt > now)
+  if (feedEligible(day) && feedNeeded && !feedDeferred) {
     const known = new KnownEvents(snapshot.events, snapshot.manifest.collector.exclusions)
-    for (const event of snapshot.events.filter(event => event.type === 'push')) {
-      event.sourceRefs.filter(ref => ref.source === 'rest-events').forEach(ref => known.completedPushes.add(ref.id))
+    for (const capture of snapshot.sources) {
+      if (capture.source === 'rest-events' && capture.record.type === 'PushEvent' && !capture.retryable) known.completedPushes.add(capture.identity)
     }
     const result = await feed(client, period, poll, now, known)
-    retain(result.captures)
-    failed ||= result.failed
+    retain('rest-events', result)
     poll = result.state
   }
+  const missing = missingEvents()
+  const selected = missing.filter(event => event.localDate === day).slice(0, 12)
 
   // Group resources, including PR opening and merge, across eligible legacy dates.
   const groups = new Map<string, TimelineEvent[]>()
-  for (const event of selected.filter(event => !captured.has(event.id))) {
+  for (const event of selected) {
     const path = pathFor(event)
     if (!path) {
       if (!failed && !feedDeferred) notes[logicalHash(event.id)] = 'unavailable'
       continue
     }
-    const key = event.repository.name.toLowerCase() + path
-    groups.set(key, missing.filter(other => !captured.has(other.id) && other.repository.id === event.repository.id &&
+    const key = (event.repository.id ?? event.repository.name.toLowerCase()) + path
+    groups.set(key, missing.filter(other => other.repository.id === event.repository.id &&
       other.repository.name.toLowerCase() === event.repository.name.toLowerCase() && pathFor(other) === path))
   }
   for (const events of groups.values()) {
@@ -117,10 +129,10 @@ export async function recoverLegacy(
   }
   // Explicitly retain source-date metadata, even when an accepted legacy row
   // was acquired through a different source window.
-  snapshot = store.update({
+  const updated = store.update({
     captures, legacySources: notes,
     legacyAttempts: Object.fromEntries(selected.map(event => [logicalHash(event.id), new Date(now).toISOString()])),
     successful: captures.length > 0,
   })
-  return { snapshot, failed, poll }
+  return { snapshot: updated, failed: failed || updated.conflicts.length > 0, poll }
 }
