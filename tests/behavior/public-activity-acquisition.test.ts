@@ -46,6 +46,29 @@ it('recovers both an authored PR opening and acceptance from separate public sea
   ])
 })
 
+it('settles public commit Search results with offset timestamps while retaining the original dates', async () => {
+  const dates = ['2026-12-20T20:51:35.000-03:00', '2026-12-21T02:59:59.123456+00:00', '2026-12-21T00:00:00-03:00']
+  const records = dates.map((date, index) => ({
+    sha: String(index + 1).repeat(40), author: renan, repository: repo,
+    html_url: 'https://github.com/example/project/commit/' + String(index + 1).repeat(40),
+    commit: { author: { date }, message: 'Public commit ' + (index + 1) },
+  }))
+  const client = new GitHubRest({ transport: async input => {
+    const url = new URL(String(input))
+    if (!url.pathname.startsWith('/search/')) throw new Error('Unexpected detail request')
+    const items = url.pathname === '/search/commits' ? records : []
+    return json({ total_count: items.length, incomplete_results: false, items })
+  } })
+  const result = await acquireSearch(client, parsePeriod(new URLSearchParams('date=2026-12-20'), ''))
+  expect(result.failed).toBe(false)
+  expect(result.settled).toEqual([{ from: '2026-12-20', to: '2026-12-20' }])
+  expect(result.events.map(event => [event.timestamp, event.localDate])).toEqual([
+    ['2026-12-20T23:51:35Z', '2026-12-20'],
+    ['2026-12-21T02:59:59.123456Z', '2026-12-20'],
+  ])
+  expect(result.captures.map(capture => capture.record)).toEqual(records.slice(0, 2))
+})
+
 it('preserves independent pushes and verified authored commits without guessing content from a head SHA', async () => {
   const sha = 'a'.repeat(40)
   const client = new GitHubRest({ transport: async input => {
