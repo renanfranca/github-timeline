@@ -743,9 +743,12 @@ it('settles a public action with a factual fallback after anonymous optional det
     expect(result.snapshot.events[0].subject).toBe('Issue #8')
     expect(result.snapshot.manifest.months[0].coverage.some(coverage => coverage.reasons.includes('optional-detail-unavailable'))).toBe(true)
     expect(result.snapshot.sources.map(source => source.record)).toEqual([raw])
+    expect(result.context).toMatchObject({ captured: 0, pending: 1 })
     calls.length = 0
-    await synchronize(new SnapshotStore(root), client(), 'recent', {}, now)
-    expect(calls).toEqual([])
+    const retry = await synchronize(new SnapshotStore(root), client(), 'recent', {}, now)
+    expect(calls).toEqual(['/repos/example/project'])
+    expect(retry.context).toMatchObject({ pending: 1 })
+    expect(retry.snapshot.sources.map(source => source.record)).toEqual([raw])
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 

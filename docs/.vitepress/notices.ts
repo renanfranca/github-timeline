@@ -25,7 +25,7 @@ export function distributionNotices(): Plugin {
       const notices: string[] = []
       for (const directory of [...packages].sort()) {
         const metadata = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8'))
-        const files = readdirSync(directory).filter(name => /^(licen[sc]e|copying|notice)(\..*)?$/i.test(name))
+        const files = readdirSync(directory).filter(name => /^(licen[sc]e|copying|notice)([.-].*)?$/i.test(name))
         if (!files.length && metadata.name.startsWith('@docsearch/') && metadata.version === '3.8.2') {
           notices.push(metadata.name + ' ' + metadata.version, readFileSync('licenses/docsearch-3.8.2.txt', 'utf8'))
           continue

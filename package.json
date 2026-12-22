@@ -22,6 +22,7 @@
     "timeline:sync": "tsx scripts/timeline/cli.ts sync",
     "timeline:query": "tsx scripts/timeline/cli.ts query",
     "timeline:import": "tsx scripts/timeline/cli.ts import",
+    "timeline:context": "tsx scripts/timeline/cli.ts context",
     "verify": "npm run lint && npm run typecheck && npm run test:unit && npm run timeline:validate && npm run docs:build && npm run test:e2e"
   },
   "engines": {
@@ -29,11 +30,13 @@
   },
   "dependencies": {
     "@js-temporal/polyfill": "^0.5.1",
+    "markdown-it": "^14.3.4",
     "vue": "3.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
+    "@types/markdown-it": "^14.2.0",
     "@types/node": "^24.19.5",
     "@vitejs/plugin-vue": "^5.2.4",
     "@vue/test-utils": "^2.6.0",

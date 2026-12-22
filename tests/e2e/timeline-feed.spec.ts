@@ -183,7 +183,7 @@ test('retry reconciles changed manifest data before appending and reuses the ver
   expect(requests).toEqual(['2026/2026-12.json', '2026/2026-11.json'])
 
   const updated = december.slice(1)
-  const content = JSON.stringify({ version: 1, month: '2026-12', events: updated })
+  const content = JSON.stringify({ version: 2, month: '2026-12', events: updated })
   const manifest = JSON.parse(files.get('manifest.json')!)
   manifest.months[0] = { ...manifest.months[0], count: updated.length, digest: createHash('sha256').update(content).digest('hex') }
   files.set('manifest.json', JSON.stringify(manifest))

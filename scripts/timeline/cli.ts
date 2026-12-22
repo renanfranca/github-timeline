@@ -6,6 +6,7 @@ import { migrateCollectorState, readCollectorState, saveCollectorState } from '.
 import { synchronize } from './synchronize'
 import { archiveQuery } from './adapters/gharchive'
 import { importHistory } from './import-history'
+import { backfillContext, summaryLine } from './context'
 
 const [command, ...args] = process.argv.slice(2)
 try {
@@ -62,6 +63,7 @@ try {
     })
     saveCollectorState(result.state)
     console.log(`Snapshot: ${result.snapshot.events.length} events, ${result.snapshot.manifest.months.length} months.`)
+    console.log(result.context ? summaryLine(result.context) : 'Context: capture deferred to a later run.')
     if (result.archiveManual) console.log('Automatic GH Archive acquisition is unavailable. Historical Search continues; use the manual query/import procedure in OPERATIONS.md.')
     if (result.configError) {
       console.error(result.configError + '. Daily progress retained; publication is blocked until the settings are corrected.')
@@ -70,8 +72,19 @@ try {
       console.error('Synchronization incomplete. Inspect manifest coverage; retry the affected source days.')
       process.exitCode = 2
     }
+  } else if (command === 'context') {
+    const { values } = parseArgs({ args, options: { from: { type: 'string' }, to: { type: 'string' } } })
+    if (!values.from !== !values.to) throw new Error('Use [--from YYYY-MM-DD --to YYYY-MM-DD]')
+    const period = values.from ? parsePeriod(new URLSearchParams({ from: values.from, to: values.to! }), '') : undefined
+    const state = readCollectorState()
+    const client = new GitHubRest({ token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN, retryAt: state.retryAt })
+    const result = await backfillContext(store, client, period, Date.now())
+    saveCollectorState({ ...state, retryAt: client.retryAt || undefined })
+    console.log(summaryLine(result.summary))
+    if (result.exitCode) console.error('Context capture incomplete because of rate limits or transient failures. Run the command again to continue.')
+    process.exitCode = result.exitCode
   } else {
-    throw new Error('Expected migrate, validate, validate-public, prepare, query, import, sync, export, rebuild, or remove with valid arguments')
+    throw new Error('Expected migrate, validate, validate-public, prepare, query, import, sync, context, export, rebuild, or remove with valid arguments')
   }
 } catch (error) {
   console.error(error instanceof Error ? error.message : 'Timeline operation failed')

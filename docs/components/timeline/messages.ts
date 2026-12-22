@@ -80,6 +80,14 @@ export const messages = {
     awaitingCollection: 'The published window currently extends through',
     recentThrough: 'Recent consultation through', noRecent: 'No completed daily consultation yet.',
     noCoverage: 'No source coverage has been recorded.', reasons: 'Known limitations',
+    unsupported: 'This page does not support the published data version. Reload the page later.',
+    details: 'Details', detailsLoading: 'Loading details…', detailsError: 'Could not load the details.',
+    detailKinds: { pr: 'PR description', issue: 'Issue description', issue_comment: 'Comment', review_comment: 'Review comment', review: 'Review', commit: 'Commit message', release: 'Release notes' },
+    captured: 'Captured on', viewOriginal: 'View on GitHub', continueReading: 'Continue reading on GitHub',
+    repositoryInfo: 'open repository information', repositoryLoading: 'Loading repository information…',
+    repositoryError: 'Could not load repository information.', noDescription: 'No description',
+    repositoryUnavailable: 'Repository information unavailable', repositoryFrom: 'Repository information from',
+    primaryLanguage: 'Language', topics: 'Topics', stars: 'Stars', openRepository: 'Open on GitHub', onlyRepository: 'Show only this repository',
   },
   pt: {
     actions: actionsPt, activity: activityPt, groups: groupsPt, accepted: activityPt.pr_accepted, language: 'English', date: 'Dia', month: 'Mês', year: 'Ano', interval: 'Intervalo',
@@ -96,6 +104,14 @@ export const messages = {
     awaitingCollection: 'A janela publicada abrange os dias até',
     recentThrough: 'Consulta recente até', noRecent: 'Ainda não há consulta diária concluída.',
     noCoverage: 'Nenhuma cobertura de fonte registrada.', reasons: 'Limitações conhecidas',
+    unsupported: 'Esta página não suporta a versão dos dados publicados. Recarregue a página mais tarde.',
+    details: 'Detalhes', detailsLoading: 'Carregando detalhes…', detailsError: 'Não foi possível carregar os detalhes.',
+    detailKinds: { pr: 'Descrição do PR', issue: 'Descrição da issue', issue_comment: 'Comentário', review_comment: 'Comentário de revisão', review: 'Revisão', commit: 'Mensagem do commit', release: 'Notas da release' },
+    captured: 'Capturado em', viewOriginal: 'Ver no GitHub', continueReading: 'Continuar lendo no GitHub',
+    repositoryInfo: 'abrir informações do repositório', repositoryLoading: 'Carregando informações do repositório…',
+    repositoryError: 'Não foi possível carregar as informações do repositório.', noDescription: 'Sem descrição',
+    repositoryUnavailable: 'Informações do repositório indisponíveis', repositoryFrom: 'Informações do repositório de',
+    primaryLanguage: 'Linguagem', topics: 'Tópicos', stars: 'Estrelas', openRepository: 'Abrir no GitHub', onlyRepository: 'Ver só este repositório',
   },
 }
 export type Locale = keyof typeof messages
@@ -136,4 +152,11 @@ export function sourceLabel(source: string): string {
   return ({
     'rest-events': 'REST Events', 'rest-search': 'REST Search', gharchive: 'GH Archive',
   } as Record<string, string>)[source] ?? source
+}
+
+export function civilDate(timestamp: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale === 'pt' ? 'pt-BR' : 'en', { dateStyle: 'medium', timeZone: 'America/Sao_Paulo' }).format(new Date(timestamp))
+}
+export function formatCount(value: number, locale: Locale): string {
+  return new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en').format(value)
 }

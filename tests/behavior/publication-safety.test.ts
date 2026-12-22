@@ -85,13 +85,16 @@ it('reuses known Search and Events identities without details while verifying a 
       ...previous, sourceRefs: [{ source: 'rest-events', id: '900' }, { source: 'rest-search', id: 'pr_opened:7' }],
     })
     expect(result.snapshot.events.find(event => event.type === 'pr_merged')).toMatchObject({ actor: { id: 99 }, relationship: 'accepted_pr' })
-    expect(requests.filter(path => path.startsWith('/repos/'))).toEqual(['/repos/example/project/pulls/7'])
+    // Acquisition verifies only the distinct merge; inline context then checks the repository
+    // anonymously and requests the PR record, whose fixture lacks a description field.
+    expect(requests.filter(path => path.startsWith('/repos/'))).toEqual(['/repos/example/project/pulls/7', '/repos/example/project', '/repos/example/project/pulls/7'])
 
     store.remove(previous.id)
     requests.length = 0
     const replay = await synchronize(new SnapshotStore(root), client(), period, {}, Date.parse('2026-12-01T10:00:00Z'))
     expect(replay.failed).toBe(false)
     expect(replay.snapshot.events.map(event => event.type)).toEqual(['pr_merged'])
-    expect(requests.filter(path => path.startsWith('/repos/'))).toEqual([])
+    expect(requests.filter(path => path.startsWith('/repos/'))).toEqual(['/repos/example/project'])
+    expect(replay.context).toMatchObject({ captured: 0, pending: 0, repositories: { refreshed: 1 } })
   } finally { rmSync(root, { recursive: true, force: true }) }
 })

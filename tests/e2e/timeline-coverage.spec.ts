@@ -73,7 +73,7 @@ test('distinguishes consulted empty, unimported and partial data in Portuguese',
 test('a mismatched monthly response is rejected until a fresh verified copy is available', async ({ page }) => {
   await fixtureData(page)
   await page.route('**/data/2026/2026-11.json', route => route.fulfill({
-    status: 200, contentType: 'application/json', body: JSON.stringify({ version: 1, month: '2026-11', events: [] }),
+    status: 200, contentType: 'application/json', body: JSON.stringify({ version: 2, month: '2026-11', events: [] }),
   }))
   await page.goto('./?month=2026-11')
   await expect(page.getByText('Could not load all requested data.')).toBeVisible()

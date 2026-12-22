@@ -5,6 +5,8 @@ import { array, GitHubRest, nextPage, object } from './adapters/github-rest'
 import { normalizeEvent, normalizeSearch, sourceTimestamp, identity } from './normalize'
 import { confirmedUnavailable, explicitlyPrivate } from './visibility'
 import { recoverLegacy } from './recover-legacy'
+import { captureContext, type ContextSummary } from './context'
+import { logicalHash } from './known-events'
 import { Evidence } from './evidence'
 import { isSourceObject, type Capture } from './adapters/source-store'
 import { subjectId } from '../../src/timeline/events'
@@ -256,6 +258,8 @@ export async function synchronize(
   config: { enabled?: string; from?: string } = {},
 ) {
   let snapshot = store.recover()
+  const initialIds = new Set(snapshot.events.map(event => event.id))
+  const consultedDays: DayRange[] = []
   let failed = false
   let configError: string | undefined
   let poll = state.poll
@@ -291,6 +295,7 @@ export async function synchronize(
     } catch {
       result = { events: [], captures: [], failed: true, settled: [], coverage: ranges.map(item => ({ source, ...item, status: 'deferred', reasons: ['identity-or-acquisition-failed'] })) }
     }
+    consultedDays.push(...result.settled)
     const updated = store.update({
       events: result.events,
       captures: result.captures,
@@ -345,5 +350,17 @@ export async function synchronize(
     if (Date.parse(bounds.end) > now) bounds.end = new Date(now).toISOString()
     for (const source of sources) await runLane(source, periodOf(bounds), bounds)
   }
-  return { snapshot, failed, configError, archiveManual: automatic && history.enabled, state: { poll, retryAt: client.retryAt || undefined } }
+  // Context capture never changes the synchronization outcome or blocks publication.
+  let context: ContextSummary | undefined
+  try {
+    const pending = new Set(snapshot.manifest.context?.pending ?? [])
+    const events = snapshot.events.filter(event => !initialIds.has(event.id) || pending.has(logicalHash(event.id)))
+    const repositories = [...new Map(snapshot.events
+      .filter(event => consultedDays.some(range => event.localDate >= range.from && event.localDate <= range.to))
+      .map(event => [String(event.repository.id ?? event.repository.name.toLowerCase()), event.repository])).values()]
+    const captured = await captureContext(store, snapshot, client, { events, repositories, recordPending: true }, now)
+    snapshot = captured.snapshot
+    context = captured.summary
+  } catch { /* Context remains pending for a later synchronization or the backfill command. */ }
+  return { snapshot, failed, configError, context, archiveManual: automatic && history.enabled, state: { poll, retryAt: client.retryAt || undefined } }
 }

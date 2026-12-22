@@ -7,21 +7,9 @@ import { publicRepository, confirmedUnavailable, WithheldResource } from './visi
 import type { Acquisition, PollState } from './synchronize'
 import { utcBounds, type Period } from '../../src/timeline/calendar'
 import { missingRanges } from './day-progress'
+import { resourcePath } from './context'
 
-function pathFor(event: TimelineEvent): string | undefined {
-  switch (event.type) {
-    case 'pr_opened': case 'pr_merged': case 'pr_closed': case 'pr_reopened':
-      return '/pulls/' + event.resource.number
-    case 'issue_opened': case 'issue_closed': case 'issue_reopened':
-      return '/issues/' + event.resource.number
-    case 'commit': return '/commits/' + event.resource.sha
-    case 'review': return '/pulls/' + event.resource.number + '/reviews/' + event.resource.id
-    case 'review_comment': return '/pulls/comments/' + event.resource.id
-    case 'issue_comment': return '/issues/comments/' + event.resource.id
-    case 'release': return '/releases/' + event.resource.id
-    default: return undefined
-  }
-}
+const pathFor = resourcePath
 
 function matches(event: TimelineEvent, record: Record<string, unknown>): boolean {
   const resource = event.resource
