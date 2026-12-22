@@ -63,6 +63,11 @@ export class UnsupportedVersionError extends Error {
 }
 export const detailKinds = ['pr', 'issue', 'issue_comment', 'review_comment', 'review', 'commit', 'release'] as const
 export type DetailKind = typeof detailKinds[number]
+export function detailKindOf(type: TimelineEvent['type']): DetailKind {
+  if (type.startsWith('pr_')) return 'pr'
+  if (type.startsWith('issue_') && type !== 'issue_comment') return 'issue'
+  return type as DetailKind
+}
 export const detailTextLimit = 20000
 
 export function detailFilename(month: string): string {

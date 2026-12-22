@@ -5,7 +5,7 @@ import { array, GitHubRest, nextPage, object } from './adapters/github-rest'
 import { normalizeEvent, normalizeSearch, sourceTimestamp, identity } from './normalize'
 import { confirmedUnavailable, explicitlyPrivate } from './visibility'
 import { recoverLegacy } from './recover-legacy'
-import { captureContext, type ContextSummary } from './context'
+import { captureContext, repositoryHash, repositoryKey, type ContextSummary } from './context'
 import { logicalHash } from './known-events'
 import { Evidence } from './evidence'
 import { isSourceObject, type Capture } from './adapters/source-store'
@@ -355,9 +355,11 @@ export async function synchronize(
   try {
     const pending = new Set(snapshot.manifest.context?.pending ?? [])
     const events = snapshot.events.filter(event => !initialIds.has(event.id) || pending.has(logicalHash(event.id)))
+    const pendingRepositories = new Set(snapshot.manifest.context?.pendingRepositories ?? [])
     const repositories = [...new Map(snapshot.events
-      .filter(event => consultedDays.some(range => event.localDate >= range.from && event.localDate <= range.to))
-      .map(event => [String(event.repository.id ?? event.repository.name.toLowerCase()), event.repository])).values()]
+      .filter(event => consultedDays.some(range => event.localDate >= range.from && event.localDate <= range.to) ||
+        pendingRepositories.has(repositoryHash(event.repository)))
+      .map(event => [repositoryKey(event.repository), event.repository])).values()]
     const captured = await captureContext(store, snapshot, client, { events, repositories, recordPending: true }, now)
     snapshot = captured.snapshot
     context = captured.summary

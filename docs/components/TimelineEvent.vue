@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, ref } from 'vue'
 import { localTime } from '../../src/timeline/calendar'
-import type { Detail, PublicEvent, RepositoryEntry } from '../../src/timeline/dataset'
+import { detailKindOf, type Detail, type PublicEvent, type RepositoryEntry } from '../../src/timeline/dataset'
 import { renderMarkdown } from '../../src/timeline/markdown'
 import { civilDate, formatCount, messages, type Locale } from './timeline/messages'
 import { inlineContextKey } from './timeline/inline-context'
@@ -40,7 +40,7 @@ const detailsOpen = ref(false)
 const detail = ref<Load<Detail>>({ state: 'idle' })
 const detailLabel = computed(() => {
   const value = detail.value.value
-  if (!value) return copy.value.detailKinds.pr
+  if (!value) return copy.value.detailKinds[detailKindOf(props.event.type)]
   if (value.kind === 'review_comment' && value.path) return value.path + (value.line ? ':' + value.line : '')
   return copy.value.detailKinds[value.kind]
 })

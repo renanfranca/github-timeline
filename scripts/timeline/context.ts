@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { detailTextLimit, type Detail, type DetailKind, type RepositoryEntry } from '../../src/timeline/dataset'
+import { detailKindOf, detailTextLimit, type Detail, type RepositoryEntry } from '../../src/timeline/dataset'
 import { compareText, repositorySchema, subjectId, type TimelineEvent } from '../../src/timeline/events'
 import { localDate } from '../../src/timeline/calendar'
 import { isSourceObject, parseSourceJson, type Capture, type StoredCapture } from './adapters/source-store'
@@ -46,12 +46,6 @@ export function repositoryKey(repository: TimelineEvent['repository']): string {
 }
 export const repositoryHash = (repository: TimelineEvent['repository']) =>
   createHash('sha256').update('repository:' + repositoryKey(repository)).digest('hex')
-
-function kindOf(event: TimelineEvent): DetailKind {
-  if (event.type.startsWith('pr_')) return 'pr'
-  if (event.type.startsWith('issue_') && event.type !== 'issue_comment') return 'issue'
-  return event.type as DetailKind
-}
 
 function payloadOf(record: JsonObject): JsonObject | undefined {
   if (isSourceObject(record.payload)) return record.payload
@@ -147,7 +141,7 @@ export class ContextIndex {
     if (!selected) return undefined
     const { path, line } = selected.found
     return {
-      id: event.id, kind: kindOf(event), ...truncate(selected.found.text!), capturedAt: selected.capturedAt,
+      id: event.id, kind: detailKindOf(event.type), ...truncate(selected.found.text!), capturedAt: selected.capturedAt,
       ...(path ? { path } : {}), ...(line ? { line } : {}),
     }
   }
@@ -246,19 +240,24 @@ export async function captureContext(
     outcomes.set(event.id, 'pending')
     groups.set(group, [...(groups.get(group) ?? []), event])
   }
-  const repositories = new Map<string, { repository: Repository; refresh: boolean; groups: TimelineEvent[][] }>()
+  const repositories = new Map<string, { repository: Repository; groups: TimelineEvent[][] }>()
   const entry = (repository: Repository) => {
     const key = repositoryKey(repository)
-    const item = repositories.get(key) ?? { repository, refresh: false, groups: [] }
+    const item = repositories.get(key) ?? { repository, groups: [] }
     repositories.set(key, item)
     return item
   }
-  for (const repository of selection.repositories) entry(repository).refresh = true
+  for (const repository of selection.repositories) entry(repository)
   for (const events of [...groups.values()].sort((a, b) => compareText(resourceGroup(a[0])!, resourceGroup(b[0])!))) entry(events[0].repository).groups.push(events)
   const repositoryOutcomes = new Map<string, 'refreshed' | 'unavailable' | 'pending'>()
   const limited = () => client.retryAt > now || client.publicRetryAt > now
   const stamp = new Date(now).toISOString()
   const persist = (update: Parameters<SnapshotStore['update']>[0]) => { snapshot = store.update(update) }
+  // Only a repository already recorded as pending needs clearing, so manifests without one keep their bytes.
+  const settledRepository = (repository: Repository) => {
+    const hash = repositoryHash(repository)
+    return snapshot.manifest.context?.pendingRepositories?.includes(hash) ? { context: { settledRepositories: [hash] } } : {}
+  }
   const settle = (events: TimelineEvent[], outcome: Outcome) => events.forEach(event => outcomes.set(event.id, outcome))
   const markUnavailable = (events: TimelineEvent[]) => {
     settle(events, 'unavailable')
@@ -276,12 +275,12 @@ export async function captureContext(
       fullName = String(record.full_name)
       const source = selection.events.find(event => repositoryKey(event.repository) === key)?.sourceRefs[0].source ??
         snapshot.events.find(event => repositoryKey(event.repository) === key)?.sourceRefs[0].source ?? 'rest-search'
-      persist({ captures: [{ source, identity: '/repos/' + repository.name, day: localDate(capturedAt), capturedAt, kind: 'detail', events: [], record }], successful: true })
+      persist({ captures: [{ source, identity: '/repos/' + repository.name, day: localDate(capturedAt), capturedAt, kind: 'detail', events: [], record }], ...settledRepository(repository), successful: true })
       repositoryOutcomes.set(key, 'refreshed')
     } catch (error) {
       if (confirmedUnavailable(error)) {
         repositoryOutcomes.set(key, 'unavailable')
-        persist({ context: { repositories: { [repositoryHash(repository)]: stamp } }, successful: false })
+        persist({ context: { repositories: { [repositoryHash(repository)]: stamp }, ...settledRepository(repository).context }, successful: false })
         for (const events of item.groups) markUnavailable(events)
       } else repositoryOutcomes.set(key, 'pending')
       continue
@@ -309,7 +308,10 @@ export async function captureContext(
     }
   }
   const pending = selection.events.filter(event => outcomes.get(event.id) === 'pending')
-  if (selection.recordPending && pending.length) persist({ context: { pending: pending.map(event => logicalHash(event.id)) }, successful: false })
+  const pendingRepositories = [...repositories].filter(([key]) => (repositoryOutcomes.get(key) ?? 'pending') === 'pending').map(([, item]) => repositoryHash(item.repository))
+  if (selection.recordPending && (pending.length || pendingRepositories.length)) {
+    persist({ context: { pending: pending.map(event => logicalHash(event.id)), pendingRepositories }, successful: false })
+  }
   const count = (outcome: Outcome) => [...outcomes.values()].filter(value => value === outcome).length
   const repositoryCount = (outcome: string) => [...repositories.keys()].filter(key => (repositoryOutcomes.get(key) ?? 'pending') === outcome).length
   return {

@@ -7,7 +7,7 @@ import {
 } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { coverageSchema, detailFileSchema, detailFilename, digestSchema, emptyManifest, manifestSchema, monthEntrySchema, monthlySchema, monthFilename, publicMonthlySchema, publicVersion, repositoryFileSchema, repositoriesFilename, serialize, storageManifestBase, windowSchema, type Coverage, type Manifest, type PublicEvent } from '../../../src/timeline/dataset'
-import { ContextIndex } from '../context'
+import { ContextIndex, repositoryHash } from '../context'
 import { actionIdentity, sameAction, withRepositoryId, compareEvents, compareText, daySchema, timestampSchema, type TimelineEvent, type Source } from '../../../src/timeline/events'
 import { bridgeHashes, exclusionHashes, logicalHash, removalHashes, removedIdHash } from '../known-events'
 import { reconcile, resourceConflicts } from '../../../src/timeline/reconcile'
@@ -77,6 +77,7 @@ const storageSchema = storageManifestBase.safeExtend({
     pending: z.array(digestSchema).refine(values => new Set(values).size === values.length),
     unavailable: z.record(digestSchema, timestampSchema),
     repositories: z.record(digestSchema, timestampSchema),
+    pendingRepositories: z.array(digestSchema).refine(values => new Set(values).size === values.length).optional(),
   }).optional(),
 })
 type StorageManifest = z.infer<typeof storageSchema>
@@ -221,6 +222,8 @@ export type Update = {
     pending?: string[]
     unavailable?: Record<string, string>
     repositories?: Record<string, string>
+    pendingRepositories?: string[]
+    settledRepositories?: string[]
   }
 }
 
@@ -537,6 +540,7 @@ export class SnapshotStore {
     const pending = new Set(old?.pending ?? [])
     const unavailable = { ...old?.unavailable }
     const repositories = { ...old?.repositories }
+    const pendingRepositories = new Set(old?.pendingRepositories ?? [])
     for (const event of previous.events) {
       const current = accepted(event)
       if (!current || current.id === event.id) continue
@@ -553,8 +557,15 @@ export class SnapshotStore {
     for (const capture of captures) capture.events.forEach(event => pending.delete(logicalHash(event.id)))
     const activeKeys = new Set(active.map(event => logicalHash(event.id)))
     for (const key of [...pending]) if (unavailable[key] !== undefined || !activeKeys.has(key)) pending.delete(key)
+    for (const key of update.context?.pendingRepositories ?? []) pendingRepositories.add(key)
+    for (const key of update.context?.settledRepositories ?? []) pendingRepositories.delete(key)
+    const activeRepositories = new Set(active.map(event => repositoryHash(event.repository)))
+    for (const key of [...pendingRepositories]) if (!activeRepositories.has(key)) pendingRepositories.delete(key)
     const sorted = <T>(record: Record<string, T>) => Object.fromEntries(Object.entries(record).sort(([a], [b]) => compareText(a, b)))
-    return { pending: [...pending].sort(), unavailable: sorted(unavailable), repositories: sorted(repositories) }
+    return {
+      pending: [...pending].sort(), unavailable: sorted(unavailable), repositories: sorted(repositories),
+      ...(pendingRepositories.size ? { pendingRepositories: [...pendingRepositories].sort() } : {}),
+    }
   }
 
   rebuild(): Snapshot {

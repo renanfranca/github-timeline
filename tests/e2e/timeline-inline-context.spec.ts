@@ -117,6 +117,23 @@ for (const locale of ['en', 'pt'] as const) {
     await expect(november.locator('.event-detail strong')).toHaveText('timeline')
   })
 
+  test(`names the detail region after the row kind while its details fail in ${locale}`, async ({ page }) => {
+    const sha = 'c'.repeat(40)
+    const commitRow = row({ id: 'repo:42:commit:' + sha, type: 'commit', resource: { sha }, subject: 'Fix the cursor', url: 'https://github.com/example/project/commit/' + sha, timestamp: '2026-11-29T09:00:00Z', localDate: '2026-11-29' } as Partial<TimelineEvent>)
+    const withCommit = { ...months, '2026-11': [...months['2026-11'], commitRow] }
+    const commitDetails = { ...details, '2026-11': [...details['2026-11'], { id: commitRow.id, kind: 'commit' as const, text: 'Fix the cursor', capturedAt: '2026-11-30T10:00:00Z' }] }
+    await fixtureData(page, undefined, withCommit, { details: commitDetails, repositories })
+    await page.route('**/data/details/2026/2026-11.json', route => route.fulfill({ status: 503 }))
+    await page.goto(home)
+
+    const commit = rowOf(page, 'Fix the cursor')
+    await commit.getByRole('button', { name: new RegExp('^' + (pt ? 'Detalhes' : 'Details')) }).click()
+
+    await expect(commit.getByRole('button', { name: pt ? 'Tentar novamente' : 'Retry' })).toBeVisible()
+    await expect(commit.getByRole('region', { name: pt ? 'Mensagem do commit' : 'Commit message' })).toBeVisible()
+    await expect(page.getByRole('region', { name: pt ? 'Descrição do PR' : 'PR description' })).toHaveCount(0)
+  })
+
   test(`opens repository cards for each metadata case and closes them with Escape in ${locale}`, async ({ page }) => {
     await fixtureData(page, undefined, months, { details, repositories })
     const requests = dataRequests(page)
