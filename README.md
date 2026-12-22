@@ -2,7 +2,7 @@
 
 A personal, chronological timeline of my public GitHub activity.
 
-The static application uses VitePress and Vue. The feed opens with my newest public contributions across repositories, grouped by local calendar day in America/Sao_Paulo, with original links and English and Brazilian Portuguese interfaces. Search titles across the entire published history by submitting a search, or optionally combine it with a calendar period, activity type and repository. Stars and forks are excluded by default and can be selected explicitly. Older activities appear in batches of up to 30 as you scroll or choose Load more; the browser fetches only the monthly files needed for each batch. The intended public address is https://renanfranca.github.io/github-timeline/.
+The static application uses VitePress and Vue. The feed opens with my newest public contributions across repositories, grouped by local calendar day in America/Sao_Paulo, with original links and English and Brazilian Portuguese interfaces. Search titles across the entire published history by submitting a search, or optionally combine it with a calendar period, activity type and repository. The grouped activity picker includes specific categories such as PRs accepted by other maintainers, reviews by outcome, and branch or tag creation and deletion. Stars and forks are excluded by default and can be selected explicitly. Older activities appear in batches of up to 30 as you scroll or choose Load more; the browser fetches only the monthly files needed for each batch. The intended public address is https://renanfranca.github.io/github-timeline/.
 
 ## Development
 
