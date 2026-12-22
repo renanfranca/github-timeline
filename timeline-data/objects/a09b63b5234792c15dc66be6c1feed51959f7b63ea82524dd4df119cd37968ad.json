@@ -3,6 +3,1323 @@
   "month": "2026-12",
   "events": [
     {
+      "id": "repo:1378454064:commit:882a98c25ea51eb73e1d71853f7a152be7f3bab9",
+      "timestamp": "2026-12-22T01:08:41Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:882a98c25ea51eb73e1d71853f7a152be7f3bab9"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/882a98c25ea51eb73e1d71853f7a152be7f3bab9",
+      "subject": "docs: record ranking review fix validation",
+      "type": "commit",
+      "resource": {
+        "sha": "882a98c25ea51eb73e1d71853f7a152be7f3bab9"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:702dbc9d29a33ae2298702387d287a6db197dba0",
+      "timestamp": "2026-12-22T01:00:09Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:702dbc9d29a33ae2298702387d287a6db197dba0"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/702dbc9d29a33ae2298702387d287a6db197dba0",
+      "subject": "test: prove the result action gets focus after a send",
+      "type": "commit",
+      "resource": {
+        "sha": "702dbc9d29a33ae2298702387d287a6db197dba0"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:7a6b94d93c2427137ee2ba4a1f0bcd632abef788",
+      "timestamp": "2026-12-22T00:58:29Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:7a6b94d93c2427137ee2ba4a1f0bcd632abef788"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/7a6b94d93c2427137ee2ba4a1f0bcd632abef788",
+      "subject": "refactor: write the ranking name field once per result",
+      "type": "commit",
+      "resource": {
+        "sha": "7a6b94d93c2427137ee2ba4a1f0bcd632abef788"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:e4a66e1f49c3b6b5895482e82cab96710a4b9a00",
+      "timestamp": "2026-12-22T00:55:38Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e4a66e1f49c3b6b5895482e82cab96710a4b9a00"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/e4a66e1f49c3b6b5895482e82cab96710a4b9a00",
+      "subject": "fix: show the ranking form only for accepted scores",
+      "type": "commit",
+      "resource": {
+        "sha": "e4a66e1f49c3b6b5895482e82cab96710a4b9a00"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:5c2519e847ae9126125ebf622cea9fefbb24593e",
+      "timestamp": "2026-12-22T00:53:30Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:5c2519e847ae9126125ebf622cea9fefbb24593e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/5c2519e847ae9126125ebf622cea9fefbb24593e",
+      "subject": "refactor: keep only game ranking entry checks",
+      "type": "commit",
+      "resource": {
+        "sha": "5c2519e847ae9126125ebf622cea9fefbb24593e"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:6c39f903a2cc79f8853ea20647c3399aeeefc763",
+      "timestamp": "2026-12-22T00:44:59Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:6c39f903a2cc79f8853ea20647c3399aeeefc763"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/6c39f903a2cc79f8853ea20647c3399aeeefc763",
+      "subject": "fix: clear the ranking message when leaving the result",
+      "type": "commit",
+      "resource": {
+        "sha": "6c39f903a2cc79f8853ea20647c3399aeeefc763"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:e397cda490a4c5a47a64279146f5353c4a4e487b",
+      "timestamp": "2026-12-22T00:42:47Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e397cda490a4c5a47a64279146f5353c4a4e487b"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/e397cda490a4c5a47a64279146f5353c4a4e487b",
+      "subject": "Merge pull request #4 from renanfranca/feat/contribution-feed",
+      "type": "commit",
+      "resource": {
+        "sha": "e397cda490a4c5a47a64279146f5353c4a4e487b"
+      }
+    },
+    {
+      "id": "repo:renanfranca/github-timeline:pr_merged:4",
+      "timestamp": "2026-12-22T00:42:47Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:4"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/4",
+      "subject": "feat: browse contributions in a progressive timeline",
+      "type": "pr_merged",
+      "resource": {
+        "number": 4
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:4",
+      "timestamp": "2026-12-22T00:40:21Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24331259941"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:4"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/4",
+      "subject": "feat: browse contributions in a progressive timeline",
+      "type": "pr_opened",
+      "resource": {
+        "number": 4
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:4ec3f96ba331bb9778ccc13af53255ae048d0a7e",
+      "timestamp": "2026-12-22T00:40:09Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:4ec3f96ba331bb9778ccc13af53255ae048d0a7e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/4ec3f96ba331bb9778ccc13af53255ae048d0a7e",
+      "subject": "fix: end a held ranking enter on any release",
+      "type": "commit",
+      "resource": {
+        "sha": "4ec3f96ba331bb9778ccc13af53255ae048d0a7e"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:c25fab06f576e234559507cdc3ea330fe2c6bbc7",
+      "timestamp": "2026-12-21T23:51:28Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c25fab06f576e234559507cdc3ea330fe2c6bbc7"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/c25fab06f576e234559507cdc3ea330fe2c6bbc7",
+      "subject": "feat: refine contribution feed recovery, processing and filters",
+      "type": "commit",
+      "resource": {
+        "sha": "c25fab06f576e234559507cdc3ea330fe2c6bbc7"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:eb25d2df821da72f1f66c3b2016db80f9626a73d",
+      "timestamp": "2026-12-21T20:10:44Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:eb25d2df821da72f1f66c3b2016db80f9626a73d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/eb25d2df821da72f1f66c3b2016db80f9626a73d",
+      "subject": "docs: record ranking acceptance evidence",
+      "type": "commit",
+      "resource": {
+        "sha": "eb25d2df821da72f1f66c3b2016db80f9626a73d"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:8cb9799056512e572aa784fa7315358bfe827aa5",
+      "timestamp": "2026-12-21T20:07:12Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:8cb9799056512e572aa784fa7315358bfe827aa5"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/8cb9799056512e572aa784fa7315358bfe827aa5",
+      "subject": "feat: submit result screen scores",
+      "type": "commit",
+      "resource": {
+        "sha": "8cb9799056512e572aa784fa7315358bfe827aa5"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:18addb67e18864b14b8e889c96273bf08a047033",
+      "timestamp": "2026-12-21T19:41:38Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:18addb67e18864b14b8e889c96273bf08a047033"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/18addb67e18864b14b8e889c96273bf08a047033",
+      "subject": "feat: model ranking form presentation state",
+      "type": "commit",
+      "resource": {
+        "sha": "18addb67e18864b14b8e889c96273bf08a047033"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:f92b4545088f9b7476d38da9732354e3c22782da",
+      "timestamp": "2026-12-21T19:37:56Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:f92b4545088f9b7476d38da9732354e3c22782da"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/f92b4545088f9b7476d38da9732354e3c22782da",
+      "subject": "refactor: extract game menu options",
+      "type": "commit",
+      "resource": {
+        "sha": "f92b4545088f9b7476d38da9732354e3c22782da"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:aa7cb4dc755d97ac893fec1efea2d14c2c895815",
+      "timestamp": "2026-12-21T19:33:15Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:aa7cb4dc755d97ac893fec1efea2d14c2c895815"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/aa7cb4dc755d97ac893fec1efea2d14c2c895815",
+      "subject": "feat: guard ranking send key repeats",
+      "type": "commit",
+      "resource": {
+        "sha": "aa7cb4dc755d97ac893fec1efea2d14c2c895815"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:ac504e7592ff086684b786e351ebed8477351fa5",
+      "timestamp": "2026-12-21T19:24:14Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ac504e7592ff086684b786e351ebed8477351fa5"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/ac504e7592ff086684b786e351ebed8477351fa5",
+      "subject": "feat: manage result score submission state",
+      "type": "commit",
+      "resource": {
+        "sha": "ac504e7592ff086684b786e351ebed8477351fa5"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:33340ead5a4ea255d5691598ca22d7f635d74481",
+      "timestamp": "2026-12-21T19:11:19Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:33340ead5a4ea255d5691598ca22d7f635d74481"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/33340ead5a4ea255d5691598ca22d7f635d74481",
+      "subject": "feat: validate ranking score entries",
+      "type": "commit",
+      "resource": {
+        "sha": "33340ead5a4ea255d5691598ca22d7f635d74481"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:ffe25a4bbfd64852b460408f018bbf0a0851f41f",
+      "timestamp": "2026-12-21T18:50:33Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ffe25a4bbfd64852b460408f018bbf0a0851f41f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/ffe25a4bbfd64852b460408f018bbf0a0851f41f",
+      "subject": "feat: browse contributions in a progressive timeline",
+      "type": "commit",
+      "resource": {
+        "sha": "ffe25a4bbfd64852b460408f018bbf0a0851f41f"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:54eb15704d5c47b22615e3b8c3c58181c53d4790",
+      "timestamp": "2026-12-21T16:29:53Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:54eb15704d5c47b22615e3b8c3c58181c53d4790"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/54eb15704d5c47b22615e3b8c3c58181c53d4790",
+      "subject": "Merge pull request #3 from renanfranca/fix/correct-owner-name",
+      "type": "commit",
+      "resource": {
+        "sha": "54eb15704d5c47b22615e3b8c3c58181c53d4790"
+      }
+    },
+    {
+      "id": "repo:renanfranca/github-timeline:pr_merged:3",
+      "timestamp": "2026-12-21T16:29:53Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/3",
+      "subject": "fix: correct timeline owner name",
+      "type": "pr_merged",
+      "resource": {
+        "number": 3
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:3",
+      "timestamp": "2026-12-21T16:28:18Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24278586360"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/3",
+      "subject": "fix: correct timeline owner name",
+      "type": "pr_opened",
+      "resource": {
+        "number": 3
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:c544f0f8660859ca2ee753dd1353af17aa36f4d4",
+      "timestamp": "2026-12-21T16:28:10Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c544f0f8660859ca2ee753dd1353af17aa36f4d4"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/c544f0f8660859ca2ee753dd1353af17aa36f4d4",
+      "subject": "fix: correct timeline owner name",
+      "type": "commit",
+      "resource": {
+        "sha": "c544f0f8660859ca2ee753dd1353af17aa36f4d4"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:c07379a737ea6e1bc3fbe954a21e40311b2eb810",
+      "timestamp": "2026-12-21T16:05:14Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c07379a737ea6e1bc3fbe954a21e40311b2eb810"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/c07379a737ea6e1bc3fbe954a21e40311b2eb810",
+      "subject": "Merge pull request #66 from renanfranca/feat/ranking-result-list",
+      "type": "commit",
+      "resource": {
+        "sha": "c07379a737ea6e1bc3fbe954a21e40311b2eb810"
+      }
+    },
+    {
+      "id": "repo:renanfranca/kof-sifuture:pr_merged:66",
+      "timestamp": "2026-12-21T16:05:14Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:66"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/66",
+      "subject": "feat: show the ranking on the result screen",
+      "type": "pr_merged",
+      "resource": {
+        "number": 66
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_opened:66",
+      "timestamp": "2026-12-21T16:01:31Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24275347409"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:66"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/66",
+      "subject": "feat: show the ranking on the result screen",
+      "type": "pr_opened",
+      "resource": {
+        "number": 66
+      }
+    },
+    {
+      "id": "event:30909220062",
+      "timestamp": "2026-12-21T16:01:06Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "30909220062"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture",
+      "subject": "refs/heads/feat/ranking-result-list",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/feat/ranking-result-list",
+        "before": "befc8659ff7382ecbdb86d2c88c34d0ac6a69370",
+        "head": "d8bd5cac45f8dc5e9915855be5f3e553fb83bdaf"
+      }
+    },
+    {
+      "id": "repo:renanfranca/github-timeline:pr_merged:2",
+      "timestamp": "2026-12-21T16:01:02Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/2",
+      "subject": "fix: normalize source timestamps with UTC offsets",
+      "type": "pr_merged",
+      "resource": {
+        "number": 2
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:46a197dc3a17778002b7a6c61058ba79496a62b5",
+      "timestamp": "2026-12-21T16:01:01Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:46a197dc3a17778002b7a6c61058ba79496a62b5"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/46a197dc3a17778002b7a6c61058ba79496a62b5",
+      "subject": "Merge pull request #2 from renanfranca/fix/normalize-source-timestamps",
+      "type": "commit",
+      "resource": {
+        "sha": "46a197dc3a17778002b7a6c61058ba79496a62b5"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:d8bd5cac45f8dc5e9915855be5f3e553fb83bdaf",
+      "timestamp": "2026-12-21T16:00:29Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:d8bd5cac45f8dc5e9915855be5f3e553fb83bdaf"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:d8bd5cac45f8dc5e9915855be5f3e553fb83bdaf"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/d8bd5cac45f8dc5e9915855be5f3e553fb83bdaf",
+      "subject": "docs: record Luna's first real task evaluation",
+      "type": "commit",
+      "resource": {
+        "sha": "d8bd5cac45f8dc5e9915855be5f3e553fb83bdaf"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:2",
+      "timestamp": "2026-12-21T15:59:13Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24275072509"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/2",
+      "subject": "fix: normalize source timestamps with UTC offsets",
+      "type": "pr_opened",
+      "resource": {
+        "number": 2
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:764cd41f6b4c59ed84a18291e25a6cc2475eecfa",
+      "timestamp": "2026-12-21T15:59:03Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:764cd41f6b4c59ed84a18291e25a6cc2475eecfa"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/764cd41f6b4c59ed84a18291e25a6cc2475eecfa",
+      "subject": "fix: normalize source timestamps with UTC offsets",
+      "type": "commit",
+      "resource": {
+        "sha": "764cd41f6b4c59ed84a18291e25a6cc2475eecfa"
+      }
+    },
+    {
+      "id": "repo:renanfranca/github-timeline:pr_merged:1",
+      "timestamp": "2026-12-21T15:56:34Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:1"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/1",
+      "subject": "feat: publish personal GitHub timeline",
+      "type": "pr_merged",
+      "resource": {
+        "number": 1
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:7be53f6a89fa8dfe62e0fd5fe1adbb7229cb61ae",
+      "timestamp": "2026-12-21T15:56:33Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:7be53f6a89fa8dfe62e0fd5fe1adbb7229cb61ae"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/7be53f6a89fa8dfe62e0fd5fe1adbb7229cb61ae",
+      "subject": "Merge pull request #1 from renanfranca/feat/personal-github-timeline",
+      "type": "commit",
+      "resource": {
+        "sha": "7be53f6a89fa8dfe62e0fd5fe1adbb7229cb61ae"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:1",
+      "timestamp": "2026-12-21T15:56:22Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24274734536"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:1"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/1",
+      "subject": "feat: publish personal GitHub timeline",
+      "type": "pr_opened",
+      "resource": {
+        "number": 1
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:a640c86092d42e20ed8c0f7fb76f0033fb44aad2",
+      "timestamp": "2026-12-21T15:21:02Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:a640c86092d42e20ed8c0f7fb76f0033fb44aad2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/a640c86092d42e20ed8c0f7fb76f0033fb44aad2",
+      "subject": "docs: record reconciliation and recovery validation and push",
+      "type": "commit",
+      "resource": {
+        "sha": "a640c86092d42e20ed8c0f7fb76f0033fb44aad2"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:9507e6ef2e455710bb640996aa04f5353c637af2",
+      "timestamp": "2026-12-21T15:18:36Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:9507e6ef2e455710bb640996aa04f5353c637af2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/9507e6ef2e455710bb640996aa04f5353c637af2",
+      "subject": "fix: reconcile repository identities and retain recovery evidence",
+      "type": "commit",
+      "resource": {
+        "sha": "9507e6ef2e455710bb640996aa04f5353c637af2"
+      }
+    },
+    {
+      "id": "event:30879104940",
+      "timestamp": "2026-12-21T12:38:09Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "30879104940"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture",
+      "subject": "refs/heads/feat/ranking-result-list",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/feat/ranking-result-list",
+        "before": "a09a403053bcc70c88c38afc37bdb33d317d6670",
+        "head": "befc8659ff7382ecbdb86d2c88c34d0ac6a69370"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:befc8659ff7382ecbdb86d2c88c34d0ac6a69370",
+      "timestamp": "2026-12-21T12:37:24Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:befc8659ff7382ecbdb86d2c88c34d0ac6a69370"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:befc8659ff7382ecbdb86d2c88c34d0ac6a69370"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/befc8659ff7382ecbdb86d2c88c34d0ac6a69370",
+      "subject": "docs: remove the ranking review fixes ExecPlan",
+      "type": "commit",
+      "resource": {
+        "sha": "befc8659ff7382ecbdb86d2c88c34d0ac6a69370"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:c0b88025d972330a4985a2221870d03f56fb5b44",
+      "timestamp": "2026-12-21T12:28:43Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:c0b88025d972330a4985a2221870d03f56fb5b44"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:c0b88025d972330a4985a2221870d03f56fb5b44"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/c0b88025d972330a4985a2221870d03f56fb5b44",
+      "subject": "refactor: give the result screen ranking one load channel and its own node",
+      "type": "commit",
+      "resource": {
+        "sha": "c0b88025d972330a4985a2221870d03f56fb5b44"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:bdfcea273aa6704e9a724c29d359d5c0083b98f3",
+      "timestamp": "2026-12-21T12:27:58Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:bdfcea273aa6704e9a724c29d359d5c0083b98f3"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:bdfcea273aa6704e9a724c29d359d5c0083b98f3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/bdfcea273aa6704e9a724c29d359d5c0083b98f3",
+      "subject": "fix: accept KofMut reports limited only by untraversed syntax",
+      "type": "commit",
+      "resource": {
+        "sha": "bdfcea273aa6704e9a724c29d359d5c0083b98f3"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:71e9a5104ac913ddc6e9dfc90da8e26ddbedb64d",
+      "timestamp": "2026-12-21T11:39:32Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:71e9a5104ac913ddc6e9dfc90da8e26ddbedb64d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/71e9a5104ac913ddc6e9dfc90da8e26ddbedb64d",
+      "subject": "docs: record public source acquisition validation and push",
+      "type": "commit",
+      "resource": {
+        "sha": "71e9a5104ac913ddc6e9dfc90da8e26ddbedb64d"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:dc14781444b9cd8f2e0d3efe62df76378cb65c76",
+      "timestamp": "2026-12-21T11:39:20Z",
+      "localDate": "2026-12-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:dc14781444b9cd8f2e0d3efe62df76378cb65c76"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/dc14781444b9cd8f2e0d3efe62df76378cb65c76",
+      "subject": "feat: retain original public activity evidence",
+      "type": "commit",
+      "resource": {
+        "sha": "dc14781444b9cd8f2e0d3efe62df76378cb65c76"
+      }
+    },
+    {
       "id": "repo:1503935792:commit:8a05ad28b59e031c493569af7c1122127042a1f2",
       "timestamp": "2026-12-20T23:51:53Z",
       "localDate": "2026-12-20",
