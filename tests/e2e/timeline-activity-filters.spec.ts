@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page, type Locator } from '@playwright/test'
 import { fixtureData } from '../fixtures/browser-data'
 import { opening } from '../fixtures/activity'
 import type { TimelineEvent } from '../../src/timeline/events'
@@ -53,6 +53,44 @@ const groups = [
     ['star', 'Star', 'Star'], ['fork', 'Fork', 'Fork'],
   ] },
 ] as const
+
+test('the selected period label fits across responsive widths in both locales', async ({ page }, testInfo) => {
+  await fixtureData(page)
+  const widths = testInfo.project.name === 'desktop' ? [1280] : [320, 360, 375, 390, 400, 412, 433, 434]
+
+  for (const pt of [false, true]) {
+    await page.goto(pt ? 'pt/' : './')
+    await page.getByRole('button', { name: pt ? 'Filtros' : 'Filters', exact: true }).click()
+    const period = page.getByRole('combobox', { name: pt ? 'Período' : 'Period' })
+    const repository = page.getByLabel(pt ? 'Repositório' : 'Repository', { exact: true })
+    await expect(period).toHaveValue('all')
+    await expect(period.locator('option:checked')).toHaveText(pt ? 'Todo o histórico publicado' : 'Entire published history')
+
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: width === 1280 ? 720 : 839 })
+      await page.evaluate(() => document.fonts.ready)
+      const measurement = await period.evaluate((select: HTMLSelectElement) => {
+        const style = getComputedStyle(select)
+        const canvas = document.createElement('canvas').getContext('2d')!
+        canvas.font = style.font
+        const textWidth = canvas.measureText(select.selectedOptions[0].text).width
+        const contentWidth = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+        return { textWidth, contentWidth, appearance: style.appearance, documentWidth: document.documentElement.scrollWidth }
+      })
+      console.log(`period label ${pt ? 'pt' : 'en'} ${width}: ${JSON.stringify(measurement)}`)
+      expect.soft(measurement.contentWidth + 1, `period label at ${width}px (${pt ? 'pt' : 'en'})`).toBeGreaterThanOrEqual(measurement.textWidth)
+      expect.soft(measurement.documentWidth).toBeLessThanOrEqual(width)
+      if (width === 1280) {
+        const [periodBounds, repoBounds] = await Promise.all([period.boundingBox(), repository.boundingBox()])
+        expect(repoBounds!.x).toBeGreaterThan(periodBounds!.x)
+        expect(repoBounds!.y).toBe(periodBounds!.y)
+      }
+      if (pt && [390, 400, 412, 1280].includes(width)) {
+        await page.screenshot({ path: testInfo.outputPath(`period-pt-${width}.png`) })
+      }
+    }
+  }
+})
 
 for (const locale of ['en', 'pt'] as const) {
   test(`grouped activity drafts are keyboard operable and apply only on submission in ${locale}`, async ({ page }, testInfo) => {
@@ -157,6 +195,182 @@ for (const locale of ['en', 'pt'] as const) {
     await expect(radios).toHaveCount(0)
     await picker.click()
     await expect(page.getByRole('radio', { name: standard, exact: true })).toBeChecked()
+  })
+}
+
+for (const locale of ['en', 'pt'] as const) {
+  test(`Search remains reachable after scrolling to the final activity in ${locale}`, async ({ page }, testInfo) => {
+    const pt = locale === 'pt'
+    const route = pt ? 'pt/' : './'
+    const widths = testInfo.project.name === 'desktop' ? [1280] : [390, 412]
+    const outer = page.getByRole('button', { name: pt ? 'Filtros' : 'Filters', exact: true })
+    const picker = page.getByLabel(pt ? 'Tipo de atividade' : 'Activity type', { exact: true })
+    const submit = page.getByRole('button', { name: pt ? 'Buscar' : 'Search', exact: true })
+    const fork = page.getByRole('radio', { name: 'Fork', exact: true })
+    const rows = page.locator('.event-row a')
+    const requests: string[] = []
+    await fixtureData(page, undefined, {
+      '2026-12': [opening({ id: 'december', timestamp: '2026-12-01T10:00:00Z', localDate: '2026-12-01', resource: { number: 8 }, subject: 'December activity' })],
+      '2026-11': [
+        opening({ subject: 'Seed opening' }),
+        opening({ id: 'fork', type: 'fork', timestamp: '2026-11-29T12:00:00Z', localDate: '2026-11-29', resource: { fork: { name: 'renanfranca/project' } }, url: 'https://github.com/renanfranca/project', subject: 'Seed fork' }),
+      ],
+    })
+    page.on('request', request => {
+      if (request.url().includes('/data/')) requests.push(new URL(request.url()).pathname)
+    })
+
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: width === 1280 ? 720 : 839 })
+      await page.goto(route)
+      await expect(rows).toHaveText(['December activity', 'Seed opening'])
+      await expect(page.getByText(pt ? 'Fim dos resultados disponíveis.' : 'End of available results.')).toBeVisible()
+      const before = [...requests]
+      const url = page.url()
+      const summary = page.locator('#timeline-filter-summary')
+      const applied = await summary.innerText()
+      await expect(page.locator('.filters button[type=submit]')).toHaveCount(1)
+      await outer.click()
+      await picker.click()
+      const start = await page.evaluate(() => scrollY)
+      await fork.scrollIntoViewIfNeeded()
+      await fork.check()
+      await expect(fork).toBeChecked()
+      await expect(page.getByRole('radio', { checked: true })).toHaveCount(1)
+      await expect(picker).toContainText('Fork')
+      await expect(outer).toHaveAttribute('aria-expanded', 'true')
+      await expect(summary).toHaveText(applied)
+      await expect(rows).toHaveText(['December activity', 'Seed opening'])
+      expect(page.url()).toBe(url)
+      expect(requests).toEqual(before)
+      await expect(page.locator('.filters button[type=submit]')).toHaveCount(1)
+
+      const geometry = await submit.evaluate(button => {
+        const rect = button.getBoundingClientRect()
+        const headers = Array.from(document.querySelectorAll('.VPNav, .VPLocalNav')).map(header => ({
+          position: getComputedStyle(header).position,
+          rect: header.getBoundingClientRect().toJSON(),
+        }))
+        const headerBottom = Math.max(0, ...headers.filter(header =>
+          ['fixed', 'sticky'].includes(header.position) && header.rect.width > 0).map(header => header.rect.bottom))
+        const row = button.closest('.search-field')!.getBoundingClientRect()
+        const x = rect.x + rect.width / 2
+        const y = rect.y + rect.height / 2
+        return {
+          rect: rect.toJSON(), row: row.toJSON(), headers, headerBottom, x, y,
+          hit: button.contains(document.elementFromPoint(x, y)),
+          scroll: scrollY, width: innerWidth, height: innerHeight, documentWidth: document.documentElement.scrollWidth,
+        }
+      })
+      console.log(`Search ${locale} ${width}, start=${start}: ${JSON.stringify(geometry)}, draft requests=${JSON.stringify(before)}`)
+      expect(geometry.scroll).toBeGreaterThan(start)
+      expect(geometry.row.top).toBeGreaterThanOrEqual(geometry.headerBottom)
+      expect(geometry.rect.top).toBeGreaterThanOrEqual(geometry.headerBottom)
+      expect(geometry.rect.bottom).toBeLessThanOrEqual(geometry.height)
+      expect(geometry.rect.left).toBeGreaterThanOrEqual(0)
+      expect(geometry.rect.right).toBeLessThanOrEqual(geometry.width)
+      expect(geometry.documentWidth).toBeLessThanOrEqual(geometry.width)
+      expect(geometry.hit).toBe(true)
+      await page.screenshot({ path: testInfo.outputPath(`last-group-light-${width}.png`) })
+      await page.emulateMedia({ colorScheme: 'dark' })
+      await expect(page.locator('html')).toHaveClass(/dark/)
+      await page.screenshot({ path: testInfo.outputPath(`last-group-dark-${width}.png`) })
+      await page.emulateMedia({ colorScheme: 'light' })
+      await expect(page.locator('html')).not.toHaveClass(/dark/)
+
+      if (testInfo.project.name === 'mobile') await page.touchscreen.tap(geometry.x, geometry.y)
+      else await page.mouse.click(geometry.x, geometry.y)
+      await expect(rows).toHaveText(['Seed fork'])
+      await expect(rows).toHaveAttribute('href', 'https://github.com/renanfranca/project')
+      await expect(page).toHaveURL(/\?type=fork$/)
+      await expect(outer).toHaveAttribute('aria-expanded', 'false')
+      await expect(picker).toBeHidden()
+      await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+      await expect(page.locator('.filters button[type=submit]')).toHaveCount(1)
+      await page.screenshot({ path: testInfo.outputPath(`submitted-${width}.png`) })
+    }
+  })
+}
+
+for (const locale of ['en', 'pt'] as const) {
+  test(`keyboard focus stays visible across activity groups at the scroll boundary in ${locale}`, async ({ page }, testInfo) => {
+    const pt = locale === 'pt'
+    await page.goto(pt ? 'pt/' : './')
+    const outer = page.getByRole('button', { name: pt ? 'Filtros' : 'Filters', exact: true })
+    const picker = page.getByLabel(pt ? 'Tipo de atividade' : 'Activity type', { exact: true })
+    const submit = page.getByRole('button', { name: pt ? 'Buscar' : 'Search', exact: true })
+    const star = page.getByRole('radio', { name: 'Star', exact: true })
+    const tagDeleted = page.getByRole('radio', { name: pt ? 'Tag excluída' : 'Tag deleted', exact: true })
+    await expect(page.locator('.event-row').nth(10)).toBeVisible()
+    await outer.click()
+    await picker.click()
+    await star.check()
+    await star.focus()
+
+    // Put the focused option just below the search row, with its predecessor behind it.
+    await star.evaluate(input => {
+      const row = input.closest('form')!.querySelector('.search-field')!
+      window.scrollBy(0, input.getBoundingClientRect().top - row.getBoundingClientRect().bottom - 8)
+    })
+    const hiddenPredecessor = await tagDeleted.evaluate(input => {
+      const rect = input.getBoundingClientRect()
+      const row = input.closest('form')!.querySelector('.search-field')!.getBoundingClientRect()
+      return rect.top < row.bottom && rect.bottom > row.top
+    })
+    expect(hiddenPredecessor).toBe(true)
+
+    async function expectVisibleFocus(radio: Locator) {
+      await expect(radio).toBeFocused()
+      await expect(radio).toBeChecked()
+      const focus = await radio.evaluate(input => {
+        const rect = input.getBoundingClientRect()
+        const row = input.closest('form')!.querySelector('.search-field')!.getBoundingClientRect()
+        const style = getComputedStyle(input)
+        const outline = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)
+        return {
+          top: rect.top, bottom: rect.bottom, rowBottom: row.bottom, outline, outlineStyle: style.outlineStyle,
+          hit: input.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)),
+          height: innerHeight, scroll: scrollY,
+        }
+      })
+      console.log(`keyboard ${locale} ${testInfo.project.name} ${await radio.getAttribute('value')}: ${JSON.stringify(focus)}`)
+      expect(focus.outlineStyle).not.toBe('none')
+      expect(focus.top - focus.outline).toBeGreaterThanOrEqual(focus.rowBottom)
+      expect(focus.bottom + focus.outline).toBeLessThanOrEqual(focus.height)
+      expect(focus.hit).toBe(true)
+    }
+
+    await page.keyboard.press('ArrowUp')
+    await expectVisibleFocus(tagDeleted)
+    await page.screenshot({ path: testInfo.outputPath('keyboard-reverse.png') })
+    await page.keyboard.press('ArrowDown')
+    await expectVisibleFocus(star)
+    await page.screenshot({ path: testInfo.outputPath('keyboard-forward.png') })
+    await expect(page.getByRole('radio', { checked: true })).toHaveCount(1)
+    await expect(picker).toContainText('Star')
+
+    // The search row belongs to the form and leaves the viewport when scrolling the feed.
+    await page.locator('.event-row').nth(10).scrollIntoViewIfNeeded()
+    await expect.poll(async () => {
+      const bounds = (await submit.boundingBox())!
+      return bounds.y + bounds.height
+    }).toBeLessThanOrEqual(0)
+    await expect(picker).toContainText('Star')
+    await page.screenshot({ path: testInfo.outputPath('past-open-form.png') })
+
+    await page.evaluate(() => scrollTo(0, 0))
+    await picker.press('Enter')
+    await expect(star).toBeHidden()
+    const initialY = (await submit.boundingBox())!.y
+    await page.evaluate(() => scrollTo(0, 250))
+    await expect.poll(async () => (await submit.boundingBox())!.y).toBeCloseTo(initialY - 250, 0)
+    await page.evaluate(() => scrollTo(0, 0))
+    await outer.click()
+    await expect(picker).toBeHidden()
+    await expect(outer).toHaveAttribute('aria-expanded', 'false')
+    await page.screenshot({ path: testInfo.outputPath('closed-form.png') })
+    await page.evaluate(() => scrollTo(0, 250))
+    await expect.poll(async () => (await submit.boundingBox())!.y).toBeCloseTo(initialY - 250, 0)
   })
 }
 

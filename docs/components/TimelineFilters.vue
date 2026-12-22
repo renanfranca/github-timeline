@@ -15,6 +15,7 @@ const repo = ref('')
 const q = ref('')
 const expanded = ref(false)
 const activityPicker = ref<HTMLDetailsElement>()
+const searchField = ref<HTMLDivElement>()
 
 const summary = computed(() => {
   const { period, type, repo } = props.selection
@@ -49,6 +50,17 @@ const periodValue = computed({
   get: () => from.value.slice(0, kind.value === 'year' ? 4 : kind.value === 'month' ? 7 : 10),
   set: value => { from.value = value + (kind.value === 'year' ? '-01-01' : kind.value === 'month' ? '-01' : '') },
 })
+function revealFocusedOption(event: FocusEvent) {
+  const input = event.target
+  if (!(input instanceof HTMLInputElement) || !input.matches(':focus-visible') || !searchField.value) return
+  const bounds = input.getBoundingClientRect()
+  const style = getComputedStyle(input)
+  const outline = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)
+  if (bounds.top - outline < searchField.value.getBoundingClientRect().bottom || bounds.bottom + outline > window.innerHeight) {
+    input.scrollIntoView({ block: 'center', inline: 'nearest' })
+  }
+}
+
 function apply() {
   const parameters = kind.value === 'all' ? new URLSearchParams() : kind.value === 'interval'
     ? new URLSearchParams({ from: from.value, to: to.value })
@@ -67,7 +79,7 @@ function apply() {
 
 <template>
   <form class="filters" novalidate @submit.prevent="apply">
-    <div class="search-field">
+    <div ref="searchField" class="search-field">
       <label>{{ copy.query }} <input v-model="q" type="search" maxlength="1000" /></label>
       <button type="submit" class="primary search-submit">{{ copy.search }}</button>
     </div>
@@ -99,7 +111,7 @@ function apply() {
       </div>
       <details ref="activityPicker" class="activity-picker">
         <summary :aria-label="copy.type" aria-describedby="draft-activity">{{ copy.type }} <strong id="draft-activity">{{ copy.activity[type] }}</strong></summary>
-        <div class="activity-options">
+        <div class="activity-options" @focusin="revealFocusedOption">
           <div v-for="column in activityGroups" :key="column[0].id" class="activity-column">
             <fieldset v-for="group in column" :key="group.id">
               <legend>{{ copy.groups[group.id] }}</legend>
@@ -118,11 +130,22 @@ function apply() {
 <style scoped>
 .filters { background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); padding: 8px; border-radius: 8px; }
 .search-field { display: flex; gap: 8px; align-items: end; margin-bottom: 4px; }
+.filters:has(.activity-picker[open]) .search-field {
+  position: sticky;
+  /* VitePress's mobile return-to-top bar is 48px tall. */
+  top: calc(48px + var(--vp-layout-top-height, 0px));
+  z-index: 1;
+  padding-block: 5px;
+  background: var(--vp-c-bg-soft);
+}
+@media (min-width: 960px) {
+  .filters:has(.activity-picker[open]) .search-field { top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px)); }
+}
 .search-field label { flex: 1; font-size: 15px; color: var(--vp-c-text-1); font-weight: 500; }
 .search-field input { font-size: 16px; padding: 8px 10px; }
 .search-field .search-submit { min-height: 42px; padding-inline: 16px; }
 .filter-fields { display: grid; gap: 8px; margin-top: 8px; }
-.period-and-repo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 8px; }
+.period-and-repo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px; }
 label { display: flex; flex-direction: column; font-size: 13px; color: var(--vp-c-text-2); min-width: 0; }
 input, select { color: var(--vp-c-text-1); background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); border-radius: 5px; padding: 6px; min-width: 0; width: 100%; }
 .filter-actions { display: flex; align-items: center; gap: 6px; }
