@@ -292,6 +292,190 @@ for (const locale of ['en', 'pt'] as const) {
   })
 }
 
+async function focusGeometry(control: Locator) {
+  return control.evaluate(element => {
+    const rect = element.getBoundingClientRect()
+    const row = element.closest('form')!.querySelector('.search-field')!
+    const search = row.getBoundingClientRect()
+    const headerBottom = Math.max(0, ...Array.from(document.querySelectorAll('.VPNav, .VPLocalNav'))
+      .filter(header => ['fixed', 'sticky'].includes(getComputedStyle(header).position) && header.getBoundingClientRect().width > 0)
+      .map(header => header.getBoundingClientRect().bottom))
+    const style = getComputedStyle(element)
+    const outline = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)
+    return {
+      rect: rect.toJSON(), search: search.toJSON(), headerBottom, outline, outlineStyle: style.outlineStyle,
+      focused: element === document.activeElement, keyboard: element.matches(':focus-visible'),
+      hit: element.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)),
+      topBoundary: row.contains(element) ? headerBottom : Math.max(headerBottom, search.bottom),
+      height: innerHeight, width: innerWidth, scroll: scrollY,
+    }
+  })
+}
+
+async function expectVisibleFilterFocus(control: Locator, description: string) {
+  await expect(control).toBeFocused()
+  const focus = await focusGeometry(control)
+  console.log(`${description}: ${JSON.stringify(focus)}`)
+  expect(focus.outlineStyle).not.toBe('none')
+  expect(focus.outline).toBeGreaterThan(0)
+  expect(focus.rect.top - focus.outline).toBeGreaterThanOrEqual(focus.topBoundary)
+  expect(focus.rect.bottom + focus.outline).toBeLessThanOrEqual(focus.height)
+  expect(focus.rect.left - focus.outline).toBeGreaterThanOrEqual(0)
+  expect(focus.rect.right + focus.outline).toBeLessThanOrEqual(focus.width)
+  expect(focus.hit).toBe(true)
+  return focus
+}
+
+// Use the actual sticky row and control positions rather than a viewport-specific scroll offset.
+async function alignBelowSearch(control: Locator, mobile: boolean) {
+  await control.evaluate(element => {
+    const row = element.closest('form')!.querySelector('.search-field')!
+    scrollBy(0, row.getBoundingClientRect().top - parseFloat(getComputedStyle(row).top) + 20)
+    scrollBy(0, element.getBoundingClientRect().top - row.getBoundingClientRect().bottom - 10)
+  })
+  if (mobile) await expect(control.page().locator('.VPLocalNav')).toBeVisible()
+}
+
+for (const locale of ['en', 'pt'] as const) {
+  test(`filter controls remain visible during reverse and forward keyboard navigation in ${locale}`, async ({ page }, testInfo) => {
+    const pt = locale === 'pt'
+    const widths = testInfo.project.name === 'desktop' ? [1280] : [390, 412]
+    const outer = page.getByRole('button', { name: pt ? 'Filtros' : 'Filters', exact: true })
+    const clear = page.getByRole('button', { name: pt ? 'Limpar filtros' : 'Clear filters', exact: true })
+    const period = page.getByRole('combobox', { name: pt ? 'Período' : 'Period' })
+    const repository = page.getByLabel(pt ? 'Repositório' : 'Repository', { exact: true })
+    const picker = page.getByLabel(pt ? 'Tipo de atividade' : 'Activity type', { exact: true })
+    const standard = page.getByRole('radio', { name: pt ? 'Minhas contribuições' : 'My contributions', exact: true })
+    const all = page.getByRole('radio', { name: pt ? 'Todas as ações' : 'All actions', exact: true })
+    const submit = page.getByRole('button', { name: pt ? 'Buscar' : 'Search', exact: true })
+    const query = page.getByLabel(pt ? 'Buscar títulos' : 'Search titles')
+    const rows = page.locator('.event-row a')
+    const summary = page.locator('#timeline-filter-summary')
+    const requests: string[] = []
+    await fixtureData(page)
+    page.on('request', request => {
+      if (request.url().includes('/data/')) requests.push(request.url())
+    })
+
+    for (const width of widths) {
+      const context = `${locale} ${width}`
+      await page.setViewportSize({ width, height: width === 1280 ? 720 : 839 })
+      await page.goto(pt ? 'pt/' : './')
+      await expect(rows).toHaveText(['December activity', 'Seed acceptance', 'Seed opening'])
+      await expect(page.getByText(pt ? 'Fim dos resultados disponíveis.' : 'End of available results.')).toBeVisible()
+      const before = [...requests]
+      const url = page.url()
+      const applied = await summary.innerText()
+
+      await outer.focus()
+      await page.keyboard.press('Enter')
+      await picker.focus()
+      await page.keyboard.press('Enter')
+      await page.keyboard.press('Tab')
+      await expect(standard).toBeFocused()
+      await expect(standard).toBeChecked()
+      await page.keyboard.press('ArrowDown')
+      await expect(all).toBeFocused()
+      await expect(all).toBeChecked()
+      await page.keyboard.press('ArrowUp')
+      await expect(standard).toBeChecked()
+      await alignBelowSearch(standard, width !== 1280)
+      const first = await expectVisibleFilterFocus(standard, `${context} radio before Shift+Tab`)
+      expect(first.search.top).toBeGreaterThanOrEqual(first.headerBottom)
+      expect(first.rect.top - first.search.bottom).toBeCloseTo(10, 0)
+      const hiddenSummary = await focusGeometry(picker)
+      console.log(`${context} summary before Shift+Tab: ${JSON.stringify(hiddenSummary)}`)
+      expect(hiddenSummary.hit).toBe(false)
+      expect(hiddenSummary.rect.top).toBeLessThan(hiddenSummary.search.bottom)
+
+      await page.keyboard.press('Shift+Tab')
+      await expectVisibleFilterFocus(picker, `${context} summary after Shift+Tab`)
+      await page.screenshot({ path: testInfo.outputPath(`filter-summary-${width}.png`) })
+      await expect(standard).toBeChecked()
+      await expect(page.getByRole('radio')).toHaveCount(31)
+      await expect(summary).toHaveText(applied)
+      await expect(rows).toHaveText(['December activity', 'Seed acceptance', 'Seed opening'])
+      expect(page.url()).toBe(url)
+      expect(requests).toEqual(before)
+
+      if (width !== 1280) {
+        await alignBelowSearch(picker, true)
+        const hiddenRepository = await focusGeometry(repository)
+        console.log(`${context} repository before Shift+Tab: ${JSON.stringify(hiddenRepository)}`)
+        expect(hiddenRepository.hit).toBe(false)
+        expect(hiddenRepository.rect.top).toBeLessThan(hiddenRepository.search.bottom)
+      }
+      for (const [control, name] of [[repository, 'repository'], [period, 'period'], [clear, 'clear'], [outer, 'filters'], [submit, 'submit'], [query, 'query']] as const) {
+        await page.keyboard.press('Shift+Tab')
+        await expectVisibleFilterFocus(control, `${context} reverse ${name}`)
+        if (control === repository) await page.screenshot({ path: testInfo.outputPath(`filter-repository-${width}.png`) })
+      }
+      for (const [control, name] of [[submit, 'submit'], [outer, 'filters'], [clear, 'clear'], [period, 'period'], [repository, 'repository'], [picker, 'summary'], [standard, 'radio']] as const) {
+        const previous = await focusGeometry(control)
+        await page.keyboard.press('Tab')
+        const focused = await expectVisibleFilterFocus(control, `${context} forward ${name}`)
+        if (previous.hit && previous.rect.top - focused.outline >= previous.topBoundary && previous.rect.bottom + focused.outline <= previous.height) {
+          expect(focused.scroll).toBe(previous.scroll)
+        }
+      }
+      await expect(standard).toBeChecked()
+      await expect(page.getByRole('radio', { checked: true })).toHaveCount(1)
+
+      await period.selectOption('interval')
+      const from = page.getByLabel(pt ? 'De' : 'From', { exact: true })
+      const to = page.getByLabel(pt ? 'Até' : 'To', { exact: true })
+      await from.fill('2026-12-20')
+      await to.fill('2026-11-01')
+      await picker.focus()
+      await page.keyboard.press('Shift+Tab')
+      await expectVisibleFilterFocus(repository, `${context} interval repository`)
+      if (width !== 1280) {
+        await alignBelowSearch(repository, true)
+        const hiddenDate = await focusGeometry(to)
+        console.log(`${context} date before Shift+Tab: ${JSON.stringify(hiddenDate)}`)
+        expect(hiddenDate.hit).toBe(false)
+      }
+      await page.keyboard.press('Shift+Tab')
+      await expectVisibleFilterFocus(to, `${context} interval to`)
+      if (width !== 1280) await alignBelowSearch(to, true)
+      // Chromium's native date control tabs through its individual date segments.
+      for (let segment = 0; segment < 4; segment++) {
+        await page.keyboard.press('Shift+Tab')
+        if ((await focusGeometry(from)).focused) break
+        await expectVisibleFilterFocus(to, `${context} interval to segment`)
+      }
+      await expectVisibleFilterFocus(from, `${context} interval from`)
+      await expect(from).toHaveValue('2026-12-20')
+      await expect(to).toHaveValue('2026-11-01')
+      await expect(period).toHaveValue('interval')
+      await expect(standard).toBeChecked()
+      await expect(summary).toHaveText(applied)
+      await expect(rows).toHaveText(['December activity', 'Seed acceptance', 'Seed opening'])
+      expect(page.url()).toBe(url)
+      expect(requests).toEqual(before)
+
+      await picker.focus()
+      await page.keyboard.press('Enter')
+      await expect(standard).toBeHidden()
+      const closed = await focusGeometry(repository)
+      await page.keyboard.press('Shift+Tab')
+      const closedRepository = await expectVisibleFilterFocus(repository, `${context} closed picker repository`)
+      expect(closedRepository.scroll).toBe(closed.scroll)
+      await page.keyboard.press('Tab')
+      const closedSummary = await expectVisibleFilterFocus(picker, `${context} closed picker summary`)
+      expect(closedSummary.scroll).toBe(closedRepository.scroll)
+      await page.keyboard.press('Enter')
+      await expect(standard).toBeChecked()
+      await expect(from).toHaveValue('2026-12-20')
+      await expect(to).toHaveValue('2026-11-01')
+      await expect(summary).toHaveText(applied)
+      await expect(rows).toHaveText(['December activity', 'Seed acceptance', 'Seed opening'])
+      expect(page.url()).toBe(url)
+      expect(requests).toEqual(before)
+    }
+  })
+}
+
 for (const locale of ['en', 'pt'] as const) {
   test(`keyboard focus stays visible across activity groups at the scroll boundary in ${locale}`, async ({ page }, testInfo) => {
     const pt = locale === 'pt'
@@ -320,24 +504,8 @@ for (const locale of ['en', 'pt'] as const) {
     expect(hiddenPredecessor).toBe(true)
 
     async function expectVisibleFocus(radio: Locator) {
-      await expect(radio).toBeFocused()
       await expect(radio).toBeChecked()
-      const focus = await radio.evaluate(input => {
-        const rect = input.getBoundingClientRect()
-        const row = input.closest('form')!.querySelector('.search-field')!.getBoundingClientRect()
-        const style = getComputedStyle(input)
-        const outline = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)
-        return {
-          top: rect.top, bottom: rect.bottom, rowBottom: row.bottom, outline, outlineStyle: style.outlineStyle,
-          hit: input.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)),
-          height: innerHeight, scroll: scrollY,
-        }
-      })
-      console.log(`keyboard ${locale} ${testInfo.project.name} ${await radio.getAttribute('value')}: ${JSON.stringify(focus)}`)
-      expect(focus.outlineStyle).not.toBe('none')
-      expect(focus.top - focus.outline).toBeGreaterThanOrEqual(focus.rowBottom)
-      expect(focus.bottom + focus.outline).toBeLessThanOrEqual(focus.height)
-      expect(focus.hit).toBe(true)
+      await expectVisibleFilterFocus(radio, `keyboard ${locale} ${testInfo.project.name} ${await radio.getAttribute('value')}`)
     }
 
     await page.keyboard.press('ArrowUp')

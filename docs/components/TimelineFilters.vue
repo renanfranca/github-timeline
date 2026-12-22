@@ -50,14 +50,17 @@ const periodValue = computed({
   get: () => from.value.slice(0, kind.value === 'year' ? 4 : kind.value === 'month' ? 7 : 10),
   set: value => { from.value = value + (kind.value === 'year' ? '-01-01' : kind.value === 'month' ? '-01' : '') },
 })
-function revealFocusedOption(event: FocusEvent) {
-  const input = event.target
-  if (!(input instanceof HTMLInputElement) || !input.matches(':focus-visible') || !searchField.value) return
-  const bounds = input.getBoundingClientRect()
-  const style = getComputedStyle(input)
+function revealFocusedControl(event: FocusEvent) {
+  const control = event.target
+  if (!(control instanceof HTMLElement) ||
+    !control.matches(':focus-visible, input:is([type="date"], [type="month"]):focus-within') ||
+    !activityPicker.value?.open || !searchField.value || searchField.value.contains(control)) return
+  const bounds = control.getBoundingClientRect()
+  const style = getComputedStyle(control)
   const outline = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)
-  if (bounds.top - outline < searchField.value.getBoundingClientRect().bottom || bounds.bottom + outline > window.innerHeight) {
-    input.scrollIntoView({ block: 'center', inline: 'nearest' })
+  const visibleTop = Math.max(searchField.value.getBoundingClientRect().bottom, parseFloat(getComputedStyle(searchField.value).top))
+  if (bounds.top - outline < visibleTop || bounds.bottom + outline > window.innerHeight) {
+    control.scrollIntoView({ block: 'center', inline: 'nearest' })
   }
 }
 
@@ -78,7 +81,7 @@ function apply() {
 </script>
 
 <template>
-  <form class="filters" novalidate @submit.prevent="apply">
+  <form class="filters" novalidate @submit.prevent="apply" @focusin="revealFocusedControl">
     <div ref="searchField" class="search-field">
       <label>{{ copy.query }} <input v-model="q" type="search" maxlength="1000" /></label>
       <button type="submit" class="primary search-submit">{{ copy.search }}</button>
@@ -111,7 +114,7 @@ function apply() {
       </div>
       <details ref="activityPicker" class="activity-picker">
         <summary :aria-label="copy.type" aria-describedby="draft-activity">{{ copy.type }} <strong id="draft-activity">{{ copy.activity[type] }}</strong></summary>
-        <div class="activity-options" @focusin="revealFocusedOption">
+        <div class="activity-options">
           <div v-for="column in activityGroups" :key="column[0].id" class="activity-column">
             <fieldset v-for="group in column" :key="group.id">
               <legend>{{ copy.groups[group.id] }}</legend>
@@ -148,7 +151,9 @@ function apply() {
 .period-and-repo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px; }
 label { display: flex; flex-direction: column; font-size: 13px; color: var(--vp-c-text-2); min-width: 0; }
 input, select { color: var(--vp-c-text-1); background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); border-radius: 5px; padding: 6px; min-width: 0; width: 100%; }
+.filters:has(.activity-picker[open]) input:is([type="date"], [type="month"]):focus-within { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
 .filter-actions { display: flex; align-items: center; gap: 6px; }
+.filters:has(.activity-picker[open]) .filter-actions button:focus-visible { outline-offset: 2px; }
 .filter-toggle { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; line-height: 1.4; }
 .filter-toggle #timeline-filter-summary { color: var(--vp-c-text-2); font-size: 13px; margin-inline-start: 4px; }
 .filter-actions > button:last-child { flex-shrink: 0; }
