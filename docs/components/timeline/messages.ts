@@ -1,4 +1,5 @@
 import type { EventType } from '../../../src/timeline/events'
+import type { ActivityFilter } from '../../../src/timeline/filters'
 
 const actionsEn: Record<EventType, string> = {
   pr_opened: 'PR opened', pr_merged: 'PR merged', pr_closed: 'PR closed', pr_reopened: 'PR reopened',
@@ -14,11 +15,60 @@ const actionsPt: Record<EventType, string> = {
   commit: 'Commit criado', push: 'Push', release: 'Release', ref_created: 'Referência criada',
   ref_deleted: 'Referência excluída', fork: 'Fork', star: 'Star',
 }
+type ActivityLabels = Record<ActivityFilter | '', string>
+export const activityGroups = [
+  [
+    { id: 'overview', values: ['', 'all'] },
+    { id: 'pullRequests', values: ['pr_opened', 'pr_merged', 'pr_merged_by_me', 'pr_accepted', 'pr_closed', 'pr_reopened'] },
+    { id: 'reviews', values: ['review', 'review_comment', 'review_approved', 'review_changes_requested', 'review_commented', 'review_dismissed'] },
+  ],
+  [
+    { id: 'issues', values: ['issue_opened', 'issue_closed', 'issue_reopened', 'issue_comment'] },
+    { id: 'commits', values: ['commit', 'push', 'release'] },
+    { id: 'refs', values: ['ref_created', 'ref_deleted', 'repository_created', 'repository_deleted', 'branch_created', 'branch_deleted', 'tag_created', 'tag_deleted'] },
+    { id: 'social', values: ['star', 'fork'] },
+  ],
+] as const satisfies readonly (readonly { id: string; values: readonly (ActivityFilter | '')[] }[])[]
+
+type GroupLabels = Record<typeof activityGroups[number][number]['id'], string>
+const groupsEn: GroupLabels = {
+  overview: 'Overview', pullRequests: 'Pull requests', reviews: 'Code reviews',
+  issues: 'Issues and conversations', commits: 'Commits, pushes and releases',
+  refs: 'Repositories, branches and tags', social: 'Stars and forks',
+}
+const groupsPt: GroupLabels = {
+  overview: 'Visão geral', pullRequests: 'Pull requests', reviews: 'Revisões de código',
+  issues: 'Issues e conversas', commits: 'Commits, pushes e releases',
+  refs: 'Repositórios, branches e tags', social: 'Stars e forks',
+}
+const activityEn: ActivityLabels = {
+  ...actionsEn,
+  '': 'My contributions', all: 'All actions',
+  pr_merged: 'All merged PRs', pr_merged_by_me: 'PR merged by me', pr_accepted: 'PR accepted',
+  review: 'All submitted reviews', review_approved: 'Review approved', review_changes_requested: 'Changes requested',
+  review_commented: 'Review commented', review_dismissed: 'Review dismissed',
+  issue_comment: 'Conversation comment',
+  ref_created: 'All refs created', ref_deleted: 'All refs deleted',
+  repository_created: 'Repository created', repository_deleted: 'Repository deleted',
+  branch_created: 'Branch created', branch_deleted: 'Branch deleted',
+  tag_created: 'Tag created', tag_deleted: 'Tag deleted',
+}
+const activityPt: ActivityLabels = {
+  ...actionsPt,
+  '': 'Minhas contribuições', all: 'Todas as ações',
+  pr_merged: 'Todos os PRs mesclados', pr_merged_by_me: 'PR mesclado por mim', pr_accepted: 'PR aceito',
+  review: 'Todas as revisões enviadas', review_approved: 'Revisão aprovada', review_changes_requested: 'Alterações solicitadas',
+  review_commented: 'Revisão comentada', review_dismissed: 'Revisão dispensada',
+  ref_created: 'Referências criadas (todas)', ref_deleted: 'Referências excluídas (todas)',
+  repository_created: 'Repositório criado', repository_deleted: 'Repositório excluído',
+  branch_created: 'Branch criada', branch_deleted: 'Branch excluída',
+  tag_created: 'Tag criada', tag_deleted: 'Tag excluída',
+}
 export const messages = {
   en: {
-    actions: actionsEn, accepted: 'PR accepted', language: 'Português', date: 'Day', month: 'Month', year: 'Year', interval: 'Interval',
+    actions: actionsEn, activity: activityEn, groups: groupsEn, accepted: activityEn.pr_accepted, language: 'Português', date: 'Day', month: 'Month', year: 'Year', interval: 'Interval',
     period: 'Period', from: 'From', to: 'To', filters: 'Filters', search: 'Search', entireHistory: 'Entire published history',
-    type: 'Activity type', standard: 'My contributions', all: 'All actions', repo: 'Repository', query: 'Search titles',
+    type: 'Activity type', repo: 'Repository', query: 'Search titles',
     clear: 'Clear filters', copy: 'Copy link', copied: 'Link copied', copyFailed: 'Copy this link from the address bar.',
     loading: 'Loading activity…', error: 'Could not load all requested data.', retry: 'Retry', invalid: 'Invalid selection. Choose a valid period and filters.',
     reset: 'Reset selection', more: 'Load more', end: 'End of available results.', additional: 'More results may be available.', noMatches: 'No matching activity in the published data.',
@@ -32,9 +82,9 @@ export const messages = {
     noCoverage: 'No source coverage has been recorded.', reasons: 'Known limitations',
   },
   pt: {
-    actions: actionsPt, accepted: 'PR aceito', language: 'English', date: 'Dia', month: 'Mês', year: 'Ano', interval: 'Intervalo',
+    actions: actionsPt, activity: activityPt, groups: groupsPt, accepted: activityPt.pr_accepted, language: 'English', date: 'Dia', month: 'Mês', year: 'Ano', interval: 'Intervalo',
     period: 'Período', from: 'De', to: 'Até', filters: 'Filtros', search: 'Buscar', entireHistory: 'Todo o histórico publicado',
-    type: 'Tipo de atividade', standard: 'Minhas contribuições', all: 'Todas as ações', repo: 'Repositório', query: 'Buscar títulos',
+    type: 'Tipo de atividade', repo: 'Repositório', query: 'Buscar títulos',
     clear: 'Limpar filtros', copy: 'Copiar link', copied: 'Link copiado', copyFailed: 'Copie o link da barra de endereços.',
     loading: 'Carregando atividades…', error: 'Não foi possível carregar todos os dados solicitados.', retry: 'Tentar novamente', invalid: 'Seleção inválida. Escolha um período e filtros válidos.',
     reset: 'Redefinir seleção', more: 'Carregar mais', end: 'Fim dos resultados disponíveis.', additional: 'Pode haver mais resultados.', noMatches: 'Nenhuma atividade corresponde aos filtros nos dados publicados.',
