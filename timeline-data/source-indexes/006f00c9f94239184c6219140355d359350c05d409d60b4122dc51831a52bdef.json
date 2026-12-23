@@ -1,0 +1,4378 @@
+[
+  {
+    "source": "rest-search",
+    "identity": "/repos/seed4j/seed4j-cli/pulls/170",
+    "day": "2026-03-09",
+    "capturedAt": "2026-12-23T22:56:00.863Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_merged:170",
+        "timestamp": "2026-03-09T13:26:52Z",
+        "localDate": "2026-03-09",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:170"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/170",
+        "subject": "chore(java): update java to v25",
+        "type": "pr_merged",
+        "resource": {
+          "number": 170
+        }
+      }
+    ],
+    "digest": "99817054f547ef62a6ba757c4e725e4c65af7445cb6ae40addfd554145edb341"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/seed4j/seed4j-cli/pulls/171",
+    "day": "2026-03-10",
+    "capturedAt": "2026-12-23T22:56:00.502Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_merged:171",
+        "timestamp": "2026-03-10T13:50:32Z",
+        "localDate": "2026-03-10",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:171"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/171",
+        "subject": "use seed4j from maven central",
+        "type": "pr_merged",
+        "resource": {
+          "number": 171
+        }
+      }
+    ],
+    "digest": "e60f4cf981319290ab2227938a05af2073d1ac7f629d40ade55ed555fcdf0abf"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/seed4j/seed4j-cli/pulls/178",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:00.164Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_merged:178",
+        "timestamp": "2026-03-20T12:48:49Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:178"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/178",
+        "subject": "allow use customized seed4j extension",
+        "type": "pr_merged",
+        "resource": {
+          "number": 178
+        }
+      }
+    ],
+    "digest": "99602d56c90e71c3f15b84ea61f1c9122a4763dc0279c43018d032a48c8facbe"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/seed4j/seed4j-cli/pulls/182",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:55:59.830Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_merged:182",
+        "timestamp": "2026-03-24T16:33:32Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:182"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/182",
+        "subject": "display modules dependencies at list command",
+        "type": "pr_merged",
+        "resource": {
+          "number": 182
+        }
+      }
+    ],
+    "digest": "d86ab5e26848b7ba113785d0e0b6d220f1b8c475c6a921e2b07d279f8cf805f5"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/seed4j/seed4j-cli/pulls/183",
+    "day": "2026-03-25",
+    "capturedAt": "2026-12-23T22:55:59.336Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_merged:183",
+        "timestamp": "2026-03-25T18:21:23Z",
+        "localDate": "2026-03-25",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:183"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/183",
+        "subject": "fix standard mode extension leak",
+        "type": "pr_merged",
+        "resource": {
+          "number": 183
+        }
+      }
+    ],
+    "digest": "b289dfe8b5450d0119f060a9096211fff2a9e81da086b886bf540a1df760ff20"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/seed4j/seed4j/pulls/14120",
+    "day": "2026-03-03",
+    "capturedAt": "2026-12-23T22:56:01.322Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j:pr_merged:14120",
+        "timestamp": "2026-03-03T20:22:45Z",
+        "localDate": "2026-03-03",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:14120"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j/pull/14120",
+        "subject": "13016 hide nested feature dependencies",
+        "type": "pr_merged",
+        "resource": {
+          "number": 14120
+        }
+      }
+    ],
+    "digest": "11f27bd10f515eb466b26f0f2dc780df90dea2acc6e4832c87d9b910e9178acf"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/codex-agents:bcfebbd1521a2acf7c877eaefbb5014bf18096ec",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1187352310:commit:bcfebbd1521a2acf7c877eaefbb5014bf18096ec",
+        "timestamp": "2026-03-20T16:18:32Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1187352310,
+          "name": "renanfranca/codex-agents"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:bcfebbd1521a2acf7c877eaefbb5014bf18096ec"
+          }
+        ],
+        "url": "https://github.com/renanfranca/codex-agents/commit/bcfebbd1521a2acf7c877eaefbb5014bf18096ec",
+        "subject": "Initial commit",
+        "type": "commit",
+        "resource": {
+          "sha": "bcfebbd1521a2acf7c877eaefbb5014bf18096ec"
+        }
+      }
+    ],
+    "digest": "5c61976de1c6ca20e9fca2be2f947cb731e460942533ab163db59585ea193a59"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/codex-skills:014c017e671cf4db00f0b9e4c6cc188549eca7bc",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1187295620:commit:014c017e671cf4db00f0b9e4c6cc188549eca7bc",
+        "timestamp": "2026-03-20T18:47:21Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1187295620,
+          "name": "renanfranca/codex-skills"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:014c017e671cf4db00f0b9e4c6cc188549eca7bc"
+          }
+        ],
+        "url": "https://github.com/renanfranca/codex-skills/commit/014c017e671cf4db00f0b9e4c6cc188549eca7bc",
+        "subject": "chore(tdd-strict-autonomous): add phase icons to cycle labels",
+        "type": "commit",
+        "resource": {
+          "sha": "014c017e671cf4db00f0b9e4c6cc188549eca7bc"
+        }
+      }
+    ],
+    "digest": "90d07ed0c7e10c2b72ca5464e222567945f3cdf542c01837fcae9804225574ec"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/codex-skills:0500e579eccc1989b77a64f24785dd9f477c57b5",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1187295620:commit:0500e579eccc1989b77a64f24785dd9f477c57b5",
+        "timestamp": "2026-03-20T15:04:36Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1187295620,
+          "name": "renanfranca/codex-skills"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:0500e579eccc1989b77a64f24785dd9f477c57b5"
+          }
+        ],
+        "url": "https://github.com/renanfranca/codex-skills/commit/0500e579eccc1989b77a64f24785dd9f477c57b5",
+        "subject": "Initial commit",
+        "type": "commit",
+        "resource": {
+          "sha": "0500e579eccc1989b77a64f24785dd9f477c57b5"
+        }
+      }
+    ],
+    "digest": "c148b586fb820aa9c4438864424c78a8a04eea703eb1469fec292aecec32ded5"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/codex-skills:18c7e998edc87976e5534abf9f2b279170ab8524",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1187295620:commit:18c7e998edc87976e5534abf9f2b279170ab8524",
+        "timestamp": "2026-03-20T18:29:45Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1187295620,
+          "name": "renanfranca/codex-skills"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:18c7e998edc87976e5534abf9f2b279170ab8524"
+          }
+        ],
+        "url": "https://github.com/renanfranca/codex-skills/commit/18c7e998edc87976e5534abf9f2b279170ab8524",
+        "subject": "chore(tdd): tighten checkpoint pushback",
+        "type": "commit",
+        "resource": {
+          "sha": "18c7e998edc87976e5534abf9f2b279170ab8524"
+        }
+      }
+    ],
+    "digest": "24694c1e46f0805ae22d0c32f0a7ab57434d05a0a31b53cd8b981a63706115c1"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/codex-skills:4082ab660f7cf839dd897c5c6d7159ae169ddd6f",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1187295620:commit:4082ab660f7cf839dd897c5c6d7159ae169ddd6f",
+        "timestamp": "2026-03-20T18:45:58Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1187295620,
+          "name": "renanfranca/codex-skills"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:4082ab660f7cf839dd897c5c6d7159ae169ddd6f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/codex-skills/commit/4082ab660f7cf839dd897c5c6d7159ae169ddd6f",
+        "subject": "feat(tdd-strict-autonomous): add autonomous TDD skill",
+        "type": "commit",
+        "resource": {
+          "sha": "4082ab660f7cf839dd897c5c6d7159ae169ddd6f"
+        }
+      }
+    ],
+    "digest": "3f21c23f0b818f3caf0bf18168c0493fc23d36cb98d8d2d8dac93eb50cde31ee"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/codex-skills:e9a919b557a277e898495f94c019a495e8dd0522",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1187295620:commit:e9a919b557a277e898495f94c019a495e8dd0522",
+        "timestamp": "2026-03-20T18:24:10Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1187295620,
+          "name": "renanfranca/codex-skills"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:e9a919b557a277e898495f94c019a495e8dd0522"
+          }
+        ],
+        "url": "https://github.com/renanfranca/codex-skills/commit/e9a919b557a277e898495f94c019a495e8dd0522",
+        "subject": "chore(tdd): add periodic vertical checkpoint guidance",
+        "type": "commit",
+        "resource": {
+          "sha": "e9a919b557a277e898495f94c019a495e8dd0522"
+        }
+      }
+    ],
+    "digest": "d69dd24855bf23a09e880b6b38def883a99c3fc98e056d10f2a924cd3b8e8a08"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/codex-skills:f7fc026119b481ee868af3d3813f43566f0e552f",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1187295620:commit:f7fc026119b481ee868af3d3813f43566f0e552f",
+        "timestamp": "2026-03-20T18:51:03Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1187295620,
+          "name": "renanfranca/codex-skills"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:f7fc026119b481ee868af3d3813f43566f0e552f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/codex-skills/commit/f7fc026119b481ee868af3d3813f43566f0e552f",
+        "subject": "feat(tdd-strict-cycle-confirmation): add confirmation-gated TDD skill",
+        "type": "commit",
+        "resource": {
+          "sha": "f7fc026119b481ee868af3d3813f43566f0e552f"
+        }
+      }
+    ],
+    "digest": "4c847251b54cc1820148b71606511f43eae51d58e671dd2482ccbd9b2c5ede58"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/seed4j-cli-ai-context:1d4717075fae46a49e97118c99447873e8a2a9f0",
+    "day": "2026-03-23",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1186432609:commit:1d4717075fae46a49e97118c99447873e8a2a9f0",
+        "timestamp": "2026-03-23T16:23:21Z",
+        "localDate": "2026-03-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1186432609,
+          "name": "renanfranca/seed4j-cli-ai-context"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:1d4717075fae46a49e97118c99447873e8a2a9f0"
+          }
+        ],
+        "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/1d4717075fae46a49e97118c99447873e8a2a9f0",
+        "subject": "docs: add execution plan for list dependencies",
+        "type": "commit",
+        "resource": {
+          "sha": "1d4717075fae46a49e97118c99447873e8a2a9f0"
+        }
+      }
+    ],
+    "digest": "dfa4b14fe5137e5646e86a5d8e5e56c19779d18db0aeaf703c71f7c1c54012d1"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/seed4j-cli-ai-context:324b9ea9715ae4c94e7c701b70259e00ee9c59f4",
+    "day": "2026-03-25",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1186432609:commit:324b9ea9715ae4c94e7c701b70259e00ee9c59f4",
+        "timestamp": "2026-03-25T16:09:00Z",
+        "localDate": "2026-03-25",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1186432609,
+          "name": "renanfranca/seed4j-cli-ai-context"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:324b9ea9715ae4c94e7c701b70259e00ee9c59f4"
+          }
+        ],
+        "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/324b9ea9715ae4c94e7c701b70259e00ee9c59f4",
+        "subject": "docs: add plan to remove system properties from in-process tests",
+        "type": "commit",
+        "resource": {
+          "sha": "324b9ea9715ae4c94e7c701b70259e00ee9c59f4"
+        }
+      }
+    ],
+    "digest": "51416bab9fbded4763dcc5efd7d3139a64af95d0b3de9df1dbc01abd3a3b3775"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/seed4j-cli-ai-context:3ae1bfd1adea75b6d65bbdc2006ef1fe08bff525",
+    "day": "2026-03-23",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1186432609:commit:3ae1bfd1adea75b6d65bbdc2006ef1fe08bff525",
+        "timestamp": "2026-03-23T16:22:18Z",
+        "localDate": "2026-03-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1186432609,
+          "name": "renanfranca/seed4j-cli-ai-context"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:3ae1bfd1adea75b6d65bbdc2006ef1fe08bff525"
+          }
+        ],
+        "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/3ae1bfd1adea75b6d65bbdc2006ef1fe08bff525",
+        "subject": "docs: add bug report for standard mode extension leak",
+        "type": "commit",
+        "resource": {
+          "sha": "3ae1bfd1adea75b6d65bbdc2006ef1fe08bff525"
+        }
+      }
+    ],
+    "digest": "93b4cbcdaecccde41338b7746b2373fd7fbc4711a83b21a48cd6a4d1fb266ac9"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/seed4j-cli-ai-context:4c82b301ecfcd05962c2d57018d8b8898043b480",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1186432609:commit:4c82b301ecfcd05962c2d57018d8b8898043b480",
+        "timestamp": "2026-03-24T11:46:02Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1186432609,
+          "name": "renanfranca/seed4j-cli-ai-context"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:4c82b301ecfcd05962c2d57018d8b8898043b480"
+          }
+        ],
+        "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/4c82b301ecfcd05962c2d57018d8b8898043b480",
+        "subject": "docs: update execution plan for list dependencies",
+        "type": "commit",
+        "resource": {
+          "sha": "4c82b301ecfcd05962c2d57018d8b8898043b480"
+        }
+      }
+    ],
+    "digest": "8af939ab033f98ff3463171eb28494be141c6ff5d259feb12a3c6f130f38e859"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/seed4j-cli-ai-context:5ebf40281865ddf14bf965d34c7f0b3988aa01e9",
+    "day": "2026-03-25",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1186432609:commit:5ebf40281865ddf14bf965d34c7f0b3988aa01e9",
+        "timestamp": "2026-03-25T16:08:43Z",
+        "localDate": "2026-03-25",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1186432609,
+          "name": "renanfranca/seed4j-cli-ai-context"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:5ebf40281865ddf14bf965d34c7f0b3988aa01e9"
+          }
+        ],
+        "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/5ebf40281865ddf14bf965d34c7f0b3988aa01e9",
+        "subject": "docs: resolve standard mode extension leak",
+        "type": "commit",
+        "resource": {
+          "sha": "5ebf40281865ddf14bf965d34c7f0b3988aa01e9"
+        }
+      }
+    ],
+    "digest": "d6657d16a5dc82f8031cd83625c48c6854aafd57c1c77fe5f36017056c84b966"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/seed4j-cli-ai-context:7805c7b7743f0dec54999f80e5174f979900bc52",
+    "day": "2026-03-19",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1186432609:commit:7805c7b7743f0dec54999f80e5174f979900bc52",
+        "timestamp": "2026-03-19T16:08:29Z",
+        "localDate": "2026-03-19",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1186432609,
+          "name": "renanfranca/seed4j-cli-ai-context"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:7805c7b7743f0dec54999f80e5174f979900bc52"
+          }
+        ],
+        "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/7805c7b7743f0dec54999f80e5174f979900bc52",
+        "subject": "Initial commit",
+        "type": "commit",
+        "resource": {
+          "sha": "7805c7b7743f0dec54999f80e5174f979900bc52"
+        }
+      }
+    ],
+    "digest": "6c24fc4f8dfcb9f73364af6497cb6acfda4b099528f432fd7f7fab2e35b8bf75"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/seed4j-cli-ai-context:7874bca23354ad6b2ab3c34373a221db65a1b7d2",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1186432609:commit:7874bca23354ad6b2ab3c34373a221db65a1b7d2",
+        "timestamp": "2026-03-24T13:30:31Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1186432609,
+          "name": "renanfranca/seed4j-cli-ai-context"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:7874bca23354ad6b2ab3c34373a221db65a1b7d2"
+          }
+        ],
+        "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/7874bca23354ad6b2ab3c34373a221db65a1b7d2",
+        "subject": "docs: record progress on list dependencies plan",
+        "type": "commit",
+        "resource": {
+          "sha": "7874bca23354ad6b2ab3c34373a221db65a1b7d2"
+        }
+      }
+    ],
+    "digest": "4600bd2e33f291c255c0997b9e73d20873146c88194f916ea5179069ddbaff9f"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/seed4j-cli-ai-context:a4cdc1f80b2eee8997ab27b479994f58e47c3d57",
+    "day": "2026-03-25",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1186432609:commit:a4cdc1f80b2eee8997ab27b479994f58e47c3d57",
+        "timestamp": "2026-03-25T14:51:27Z",
+        "localDate": "2026-03-25",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1186432609,
+          "name": "renanfranca/seed4j-cli-ai-context"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:a4cdc1f80b2eee8997ab27b479994f58e47c3d57"
+          }
+        ],
+        "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/a4cdc1f80b2eee8997ab27b479994f58e47c3d57",
+        "subject": "docs: add execution plan for sonar list modules issues",
+        "type": "commit",
+        "resource": {
+          "sha": "a4cdc1f80b2eee8997ab27b479994f58e47c3d57"
+        }
+      }
+    ],
+    "digest": "ccdeb4bf0a1fb766c65edb22d9fdffd97f72f6b61fe7a030016cadb3c4354c10"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:06a6881a17767f12c7139a80f774827befdf9811",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:06a6881a17767f12c7139a80f774827befdf9811",
+        "timestamp": "2026-03-24T15:54:22Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:06a6881a17767f12c7139a80f774827befdf9811"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/06a6881a17767f12c7139a80f774827befdf9811",
+        "subject": "test(command): cover consecutive long dependency hard wrap",
+        "type": "commit",
+        "resource": {
+          "sha": "06a6881a17767f12c7139a80f774827befdf9811"
+        }
+      }
+    ],
+    "digest": "d3de440a9b7a89a94991b3b06f387b8f767ab09d5785d59cf2d548e4c2590da8"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:06db3e818c40ddf081897c57d52cac1d5b14dcb1",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:06db3e818c40ddf081897c57d52cac1d5b14dcb1",
+        "timestamp": "2026-03-24T16:18:28Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:06db3e818c40ddf081897c57d52cac1d5b14dcb1"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/06db3e818c40ddf081897c57d52cac1d5b14dcb1",
+        "subject": "refactor(command): exclude unreachable collector combiner from coverage",
+        "type": "commit",
+        "resource": {
+          "sha": "06db3e818c40ddf081897c57d52cac1d5b14dcb1"
+        }
+      }
+    ],
+    "digest": "7a3f8b9621c0280cc4411a9fa5f3bba6783c39e66c9a2a217305f4e98459e989"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:07f681a09312a71e4a11b3a340aa0c63f80bb0b2",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:07f681a09312a71e4a11b3a340aa0c63f80bb0b2",
+        "timestamp": "2026-03-16T15:42:00Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:07f681a09312a71e4a11b3a340aa0c63f80bb0b2"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/07f681a09312a71e4a11b3a340aa0c63f80bb0b2",
+        "subject": "test(bootstrap): add dual-mode extension list packaged e2e",
+        "type": "commit",
+        "resource": {
+          "sha": "07f681a09312a71e4a11b3a340aa0c63f80bb0b2"
+        }
+      }
+    ],
+    "digest": "996b46579e253fdf5d6c6d34fb44ca955be97ce695e22ab43a25b526b1c88f57"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:0a945ab87a339a4630774ff7a4ded9ee3ebc32b2",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:0a945ab87a339a4630774ff7a4ded9ee3ebc32b2",
+        "timestamp": "2026-03-16T13:21:41Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:0a945ab87a339a4630774ff7a4ded9ee3ebc32b2"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/0a945ab87a339a4630774ff7a4ded9ee3ebc32b2",
+        "subject": "docs(ai-agent): require production-wired test seams",
+        "type": "commit",
+        "resource": {
+          "sha": "0a945ab87a339a4630774ff7a4ded9ee3ebc32b2"
+        }
+      }
+    ],
+    "digest": "35bb3b8e94f61f56cf25481d7aeecfeb01bac766ef33429d11b4d539cc4ac937"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:0b2a06b7c1cb9bc69273058e47dcd5e9f35d08e9",
+    "day": "2026-03-14",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:0b2a06b7c1cb9bc69273058e47dcd5e9f35d08e9",
+        "timestamp": "2026-03-14T03:26:57Z",
+        "localDate": "2026-03-14",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:0b2a06b7c1cb9bc69273058e47dcd5e9f35d08e9"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/0b2a06b7c1cb9bc69273058e47dcd5e9f35d08e9",
+        "subject": "refactor(bootstrap): move runtime types to domain package",
+        "type": "commit",
+        "resource": {
+          "sha": "0b2a06b7c1cb9bc69273058e47dcd5e9f35d08e9"
+        }
+      }
+    ],
+    "digest": "0472680654603b5ef7792e0c3f28639899bc96fbed2a329415f5bfc7cbaf55e8"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:1558e9393c9329ce4ef32fad8a2bf506782b3011",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:1558e9393c9329ce4ef32fad8a2bf506782b3011",
+        "timestamp": "2026-03-16T13:26:15Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:1558e9393c9329ce4ef32fad8a2bf506782b3011"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/1558e9393c9329ce4ef32fad8a2bf506782b3011",
+        "subject": "refactor(bootstrap): remove unused executable path overloads",
+        "type": "commit",
+        "resource": {
+          "sha": "1558e9393c9329ce4ef32fad8a2bf506782b3011"
+        }
+      }
+    ],
+    "digest": "a95c7ae2f5f4a9224f7263d3dfaa6de59d0971927b9d1e9c195ab4dd16680956"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:17edf61d96c2833af7544d40f70d80e4720d2f72",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:17edf61d96c2833af7544d40f70d80e4720d2f72",
+        "timestamp": "2026-03-24T16:25:55Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:17edf61d96c2833af7544d40f70d80e4720d2f72"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/17edf61d96c2833af7544d40f70d80e4720d2f72",
+        "subject": "docs(ai-agent): add sonar execution learnings",
+        "type": "commit",
+        "resource": {
+          "sha": "17edf61d96c2833af7544d40f70d80e4720d2f72"
+        }
+      }
+    ],
+    "digest": "d9157f535b1e31fe56e8da1e778e729964f9b43f25c4447b1221a1e37be2a6f5"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:1926054234f39f5d89177a41b72ff47204743518",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:1926054234f39f5d89177a41b72ff47204743518",
+        "timestamp": "2026-03-16T16:06:01Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:1926054234f39f5d89177a41b72ff47204743518"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/1926054234f39f5d89177a41b72ff47204743518",
+        "subject": "test(bootstrap): inline extension runtime fixture assertions",
+        "type": "commit",
+        "resource": {
+          "sha": "1926054234f39f5d89177a41b72ff47204743518"
+        }
+      }
+    ],
+    "digest": "e74fd725e7fc067823c014f85ab4e7c7d7d38009d64d2d0703466c2bb202fb70"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:1a838f5176483eb4d99517ad44bc76686eae0aef",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:1a838f5176483eb4d99517ad44bc76686eae0aef",
+        "timestamp": "2026-03-16T12:57:52Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:1a838f5176483eb4d99517ad44bc76686eae0aef"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/1a838f5176483eb4d99517ad44bc76686eae0aef",
+        "subject": "fix(bootstrap): resolve executable path from classpath",
+        "type": "commit",
+        "resource": {
+          "sha": "1a838f5176483eb4d99517ad44bc76686eae0aef"
+        }
+      }
+    ],
+    "digest": "4485f8dddf46726f2ed3ce0a92e6c4ae8d921fb8ba170c97204f9ce59ce08bfe"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:1f7d08584edf395189fcbbded5224c6d1d521932",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:1f7d08584edf395189fcbbded5224c6d1d521932",
+        "timestamp": "2026-03-24T16:10:04Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:1f7d08584edf395189fcbbded5224c6d1d521932"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/1f7d08584edf395189fcbbded5224c6d1d521932",
+        "subject": "fix(command): preserve wrapped dependency lines",
+        "type": "commit",
+        "resource": {
+          "sha": "1f7d08584edf395189fcbbded5224c6d1d521932"
+        }
+      }
+    ],
+    "digest": "f6bad5e2cbff29f5f5c01f522c9da8159a8decf295ee53dde946866f65487cda"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:202f47bf505ed95334d838c02a6256a7cc81572f",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:202f47bf505ed95334d838c02a6256a7cc81572f",
+        "timestamp": "2026-03-16T16:21:27Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:202f47bf505ed95334d838c02a6256a7cc81572f"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/202f47bf505ed95334d838c02a6256a7cc81572f",
+        "subject": "docs(ai-agent): remove tech debt local-file note",
+        "type": "commit",
+        "resource": {
+          "sha": "202f47bf505ed95334d838c02a6256a7cc81572f"
+        }
+      }
+    ],
+    "digest": "d35ddb4c697bdb1154c8b2d02d1e2bb8eb26f1d05b500cf1c81767465255fb73"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:2063265498969942cb74950abd12efaa74766992",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:2063265498969942cb74950abd12efaa74766992",
+        "timestamp": "2026-03-16T12:36:48Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:2063265498969942cb74950abd12efaa74766992"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/2063265498969942cb74950abd12efaa74766992",
+        "subject": "refactor(bootstrap): narrow seed4j cli launcher constructor visibility",
+        "type": "commit",
+        "resource": {
+          "sha": "2063265498969942cb74950abd12efaa74766992"
+        }
+      }
+    ],
+    "digest": "ac920a19492cc3c55f3d3a6f4a43c01c6bca1614bd00149543802069849c0c36"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:2479ad99a962705a87a6718fa5bfa4d8175487b3",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:2479ad99a962705a87a6718fa5bfa4d8175487b3",
+        "timestamp": "2026-03-16T16:53:21Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:2479ad99a962705a87a6718fa5bfa4d8175487b3"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/2479ad99a962705a87a6718fa5bfa4d8175487b3",
+        "subject": "docs(ai-agent): add extension runtime behavior note",
+        "type": "commit",
+        "resource": {
+          "sha": "2479ad99a962705a87a6718fa5bfa4d8175487b3"
+        }
+      }
+    ],
+    "digest": "7378dfd7e5ca83ccef7ea914cc9512e602bffd3d667f4b4ac0cea4a9c74dce73"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:288f6584b79012035b41a4d2df8053c9d176b036",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:288f6584b79012035b41a4d2df8053c9d176b036",
+        "timestamp": "2026-03-24T15:30:52Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:288f6584b79012035b41a4d2df8053c9d176b036"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/288f6584b79012035b41a4d2df8053c9d176b036",
+        "subject": "fix(command): hard-wrap long dependency tokens",
+        "type": "commit",
+        "resource": {
+          "sha": "288f6584b79012035b41a4d2df8053c9d176b036"
+        }
+      }
+    ],
+    "digest": "c00a61b095a580ffa418210f82cc6e1e1a9a083f7931d42ed86ace7be0cb1389"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:2b1fe85d2fcf5c863b5d811531a05b77a0415988",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:2b1fe85d2fcf5c863b5d811531a05b77a0415988",
+        "timestamp": "2026-03-16T13:10:45Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:2b1fe85d2fcf5c863b5d811531a05b77a0415988"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/2b1fe85d2fcf5c863b5d811531a05b77a0415988",
+        "subject": "docs(ai-agent): prefer optional over null comparisons",
+        "type": "commit",
+        "resource": {
+          "sha": "2b1fe85d2fcf5c863b5d811531a05b77a0415988"
+        }
+      }
+    ],
+    "digest": "207e2c8bd6094634790e43ece88de0e94299ada1d4f3df73b5032d1587527a27"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:2d267bdf87b17856a4ad10bd3507435090a960fa",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:2d267bdf87b17856a4ad10bd3507435090a960fa",
+        "timestamp": "2026-03-16T16:13:46Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:2d267bdf87b17856a4ad10bd3507435090a960fa"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/2d267bdf87b17856a4ad10bd3507435090a960fa",
+        "subject": "docs(ai-agent): require given when then test blocks",
+        "type": "commit",
+        "resource": {
+          "sha": "2d267bdf87b17856a4ad10bd3507435090a960fa"
+        }
+      }
+    ],
+    "digest": "4ddc56667e3af08b72ba4d847ca9d868b5ba1b510ec6265310866e6a9d9b41f2"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:3719514d406bec2c2a26085497009785883ae5fc",
+    "day": "2026-03-13",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:3719514d406bec2c2a26085497009785883ae5fc",
+        "timestamp": "2026-03-14T02:21:20Z",
+        "localDate": "2026-03-13",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:3719514d406bec2c2a26085497009785883ae5fc"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/3719514d406bec2c2a26085497009785883ae5fc",
+        "subject": "refactor(bootstrap): add public main path runner",
+        "type": "commit",
+        "resource": {
+          "sha": "3719514d406bec2c2a26085497009785883ae5fc"
+        }
+      }
+    ],
+    "digest": "9fa8340ca131d12e7f869b144864208c13245fad4d86c94733a372d8962b8bad"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:3a66a11519567dd92119c0e1fe74a040cfd7cc16",
+    "day": "2026-03-14",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:3a66a11519567dd92119c0e1fe74a040cfd7cc16",
+        "timestamp": "2026-03-14T03:03:12Z",
+        "localDate": "2026-03-14",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:3a66a11519567dd92119c0e1fe74a040cfd7cc16"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/3a66a11519567dd92119c0e1fe74a040cfd7cc16",
+        "subject": "refactor(bootstrap): narrow cli app main visibility",
+        "type": "commit",
+        "resource": {
+          "sha": "3a66a11519567dd92119c0e1fe74a040cfd7cc16"
+        }
+      }
+    ],
+    "digest": "dad73dbeffddc46ae56daeb7784085823663c0cd8727879b58f0dbedee2413c8"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:45e44ae0045dd0adc85fac66bf8d6131c54fc59f",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:45e44ae0045dd0adc85fac66bf8d6131c54fc59f",
+        "timestamp": "2026-03-24T13:02:48Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:45e44ae0045dd0adc85fac66bf8d6131c54fc59f"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/45e44ae0045dd0adc85fac66bf8d6131c54fc59f",
+        "subject": "feat(command): render typed dependencies in list output",
+        "type": "commit",
+        "resource": {
+          "sha": "45e44ae0045dd0adc85fac66bf8d6131c54fc59f"
+        }
+      }
+    ],
+    "digest": "6f3120b46f221eb9107e288b3c7b11186dfbfcb5101efe59ddf13059f2f54d95"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:4680ca222565a1e0cff388d5bd5f6b39dc0411ff",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:4680ca222565a1e0cff388d5bd5f6b39dc0411ff",
+        "timestamp": "2026-03-16T12:00:16Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:4680ca222565a1e0cff388d5bd5f6b39dc0411ff"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/4680ca222565a1e0cff388d5bd5f6b39dc0411ff",
+        "subject": "docs(ai-agent): add execution plan guidance",
+        "type": "commit",
+        "resource": {
+          "sha": "4680ca222565a1e0cff388d5bd5f6b39dc0411ff"
+        }
+      }
+    ],
+    "digest": "5ab2822d689157e704c087a40ce751b3ca2cd677137496aa4bc148fa273c5c10"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:469d357f1f57a431ab393c480ee8f97e16808629",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:469d357f1f57a431ab393c480ee8f97e16808629",
+        "timestamp": "2026-03-16T14:33:50Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:469d357f1f57a431ab393c480ee8f97e16808629"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/469d357f1f57a431ab393c480ee8f97e16808629",
+        "subject": "test(bootstrap): add extension runtime e2e coverage",
+        "type": "commit",
+        "resource": {
+          "sha": "469d357f1f57a431ab393c480ee8f97e16808629"
+        }
+      }
+    ],
+    "digest": "b2c6e660ba10728dd4f01ccb07b1e243d4040f5f79d28eab5300018ce0a4495b"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:4f48382a5e8cafc331f063c9667aac90e51cf96a",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:4f48382a5e8cafc331f063c9667aac90e51cf96a",
+        "timestamp": "2026-03-16T14:09:27Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:4f48382a5e8cafc331f063c9667aac90e51cf96a"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/4f48382a5e8cafc331f063c9667aac90e51cf96a",
+        "subject": "docs(ai-agent): add runtime extension e2e execplan",
+        "type": "commit",
+        "resource": {
+          "sha": "4f48382a5e8cafc331f063c9667aac90e51cf96a"
+        }
+      }
+    ],
+    "digest": "f7f40ef4404931ec5e5e9dc89082f5fa80c4072f750ad1fa4cda1e47040dd81c"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:51653d6d7ebd73dfba084420b7ea8fa6a75cdc1b",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:51653d6d7ebd73dfba084420b7ea8fa6a75cdc1b",
+        "timestamp": "2026-03-24T13:53:15Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:51653d6d7ebd73dfba084420b7ea8fa6a75cdc1b"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/51653d6d7ebd73dfba084420b7ea8fa6a75cdc1b",
+        "subject": "feat(command): wrap dependencies column at sixty characters",
+        "type": "commit",
+        "resource": {
+          "sha": "51653d6d7ebd73dfba084420b7ea8fa6a75cdc1b"
+        }
+      }
+    ],
+    "digest": "eae0ca56caa59110d3fcfb75aec0b90dd40416936762302d2eb96c8af89f1939"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:5623c7cde2bfb57d5f93d9d18155ccec2d088814",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:5623c7cde2bfb57d5f93d9d18155ccec2d088814",
+        "timestamp": "2026-03-16T13:20:24Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:5623c7cde2bfb57d5f93d9d18155ccec2d088814"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/5623c7cde2bfb57d5f93d9d18155ccec2d088814",
+        "subject": "fix(bootstrap): resolve relative executable path from java command",
+        "type": "commit",
+        "resource": {
+          "sha": "5623c7cde2bfb57d5f93d9d18155ccec2d088814"
+        }
+      }
+    ],
+    "digest": "c96f8612f8cde3cc42d7fb78ef2e6e50a4aaac40bae6e0f4d236639a3946ae4b"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:58311400c11d78ac3355f2e2f42df13d9d430ede",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:58311400c11d78ac3355f2e2f42df13d9d430ede",
+        "timestamp": "2026-03-24T13:27:05Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:58311400c11d78ac3355f2e2f42df13d9d430ede"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/58311400c11d78ac3355f2e2f42df13d9d430ede",
+        "subject": "feat(command): mark hidden module dependencies in list output",
+        "type": "commit",
+        "resource": {
+          "sha": "58311400c11d78ac3355f2e2f42df13d9d430ede"
+        }
+      }
+    ],
+    "digest": "310b49791c060b7cd32855fc3611dfd77f8a9cbd5523d0698f4a2cb863484b1f"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:5ad4779c6b811235975052d2fba1805d76ea0aa1",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:5ad4779c6b811235975052d2fba1805d76ea0aa1",
+        "timestamp": "2026-03-20T12:48:49Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:5ad4779c6b811235975052d2fba1805d76ea0aa1"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/5ad4779c6b811235975052d2fba1805d76ea0aa1",
+        "subject": "Merge pull request #178 from renanfranca/6-allow-use-customized-seed4j-extension",
+        "type": "commit",
+        "resource": {
+          "sha": "5ad4779c6b811235975052d2fba1805d76ea0aa1"
+        }
+      }
+    ],
+    "digest": "b790e67ab8163828ad880e47095e31020d6cef0287f4a898949a262f82b85513"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:60130b803230a224ea9c4c32c226db34f5fa1631",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:60130b803230a224ea9c4c32c226db34f5fa1631",
+        "timestamp": "2026-03-16T16:23:07Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:60130b803230a224ea9c4c32c226db34f5fa1631"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/60130b803230a224ea9c4c32c226db34f5fa1631",
+        "subject": "docs(ai-agent): move working notes to temporary folder",
+        "type": "commit",
+        "resource": {
+          "sha": "60130b803230a224ea9c4c32c226db34f5fa1631"
+        }
+      }
+    ],
+    "digest": "ff671f3a22ed33e1b66ddd689c6084bfb273487ab8cf2c18fde42007026b264a"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:69f453705ea53466043c9c36efce1e970ddc03a9",
+    "day": "2026-03-13",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:69f453705ea53466043c9c36efce1e970ddc03a9",
+        "timestamp": "2026-03-14T02:51:02Z",
+        "localDate": "2026-03-13",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:69f453705ea53466043c9c36efce1e970ddc03a9"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/69f453705ea53466043c9c36efce1e970ddc03a9",
+        "subject": "refactor(bootstrap): remove redundant main overloads",
+        "type": "commit",
+        "resource": {
+          "sha": "69f453705ea53466043c9c36efce1e970ddc03a9"
+        }
+      }
+    ],
+    "digest": "a076e67edae2ec564ad39687abf3c7af1c68abd8b3bff91cf867fc104f70d0d7"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:6a8e01d8503509d6707156897cf054d0ce5bb60d",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:6a8e01d8503509d6707156897cf054d0ce5bb60d",
+        "timestamp": "2026-03-16T12:14:27Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:6a8e01d8503509d6707156897cf054d0ce5bb60d"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/6a8e01d8503509d6707156897cf054d0ce5bb60d",
+        "subject": "refactor(bootstrap): extract seed4j cli launcher factory",
+        "type": "commit",
+        "resource": {
+          "sha": "6a8e01d8503509d6707156897cf054d0ce5bb60d"
+        }
+      }
+    ],
+    "digest": "cb28a960cfe0e53f1659aefb0d0719ea3e89c83e919d634749ec6f2da4cbe226"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:6b5fbfaddf843e728e10ba33942e897beac1b318",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:6b5fbfaddf843e728e10ba33942e897beac1b318",
+        "timestamp": "2026-03-16T15:51:39Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:6b5fbfaddf843e728e10ba33942e897beac1b318"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/6b5fbfaddf843e728e10ba33942e897beac1b318",
+        "subject": "test(bootstrap): split extension list packaged assertions by mode",
+        "type": "commit",
+        "resource": {
+          "sha": "6b5fbfaddf843e728e10ba33942e897beac1b318"
+        }
+      }
+    ],
+    "digest": "20fd8bfeddc076f6455ee83c9cfd92c8cd669ff213c83368a33678d883fad511"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:7246a885d21e47d63b19d3e6d9dca3fff82e3b6b",
+    "day": "2026-03-25",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:7246a885d21e47d63b19d3e6d9dca3fff82e3b6b",
+        "timestamp": "2026-03-25T15:50:18Z",
+        "localDate": "2026-03-25",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:7246a885d21e47d63b19d3e6d9dca3fff82e3b6b"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/7246a885d21e47d63b19d3e6d9dca3fff82e3b6b",
+        "subject": "test(bootstrap): cover extension-only module listing in extension mode",
+        "type": "commit",
+        "resource": {
+          "sha": "7246a885d21e47d63b19d3e6d9dca3fff82e3b6b"
+        }
+      }
+    ],
+    "digest": "b9282acd139872ef1d26b4e77b294a10d5465c7574f1eb25e51845c35c9eb80c"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:7ffe641fd2177f018182c2a14125e1b95e72930b",
+    "day": "2026-03-13",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:7ffe641fd2177f018182c2a14125e1b95e72930b",
+        "timestamp": "2026-03-14T02:44:33Z",
+        "localDate": "2026-03-13",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:7ffe641fd2177f018182c2a14125e1b95e72930b"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/7ffe641fd2177f018182c2a14125e1b95e72930b",
+        "subject": "feat(bootstrap): route public main through cli launcher",
+        "type": "commit",
+        "resource": {
+          "sha": "7ffe641fd2177f018182c2a14125e1b95e72930b"
+        }
+      }
+    ],
+    "digest": "66b4d241da58948f663714ae7d869ec727a7089d0ccb7d502bfb2f9cea5f49e6"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:818595ce757c8e767b64c4de0657a84657e1549d",
+    "day": "2026-03-13",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:818595ce757c8e767b64c4de0657a84657e1549d",
+        "timestamp": "2026-03-14T02:10:49Z",
+        "localDate": "2026-03-13",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:818595ce757c8e767b64c4de0657a84657e1549d"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/818595ce757c8e767b64c4de0657a84657e1549d",
+        "subject": "refactor(bootstrap): extract production path runner",
+        "type": "commit",
+        "resource": {
+          "sha": "818595ce757c8e767b64c4de0657a84657e1549d"
+        }
+      }
+    ],
+    "digest": "6f71bfadd6dceb9c017f2f7b593cae7cb0244154a96b750052b47e9076ff6cc3"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:8be27473bd0db3900dfe21ad6d74213a9419b507",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:8be27473bd0db3900dfe21ad6d74213a9419b507",
+        "timestamp": "2026-03-16T17:50:37Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:8be27473bd0db3900dfe21ad6d74213a9419b507"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/8be27473bd0db3900dfe21ad6d74213a9419b507",
+        "subject": "docs(ai-agent): clarify extension runtime no-duplicate behavior",
+        "type": "commit",
+        "resource": {
+          "sha": "8be27473bd0db3900dfe21ad6d74213a9419b507"
+        }
+      }
+    ],
+    "digest": "ccc95b074f431641a80cbe6e3182c9bfa2e6f42985ab35f5e6ee6161877a0cda"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:8f15185570c6e79d0b080e1a77b0c87d409a86ed",
+    "day": "2026-03-25",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:8f15185570c6e79d0b080e1a77b0c87d409a86ed",
+        "timestamp": "2026-03-25T15:36:43Z",
+        "localDate": "2026-03-25",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:8f15185570c6e79d0b080e1a77b0c87d409a86ed"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/8f15185570c6e79d0b080e1a77b0c87d409a86ed",
+        "subject": "fix(command): hide extension-only slug in standard list output",
+        "type": "commit",
+        "resource": {
+          "sha": "8f15185570c6e79d0b080e1a77b0c87d409a86ed"
+        }
+      }
+    ],
+    "digest": "aa00fce6b9edaac5534cc89cebcbdd59cdf31400b76ef760f17bf643c4adbc59"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:971a071efdec44de38e2135cb967a4fa74784d18",
+    "day": "2026-03-13",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:971a071efdec44de38e2135cb967a4fa74784d18",
+        "timestamp": "2026-03-14T01:56:38Z",
+        "localDate": "2026-03-13",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:971a071efdec44de38e2135cb967a4fa74784d18"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/971a071efdec44de38e2135cb967a4fa74784d18",
+        "subject": "docs(ai-agent): update runtime bootstrap next slice",
+        "type": "commit",
+        "resource": {
+          "sha": "971a071efdec44de38e2135cb967a4fa74784d18"
+        }
+      }
+    ],
+    "digest": "3c5330ae1b32488e48a647ced4d598571e01f4ae9fb6fdc45cb5cd5346affd34"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:9a6f4b2b361fef119a078738edb5a3f38de8e861",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:9a6f4b2b361fef119a078738edb5a3f38de8e861",
+        "timestamp": "2026-03-16T17:53:30Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:9a6f4b2b361fef119a078738edb5a3f38de8e861"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/9a6f4b2b361fef119a078738edb5a3f38de8e861",
+        "subject": "test(bootstrap): validate extension catalog diff and no duplicates",
+        "type": "commit",
+        "resource": {
+          "sha": "9a6f4b2b361fef119a078738edb5a3f38de8e861"
+        }
+      }
+    ],
+    "digest": "d0df175253b0efbf4b5c324493633f939adc6949e54a39870f457be0600690d0"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:9fd0f7fdc134df9bde729d06ad7be318742e8724",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:9fd0f7fdc134df9bde729d06ad7be318742e8724",
+        "timestamp": "2026-03-24T14:41:21Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:9fd0f7fdc134df9bde729d06ad7be318742e8724"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/9fd0f7fdc134df9bde729d06ad7be318742e8724",
+        "subject": "feat(command): update list command description",
+        "type": "commit",
+        "resource": {
+          "sha": "9fd0f7fdc134df9bde729d06ad7be318742e8724"
+        }
+      }
+    ],
+    "digest": "e51b145302d64fff05e9f6dcd2a9ec16f7681e55dbc8dd0ad61f0f194e7873db"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:a3f1cea1d288b20bb748609a5804de5b07b47b29",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:a3f1cea1d288b20bb748609a5804de5b07b47b29",
+        "timestamp": "2026-03-16T12:27:58Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:a3f1cea1d288b20bb748609a5804de5b07b47b29"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/a3f1cea1d288b20bb748609a5804de5b07b47b29",
+        "subject": "refactor(bootstrap): replace bootstrap adapters with records",
+        "type": "commit",
+        "resource": {
+          "sha": "a3f1cea1d288b20bb748609a5804de5b07b47b29"
+        }
+      }
+    ],
+    "digest": "30c1d14b81e40eb33313fe80a876f88dae5a2eafc787b59d4b76bfd5970515c4"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:a4840dc12ddb924bee304659ca57de931a82962b",
+    "day": "2026-03-25",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:a4840dc12ddb924bee304659ca57de931a82962b",
+        "timestamp": "2026-03-25T16:04:26Z",
+        "localDate": "2026-03-25",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:a4840dc12ddb924bee304659ca57de931a82962b"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/a4840dc12ddb924bee304659ca57de931a82962b",
+        "subject": "test(command): enable list output fallback coverage",
+        "type": "commit",
+        "resource": {
+          "sha": "a4840dc12ddb924bee304659ca57de931a82962b"
+        }
+      }
+    ],
+    "digest": "6dcba08c73ad4be8259b07bd7ecf0edd7b298d25a5f1414ab474f89b6b827f4d"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:a6b7890a3ca3c08e5d4300b3bfd0501ff9143780",
+    "day": "2026-03-14",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:a6b7890a3ca3c08e5d4300b3bfd0501ff9143780",
+        "timestamp": "2026-03-14T03:31:49Z",
+        "localDate": "2026-03-14",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:a6b7890a3ca3c08e5d4300b3bfd0501ff9143780"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/a6b7890a3ca3c08e5d4300b3bfd0501ff9143780",
+        "subject": "docs(ai-agent): add bootstrap factory refactor note",
+        "type": "commit",
+        "resource": {
+          "sha": "a6b7890a3ca3c08e5d4300b3bfd0501ff9143780"
+        }
+      }
+    ],
+    "digest": "5c0ce47ede933deaa223d8e293b104700637a975e8d1a0d9969780bf67e57733"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:ab6176c809a493ec2187854ab1aa89a07e44fcaa",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:ab6176c809a493ec2187854ab1aa89a07e44fcaa",
+        "timestamp": "2026-03-24T14:09:34Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:ab6176c809a493ec2187854ab1aa89a07e44fcaa"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/ab6176c809a493ec2187854ab1aa89a07e44fcaa",
+        "subject": "test(bootstrap): filter module header from packaged list slugs",
+        "type": "commit",
+        "resource": {
+          "sha": "ab6176c809a493ec2187854ab1aa89a07e44fcaa"
+        }
+      }
+    ],
+    "digest": "31d7a00bbf3bb67ed0dacc9f189c593900511182f731ae3b9f086f09ba70af34"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:ac5e5e4b133a2fb4857a61f16e90156150cc0143",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:ac5e5e4b133a2fb4857a61f16e90156150cc0143",
+        "timestamp": "2026-03-16T15:42:41Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:ac5e5e4b133a2fb4857a61f16e90156150cc0143"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/ac5e5e4b133a2fb4857a61f16e90156150cc0143",
+        "subject": "docs(ai-agent): update runtime extension list e2e execplan progress",
+        "type": "commit",
+        "resource": {
+          "sha": "ac5e5e4b133a2fb4857a61f16e90156150cc0143"
+        }
+      }
+    ],
+    "digest": "8391976e6913b5cc990e2beaf3eeaef6873950052a761ccc6a8e4fceda8d40bd"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:adb23bd6ae807fdee74cc60146115ff288e6a57d",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:adb23bd6ae807fdee74cc60146115ff288e6a57d",
+        "timestamp": "2026-03-16T13:01:30Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:adb23bd6ae807fdee74cc60146115ff288e6a57d"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/adb23bd6ae807fdee74cc60146115ff288e6a57d",
+        "subject": "refactor(bootstrap): streamline executable path resolution",
+        "type": "commit",
+        "resource": {
+          "sha": "adb23bd6ae807fdee74cc60146115ff288e6a57d"
+        }
+      }
+    ],
+    "digest": "341e992777a90d59b8f773f229e486b474bdc98257a8668152755886a5abed11"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:ae347d42ca682fd198eda43fcd8c9c23e614a2be",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:ae347d42ca682fd198eda43fcd8c9c23e614a2be",
+        "timestamp": "2026-03-24T14:43:54Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:ae347d42ca682fd198eda43fcd8c9c23e614a2be"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/ae347d42ca682fd198eda43fcd8c9c23e614a2be",
+        "subject": "docs(cli): document list command output columns",
+        "type": "commit",
+        "resource": {
+          "sha": "ae347d42ca682fd198eda43fcd8c9c23e614a2be"
+        }
+      }
+    ],
+    "digest": "835867821f5caa9e0a2045dca850bca5e9513d480d82e832d7accb8711dd86ef"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:b920a65a2709b0ff490b17a49254abeed96522a3",
+    "day": "2026-03-14",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:b920a65a2709b0ff490b17a49254abeed96522a3",
+        "timestamp": "2026-03-14T03:17:50Z",
+        "localDate": "2026-03-14",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:b920a65a2709b0ff490b17a49254abeed96522a3"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/b920a65a2709b0ff490b17a49254abeed96522a3",
+        "subject": "docs(ai-agent): update runtime bootstrap next slice",
+        "type": "commit",
+        "resource": {
+          "sha": "b920a65a2709b0ff490b17a49254abeed96522a3"
+        }
+      }
+    ],
+    "digest": "e7d447100615cfaeb22fb5490c9403ace20aeb520530f4314a25237e0e3c1b5d"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:b976455bf73d4989cb6844e671d9dd5fd86c3f33",
+    "day": "2026-03-23",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:b976455bf73d4989cb6844e671d9dd5fd86c3f33",
+        "timestamp": "2026-03-23T16:07:48Z",
+        "localDate": "2026-03-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:b976455bf73d4989cb6844e671d9dd5fd86c3f33"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/b976455bf73d4989cb6844e671d9dd5fd86c3f33",
+        "subject": "feat(command): add dependencies column to list output",
+        "type": "commit",
+        "resource": {
+          "sha": "b976455bf73d4989cb6844e671d9dd5fd86c3f33"
+        }
+      }
+    ],
+    "digest": "e5264ec11b6bacf629ebcc961a343554b821332710ef9062436b531542aea3fb"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:bc0ced0fe3c9401549e1a7db21ead96e374da24f",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:bc0ced0fe3c9401549e1a7db21ead96e374da24f",
+        "timestamp": "2026-03-16T15:12:40Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:bc0ced0fe3c9401549e1a7db21ead96e374da24f"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/bc0ced0fe3c9401549e1a7db21ead96e374da24f",
+        "subject": "docs(ai-agent): add runtime extension list e2e execplan",
+        "type": "commit",
+        "resource": {
+          "sha": "bc0ced0fe3c9401549e1a7db21ead96e374da24f"
+        }
+      }
+    ],
+    "digest": "b24248a50fa95658411ffb0d0a62203478213fbfc37ea513b59c507e09dfd509"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:c1a1144866249a561490714aa34e1ac95bb77714",
+    "day": "2026-03-25",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:c1a1144866249a561490714aa34e1ac95bb77714",
+        "timestamp": "2026-03-25T15:45:33Z",
+        "localDate": "2026-03-25",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:c1a1144866249a561490714aa34e1ac95bb77714"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/c1a1144866249a561490714aa34e1ac95bb77714",
+        "subject": "fix(test): wire extension-only list service in configuration",
+        "type": "commit",
+        "resource": {
+          "sha": "c1a1144866249a561490714aa34e1ac95bb77714"
+        }
+      }
+    ],
+    "digest": "602a8688e6218fc3e7818fb62eb083629009383b895a2b335ab89605680eaec6"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:c279a5329bf2cd37e72034fb1f2231da9092cec6",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:c279a5329bf2cd37e72034fb1f2231da9092cec6",
+        "timestamp": "2026-03-16T16:12:44Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:c279a5329bf2cd37e72034fb1f2231da9092cec6"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/c279a5329bf2cd37e72034fb1f2231da9092cec6",
+        "subject": "test(bootstrap): split extension runtime fixture scenarios",
+        "type": "commit",
+        "resource": {
+          "sha": "c279a5329bf2cd37e72034fb1f2231da9092cec6"
+        }
+      }
+    ],
+    "digest": "7a55d2a9be4fa153250b413ecb5ec4293a986f201a7211cb025b3f440b3cdd5c"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:c2f247f305b8caff3d37ecffe57b75b62663554a",
+    "day": "2026-03-13",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:c2f247f305b8caff3d37ecffe57b75b62663554a",
+        "timestamp": "2026-03-14T02:08:27Z",
+        "localDate": "2026-03-13",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:c2f247f305b8caff3d37ecffe57b75b62663554a"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/c2f247f305b8caff3d37ecffe57b75b62663554a",
+        "subject": "refactor(bootstrap): add production main entrypoint factory",
+        "type": "commit",
+        "resource": {
+          "sha": "c2f247f305b8caff3d37ecffe57b75b62663554a"
+        }
+      }
+    ],
+    "digest": "15b26a5dc15b75c333c9b4874f72dc16e60435e9b5e2373e9f53dd23f97d0b3d"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:cf205f3c89018928b322b60437f59cdc0a4356ec",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:cf205f3c89018928b322b60437f59cdc0a4356ec",
+        "timestamp": "2026-03-16T15:11:46Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:cf205f3c89018928b322b60437f59cdc0a4356ec"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/cf205f3c89018928b322b60437f59cdc0a4356ec",
+        "subject": "docs(ai-agent): update runtime extension e2e execplan progress",
+        "type": "commit",
+        "resource": {
+          "sha": "cf205f3c89018928b322b60437f59cdc0a4356ec"
+        }
+      }
+    ],
+    "digest": "46666ae5354422e84844686c1d0a946f1c42729fa6608bc675580531a9d7ec04"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:db75ad14f4f2e50dd8522f4201233caa3ef97ea2",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:db75ad14f4f2e50dd8522f4201233caa3ef97ea2",
+        "timestamp": "2026-03-24T16:11:48Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:db75ad14f4f2e50dd8522f4201233caa3ef97ea2"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/db75ad14f4f2e50dd8522f4201233caa3ef97ea2",
+        "subject": "style(test): chain list modules assertions",
+        "type": "commit",
+        "resource": {
+          "sha": "db75ad14f4f2e50dd8522f4201233caa3ef97ea2"
+        }
+      }
+    ],
+    "digest": "fb2beca6827628843100976a2007b1b01f4aed9c059703ec5eff62364af6b211"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:dd614a93739a729bdfd304a9ee6c33900018d952",
+    "day": "2026-03-14",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:dd614a93739a729bdfd304a9ee6c33900018d952",
+        "timestamp": "2026-03-14T03:10:44Z",
+        "localDate": "2026-03-14",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:dd614a93739a729bdfd304a9ee6c33900018d952"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/dd614a93739a729bdfd304a9ee6c33900018d952",
+        "subject": "refactor(bootstrap): inject production entrypoint runtime inputs",
+        "type": "commit",
+        "resource": {
+          "sha": "dd614a93739a729bdfd304a9ee6c33900018d952"
+        }
+      }
+    ],
+    "digest": "49d9536afb375045a2a51efb86d7e3a018f36440489962884b9b9478a405169a"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:dff2e411d35c71ee5faf546a9297867b5d53aede",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:dff2e411d35c71ee5faf546a9297867b5d53aede",
+        "timestamp": "2026-03-16T12:52:20Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:dff2e411d35c71ee5faf546a9297867b5d53aede"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/dff2e411d35c71ee5faf546a9297867b5d53aede",
+        "subject": "fix(bootstrap): resolve executable path from java command",
+        "type": "commit",
+        "resource": {
+          "sha": "dff2e411d35c71ee5faf546a9297867b5d53aede"
+        }
+      }
+    ],
+    "digest": "a1c371f42a13920f84dd7ff8660011c8dbe27ae3b6b038476b2509eb1a6d65ce"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:e29b9c55405f83ffba0e8d3ef3492ab523477226",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:e29b9c55405f83ffba0e8d3ef3492ab523477226",
+        "timestamp": "2026-03-16T12:40:24Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:e29b9c55405f83ffba0e8d3ef3492ab523477226"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/e29b9c55405f83ffba0e8d3ef3492ab523477226",
+        "subject": "docs(ai-agent): remove bootstrap factory refactor note",
+        "type": "commit",
+        "resource": {
+          "sha": "e29b9c55405f83ffba0e8d3ef3492ab523477226"
+        }
+      }
+    ],
+    "digest": "e8f023c29efb0929023aa4f0853c9e752939fd98e6f1081421ff9fedc12aad07"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:e6b9d48ad726d342549de536902f08a81ad813dc",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:e6b9d48ad726d342549de536902f08a81ad813dc",
+        "timestamp": "2026-03-24T16:33:32Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:e6b9d48ad726d342549de536902f08a81ad813dc"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/e6b9d48ad726d342549de536902f08a81ad813dc",
+        "subject": "Merge pull request #182 from renanfranca/180-display-modules-dependencies-at-list-command",
+        "type": "commit",
+        "resource": {
+          "sha": "e6b9d48ad726d342549de536902f08a81ad813dc"
+        }
+      }
+    ],
+    "digest": "ce84fd3f78aeb95bf4180d9b88dbe6a7f50696d49b559a4f93762c20c62fb39e"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:e8cc72d501ecc6855b7edcdd6cf1f4aa556131ff",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:e8cc72d501ecc6855b7edcdd6cf1f4aa556131ff",
+        "timestamp": "2026-03-16T16:04:24Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:e8cc72d501ecc6855b7edcdd6cf1f4aa556131ff"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/e8cc72d501ecc6855b7edcdd6cf1f4aa556131ff",
+        "subject": "docs(ai-agent): require inline test assertions",
+        "type": "commit",
+        "resource": {
+          "sha": "e8cc72d501ecc6855b7edcdd6cf1f4aa556131ff"
+        }
+      }
+    ],
+    "digest": "0ff2cce78575cefaf66357faf85b6b5072197ae0db149037b44300c1b69c7715"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:efde201d26d0644998908ca2399dfafb313c5c64",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:efde201d26d0644998908ca2399dfafb313c5c64",
+        "timestamp": "2026-03-16T17:04:30Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:efde201d26d0644998908ca2399dfafb313c5c64"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/efde201d26d0644998908ca2399dfafb313c5c64",
+        "subject": "docs(ai-agent): add extension runtime copy-plus-extra execplan",
+        "type": "commit",
+        "resource": {
+          "sha": "efde201d26d0644998908ca2399dfafb313c5c64"
+        }
+      }
+    ],
+    "digest": "53a78ec32e75841c394f42366f941ac7cc943941034d7fa04f1fb7dbc87acba4"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:f10d67564fa9e7b48755591be5c9ae5ff272bb71",
+    "day": "2026-03-09",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:f10d67564fa9e7b48755591be5c9ae5ff272bb71",
+        "timestamp": "2026-03-09T13:26:52Z",
+        "localDate": "2026-03-09",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:f10d67564fa9e7b48755591be5c9ae5ff272bb71"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/f10d67564fa9e7b48755591be5c9ae5ff272bb71",
+        "subject": "Merge pull request #170 from renanfranca/56-update-java-25",
+        "type": "commit",
+        "resource": {
+          "sha": "f10d67564fa9e7b48755591be5c9ae5ff272bb71"
+        }
+      }
+    ],
+    "digest": "cffe3920eb982b5bd5e8a2982cd420a8191de4cb64a68ce1338637e70bb533a4"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:f3df3f1bd267dc49fb10e15ed4e3fc979448138f",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:f3df3f1bd267dc49fb10e15ed4e3fc979448138f",
+        "timestamp": "2026-03-16T17:44:12Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:f3df3f1bd267dc49fb10e15ed4e3fc979448138f"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/f3df3f1bd267dc49fb10e15ed4e3fc979448138f",
+        "subject": "docs(ai-agent): update extension runtime copy-plus-extra execplan progress",
+        "type": "commit",
+        "resource": {
+          "sha": "f3df3f1bd267dc49fb10e15ed4e3fc979448138f"
+        }
+      }
+    ],
+    "digest": "0babab7df3a20211ace5707a51f4f1bbf427069fbf37e2d5327d58ff16dabd38"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:f3eb3c8d65c2fa94f6f1302cab9f72990c5a349a",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:f3eb3c8d65c2fa94f6f1302cab9f72990c5a349a",
+        "timestamp": "2026-03-16T14:45:15Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:f3eb3c8d65c2fa94f6f1302cab9f72990c5a349a"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/f3eb3c8d65c2fa94f6f1302cab9f72990c5a349a",
+        "subject": "refactor(bootstrap): rename extension runtime bootstrap tests",
+        "type": "commit",
+        "resource": {
+          "sha": "f3eb3c8d65c2fa94f6f1302cab9f72990c5a349a"
+        }
+      }
+    ],
+    "digest": "ffbe9315d337cf02bcf3f22491c296cffc17fefc58ac299c58e5449dd4d105bd"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:f495aaba3786b77e371bc2799f3bfa1e910796a9",
+    "day": "2026-03-10",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:f495aaba3786b77e371bc2799f3bfa1e910796a9",
+        "timestamp": "2026-03-10T13:50:32Z",
+        "localDate": "2026-03-10",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:f495aaba3786b77e371bc2799f3bfa1e910796a9"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/f495aaba3786b77e371bc2799f3bfa1e910796a9",
+        "subject": "Merge pull request #171 from renanfranca/56-use-seed4j-from-maven-central",
+        "type": "commit",
+        "resource": {
+          "sha": "f495aaba3786b77e371bc2799f3bfa1e910796a9"
+        }
+      }
+    ],
+    "digest": "03d3e1223cfdadd79d34b1cead1076b7372c528dc58f6ddc0b38e3ebe5dda9a1"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:f6cc208236e74fa9a028274d308e97df57e774b8",
+    "day": "2026-03-25",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:f6cc208236e74fa9a028274d308e97df57e774b8",
+        "timestamp": "2026-03-25T18:21:22Z",
+        "localDate": "2026-03-25",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:f6cc208236e74fa9a028274d308e97df57e774b8"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/f6cc208236e74fa9a028274d308e97df57e774b8",
+        "subject": "Merge pull request #183 from renanfranca/fix-standard-mode-extension-leak",
+        "type": "commit",
+        "resource": {
+          "sha": "f6cc208236e74fa9a028274d308e97df57e774b8"
+        }
+      }
+    ],
+    "digest": "5c69f007468b70d008b99ad1251a9e1b6d36a9685ef5ab32b31ea2441a65558a"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:f8effcce8ccc09d9586619eb83e67d82e20e1aaf",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:f8effcce8ccc09d9586619eb83e67d82e20e1aaf",
+        "timestamp": "2026-03-24T16:21:59Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:f8effcce8ccc09d9586619eb83e67d82e20e1aaf"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/f8effcce8ccc09d9586619eb83e67d82e20e1aaf",
+        "subject": "refactor(command): move token hard wrap helper into accumulator",
+        "type": "commit",
+        "resource": {
+          "sha": "f8effcce8ccc09d9586619eb83e67d82e20e1aaf"
+        }
+      }
+    ],
+    "digest": "f681e6c32dfa6e512a04597d21c57c78cc581d0bcc00c437a7e0a094cf8c4c10"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-cli:ff52e101c9f61d302a9937ea03841ae378759a8c",
+    "day": "2026-03-16",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:967390439:commit:ff52e101c9f61d302a9937ea03841ae378759a8c",
+        "timestamp": "2026-03-16T13:40:33Z",
+        "localDate": "2026-03-16",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 967390439,
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:ff52e101c9f61d302a9937ea03841ae378759a8c"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/commit/ff52e101c9f61d302a9937ea03841ae378759a8c",
+        "subject": "docs(ai-agent): update runtime bootstrap next slice snapshot",
+        "type": "commit",
+        "resource": {
+          "sha": "ff52e101c9f61d302a9937ea03841ae378759a8c"
+        }
+      }
+    ],
+    "digest": "46eafd62e64c2b6c487302e1e374b230d417728f6ac2f186530cfef2ac55b516"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-sample-extension:4c8e8a78405583d7e88fed3609be58a5958fb5ed",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:811206556:commit:4c8e8a78405583d7e88fed3609be58a5958fb5ed",
+        "timestamp": "2026-03-20T14:19:04Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 811206556,
+          "name": "seed4j/seed4j-sample-extension"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:4c8e8a78405583d7e88fed3609be58a5958fb5ed"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-sample-extension/commit/4c8e8a78405583d7e88fed3609be58a5958fb5ed",
+        "subject": "fix(sonar): replace unused catch variable",
+        "type": "commit",
+        "resource": {
+          "sha": "4c8e8a78405583d7e88fed3609be58a5958fb5ed"
+        }
+      }
+    ],
+    "digest": "68ed84fb691a42961a9d0af36e7510330bddee10b8e72927a9189a88754d5d31"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-sample-extension:8c0ed01e2a26f2b6f597fe81bddc145efd2cdf2b",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:811206556:commit:8c0ed01e2a26f2b6f597fe81bddc145efd2cdf2b",
+        "timestamp": "2026-03-20T14:44:05Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 811206556,
+          "name": "seed4j/seed4j-sample-extension"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:8c0ed01e2a26f2b6f597fe81bddc145efd2cdf2b"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-sample-extension/commit/8c0ed01e2a26f2b6f597fe81bddc145efd2cdf2b",
+        "subject": "fix(sonar): update checkstyle plugin configuration",
+        "type": "commit",
+        "resource": {
+          "sha": "8c0ed01e2a26f2b6f597fe81bddc145efd2cdf2b"
+        }
+      }
+    ],
+    "digest": "60f640ba17659bdd735887a4a43fc1b1eba821b7387d863bb161b26af38becda"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-sample-extension:9cf4afd677128030e9c60c267faeea388ee0e588",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:811206556:commit:9cf4afd677128030e9c60c267faeea388ee0e588",
+        "timestamp": "2026-03-20T14:44:32Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 811206556,
+          "name": "seed4j/seed4j-sample-extension"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:9cf4afd677128030e9c60c267faeea388ee0e588"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-sample-extension/commit/9cf4afd677128030e9c60c267faeea388ee0e588",
+        "subject": "chore: rename package lock project name",
+        "type": "commit",
+        "resource": {
+          "sha": "9cf4afd677128030e9c60c267faeea388ee0e588"
+        }
+      }
+    ],
+    "digest": "d7e91ec8d29b677d73d575772474647381d1a6a2e04c36282bef902733a71756"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j-sample-extension:a773abd65186012410b50fe2743767a2bf94dfe8",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:811206556:commit:a773abd65186012410b50fe2743767a2bf94dfe8",
+        "timestamp": "2026-03-20T13:43:33Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 811206556,
+          "name": "seed4j/seed4j-sample-extension"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:a773abd65186012410b50fe2743767a2bf94dfe8"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-sample-extension/commit/a773abd65186012410b50fe2743767a2bf94dfe8",
+        "subject": "feat(java): upgrade baseline to JDK 25",
+        "type": "commit",
+        "resource": {
+          "sha": "a773abd65186012410b50fe2743767a2bf94dfe8"
+        }
+      }
+    ],
+    "digest": "0bc0078c21f93166412008526c3d5c3a492d1f89b3ab965aed3e5ef5d92e1a12"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:seed4j/seed4j:744609430360e26c7af193a95dee80b44cc4f428",
+    "day": "2026-03-03",
+    "capturedAt": "2026-12-23T22:56:02.662Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:388727019:commit:744609430360e26c7af193a95dee80b44cc4f428",
+        "timestamp": "2026-03-03T20:22:45Z",
+        "localDate": "2026-03-03",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 388727019,
+          "name": "seed4j/seed4j"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:744609430360e26c7af193a95dee80b44cc4f428"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j/commit/744609430360e26c7af193a95dee80b44cc4f428",
+        "subject": "Merge pull request #14120 from renanfranca/13016-hide-nested-feature-dependencies",
+        "type": "commit",
+        "resource": {
+          "sha": "744609430360e26c7af193a95dee80b44cc4f428"
+        }
+      }
+    ],
+    "digest": "292d591ed1d7b48e08ee866c4fdbd655083b27ff042a22c50b3231b99c0195c3"
+  },
+  {
+    "source": "rest-search",
+    "identity": "issue_opened:seed4j/seed4j-cli:4070633374",
+    "day": "2026-03-13",
+    "capturedAt": "2026-12-23T22:56:01.860Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:issue_opened:174",
+        "timestamp": "2026-03-13T11:51:49Z",
+        "localDate": "2026-03-13",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "issue_opened:174"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/issues/174",
+        "subject": "The help command should show example values for the missing parameters",
+        "type": "issue_opened",
+        "resource": {
+          "number": 174
+        }
+      }
+    ],
+    "digest": "e048b9617f29da05fdb4b8a6dff93d611c585e50cd5c923bf52b49327ed5d9d9"
+  },
+  {
+    "source": "rest-search",
+    "identity": "issue_opened:seed4j/seed4j-cli:4111105645",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:56:01.860Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:issue_opened:180",
+        "timestamp": "2026-03-21T02:50:27Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "issue_opened:180"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/issues/180",
+        "subject": "The list command should show the module dependencies in a new column",
+        "type": "issue_opened",
+        "resource": {
+          "number": 180
+        }
+      }
+    ],
+    "digest": "fe7eaac923110170a9c128f99f9f133ac4252c71bebd4eaa74af8a6ca9ca4ead"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:seed4j/seed4j-cli:4045148080",
+    "day": "2026-03-09",
+    "capturedAt": "2026-12-23T22:55:58.948Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_merged:170",
+        "timestamp": "2026-03-09T13:26:52Z",
+        "localDate": "2026-03-09",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:170"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/170",
+        "subject": "chore(java): update java to v25",
+        "type": "pr_merged",
+        "resource": {
+          "number": 170
+        }
+      }
+    ],
+    "digest": "0ee8b5e0db43825405f61d231bbb1dd9af14ca4a7f27241f1ddd24386d0e163d"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:seed4j/seed4j-cli:4046763947",
+    "day": "2026-03-10",
+    "capturedAt": "2026-12-23T22:55:58.948Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_merged:171",
+        "timestamp": "2026-03-10T13:50:32Z",
+        "localDate": "2026-03-10",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:171"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/171",
+        "subject": "use seed4j from maven central",
+        "type": "pr_merged",
+        "resource": {
+          "number": 171
+        }
+      }
+    ],
+    "digest": "96833c276644a4b0a16f1f903351e3dd78a4d5a76cd6484cc42ee576d8da007a"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:seed4j/seed4j-cli:4102896291",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:55:58.948Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_merged:178",
+        "timestamp": "2026-03-20T12:48:49Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:178"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/178",
+        "subject": "allow use customized seed4j extension",
+        "type": "pr_merged",
+        "resource": {
+          "number": 178
+        }
+      }
+    ],
+    "digest": "66e393ab52d4db72f177cf6013efbf2c07574fc94073764875503409c50c4ccb"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:seed4j/seed4j-cli:4128846239",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:55:58.948Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_merged:182",
+        "timestamp": "2026-03-24T16:33:32Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:182"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/182",
+        "subject": "display modules dependencies at list command",
+        "type": "pr_merged",
+        "resource": {
+          "number": 182
+        }
+      }
+    ],
+    "digest": "b09288819b82d0ddfd18f27e7f2b3d128cf2a3d8b722cfa143ebcd825bc20454"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:seed4j/seed4j-cli:4136665603",
+    "day": "2026-03-25",
+    "capturedAt": "2026-12-23T22:55:58.948Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_merged:183",
+        "timestamp": "2026-03-25T18:21:23Z",
+        "localDate": "2026-03-25",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:183"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/183",
+        "subject": "fix standard mode extension leak",
+        "type": "pr_merged",
+        "resource": {
+          "number": 183
+        }
+      }
+    ],
+    "digest": "a52cc17d5a7bd20bc3765738d84e9b28e22e17d043aa61b50941beec5502bf55"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:seed4j/seed4j:4017145078",
+    "day": "2026-03-03",
+    "capturedAt": "2026-12-23T22:55:58.948Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j:pr_merged:14120",
+        "timestamp": "2026-03-03T20:22:45Z",
+        "localDate": "2026-03-03",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:14120"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j/pull/14120",
+        "subject": "13016 hide nested feature dependencies",
+        "type": "pr_merged",
+        "resource": {
+          "number": 14120
+        }
+      }
+    ],
+    "digest": "2353edf8c1bfebd7e05331361194ec28ee01d1fef643837612b2a714db8c90a1"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:seed4j/seed4j-cli:4045148080",
+    "day": "2026-03-09",
+    "capturedAt": "2026-12-23T22:55:58.264Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_opened:170",
+        "timestamp": "2026-03-09T11:52:58Z",
+        "localDate": "2026-03-09",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:170"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/170",
+        "subject": "chore(java): update java to v25",
+        "type": "pr_opened",
+        "resource": {
+          "number": 170
+        }
+      }
+    ],
+    "digest": "0ee8b5e0db43825405f61d231bbb1dd9af14ca4a7f27241f1ddd24386d0e163d"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:seed4j/seed4j-cli:4046763947",
+    "day": "2026-03-09",
+    "capturedAt": "2026-12-23T22:55:58.264Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_opened:171",
+        "timestamp": "2026-03-09T17:00:00Z",
+        "localDate": "2026-03-09",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:171"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/171",
+        "subject": "use seed4j from maven central",
+        "type": "pr_opened",
+        "resource": {
+          "number": 171
+        }
+      }
+    ],
+    "digest": "96833c276644a4b0a16f1f903351e3dd78a4d5a76cd6484cc42ee576d8da007a"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:seed4j/seed4j-cli:4102896291",
+    "day": "2026-03-19",
+    "capturedAt": "2026-12-23T22:55:58.264Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_opened:178",
+        "timestamp": "2026-03-19T16:41:18Z",
+        "localDate": "2026-03-19",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:178"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/178",
+        "subject": "allow use customized seed4j extension",
+        "type": "pr_opened",
+        "resource": {
+          "number": 178
+        }
+      }
+    ],
+    "digest": "66e393ab52d4db72f177cf6013efbf2c07574fc94073764875503409c50c4ccb"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:seed4j/seed4j-cli:4128846239",
+    "day": "2026-03-24",
+    "capturedAt": "2026-12-23T22:55:58.264Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_opened:182",
+        "timestamp": "2026-03-24T15:40:13Z",
+        "localDate": "2026-03-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:182"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/182",
+        "subject": "display modules dependencies at list command",
+        "type": "pr_opened",
+        "resource": {
+          "number": 182
+        }
+      }
+    ],
+    "digest": "b09288819b82d0ddfd18f27e7f2b3d128cf2a3d8b722cfa143ebcd825bc20454"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:seed4j/seed4j-cli:4136665603",
+    "day": "2026-03-25",
+    "capturedAt": "2026-12-23T22:55:58.264Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-cli:pr_opened:183",
+        "timestamp": "2026-03-25T16:15:22Z",
+        "localDate": "2026-03-25",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-cli"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:183"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-cli/pull/183",
+        "subject": "fix standard mode extension leak",
+        "type": "pr_opened",
+        "resource": {
+          "number": 183
+        }
+      }
+    ],
+    "digest": "a52cc17d5a7bd20bc3765738d84e9b28e22e17d043aa61b50941beec5502bf55"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:seed4j/seed4j-sample-extension:4107999632",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:55:58.264Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-sample-extension:pr_opened:234",
+        "timestamp": "2026-03-20T13:48:49Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-sample-extension"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:234"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-sample-extension/pull/234",
+        "subject": "upgrade baseline to JDK 25",
+        "type": "pr_opened",
+        "resource": {
+          "number": 234
+        }
+      }
+    ],
+    "digest": "52a15160f468fba1fd1a9618b199675df464087a839d46708ecd356cf51c63e3"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:seed4j/seed4j-sample-extension:4108396292",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:55:58.264Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-sample-extension:pr_opened:235",
+        "timestamp": "2026-03-20T15:00:59Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-sample-extension"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:235"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-sample-extension/pull/235",
+        "subject": "update to java 25",
+        "type": "pr_opened",
+        "resource": {
+          "number": 235
+        }
+      }
+    ],
+    "digest": "8a70d1ff0928d60114c1a92c61367eda01110a825d7310c82e48d9cff713f47b"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:seed4j/seed4j-sample-extension:4109217881",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:55:58.264Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-sample-extension:pr_opened:236",
+        "timestamp": "2026-03-20T17:45:12Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-sample-extension"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:236"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-sample-extension/pull/236",
+        "subject": "update to java 25",
+        "type": "pr_opened",
+        "resource": {
+          "number": 236
+        }
+      }
+    ],
+    "digest": "6f3a44d842bd8044facadccab55c35310042ae8042b5fe1756847172cf6b3561"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:seed4j/seed4j-sample-extension:4109230635",
+    "day": "2026-03-20",
+    "capturedAt": "2026-12-23T22:55:58.264Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j-sample-extension:pr_opened:237",
+        "timestamp": "2026-03-20T17:47:54Z",
+        "localDate": "2026-03-20",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j-sample-extension"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:237"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j-sample-extension/pull/237",
+        "subject": "docs: testing pull request",
+        "type": "pr_opened",
+        "resource": {
+          "number": 237
+        }
+      }
+    ],
+    "digest": "4a2c18666dca0cd7e5b385c74191546bf33bc839d2800a4ce068d2513e1dbe7a"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:seed4j/seed4j:4017145078",
+    "day": "2026-03-03",
+    "capturedAt": "2026-12-23T22:55:58.264Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:seed4j/seed4j:pr_opened:14120",
+        "timestamp": "2026-03-03T14:58:05Z",
+        "localDate": "2026-03-03",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "name": "seed4j/seed4j"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:14120"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j/pull/14120",
+        "subject": "13016 hide nested feature dependencies",
+        "type": "pr_opened",
+        "resource": {
+          "number": 14120
+        }
+      }
+    ],
+    "digest": "2353edf8c1bfebd7e05331361194ec28ee01d1fef643837612b2a714db8c90a1"
+  }
+]
