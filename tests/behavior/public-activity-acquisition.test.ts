@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
@@ -451,6 +451,7 @@ it('retries an unfinished push comparison and adds an older authored child witho
           { sha: older, author: renan, commit: { author: { date: '2026-12-19T09:00:00Z' }, message: 'Earlier work' }, html_url: 'https://github.com/example/project/commit/' + older },
           { sha: 'd'.repeat(40), author: maintainer, commit: { author: { date: '2026-12-19T09:00:00Z' }, message: 'Someone else' } },
         ],
+        files: [{ filename: 'src/cursor.ts', status: 'modified', additions: 2, deletions: 0, changes: 2, patch: '@@ -0,0 +1,2 @@ comparison diff' }],
       })
       return json({ total_count: 0, incomplete_results: false, items: [] })
     } })
@@ -466,7 +467,10 @@ it('retries an unfinished push comparison and adds an older authored child witho
       ['push', '2026-12-20'], ['commit', '2026-12-20'], ['commit', '2026-12-19'],
     ])
     expect(retry.snapshot.events.find(row => row.type === 'commit' && row.resource.sha === head)?.subject).toBe('Contact public@example.test')
-    expect(retry.snapshot.sources.some(capture => capture.kind === 'comparison' && Array.isArray(capture.record.commits) && capture.record.commits.length === 4)).toBe(true)
+    const comparison = retry.snapshot.sources.find(capture => capture.kind === 'comparison' && Array.isArray(capture.record.commits) && capture.record.commits.length === 4)
+    expect(comparison?.record.files).toEqual([{ filename: 'src/cursor.ts', status: 'modified', additions: 2, deletions: 0, changes: 2 }])
+    const objects = join(root, 'source-objects')
+    for (const file of readdirSync(objects)) expect(readFileSync(join(objects, file), 'utf8')).not.toContain('comparison diff')
     expect(calls.filter(path => path.startsWith('/search/'))).toEqual([])
     expect(retry.snapshot.manifest.collector.settled['rest-events']).toEqual([{ from: '2026-12-19', to: '2026-12-20' }])
     calls.length = 0

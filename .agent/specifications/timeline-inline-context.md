@@ -110,7 +110,7 @@ The repository card applies to every row, including rows without details. For `f
 
 ### 6.1 What is captured and from where
 
-Capture MUST store the complete relevant public source JSON in the versioned acervo, following the main specification's rules for originals, provenance, deduplication, and capture time. The normalized detail projected for publication contains only what Sections 3 and 4 display.
+Capture MUST store the complete relevant public source JSON in the versioned acervo, following the main specification's rules for originals, provenance, deduplication, and capture time, including its single exception: the `patch` field of each entry in a top-level `files` array is not stored. The normalized detail projected for publication contains only what Sections 3 and 4 display.
 
 - PR and issue descriptions come from the public PR or issue detail. They are published only when the detail's author ID is `6011616`.
 - Comment and review bodies come from the event payload when it includes them, otherwise from the public comment or review detail. They are published only when the comment's or review's author ID is `6011616`. Review comment file path and line come from the same record.
