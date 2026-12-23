@@ -3,6 +3,531 @@
   "month": "2026-12",
   "events": [
     {
+      "id": "event:31038869610",
+      "timestamp": "2026-12-22T22:51:26Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31038869610"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/feat/timeline-inline-context",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/feat/timeline-inline-context",
+        "before": "0564836b336e34859b15df163cc1b381cc0a0ff5",
+        "head": "f6d00828e5f01c7eb4a16c7d5702afbfb9b660c9"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:f6d00828e5f01c7eb4a16c7d5702afbfb9b660c9",
+      "timestamp": "2026-12-22T22:51:22Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:f6d00828e5f01c7eb4a16c7d5702afbfb9b660c9"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:f6d00828e5f01c7eb4a16c7d5702afbfb9b660c9"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/f6d00828e5f01c7eb4a16c7d5702afbfb9b660c9",
+      "subject": "fix: retry pending repository refreshes and name detail regions by kind",
+      "type": "commit",
+      "resource": {
+        "sha": "f6d00828e5f01c7eb4a16c7d5702afbfb9b660c9"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:0564836b336e34859b15df163cc1b381cc0a0ff5",
+      "timestamp": "2026-12-22T22:09:47Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:0564836b336e34859b15df163cc1b381cc0a0ff5"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/0564836b336e34859b15df163cc1b381cc0a0ff5",
+      "subject": "feat: show inline details and repository cards in the timeline",
+      "type": "commit",
+      "resource": {
+        "sha": "0564836b336e34859b15df163cc1b381cc0a0ff5"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:6aefdf256fbaf2208399f1dc465794ec4bac46f9",
+      "timestamp": "2026-12-22T20:03:45Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:6aefdf256fbaf2208399f1dc465794ec4bac46f9"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/6aefdf256fbaf2208399f1dc465794ec4bac46f9",
+      "subject": "Merge pull request #5 from renanfranca/feat/grouped-activity-filters",
+      "type": "commit",
+      "resource": {
+        "sha": "6aefdf256fbaf2208399f1dc465794ec4bac46f9"
+      }
+    },
+    {
+      "id": "repo:renanfranca/github-timeline:pr_merged:5",
+      "timestamp": "2026-12-22T20:03:45Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:5"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/5",
+      "subject": "feat: group activity filters and expose specific categories",
+      "type": "pr_merged",
+      "resource": {
+        "number": 5
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:5",
+      "timestamp": "2026-12-22T20:00:40Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24465172275"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:5"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/5",
+      "subject": "feat: group activity filters and expose specific categories",
+      "type": "pr_opened",
+      "resource": {
+        "number": 5
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:bd760d4708b1f72e6a6e8a5d40ecc100d5909b26",
+      "timestamp": "2026-12-22T18:46:09Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:bd760d4708b1f72e6a6e8a5d40ecc100d5909b26"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/bd760d4708b1f72e6a6e8a5d40ecc100d5909b26",
+      "subject": "fix: keep filter keyboard focus visible",
+      "type": "commit",
+      "resource": {
+        "sha": "bd760d4708b1f72e6a6e8a5d40ecc100d5909b26"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:70fc5a091fb535064b67c8b9dbaa78e27488d4c9",
+      "timestamp": "2026-12-22T12:12:29Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:70fc5a091fb535064b67c8b9dbaa78e27488d4c9"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/70fc5a091fb535064b67c8b9dbaa78e27488d4c9",
+      "subject": "fix: keep grouped activity filters readable and reachable",
+      "type": "commit",
+      "resource": {
+        "sha": "70fc5a091fb535064b67c8b9dbaa78e27488d4c9"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:5113939d8a8fbd55e7435335adc5c83c638df690",
+      "timestamp": "2026-12-22T03:20:52Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:5113939d8a8fbd55e7435335adc5c83c638df690"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/5113939d8a8fbd55e7435335adc5c83c638df690",
+      "subject": "feat: group activity filters and expose specific categories",
+      "type": "commit",
+      "resource": {
+        "sha": "5113939d8a8fbd55e7435335adc5c83c638df690"
+      }
+    },
+    {
+      "id": "event:30925100885",
+      "timestamp": "2026-12-22T03:11:57Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "30925100885"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture",
+      "subject": "feat/ranking-send-score",
+      "type": "ref_deleted",
+      "resource": {
+        "kind": "branch",
+        "ref": "feat/ranking-send-score"
+      }
+    },
+    {
+      "id": "repo:renanfranca/kof-sifuture:pr_merged:67",
+      "timestamp": "2026-12-22T03:11:54Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:67"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/67",
+      "subject": "feat: send the ranking score from the result screen",
+      "type": "pr_merged",
+      "resource": {
+        "number": 67
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:490d46c7750a0d82b56fdd51aa1f13ed41a93297",
+      "timestamp": "2026-12-22T03:11:53Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:490d46c7750a0d82b56fdd51aa1f13ed41a93297"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/490d46c7750a0d82b56fdd51aa1f13ed41a93297",
+      "subject": "Merge pull request #67 from renanfranca/feat/ranking-send-score",
+      "type": "commit",
+      "resource": {
+        "sha": "490d46c7750a0d82b56fdd51aa1f13ed41a93297"
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_opened:67",
+      "timestamp": "2026-12-22T03:07:44Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24344549788"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:67"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/67",
+      "subject": "feat: send the ranking score from the result screen",
+      "type": "pr_opened",
+      "resource": {
+        "number": 67
+      }
+    },
+    {
+      "id": "event:30924441943",
+      "timestamp": "2026-12-22T03:07:02Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "30924441943"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture",
+      "subject": "refs/heads/feat/ranking-send-score",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/feat/ranking-send-score",
+        "before": "882a98c25ea51eb73e1d71853f7a152be7f3bab9",
+        "head": "f1de842f5425b2292bf8f8e606b07870faff35eb"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:f1de842f5425b2292bf8f8e606b07870faff35eb",
+      "timestamp": "2026-12-22T03:06:10Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:f1de842f5425b2292bf8f8e606b07870faff35eb"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:f1de842f5425b2292bf8f8e606b07870faff35eb"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/f1de842f5425b2292bf8f8e606b07870faff35eb",
+      "subject": "docs: remove the ranking send ExecPlans",
+      "type": "commit",
+      "resource": {
+        "sha": "f1de842f5425b2292bf8f8e606b07870faff35eb"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:00b592d22186206aaedbdb073cedfa7e87e909f3",
+      "timestamp": "2026-12-22T03:05:28Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:00b592d22186206aaedbdb073cedfa7e87e909f3"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:00b592d22186206aaedbdb073cedfa7e87e909f3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/00b592d22186206aaedbdb073cedfa7e87e909f3",
+      "subject": "docs: record Luna's second real task evaluation",
+      "type": "commit",
+      "resource": {
+        "sha": "00b592d22186206aaedbdb073cedfa7e87e909f3"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:cf132d893dfd4ebb8f746f79e3337bd4e1aaa3f4",
+      "timestamp": "2026-12-22T03:04:32Z",
+      "localDate": "2026-12-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:cf132d893dfd4ebb8f746f79e3337bd4e1aaa3f4"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:cf132d893dfd4ebb8f746f79e3337bd4e1aaa3f4"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/cf132d893dfd4ebb8f746f79e3337bd4e1aaa3f4",
+      "subject": "test: name the ranking form test after what it checks",
+      "type": "commit",
+      "resource": {
+        "sha": "cf132d893dfd4ebb8f746f79e3337bd4e1aaa3f4"
+      }
+    },
+    {
       "id": "repo:1378454064:commit:882a98c25ea51eb73e1d71853f7a152be7f3bab9",
       "timestamp": "2026-12-22T01:08:41Z",
       "localDate": "2026-12-21",
