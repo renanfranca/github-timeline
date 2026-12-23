@@ -93,6 +93,7 @@ Acceptance: the documented commands match the CLI's real arguments and output, a
 - [x] Correction to the Decisions premise: the repository has no `AGENTS.md`, so `LLM_GUIDE.md` points contributors to `README.md` and `OPERATIONS.md`. The decision to keep reader guidance in a dedicated root file stands.
 - [x] Milestone 3: history documentation. `scripts/timeline/synchronize.ts` prints no remaining slice count: a run consults the newest missing Search slice (at most one calendar month, `pendingSlice(..., true)`) only when the run has not failed, forward days are settled and no rate limit deadline is pending, then one legacy batch of up to 12 actions. The documented loop in `OPERATIONS.md` (section "History from 2021") therefore stops when `collector.settled["rest-search"]` is a single range starting on or before 2021-01-01, sleeps after exit 2 and stops on 1 or 3. A permanently incomplete Search day would keep returning 2; the guide tells the operator to interrupt and inspect coverage. No variable was set and no collection was run.
 - [x] Final validation: `npm run verify` exited 0 (lint, typecheck, 114 unit tests, timeline validation, docs build, 128 end-to-end tests); `git diff --check` exited 0; `git diff --exit-code origin/main -- timeline-data .github/workflows` exited 0.
+- [x] Review correction on 2026-12-23: the worked example in `LLM_GUIDE.md` paired a SHA with the wrong commit subject, and the maintainer asked for a guide free of concrete data that ages. Executed in `.agent/execplans/llm-guide-example-sha-fix.md`.
 
 ## Risks
 
