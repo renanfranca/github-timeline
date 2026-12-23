@@ -18,7 +18,7 @@ const positiveId = z.number().int().positive().safe()
 const sha = z.string().regex(/^[a-f0-9]{40,64}$/i)
 export const publicIdentity = z.strictObject({
   id: positiveId,
-  login: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9-]{0,99}$/),
+  login: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9-]{0,99}(\[bot\])?$/),
 })
 export const repositorySchema = z.strictObject({
   id: positiveId.optional(),
