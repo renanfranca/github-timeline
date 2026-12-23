@@ -4,7 +4,7 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import Timeline from '../../docs/components/Timeline.vue'
 import { getManifest, getMonth } from '../../docs/components/timeline/data-access'
 import { filterEvents } from '../../src/timeline/filters'
-import { emptyManifest, monthFilename, type Manifest } from '../../src/timeline/dataset'
+import { monthFilename, type Manifest } from '../../src/timeline/dataset'
 import type { TimelineEvent } from '../../src/timeline/events'
 import { opening } from '../fixtures/activity'
 
@@ -44,7 +44,7 @@ function monthRows(month: string, count: number) {
 
 function published(months: Record<string, TimelineEvent[]>): Manifest {
   const manifest: Manifest = {
-    ...emptyManifest,
+    version: 2, lastUpdated: null, gaps: [], repositories: null,
     months: Object.entries(months).map(([month, rows]) => ({
       month, filename: monthFilename(month), count: rows.length, digest: 'a'.repeat(64), coverage: [],
     })),

@@ -6,7 +6,8 @@ import {
   renameSync, rmSync, writeFileSync,
 } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { coverageSchema, digestSchema, emptyManifest, manifestSchema, monthEntrySchema, monthlySchema, monthFilename, serialize, windowSchema, type Coverage, type Manifest } from '../../../src/timeline/dataset'
+import { coverageSchema, detailFileSchema, detailFilename, digestSchema, emptyManifest, manifestSchema, monthEntrySchema, monthlySchema, monthFilename, publicMonthlySchema, publicVersion, repositoryFileSchema, repositoriesFilename, serialize, storageManifestBase, windowSchema, type Coverage, type Manifest, type PublicEvent } from '../../../src/timeline/dataset'
+import { ContextIndex, repositoryHash } from '../context'
 import { actionIdentity, sameAction, withRepositoryId, compareEvents, compareText, daySchema, timestampSchema, type TimelineEvent, type Source } from '../../../src/timeline/events'
 import { bridgeHashes, exclusionHashes, logicalHash, removalHashes, removedIdHash } from '../known-events'
 import { reconcile, resourceConflicts } from '../../../src/timeline/reconcile'
@@ -47,7 +48,7 @@ const v2CollectorSchema = z.strictObject({
   }),
   exclusions: z.array(digestSchema).refine(values => new Set(values).size === values.length),
 })
-const v2Schema = manifestSchema.safeExtend({
+const v2Schema = storageManifestBase.safeExtend({
   storageVersion: z.literal(2),
   collector: v2CollectorSchema,
 })
@@ -56,13 +57,13 @@ const collectorSchema = z.strictObject({
   settled: settledSchema,
   exclusions: v2CollectorSchema.shape.exclusions,
 })
-const v3Schema = manifestSchema.safeExtend({
+const v3Schema = storageManifestBase.safeExtend({
   storageVersion: z.literal(3),
   window: windowSchema,
   recentThrough: daySchema.nullable(),
   collector: collectorSchema,
 })
-const storageSchema = manifestSchema.safeExtend({
+const storageSchema = storageManifestBase.safeExtend({
   window: windowSchema,
   recentThrough: daySchema.nullable(),
   collector: collectorSchema,
@@ -72,6 +73,12 @@ const storageSchema = manifestSchema.safeExtend({
   legacyAttempts: z.record(digestSchema, timestampSchema),
   legacyRecovery: z.strictObject({ settled: settledSchema, pending: settledSchema }).optional(),
   analysisExclusions: z.array(digestSchema),
+  context: z.strictObject({
+    pending: z.array(digestSchema).refine(values => new Set(values).size === values.length),
+    unavailable: z.record(digestSchema, timestampSchema),
+    repositories: z.record(digestSchema, timestampSchema),
+    pendingRepositories: z.array(digestSchema).refine(values => new Set(values).size === values.length).optional(),
+  }).optional(),
 })
 type StorageManifest = z.infer<typeof storageSchema>
 const emptyCollector: StorageManifest['collector'] = { recentFrom: null, settled: {}, exclusions: [] }
@@ -80,7 +87,7 @@ const legacyCoverage = z.strictObject({ ...coverageSchema.shape, source: z.union
   .refine(record => record.from <= record.to, 'Reversed coverage interval')
 const legacyMonth = z.strictObject({ ...monthEntrySchema.shape, coverage: z.array(legacyCoverage) })
   .refine(entry => entry.filename === monthFilename(entry.month), 'Invalid monthly public path')
-const legacySchema = z.strictObject({ ...manifestSchema.shape, months: z.array(legacyMonth) })
+const legacySchema = z.strictObject({ ...storageManifestBase.shape, months: z.array(legacyMonth) })
   .refine(manifest => new Set(manifest.months.map(entry => entry.month)).size === manifest.months.length, 'Duplicate months')
 
 
@@ -211,6 +218,13 @@ export type Update = {
   removeId?: string
   gaps?: string[]
   successful?: boolean
+  context?: {
+    pending?: string[]
+    unavailable?: Record<string, string>
+    repositories?: Record<string, string>
+    pendingRepositories?: string[]
+    settledRepositories?: string[]
+  }
 }
 
 export class SnapshotStore {
@@ -489,6 +503,7 @@ export class SnapshotStore {
       for (const key of Object.keys(legacyAttempts)) {
         if (legacySources[key] !== 'missing') delete legacyAttempts[key]
       }
+      const context = this.nextContext(previous, update, captures, result.events, accepted)
       let legacyRecovery = previous.manifest.legacyRecovery
       if (update.recoveryConsultation) {
         const { source, day, complete } = update.recoveryConsultation
@@ -505,7 +520,7 @@ export class SnapshotStore {
         }
         legacyRecovery = { settled: recovered, pending }
       }
-      const next = { ...previous.manifest, collector, months, gaps, window, recentThrough, sourceIndexes, legacySources, legacyAttempts, ...(legacyRecovery ? { legacyRecovery } : {}), analysisExclusions: [...analysisExclusions].sort() }
+      const next = { ...previous.manifest, collector, months, gaps, window, recentThrough, sourceIndexes, legacySources, legacyAttempts, ...(legacyRecovery ? { legacyRecovery } : {}), analysisExclusions: [...analysisExclusions].sort(), ...(context ? { context } : {}) }
       const unchanged = serialize(next) === serialize(previous.manifest)
       const manifest = storageSchema.parse({ ...next, lastUpdated: unchanged || update.successful === false ? previous.manifest.lastUpdated : this.clock() })
       checkpoint?.('staged')
@@ -514,6 +529,43 @@ export class SnapshotStore {
       this.prune(manifest)
       return { ...this.readUnlocked(true), conflicts: result.conflicts }
     })
+  }
+
+  // Context outcomes follow logical IDs like legacy status; a capture or an
+  // unavailable outcome settles a pending event.
+  private nextContext(previous: Snapshot, update: Update, captures: Capture[], active: TimelineEvent[],
+    accepted: (event: TimelineEvent) => TimelineEvent | undefined): StorageManifest['context'] {
+    const old = previous.manifest.context
+    if (!old && !update.context) return undefined
+    const pending = new Set(old?.pending ?? [])
+    const unavailable = { ...old?.unavailable }
+    const repositories = { ...old?.repositories }
+    const pendingRepositories = new Set(old?.pendingRepositories ?? [])
+    for (const event of previous.events) {
+      const current = accepted(event)
+      if (!current || current.id === event.id) continue
+      const [from, to] = [logicalHash(event.id), logicalHash(current.id)]
+      if (pending.delete(from)) pending.add(to)
+      if (unavailable[from] !== undefined) {
+        unavailable[to] ??= unavailable[from]
+        delete unavailable[from]
+      }
+    }
+    for (const key of update.context?.pending ?? []) pending.add(key)
+    for (const [key, timestamp] of Object.entries(update.context?.unavailable ?? {})) unavailable[key] ??= timestamp
+    Object.assign(repositories, update.context?.repositories)
+    for (const capture of captures) capture.events.forEach(event => pending.delete(logicalHash(event.id)))
+    const activeKeys = new Set(active.map(event => logicalHash(event.id)))
+    for (const key of [...pending]) if (unavailable[key] !== undefined || !activeKeys.has(key)) pending.delete(key)
+    for (const key of update.context?.pendingRepositories ?? []) pendingRepositories.add(key)
+    for (const key of update.context?.settledRepositories ?? []) pendingRepositories.delete(key)
+    const activeRepositories = new Set(active.map(event => repositoryHash(event.repository)))
+    for (const key of [...pendingRepositories]) if (!activeRepositories.has(key)) pendingRepositories.delete(key)
+    const sorted = <T>(record: Record<string, T>) => Object.fromEntries(Object.entries(record).sort(([a], [b]) => compareText(a, b)))
+    return {
+      pending: [...pending].sort(), unavailable: sorted(unavailable), repositories: sorted(repositories),
+      ...(pendingRepositories.size ? { pendingRepositories: [...pendingRepositories].sort() } : {}),
+    }
   }
 
   rebuild(): Snapshot {
@@ -525,32 +577,46 @@ export class SnapshotStore {
   }
 
   private project(snapshot: Snapshot): Map<string, string> {
-    const { version, lastUpdated, window, recentThrough } = snapshot.manifest
+    const { lastUpdated, window, recentThrough } = snapshot.manifest
     const files = new Map<string, string>()
     const months: Manifest['months'] = []
+    const context = new ContextIndex(snapshot.sources, snapshot.manifest.context)
+    const projected: TimelineEvent[] = []
     for (const entry of snapshot.manifest.months) {
       const period = parsePeriod(new URLSearchParams({ month: entry.month }), '')
       const from = window.from && window.from > period.from ? window.from : period.from
       const to = window.through && window.through < period.to ? window.through : period.to
       if (from > to) continue
-      let bytes = readFileSync(join(this.objectsPath, entry.digest + '.json'), 'utf8')
-      let count = entry.count
       const coverage = entry.coverage.filter(record => record.from <= to && record.to >= from).map(record => ({
         ...record, from: record.from < from ? from : record.from, to: record.to > to ? to : record.to,
       }))
-      if (from !== period.from || to !== period.to) {
-        const data = monthlySchema.parse(JSON.parse(bytes))
-        data.events = data.events.filter(event => event.localDate >= from && event.localDate <= to)
-        count = data.events.length
-        if (!count && !coverage.length) continue
-        bytes = serialize(data)
-      }
+      const canonical = monthlySchema.parse(JSON.parse(readFileSync(join(this.objectsPath, entry.digest + '.json'), 'utf8')))
+      const events = canonical.events.filter(event => event.localDate >= from && event.localDate <= to)
+      if ((from !== period.from || to !== period.to) && !events.length && !coverage.length) continue
+      projected.push(...events)
+      const details = events.flatMap(event => context.detail(event) ?? []).sort((a, b) => compareText(a.id, b.id))
+      const flagged = new Set(details.map(detail => detail.id))
+      const rows: PublicEvent[] = events.map(event => flagged.has(event.id) ? { ...event, details: true } : event)
+      const bytes = serialize(publicMonthlySchema.parse({ version: publicVersion, month: entry.month, events: rows }))
       files.set(entry.filename, bytes)
-      months.push({ ...entry, count, coverage, digest: digest(bytes) })
+      let detailEntry: Manifest['months'][number]['details']
+      if (details.length) {
+        const filename = detailFilename(entry.month)
+        const detailBytes = serialize(detailFileSchema.parse({ version: publicVersion, month: entry.month, details }))
+        files.set(filename, detailBytes)
+        detailEntry = { filename, digest: digest(detailBytes), count: details.length }
+      }
+      months.push({ ...entry, count: events.length, coverage, digest: digest(bytes), ...(detailEntry ? { details: detailEntry } : {}) })
+    }
+    let repositories: Manifest['repositories'] = null
+    if (projected.length) {
+      const bytes = serialize(repositoryFileSchema.parse({ version: publicVersion, repositories: context.repositories(projected) }))
+      files.set(repositoriesFilename, bytes)
+      repositories = { filename: repositoriesFilename, digest: digest(bytes) }
     }
     const gaps = months.some(month => month.coverage.some(record => record.reasons.includes('identity-conflict')))
       ? ['Unresolved event identity conflict'] : []
-    const manifest = manifestSchema.parse({ version, lastUpdated, window, recentThrough, months, gaps })
+    const manifest = manifestSchema.parse({ version: publicVersion, lastUpdated, window, recentThrough, months, gaps, repositories })
     files.set('manifest.json', serialize(manifest))
     return files
   }

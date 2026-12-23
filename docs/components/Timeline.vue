@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, provide, ref } from 'vue'
 import { withBase } from 'vitepress'
-import { coverageForMonth, type Manifest, type MonthEntry } from '../../src/timeline/dataset'
+import { coverageForMonth, UnsupportedVersionError, type Detail, type Manifest, type MonthEntry, type PublicEvent, type RepositoryEntry } from '../../src/timeline/dataset'
 import { eligibleDay, parsePeriod, periodMonths, shiftDay, utcBounds } from '../../src/timeline/calendar'
 import { filterEvents, parseSelection, selectionParams, type Selection } from '../../src/timeline/filters'
-import type { TimelineEvent } from '../../src/timeline/events'
-import { getManifest, getMonth } from './timeline/data-access'
+import { getDetails, getManifest, getMonth, getRepositories } from './timeline/data-access'
+import { inlineContextKey, onceWhileSuccessful } from './timeline/inline-context'
 import { messages, coverageReason, sourceLabel, type Locale } from './timeline/messages'
 import TimelineDay from './TimelineDay.vue'
 import TimelineFilters from './TimelineFilters.vue'
@@ -16,7 +16,7 @@ const copy = computed(() => messages[props.locale])
 const manifest = ref<Manifest>()
 const selection = ref<Selection>()
 const batchSize = 30
-const matches = ref<TimelineEvent[]>([])
+const matches = ref<PublicEvent[]>([])
 const seen = new Set<string>()
 const hadEvents = ref(false)
 const displayedCount = ref(0)
@@ -27,12 +27,13 @@ const moreButton = ref<HTMLButtonElement>()
 const feedStatus = ref<HTMLElement>()
 const retrying = ref(false)
 const moreFocused = ref(false)
-const cache = new Map<string, { entry: MonthEntry; rows: TimelineEvent[] }>()
+const cache = new Map<string, { entry: MonthEntry; rows: PublicEvent[] }>()
 let target = batchSize
 let observer: IntersectionObserver | undefined
 const loading = ref(true)
 const failure = ref(false)
 const invalid = ref(false)
+const unsupported = ref(false)
 const loaded = ref<string[]>([])
 const queryString = ref('')
 let controller: AbortController | undefined
@@ -67,7 +68,7 @@ const scopeKey = computed(() => JSON.stringify([
 const remaining = computed(() => available.value.slice(loaded.value.length))
 const visible = computed(() => matches.value.slice(0, displayedCount.value))
 const hasMore = computed(() => remaining.value.length > 0 || matches.value.length > displayedCount.value)
-const exhausted = computed(() => !!manifest.value && !loading.value && !failure.value && !invalid.value && !hasMore.value)
+const exhausted = computed(() => !!manifest.value && !loading.value && !failure.value && !invalid.value && !unsupported.value && !hasMore.value)
 const coverageState = computed(() => relevant.value.map(item => {
   const month = parsePeriod(new URLSearchParams({ month: item.month }), '')
   const from = selectedVisiblePeriod.value?.from ?? month.from
@@ -76,7 +77,7 @@ const coverageState = computed(() => relevant.value.map(item => {
 }))
 const incomplete = computed(() => coverageState.value.some(item => item.status !== 'consulted') || !!manifest.value?.gaps.length)
 const grouped = computed(() => {
-  const groups = new Map<string, TimelineEvent[]>()
+  const groups = new Map<string, PublicEvent[]>()
   for (const event of visible.value) {
     const group = groups.get(event.localDate) ?? []
     group.push(event)
@@ -118,8 +119,10 @@ async function loadBatch(active: AbortController, refresh: boolean) {
       }
       loaded.value.push(entry.month)
     }
-  } catch {
-    if (!active.signal.aborted) failure.value = true
+  } catch (error) {
+    if (active.signal.aborted) return
+    if (error instanceof UnsupportedVersionError) unsupported.value = true
+    else failure.value = true
   } finally {
     if (!active.signal.aborted) {
       displayedCount.value = Math.min(target, matches.value.length)
@@ -136,6 +139,7 @@ async function readSelection() {
   controller = active
   loading.value = true
   invalid.value = false
+  unsupported.value = false
   failure.value = false
   retrying.value = false
   manifest.value = undefined
@@ -182,7 +186,7 @@ async function retry() {
   if (active.signal.aborted) return
   if (!failure.value && document.activeElement === retryButton.value) {
     const firstNew = visible.value.findIndex(row => !previousIds.has(row.id))
-    const nextLink = timeline.value?.querySelectorAll<HTMLElement>('.event-row a')[firstNew]
+    const nextLink = timeline.value?.querySelectorAll<HTMLElement>('.event-row .event-title a')[firstNew]
     const continuation = nextLink ?? (hasMore.value ? moreButton.value : feedStatus.value)
     continuation?.focus({ preventScroll: true })
   }
@@ -190,6 +194,31 @@ async function retry() {
   await nextTick()
   resumeAutomaticLoading(active)
 }
+const detailFiles = onceWhileSuccessful<Map<string, Detail>>()
+const repositoryFile = onceWhileSuccessful<RepositoryEntry[]>()
+provide(inlineContextKey, {
+  async details(event) {
+    const entry = manifest.value?.months.find(item => item.month === event.localDate.slice(0, 7))
+    if (!entry?.details) throw new Error('No published details')
+    const details = entry.details
+    return (await detailFiles(details.filename + ':' + details.digest, () => getDetails(entry))).get(event.id)
+  },
+  async repository(event) {
+    const current = manifest.value
+    if (!current) throw new Error('No manifest')
+    const entries = await repositoryFile(current.repositories?.digest ?? 'none', () => getRepositories(current))
+    const name = event.repository.name.toLowerCase()
+    return entries.find(entry => event.repository.id !== undefined && entry.id === event.repository.id) ??
+      entries.find(entry => entry.names.some(item => item.toLowerCase() === name))
+  },
+  repositoryHref(repo) {
+    const query = selection.value ? selectionParams({ ...selection.value, repo }).toString() : new URLSearchParams({ repo }).toString()
+    return window.location.pathname + '?' + query
+  },
+  showRepository(repo) {
+    if (selection.value) navigate({ ...selection.value, repo })
+  },
+})
 function navigate(next: Selection) {
   const query = selectionParams(next).toString()
   window.history.pushState(window.history.state, '', window.location.pathname + (query ? '?' + query : ''))
@@ -256,6 +285,7 @@ onUnmounted(() => {
     </div>
     <div role="status" aria-live="polite">
       <p v-if="invalid">{{ copy.invalid }} <button type="button" @click="reset">{{ copy.reset }}</button></p>
+      <p v-if="unsupported">{{ copy.unsupported }}</p>
     </div>
     <template v-if="selection">
       <TimelineFilters :selection="selection" :locale="locale" @change="navigate" @invalid="invalid = true" />

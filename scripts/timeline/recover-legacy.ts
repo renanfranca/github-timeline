@@ -7,21 +7,7 @@ import { publicRepository, confirmedUnavailable, WithheldResource } from './visi
 import type { Acquisition, PollState } from './synchronize'
 import { utcBounds, type Period } from '../../src/timeline/calendar'
 import { missingRanges } from './day-progress'
-
-function pathFor(event: TimelineEvent): string | undefined {
-  switch (event.type) {
-    case 'pr_opened': case 'pr_merged': case 'pr_closed': case 'pr_reopened':
-      return '/pulls/' + event.resource.number
-    case 'issue_opened': case 'issue_closed': case 'issue_reopened':
-      return '/issues/' + event.resource.number
-    case 'commit': return '/commits/' + event.resource.sha
-    case 'review': return '/pulls/' + event.resource.number + '/reviews/' + event.resource.id
-    case 'review_comment': return '/pulls/comments/' + event.resource.id
-    case 'issue_comment': return '/issues/comments/' + event.resource.id
-    case 'release': return '/releases/' + event.resource.id
-    default: return undefined
-  }
-}
+import { resourcePath } from './context'
 
 function matches(event: TimelineEvent, record: Record<string, unknown>): boolean {
   const resource = event.resource
@@ -91,21 +77,21 @@ export async function recoverLegacy(
   // Group resources, including PR opening and merge, across eligible legacy dates.
   const groups = new Map<string, TimelineEvent[]>()
   for (const event of selected) {
-    const path = pathFor(event)
+    const path = resourcePath(event)
     if (!path) {
       if (!failed && !feedDeferred) notes[logicalHash(event.id)] = 'unavailable'
       continue
     }
     const key = (event.repository.id ?? event.repository.name.toLowerCase()) + path
     groups.set(key, missing.filter(other => other.repository.id === event.repository.id &&
-      other.repository.name.toLowerCase() === event.repository.name.toLowerCase() && pathFor(other) === path))
+      other.repository.name.toLowerCase() === event.repository.name.toLowerCase() && resourcePath(other) === path))
   }
   for (const events of groups.values()) {
     if (client.retryAt > now || client.publicRetryAt > now) { failed = true; break }
     const first = events[0]
     try {
       const repository = await publicRepository(client, first.repository)
-      const path = '/repos/' + repository.name + pathFor(first)
+      const path = '/repos/' + repository.name + resourcePath(first)
       const { record, capturedAt } = await client.observeDetail(path, true)
       if (record.private === true || record.visibility === 'private' || record.visibility === 'internal' || !events.every(event => matches(event, record))) throw new WithheldResource()
       const repositoryObservation = await client.observeDetail('/repos/' + first.repository.name, true)
