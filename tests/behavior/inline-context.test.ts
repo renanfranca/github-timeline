@@ -5,7 +5,8 @@ import { join } from 'node:path'
 import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
 import type { Capture } from '../../scripts/timeline/adapters/source-store'
 import { GitHubRest } from '../../scripts/timeline/adapters/github-rest'
-import { backfillContext } from '../../scripts/timeline/context'
+import { backfillContext, repositoryHash } from '../../scripts/timeline/context'
+import { logicalHash } from '../../scripts/timeline/known-events'
 import { synchronize } from '../../scripts/timeline/synchronize'
 import type { TimelineEvent } from '../../src/timeline/events'
 import { opening } from '../fixtures/activity'
@@ -191,6 +192,27 @@ it('removes an event detail and an otherwise unreferenced repository from public
   expect(exported).toContain('Kept text')
   expect(exported).not.toContain('Removed text')
   expect(objects()).toBe(before)
+})
+
+it('drops pending detail and repository work that no active event references after a removal, keeping the rest', () => {
+  const { store } = temporaryStore()
+  const removed = opening({ id: 'repo:43:pr_opened:1', resource: { number: 1 }, repository: { id: 43, name: 'example/other' }, url: 'https://github.com/example/other/pull/1', sourceRefs: [{ source: 'rest-search', id: 'pr_opened:other:1' }] })
+  const kept = opening()
+  const recorded = store.update({ events: [removed, kept], context: {
+    pending: [logicalHash(removed.id), logicalHash(kept.id)],
+    pendingRepositories: [repositoryHash(removed.repository), repositoryHash(kept.repository)],
+  } })
+  expect(recorded.manifest.context?.pending).toEqual(expect.arrayContaining([logicalHash(removed.id), logicalHash(kept.id)]))
+  expect(recorded.manifest.context?.pending).toHaveLength(2)
+  expect(recorded.manifest.context?.pendingRepositories).toEqual(expect.arrayContaining([repositoryHash(removed.repository), repositoryHash(kept.repository)]))
+  expect(recorded.manifest.context?.pendingRepositories).toHaveLength(2)
+
+  const snapshot = store.remove(removed.id)
+
+  expect(snapshot.manifest.context?.pending).toEqual([logicalHash(kept.id)])
+  expect(snapshot.manifest.context?.pendingRepositories).toEqual([repositoryHash(kept.repository)])
+  expect(store.recover().manifest.context?.pending).toEqual([logicalHash(kept.id)])
+  expect(store.recover().manifest.context?.pendingRepositories).toEqual([repositoryHash(kept.repository)])
 })
 
 it('rebuilds deterministic version 2 files and rejects altered, deleted and extra detail or repository files', () => {
