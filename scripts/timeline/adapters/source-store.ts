@@ -69,6 +69,14 @@ export function isSourceObject(value: unknown): value is Record<string, unknown>
 }
 const recordSchema = z.custom<Record<string, unknown>>(isSourceObject)
 
+// Diffs are fetched on demand; every other field of a file entry is evidence.
+function compactRecord(record: Record<string, unknown>): Record<string, unknown> {
+  if (!Array.isArray(record.files)) return record
+  return { ...record, files: record.files.map(file => isSourceObject(file) && 'patch' in file
+    ? Object.fromEntries(Object.entries(file).filter(([key]) => key !== 'patch'))
+    : file) }
+}
+
 export class SourceStore {
   constructor(private readonly root: string, private readonly write: (path: string, bytes: string) => void) {}
 
@@ -107,7 +115,7 @@ export class SourceStore {
       entries.set(captureKey(entry), entry)
     }
     for (const { record, ...metadata } of incoming) {
-      const bytes = JSON.stringify(canonical(recordSchema.parse(record))) + '\n'
+      const bytes = JSON.stringify(canonical(compactRecord(recordSchema.parse(record)))) + '\n'
       if (Buffer.byteLength(bytes) > 64 * 1024 * 1024) throw new Error('Source record exceeds bounded size')
       const digest = hash(bytes)
       const entry = entrySchema.parse({ ...metadata, digest })

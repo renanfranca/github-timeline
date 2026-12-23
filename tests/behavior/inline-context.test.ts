@@ -441,6 +441,29 @@ it('limits the backfill to events in an inclusive civil interval', async () => {
   expect(result.summary).toMatchObject({ captured: 1, pending: 0 })
 })
 
+it('stores a backfilled commit with its message and per-file statistics but without diffs', async () => {
+  const now = Date.parse('2026-12-21T12:00:00Z')
+  const { store, target } = temporaryStore(() => '2026-12-21T12:00:00Z')
+  const { events, responses } = backfillFixture()
+  const commit = events.find(event => event.type === 'commit')!
+  const sha = 'd'.repeat(40)
+  responses['/repos/example/second/commits/' + sha] = {
+    sha, author: renan, commit: { message: 'Fix the cursor' },
+    files: [{ filename: 'src/a.ts', status: 'modified', additions: 3, deletions: 1, changes: 4, patch: '@@ -1 +1 @@ secret diff' }],
+  }
+  store.update({ events: [commit] })
+
+  await backfillContext(store, fakeClient(responses, []), undefined, now)
+
+  store.prepare(target)
+  expect(details(target).map(detail => [detail.id, detail.text])).toEqual([[commit.id, 'Fix the cursor']])
+  const exported = store.export({ from: commit.localDate, to: commit.localDate })
+  const record = exported.records.find(entry => entry.record.sha === sha)!.record
+  expect(record.files).toEqual([{ filename: 'src/a.ts', status: 'modified', additions: 3, deletions: 1, changes: 4 }])
+  const objects = join(store.root, 'source-objects')
+  for (const file of readdirSync(objects)) expect(readFileSync(join(objects, file), 'utf8')).not.toContain('secret diff')
+})
+
 type SyncState = { feed: unknown[]; pr: Record<string, unknown>; prStatus?: number; lanesStatus?: number; feedExhausted?: boolean; repoStatus?: number }
 function syncClient(state: SyncState, calls: Call[]) {
   return new GitHubRest({ sleep: async () => {}, transport: async (input, init) => {

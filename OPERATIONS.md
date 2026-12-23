@@ -37,6 +37,34 @@ TIMELINE_HISTORY_ENABLED=false TIMELINE_HISTORY_FROM= npm run timeline:sync -- -
 
 Invalid settings retain the previous public window while daily collection can still persist independently. Correct the variables before publication. For sync, exit status 0 indicates success (possibly with known terminal limitations), 2 indicates incomplete acquisition with valid partial progress, 3 indicates invalid history settings, and 1 indicates a fatal operation failure. Inspect per-source coverage and retry after poll/rate limits expire. Explicit targeted synchronization and manual archive imports are independent of the toggle and floor.
 
+#### History from 2021
+
+The maintainer's chosen floor is `TIMELINE_HISTORY_FROM=2021-01-01` (decided on 2026-12-23). Publication uses the floor only when the repository variables are set, which is an owner action:
+
+```sh
+gh variable set TIMELINE_HISTORY_ENABLED --body true
+gh variable set TIMELINE_HISTORY_FROM --body 2021-01-01
+```
+
+The daily workflow alone fills about one calendar month per run, so roughly 70 runs would reach 2021. To fill faster, run the same synchronization locally with the maintainer's authenticated CLI session. Each run consults the newest missing historical Search slice (at most one calendar month) only after forward days are settled and no rate limit deadline is pending, and also runs one legacy recovery batch of up to 12 actions. The run prints no remaining slice count: progress is the `rest-search` entry of `collector.settled` in `timeline-data/manifest.json`, and the backward fill is complete when it is a single range starting on or before the floor.
+
+```sh
+export GH_TOKEN="$(gh auth token)" TIMELINE_HISTORY_ENABLED=true TIMELINE_HISTORY_FROM=2021-01-01
+until jq -e '.collector.settled["rest-search"] | length == 1 and .[0].from <= "2021-01-01"' timeline-data/manifest.json > /dev/null; do
+  npm run timeline:sync -- --recent; status=$?
+  case $status in
+    0) sleep 5 ;;
+    2) sleep 900 ;;
+    *) break ;;
+  esac
+done
+npm run timeline:context
+```
+
+Exit status 2 means a rate limit or transient failure left valid partial progress: wait and run again. If status 2 keeps repeating without the `rest-search` range moving back, interrupt the loop and inspect the manifest coverage for a day that stays `partial`. Status 3 (invalid settings) or 1 (fatal failure) stops the loop for inspection. Search allows 30 authenticated requests per minute and the core API 5,000 per hour; while a saved rate limit deadline in `.timeline-state/` is pending, a run skips history and makes no progress, so the loop simply waits. The number of `missing` values in `legacySources` shows legacy recovery progress; it can stay above zero after the backward fill because unavailable resources are retried on later runs until they become terminal.
+
+`npm run timeline:context` then captures pending event detail and repository metadata. Repeat it until it exits 0; exit status 2 means a rate limit or transient failure, so run it again later. Its repository checks are anonymous and limited to 60 requests per hour per IP address, and about 69 public repositories received the maintainer's commits or PRs since 2021, so this step needs more than one hour. Run `npm run timeline:validate` before committing, and commit the data in reviewable steps (for example one commit per filled year).
+
 For a legacy checkout, run `npm run timeline:migrate` before validation or collection. This offline operation composes the version 1 and 2 migrations with the version 3 to 4 migration and preserves active monthly objects and acquisition evidence. Version 2 `collector.checkpoints` (UTC instants) are replaced by `collector.recentFrom` (the first forward civil day), `collector.settled` (source-specific inclusive date ranges), and retained `collector.exclusions`. Version 3 stores `window: { from, through }` and `recentThrough` separately. Version 4 adds the source indexes and legacy recovery metadata described below. The public version 1 manifest includes only public fields and the persisted window and recent freshness. Preparation filters boundary months, recalculates public digests and omits hidden dates. Repeating migration is a no-op. A historical import or removal may change dataset lastUpdated while recentThrough remains unchanged.
 
 ## Original public evidence and offline analysis
@@ -44,7 +72,7 @@ For a legacy checkout, run `npm run timeline:migrate` before validation or colle
 The canonical version 4 manifest references two independent content-addressed pools within the same transaction.
 
 - `timeline-data/objects/<sha256>.json` contains the materialized normalized monthly timeline, including the initial legacy facts.
-- `timeline-data/source-objects/<sha256>.json` contains each complete relevant source JSON object exactly once per content digest. Object keys are deterministically ordered for hashing; numeric tokens that cannot round-trip through JavaScript numbers are retained losslessly and cannot serve as unsafe normalized numeric identifiers.
+- `timeline-data/source-objects/<sha256>.json` contains each complete relevant source JSON object exactly once per content digest, except the `patch` field of each object entry in a top-level `files` array (commit details and push comparisons), which is removed before hashing; file name, status, additions, deletions, changes and every other field are kept, and a diff is fetched on demand with `gh api repos/{owner}/{repo}/commits/{sha}`. Objects stored before this rule may still hold `patch` and remain valid. Object keys are deterministically ordered for hashing; numeric tokens that cannot round-trip through JavaScript numbers are retained losslessly and cannot serve as unsafe normalized numeric identifiers.
 - `timeline-data/source-indexes/<sha256>.json` contains the capture entries for a civil month. `sourceIndexes` in the manifest maps month to digest. Each entry has source, scoped identity, action day, actual capture timestamp, kind (`original`, `detail`, `comparison`, `later-recovery`), raw digest, associated normalized projections, and optional suppression/retry flags. Repeated identical captures in the same scope retain the earliest observation; changed public payloads have separate digests. GH Archive BigQuery captures represent the exported table rows and payload values.
 - `legacySources` maps hashed legacy event IDs to `missing`, `recovered`, or `unavailable`. `legacyAttempts` records last attempts for unresolved IDs so a persistently failing resource cannot monopolize the next batch. `analysisExclusions` stores hashed related-resource scopes for safe analysis filtering. Optional `legacyRecovery: { settled, pending }` contains compact inclusive civil-day ranges per source for completed and retryable recovery consultations. Version 4 manifests without this field remain readable and migration leaves them unchanged until recovery records progress.
 - Optional `context: { pending, unavailable, repositories, pendingRepositories? }` records inline context outcomes with SHA-256 keys: logical events whose capture failed transiently during synchronization, logical events established unavailable or ineligible with the time, repositories (numeric ID when known, otherwise the lowercased name) whose latest refresh found them unavailable, and, only when non-empty, repositories whose refresh failed transiently or was prevented by the rate limit. A pending event is cleared when a capture is associated with it, when its detail is established unavailable, or when it is no longer active. A successful refresh or an established unavailability clears a pending repository, and one no longer referenced by any active event is dropped. Manifests without this field remain byte-identical until a context outcome is recorded.
