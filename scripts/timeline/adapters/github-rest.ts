@@ -28,6 +28,7 @@ type Options = {
   now?: () => number
   sleep?: (ms: number) => Promise<void>
   retryAt?: number
+  publicRetryAt?: number
 }
 export type GitHubResponse = { body: unknown; headers: Headers; status: number; capturedAt: string }
 type Observation = { record: JsonObject; capturedAt: string }
@@ -70,6 +71,7 @@ export class GitHubRest {
     this.sleep = options.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms)))
     this.token = options.token
     this.limitedUntil = options.retryAt ?? 0
+    this.anonymousLimitedUntil = options.publicRetryAt ?? 0
   }
 
   get retryAt(): number { return this.limitedUntil }

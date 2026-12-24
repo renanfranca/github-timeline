@@ -5,6 +5,7 @@ import type { CollectorState } from './synchronize'
 export const collectorStateSchema = z.strictObject({
   poll: z.strictObject({ nextPollAt: z.number().nonnegative() }).optional(),
   retryAt: z.number().nonnegative().optional(),
+  publicRetryAt: z.number().nonnegative().optional(),
 })
 const path = '.timeline-state/state.json'
 
@@ -19,7 +20,12 @@ export function migrateCollectorState(): void {
     const raw = JSON.parse(readFileSync(path, 'utf8'))
     const poll = collectorStateSchema.shape.poll.safeParse(raw.poll ? { nextPollAt: raw.poll.nextPollAt } : undefined)
     const retry = collectorStateSchema.shape.retryAt.safeParse(raw.retryAt)
-    state = { poll: poll.success ? poll.data : undefined, retryAt: retry.success ? retry.data : undefined }
+    const publicRetry = collectorStateSchema.shape.publicRetryAt.safeParse(raw.publicRetryAt)
+    state = {
+      poll: poll.success ? poll.data : undefined,
+      retryAt: retry.success ? retry.data : undefined,
+      publicRetryAt: publicRetry.success ? publicRetry.data : undefined,
+    }
   } catch { /* An unusable optional cache can be discarded. */ }
   saveCollectorState(state)
 }

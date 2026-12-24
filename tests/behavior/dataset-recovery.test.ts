@@ -131,6 +131,22 @@ it('migrates legacy coverage offline, preserving monthly bytes and projecting on
   expect(JSON.parse(readFileSync(join(root, '.timeline-state/state.json'), 'utf8'))).toEqual({ retryAt: 12345 })
 })
 
+it.each([
+  ['keeps a valid anonymous deadline', 67890, { retryAt: 12345, publicRetryAt: 67890 }],
+  ['drops an invalid anonymous deadline', -1, { retryAt: 12345 }],
+])('migrates the collector state and %s', async (_, publicRetryAt, expected) => {
+  const root = temporaryRoot()
+  new SnapshotStore(join(root, 'timeline-data')).initialize()
+  mkdirSync(join(root, '.timeline-state'))
+  writeFileSync(join(root, '.timeline-state/state.json'), JSON.stringify({ visibilityCursor: 'legacy', visibilityChecked: ['legacy'], retryAt: 12345, publicRetryAt }))
+  const cli = join(process.cwd(), 'scripts/timeline/cli.ts')
+  const tsx = join(process.cwd(), 'node_modules/tsx/dist/cli.mjs')
+
+  await promisify(execFile)(process.execPath, [tsx, cli, 'migrate'], { cwd: root })
+
+  expect(JSON.parse(readFileSync(join(root, '.timeline-state/state.json'), 'utf8'))).toEqual(expected)
+})
+
 it('removes exactly one logical event through the CLI, preserves coverage and prevents replay after an interrupted concurrent update', async () => {
   const root = temporaryRoot()
   const store = new SnapshotStore(join(root, 'timeline-data'))
