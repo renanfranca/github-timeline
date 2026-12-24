@@ -3,6 +3,66 @@
   "month": "2026-12",
   "events": [
     {
+      "id": "repo:1503935792:commit:6da012ed06ab678750d8e26716747a19499d293d",
+      "timestamp": "2026-12-23T23:00:37Z",
+      "localDate": "2026-12-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:6da012ed06ab678750d8e26716747a19499d293d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/6da012ed06ab678750d8e26716747a19499d293d",
+      "subject": "docs: record the 2026 history fill measurements",
+      "type": "commit",
+      "resource": {
+        "sha": "6da012ed06ab678750d8e26716747a19499d293d"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:29dbe3591565cf6b134fc973744cd88fc59d825d",
+      "timestamp": "2026-12-23T23:00:24Z",
+      "localDate": "2026-12-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:29dbe3591565cf6b134fc973744cd88fc59d825d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/29dbe3591565cf6b134fc973744cd88fc59d825d",
+      "subject": "chore: fill timeline history from 2026-01-01",
+      "type": "commit",
+      "resource": {
+        "sha": "29dbe3591565cf6b134fc973744cd88fc59d825d"
+      }
+    },
+    {
       "id": "repo:1378454064:commit:c89f50873ff750c750f0d21d53b799e1888d610c",
       "timestamp": "2026-12-23T19:42:03Z",
       "localDate": "2026-12-23",
@@ -30,6 +90,35 @@
       "type": "commit",
       "resource": {
         "sha": "c89f50873ff750c750f0d21d53b799e1888d610c"
+      }
+    },
+    {
+      "id": "repo:renanfranca/kof-sifuture:pr_merged:68",
+      "timestamp": "2026-12-23T19:42:03Z",
+      "localDate": "2026-12-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:68"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/68",
+      "subject": "fix: give the commit gate 180 s of mutation, keep the Stop at 90 s",
+      "type": "pr_merged",
+      "resource": {
+        "number": 68
       }
     },
     {
@@ -155,6 +244,35 @@
       }
     },
     {
+      "id": "repo:renanfranca/github-timeline:pr_merged:8",
+      "timestamp": "2026-12-23T18:41:59Z",
+      "localDate": "2026-12-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:8"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/8",
+      "subject": "fix: accept GitHub App logins so bot merges settle their day",
+      "type": "pr_merged",
+      "resource": {
+        "number": 8
+      }
+    },
+    {
       "id": "repo:1503935792:commit:d33ab6631c08f3224cd927c3396504bbe75ab81b",
       "timestamp": "2026-12-23T18:41:58Z",
       "localDate": "2026-12-23",
@@ -172,6 +290,10 @@
         "name": "renanfranca/github-timeline"
       },
       "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:d33ab6631c08f3224cd927c3396504bbe75ab81b"
+        },
         {
           "source": "rest-search",
           "id": "commit:d33ab6631c08f3224cd927c3396504bbe75ab81b"
@@ -267,6 +389,10 @@
       },
       "sourceRefs": [
         {
+          "source": "rest-events",
+          "id": "commit:62c73847562e1a96e2b45a53f65c233ad80dde46"
+        },
+        {
           "source": "rest-search",
           "id": "commit:62c73847562e1a96e2b45a53f65c233ad80dde46"
         }
@@ -296,6 +422,10 @@
         "name": "renanfranca/github-timeline"
       },
       "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:840781400dbe946d3a3cf97e32c7e7772b0353ad"
+        },
         {
           "source": "rest-search",
           "id": "commit:840781400dbe946d3a3cf97e32c7e7772b0353ad"
@@ -336,6 +466,35 @@
       "type": "commit",
       "resource": {
         "sha": "4b6a937c8f4cd88fd1f82211d97000d0e81e7f35"
+      }
+    },
+    {
+      "id": "repo:renanfranca/github-timeline:pr_merged:7",
+      "timestamp": "2026-12-23T15:58:38Z",
+      "localDate": "2026-12-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:7"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/7",
+      "subject": "Store commit evidence without diffs and add an LLM reading guide",
+      "type": "pr_merged",
+      "resource": {
+        "number": 7
       }
     },
     {
@@ -493,6 +652,35 @@
       }
     },
     {
+      "id": "repo:renanfranca/github-timeline:pr_merged:6",
+      "timestamp": "2026-12-23T12:52:18Z",
+      "localDate": "2026-12-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:6"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/6",
+      "subject": "feat: show inline details and repository cards in the timeline",
+      "type": "pr_merged",
+      "resource": {
+        "number": 6
+      }
+    },
+    {
       "id": "repo:1503935792:commit:5a777328100a96bbf4f4806fa572f2443f0fa1bf",
       "timestamp": "2026-12-23T12:52:17Z",
       "localDate": "2026-12-23",
@@ -602,6 +790,10 @@
         "name": "renanfranca/github-timeline"
       },
       "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:381cc07b9a325a77a2a32601e3b3f4e541caeaec"
+        },
         {
           "source": "rest-search",
           "id": "commit:381cc07b9a325a77a2a32601e3b3f4e541caeaec"

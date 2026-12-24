@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-24T15:00:26.591Z",
+  "lastUpdated": "2026-12-24T15:05:21.816Z",
   "window": {
     "from": "2026-01-01",
     "through": "2026-12-23"
   },
-  "recentThrough": "2026-12-22",
+  "recentThrough": "2026-12-23",
   "months": [
     {
       "month": "2026-12",
       "filename": "2026/2026-12.json",
-      "digest": "103527f6e25602ca3219a5a8fe232e1f301aff2efea58d1a533809eb8d770802",
-      "count": 400,
+      "digest": "4284c1c47342e14548853ef6d710eff2f81c91c42cb082f99ff0d1bf89060689",
+      "count": 406,
       "coverage": [
         {
           "source": "rest-events",
@@ -40,7 +40,7 @@
         {
           "source": "rest-events",
           "from": "2026-12-21",
-          "to": "2026-12-22",
+          "to": "2026-12-23",
           "status": "partial",
           "reasons": [
             "events-retention-limit",
@@ -48,33 +48,12 @@
           ]
         },
         {
-          "source": "rest-events",
-          "from": "2026-12-23",
-          "to": "2026-12-23",
-          "status": "partial",
-          "reasons": [
-            "events-retention-limit",
-            "unsupported-action",
-            "unverified-commit-comparison"
-          ]
-        },
-        {
           "source": "rest-search",
           "from": "2026-12-01",
-          "to": "2026-12-22",
+          "to": "2026-12-23",
           "status": "consulted",
           "reasons": [
             "search-index-and-default-branch-limits"
-          ]
-        },
-        {
-          "source": "rest-search",
-          "from": "2026-12-23",
-          "to": "2026-12-23",
-          "status": "partial",
-          "reasons": [
-            "search-index-and-default-branch-limits",
-            "unverified-resource"
           ]
         }
       ]
@@ -428,7 +407,7 @@
       "rest-search": [
         {
           "from": "2026-01-01",
-          "to": "2026-12-22"
+          "to": "2026-12-23"
         }
       ],
       "rest-events": [
@@ -438,7 +417,7 @@
         },
         {
           "from": "2026-12-20",
-          "to": "2026-12-22"
+          "to": "2026-12-23"
         }
       ]
     },
@@ -456,7 +435,7 @@
     "2026-09": "86b9365cb28ddae2876fc83d136145e6b1fb94455f2e6b6d6a5de3f079eecab6",
     "2026-10": "c1a7ad52e4200a95e5b9f76126cdb6d0bbc1380ff27428e72d3ed5a6dd0b4e01",
     "2026-11": "fd2b0a4d711027a2582ab837c1eeead16e025b763b1fdd648b9d853e68d28459",
-    "2026-12": "fe865a5e3836563eae4f54cc95498cfa29d0515d15cb884e2c27ff8ab26f1edf"
+    "2026-12": "ea2e43ac6869398b5249c1a9499e3b91f0edcabe7f732dbeb54c145b878782f0"
   },
   "legacySources": {
     "346779cee9cdbf3bbf57e2db124be92461083a0a370f8c7b656424900d1be441": "recovered",
@@ -1127,7 +1106,9 @@
     "a514a1c066c00143662822086774c5487322d97cde0442c7738161d1b34f4be7": "2026-12-23T22:55:20.028Z",
     "0f9167de9a369d7ac590d437a2c656e2e87941b4c7607111fa5fb22c8d27d5a6": "2026-12-23T22:55:52.433Z",
     "cdcc1fe1e05b5dd1e0a886d1a4afb51db7225f6c397134ad81f7a941a083eba2": "2026-12-23T22:55:52.433Z",
-    "207d2cfb96f807ac76b09358c023c809149e2508123ac9ce446c1d2605e7ad9e": "2026-12-23T22:56:54.360Z"
+    "207d2cfb96f807ac76b09358c023c809149e2508123ac9ce446c1d2605e7ad9e": "2026-12-23T22:56:54.360Z",
+    "4a2be107c78d3f4b9f40908e061149b757628d63d05b0ae486ab7f44d4f9c1ee": "2026-12-24T15:05:05.555Z",
+    "1bb64ba0717651101d636d676cc6dbb0a0438e5d4b6143e0db64aabdb4112240": "2026-12-24T15:05:05.555Z"
   },
   "legacyRecovery": {
     "settled": {
