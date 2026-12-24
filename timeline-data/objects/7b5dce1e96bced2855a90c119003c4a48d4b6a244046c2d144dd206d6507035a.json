@@ -1,0 +1,5837 @@
+{
+  "version": 1,
+  "month": "2026-07",
+  "events": [
+    {
+      "id": "repo:1187295620:commit:8bcaa728dc6a85e9ee2e073db5c968934f3d86f9",
+      "timestamp": "2026-07-31T19:43:35Z",
+      "localDate": "2026-07-31",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:8bcaa728dc6a85e9ee2e073db5c968934f3d86f9"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/8bcaa728dc6a85e9ee2e073db5c968934f3d86f9",
+      "subject": "fix(website): explain evaluation traceability",
+      "type": "commit",
+      "resource": {
+        "sha": "8bcaa728dc6a85e9ee2e073db5c968934f3d86f9"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:a651021df069c0d41f20b5e4eed0fd3d8bf45fd2",
+      "timestamp": "2026-07-31T19:43:17Z",
+      "localDate": "2026-07-31",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:a651021df069c0d41f20b5e4eed0fd3d8bf45fd2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/a651021df069c0d41f20b5e4eed0fd3d8bf45fd2",
+      "subject": "docs: record evaluation guidance execplans",
+      "type": "commit",
+      "resource": {
+        "sha": "a651021df069c0d41f20b5e4eed0fd3d8bf45fd2"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:1bd493afb27d8d3a5e563364a961813ae0ac6a11",
+      "timestamp": "2026-07-31T14:26:18Z",
+      "localDate": "2026-07-31",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:1bd493afb27d8d3a5e563364a961813ae0ac6a11"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/1bd493afb27d8d3a5e563364a961813ae0ac6a11",
+      "subject": "feat(website): expose evaluation catalog",
+      "type": "commit",
+      "resource": {
+        "sha": "1bd493afb27d8d3a5e563364a961813ae0ac6a11"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:0d143beb840997d87eb8d1dc77209c45042679e2",
+      "timestamp": "2026-07-31T14:20:17Z",
+      "localDate": "2026-07-31",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:0d143beb840997d87eb8d1dc77209c45042679e2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/0d143beb840997d87eb8d1dc77209c45042679e2",
+      "subject": "docs: complete evaluation catalog execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "0d143beb840997d87eb8d1dc77209c45042679e2"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:85fe8a8b4b752446c2495d6aa69fb380b54037d0",
+      "timestamp": "2026-07-31T13:42:12Z",
+      "localDate": "2026-07-31",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:85fe8a8b4b752446c2495d6aa69fb380b54037d0"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/85fe8a8b4b752446c2495d6aa69fb380b54037d0",
+      "subject": "fix: remove from gitignore to allow codex cli see the execution plans at the _temporary/codex-skills-ai-context",
+      "type": "commit",
+      "resource": {
+        "sha": "85fe8a8b4b752446c2495d6aa69fb380b54037d0"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:bb07451395d77ca8e3d592d194f7a4f8da5ff3a5",
+      "timestamp": "2026-07-30T22:47:11Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:bb07451395d77ca8e3d592d194f7a4f8da5ff3a5"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/bb07451395d77ca8e3d592d194f7a4f8da5ff3a5",
+      "subject": "feat(website): restore detailed token telemetry",
+      "type": "commit",
+      "resource": {
+        "sha": "bb07451395d77ca8e3d592d194f7a4f8da5ff3a5"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:40a89a49cb017571d8f01c6b363da69b55441352",
+      "timestamp": "2026-07-30T22:46:21Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:40a89a49cb017571d8f01c6b363da69b55441352"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/40a89a49cb017571d8f01c6b363da69b55441352",
+      "subject": "docs: record detailed token telemetry",
+      "type": "commit",
+      "resource": {
+        "sha": "40a89a49cb017571d8f01c6b363da69b55441352"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:1076e3e113cc2608a245e32ce6ad8da2e1e62bd0",
+      "timestamp": "2026-07-30T19:05:50Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:1076e3e113cc2608a245e32ce6ad8da2e1e62bd0"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/1076e3e113cc2608a245e32ce6ad8da2e1e62bd0",
+      "subject": "docs: record container Python compatibility",
+      "type": "commit",
+      "resource": {
+        "sha": "1076e3e113cc2608a245e32ce6ad8da2e1e62bd0"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:e15bdb8b6f2e1b585d39a040a0c8edf76c7d9461",
+      "timestamp": "2026-07-30T19:01:03Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e15bdb8b6f2e1b585d39a040a0c8edf76c7d9461"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/e15bdb8b6f2e1b585d39a040a0c8edf76c7d9461",
+      "subject": "fix(website): use container-compatible Python",
+      "type": "commit",
+      "resource": {
+        "sha": "e15bdb8b6f2e1b585d39a040a0c8edf76c7d9461"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:af899e8230940cd1f6c816e8acc7f4cd8f500d08",
+      "timestamp": "2026-07-30T18:47:28Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:af899e8230940cd1f6c816e8acc7f4cd8f500d08"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/af899e8230940cd1f6c816e8acc7f4cd8f500d08",
+      "subject": "docs: record evaluation catalog execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "af899e8230940cd1f6c816e8acc7f4cd8f500d08"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:509c32019fad910450a62e1d22eea388118e279d",
+      "timestamp": "2026-07-30T18:04:58Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:509c32019fad910450a62e1d22eea388118e279d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/509c32019fad910450a62e1d22eea388118e279d",
+      "subject": "test(website): make visual snapshots hermetic",
+      "type": "commit",
+      "resource": {
+        "sha": "509c32019fad910450a62e1d22eea388118e279d"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:7096e87f0c4fe5df96f23f537af67af4b9e211b1",
+      "timestamp": "2026-07-30T18:04:32Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:7096e87f0c4fe5df96f23f537af67af4b9e211b1"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/7096e87f0c4fe5df96f23f537af67af4b9e211b1",
+      "subject": "docs: record hermetic visual snapshot workflow",
+      "type": "commit",
+      "resource": {
+        "sha": "7096e87f0c4fe5df96f23f537af67af4b9e211b1"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:d0147bac64ac692da388f47714032e198bfc473f",
+      "timestamp": "2026-07-30T16:27:10Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:d0147bac64ac692da388f47714032e198bfc473f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/d0147bac64ac692da388f47714032e198bfc473f",
+      "subject": "fix(website): restore model session explanation",
+      "type": "commit",
+      "resource": {
+        "sha": "d0147bac64ac692da388f47714032e198bfc473f"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:4bf0999f8288f4b4db9720b19640c836ee577f00",
+      "timestamp": "2026-07-30T16:26:56Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:4bf0999f8288f4b4db9720b19640c836ee577f00"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/4bf0999f8288f4b4db9720b19640c836ee577f00",
+      "subject": "docs: record model session definition restoration",
+      "type": "commit",
+      "resource": {
+        "sha": "4bf0999f8288f4b4db9720b19640c836ee577f00"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:b38cd0bdfeb826daa3110d146c6057f80f6f26ce",
+      "timestamp": "2026-07-30T15:52:32Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b38cd0bdfeb826daa3110d146c6057f80f6f26ce"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/b38cd0bdfeb826daa3110d146c6057f80f6f26ce",
+      "subject": "fix(website): improve code contrast",
+      "type": "commit",
+      "resource": {
+        "sha": "b38cd0bdfeb826daa3110d146c6057f80f6f26ce"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:5c7700deccb85d23394c97ef2295aa7363b2a2e6",
+      "timestamp": "2026-07-30T15:52:29Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:5c7700deccb85d23394c97ef2295aa7363b2a2e6"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/5c7700deccb85d23394c97ef2295aa7363b2a2e6",
+      "subject": "docs: record code contrast correction",
+      "type": "commit",
+      "resource": {
+        "sha": "5c7700deccb85d23394c97ef2295aa7363b2a2e6"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:0d5ac9fb116c358abfcc477940cb2cf620b7e6d8",
+      "timestamp": "2026-07-30T15:18:50Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:0d5ac9fb116c358abfcc477940cb2cf620b7e6d8"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/0d5ac9fb116c358abfcc477940cb2cf620b7e6d8",
+      "subject": "test(website): stabilize all page snapshots across Linux",
+      "type": "commit",
+      "resource": {
+        "sha": "0d5ac9fb116c358abfcc477940cb2cf620b7e6d8"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:e7b38d83a3e01189e77ad47cf6349ab6c4b0a8d4",
+      "timestamp": "2026-07-30T15:18:30Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e7b38d83a3e01189e77ad47cf6349ab6c4b0a8d4"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/e7b38d83a3e01189e77ad47cf6349ab6c4b0a8d4",
+      "subject": "docs: record cross-profile visual snapshot policy",
+      "type": "commit",
+      "resource": {
+        "sha": "e7b38d83a3e01189e77ad47cf6349ab6c4b0a8d4"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:1ea9e7f9fbd00f848c839d952f73182869306794",
+      "timestamp": "2026-07-30T14:54:59Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:1ea9e7f9fbd00f848c839d952f73182869306794"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/1ea9e7f9fbd00f848c839d952f73182869306794",
+      "subject": "test(website): stabilize snapshots across Linux",
+      "type": "commit",
+      "resource": {
+        "sha": "1ea9e7f9fbd00f848c839d952f73182869306794"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:89d5647017aca026b428e73279c1dc2e1f765fb0",
+      "timestamp": "2026-07-30T14:54:43Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:89d5647017aca026b428e73279c1dc2e1f765fb0"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/89d5647017aca026b428e73279c1dc2e1f765fb0",
+      "subject": "docs: record visual CI diff classification",
+      "type": "commit",
+      "resource": {
+        "sha": "89d5647017aca026b428e73279c1dc2e1f765fb0"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:a26af044d8258a232cff024333605acd652f553d",
+      "timestamp": "2026-07-30T14:44:34Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:a26af044d8258a232cff024333605acd652f553d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/a26af044d8258a232cff024333605acd652f553d",
+      "subject": "ci(website): retain Playwright failure diagnostics",
+      "type": "commit",
+      "resource": {
+        "sha": "a26af044d8258a232cff024333605acd652f553d"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:4576b2151ba3e60fa795bbed3177477efdfddd64",
+      "timestamp": "2026-07-30T14:44:27Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:4576b2151ba3e60fa795bbed3177477efdfddd64"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/4576b2151ba3e60fa795bbed3177477efdfddd64",
+      "subject": "docs: record visual CI diagnostics plan",
+      "type": "commit",
+      "resource": {
+        "sha": "4576b2151ba3e60fa795bbed3177477efdfddd64"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:a1e12aff3664b773f0f2a1a701bd08a47f09ddf7",
+      "timestamp": "2026-07-30T14:09:02Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:a1e12aff3664b773f0f2a1a701bd08a47f09ddf7"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/a1e12aff3664b773f0f2a1a701bd08a47f09ddf7",
+      "subject": "fix(website): keep evaluation help inside viewport",
+      "type": "commit",
+      "resource": {
+        "sha": "a1e12aff3664b773f0f2a1a701bd08a47f09ddf7"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:f4cc101159117b088efdcc5435bc629499dbde18",
+      "timestamp": "2026-07-30T14:08:45Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:f4cc101159117b088efdcc5435bc629499dbde18"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/f4cc101159117b088efdcc5435bc629499dbde18",
+      "subject": "docs: record evaluation popover positioning fix",
+      "type": "commit",
+      "resource": {
+        "sha": "f4cc101159117b088efdcc5435bc629499dbde18"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:52f6416c45867b32fbf43d1f67de5031ba851a3e",
+      "timestamp": "2026-07-30T13:49:27Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:52f6416c45867b32fbf43d1f67de5031ba851a3e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/52f6416c45867b32fbf43d1f67de5031ba851a3e",
+      "subject": "feat(website): teach evaluation report vocabulary",
+      "type": "commit",
+      "resource": {
+        "sha": "52f6416c45867b32fbf43d1f67de5031ba851a3e"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:73ce933be79e4567b3d59adf1bb3d0228c1b05ac",
+      "timestamp": "2026-07-30T13:49:14Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:73ce933be79e4567b3d59adf1bb3d0228c1b05ac"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/73ce933be79e4567b3d59adf1bb3d0228c1b05ac",
+      "subject": "docs: record evaluation vocabulary execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "73ce933be79e4567b3d59adf1bb3d0228c1b05ac"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:f495b101773ea59227edf7bbae4cbfc2b3294cb0",
+      "timestamp": "2026-07-30T12:35:35Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:f495b101773ea59227edf7bbae4cbfc2b3294cb0"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/f495b101773ea59227edf7bbae4cbfc2b3294cb0",
+      "subject": "feat(website): clarify validated promotion evidence",
+      "type": "commit",
+      "resource": {
+        "sha": "f495b101773ea59227edf7bbae4cbfc2b3294cb0"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:e77961938c3f7a5a05c2309caf5f99dfc7421c5b",
+      "timestamp": "2026-07-30T12:35:08Z",
+      "localDate": "2026-07-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e77961938c3f7a5a05c2309caf5f99dfc7421c5b"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/e77961938c3f7a5a05c2309caf5f99dfc7421c5b",
+      "subject": "docs: record validated promotion rigor execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "e77961938c3f7a5a05c2309caf5f99dfc7421c5b"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:fa15d639ea3daa12904e582423191628a8a023f3",
+      "timestamp": "2026-07-29T23:45:52Z",
+      "localDate": "2026-07-29",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:fa15d639ea3daa12904e582423191628a8a023f3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/fa15d639ea3daa12904e582423191628a8a023f3",
+      "subject": "feat(website): derive current evidence status",
+      "type": "commit",
+      "resource": {
+        "sha": "fa15d639ea3daa12904e582423191628a8a023f3"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:b857c788e752dfb01f810176ff809b799f3ff4b9",
+      "timestamp": "2026-07-29T23:45:00Z",
+      "localDate": "2026-07-29",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b857c788e752dfb01f810176ff809b799f3ff4b9"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/b857c788e752dfb01f810176ff809b799f3ff4b9",
+      "subject": "docs: record derived evidence status execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "b857c788e752dfb01f810176ff809b799f3ff4b9"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:be77fd72a014954fe32df8d2bacd71fc719cd17e",
+      "timestamp": "2026-07-29T21:47:46Z",
+      "localDate": "2026-07-29",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:be77fd72a014954fe32df8d2bacd71fc719cd17e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/be77fd72a014954fe32df8d2bacd71fc719cd17e",
+      "subject": "fix(execplan-tdd): harden promotion evidence",
+      "type": "commit",
+      "resource": {
+        "sha": "be77fd72a014954fe32df8d2bacd71fc719cd17e"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:6f6a864c1909d1951ddef6b1aa11fb9a9a0d20a3",
+      "timestamp": "2026-07-29T21:47:14Z",
+      "localDate": "2026-07-29",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:6f6a864c1909d1951ddef6b1aa11fb9a9a0d20a3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/6f6a864c1909d1951ddef6b1aa11fb9a9a0d20a3",
+      "subject": "docs: complete generalized ExecPlan TDD execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "6f6a864c1909d1951ddef6b1aa11fb9a9a0d20a3"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:5b85f8c322cb2773c402e1dba097ca494d2a6420",
+      "timestamp": "2026-07-29T17:19:41Z",
+      "localDate": "2026-07-29",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:5b85f8c322cb2773c402e1dba097ca494d2a6420"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/5b85f8c322cb2773c402e1dba097ca494d2a6420",
+      "subject": "docs: record ExecPlan TDD evaluation corrections",
+      "type": "commit",
+      "resource": {
+        "sha": "5b85f8c322cb2773c402e1dba097ca494d2a6420"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:863e202930713a53832301169928e1cf2fc1e764",
+      "timestamp": "2026-07-29T17:19:28Z",
+      "localDate": "2026-07-29",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:863e202930713a53832301169928e1cf2fc1e764"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/863e202930713a53832301169928e1cf2fc1e764",
+      "subject": "fix(execplan-tdd): stabilize promotion checks",
+      "type": "commit",
+      "resource": {
+        "sha": "863e202930713a53832301169928e1cf2fc1e764"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:78edb3839d3711a0f4f75afc9a8565c234ddfb67",
+      "timestamp": "2026-07-29T16:51:19Z",
+      "localDate": "2026-07-29",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:78edb3839d3711a0f4f75afc9a8565c234ddfb67"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/78edb3839d3711a0f4f75afc9a8565c234ddfb67",
+      "subject": "feat: add generic ExecPlan TDD workflow",
+      "type": "commit",
+      "resource": {
+        "sha": "78edb3839d3711a0f4f75afc9a8565c234ddfb67"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:b44202faad97cb0bc70da59549b5832f0e53bfd8",
+      "timestamp": "2026-07-29T16:51:14Z",
+      "localDate": "2026-07-29",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b44202faad97cb0bc70da59549b5832f0e53bfd8"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/b44202faad97cb0bc70da59549b5832f0e53bfd8",
+      "subject": "docs: record ExecPlan TDD workflow and audit guidance",
+      "type": "commit",
+      "resource": {
+        "sha": "b44202faad97cb0bc70da59549b5832f0e53bfd8"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:a8aa0b233658efc1333bffdd9d45dd1a5c172ece",
+      "timestamp": "2026-07-29T16:34:56Z",
+      "localDate": "2026-07-29",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:a8aa0b233658efc1333bffdd9d45dd1a5c172ece"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/a8aa0b233658efc1333bffdd9d45dd1a5c172ece",
+      "subject": "feat(website): evolve evaluation identity",
+      "type": "commit",
+      "resource": {
+        "sha": "a8aa0b233658efc1333bffdd9d45dd1a5c172ece"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:30560a02c0162afa8a041241617670ba9523df68",
+      "timestamp": "2026-07-29T16:34:04Z",
+      "localDate": "2026-07-29",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:30560a02c0162afa8a041241617670ba9523df68"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/30560a02c0162afa8a041241617670ba9523df68",
+      "subject": "docs: record Evaluating Codex Skills identity execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "30560a02c0162afa8a041241617670ba9523df68"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:f480469e979d2d8d1f0cfbf1ebe801490d9d7855",
+      "timestamp": "2026-07-29T15:28:00Z",
+      "localDate": "2026-07-29",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:f480469e979d2d8d1f0cfbf1ebe801490d9d7855"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/f480469e979d2d8d1f0cfbf1ebe801490d9d7855",
+      "subject": "docs: complete Codex Skills evidence site execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "f480469e979d2d8d1f0cfbf1ebe801490d9d7855"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:93434df7e9b4c87a7449ac752228c7dfb233cb07",
+      "timestamp": "2026-07-28T17:06:15Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:93434df7e9b4c87a7449ac752228c7dfb233cb07"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/93434df7e9b4c87a7449ac752228c7dfb233cb07",
+      "subject": "feat(website): add evaluation evidence site",
+      "type": "commit",
+      "resource": {
+        "sha": "93434df7e9b4c87a7449ac752228c7dfb233cb07"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:f3d29b559da0d5d17e25ed3f2753d0e30b6d2570",
+      "timestamp": "2026-07-28T17:05:40Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:f3d29b559da0d5d17e25ed3f2753d0e30b6d2570"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/f3d29b559da0d5d17e25ed3f2753d0e30b6d2570",
+      "subject": "docs: record Codex Skills evidence site execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "f3d29b559da0d5d17e25ed3f2753d0e30b6d2570"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:70918edb7e82fd3e5d3616af93ff1a7db899f43a",
+      "timestamp": "2026-07-28T16:07:39Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:70918edb7e82fd3e5d3616af93ff1a7db899f43a"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/70918edb7e82fd3e5d3616af93ff1a7db899f43a",
+      "subject": "build(website): lock npm dependencies",
+      "type": "commit",
+      "resource": {
+        "sha": "70918edb7e82fd3e5d3616af93ff1a7db899f43a"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:634f761bcdc42f986b29e358f565ea16ed4a1415",
+      "timestamp": "2026-07-28T16:00:37Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:634f761bcdc42f986b29e358f565ea16ed4a1415"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/634f761bcdc42f986b29e358f565ea16ed4a1415",
+      "subject": "feat(website): apply prettier module",
+      "type": "commit",
+      "resource": {
+        "sha": "634f761bcdc42f986b29e358f565ea16ed4a1415"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:35d3933c9f4cb495bd9a0592c6eff2ce068b6da6",
+      "timestamp": "2026-07-28T15:53:37Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:35d3933c9f4cb495bd9a0592c6eff2ce068b6da6"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/35d3933c9f4cb495bd9a0592c6eff2ce068b6da6",
+      "subject": "feat(website): apply init module using seed4j-cli",
+      "type": "commit",
+      "resource": {
+        "sha": "35d3933c9f4cb495bd9a0592c6eff2ce068b6da6"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:8acf97a4cd8ef29a2797774bc3061dbc82086a58",
+      "timestamp": "2026-07-28T14:44:09Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:8acf97a4cd8ef29a2797774bc3061dbc82086a58"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/8acf97a4cd8ef29a2797774bc3061dbc82086a58",
+      "subject": "docs(refactor-design): explain semantic judge workflow",
+      "type": "commit",
+      "resource": {
+        "sha": "8acf97a4cd8ef29a2797774bc3061dbc82086a58"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:6f25b8570cdb56c2ce87ffb6c20bf7ae77b419a6",
+      "timestamp": "2026-07-28T14:17:47Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:6f25b8570cdb56c2ce87ffb6c20bf7ae77b419a6"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/6f25b8570cdb56c2ce87ffb6c20bf7ae77b419a6",
+      "subject": "docs(refactor-design): clarify coverage testing analogy",
+      "type": "commit",
+      "resource": {
+        "sha": "6f25b8570cdb56c2ce87ffb6c20bf7ae77b419a6"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:e379f70c68fc29094fa0c6c89a373df79f43f9f0",
+      "timestamp": "2026-07-28T14:07:44Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e379f70c68fc29094fa0c6c89a373df79f43f9f0"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/e379f70c68fc29094fa0c6c89a373df79f43f9f0",
+      "subject": "feat(refactor-design): allow proportional design reviews",
+      "type": "commit",
+      "resource": {
+        "sha": "e379f70c68fc29094fa0c6c89a373df79f43f9f0"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:e8ee97fc270e9ab08fc90557dced4e9edc4ceedc",
+      "timestamp": "2026-07-28T13:49:22Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e8ee97fc270e9ab08fc90557dced4e9edc4ceedc"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/e8ee97fc270e9ab08fc90557dced4e9edc4ceedc",
+      "subject": "docs: archive latest evaluation reports",
+      "type": "commit",
+      "resource": {
+        "sha": "e8ee97fc270e9ab08fc90557dced4e9edc4ceedc"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:7c6dbaaf670bbdf96bd488eba13c008436baf12c",
+      "timestamp": "2026-07-28T12:59:53Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:7c6dbaaf670bbdf96bd488eba13c008436baf12c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/7c6dbaaf670bbdf96bd488eba13c008436baf12c",
+      "subject": "docs: record Sol runtime policy and evidence",
+      "type": "commit",
+      "resource": {
+        "sha": "7c6dbaaf670bbdf96bd488eba13c008436baf12c"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:4f1c2087ba89d30466d2a38e3647c1e6d2870aa1",
+      "timestamp": "2026-07-28T12:54:24Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:4f1c2087ba89d30466d2a38e3647c1e6d2870aa1"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/4f1c2087ba89d30466d2a38e3647c1e6d2870aa1",
+      "subject": "feat(develop-skill-with-evals)!: remove economic runtime guidance",
+      "type": "commit",
+      "resource": {
+        "sha": "4f1c2087ba89d30466d2a38e3647c1e6d2870aa1"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:685a8f2913de734f2f8dc16cbb85b34630eb192d",
+      "timestamp": "2026-07-28T10:23:17Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:685a8f2913de734f2f8dc16cbb85b34630eb192d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/685a8f2913de734f2f8dc16cbb85b34630eb192d",
+      "subject": "docs: record restructure documentation skill execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "685a8f2913de734f2f8dc16cbb85b34630eb192d"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:26c47ddcd4a9215fa96005f747ad0bf15093a62c",
+      "timestamp": "2026-07-28T10:07:58Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:26c47ddcd4a9215fa96005f747ad0bf15093a62c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/26c47ddcd4a9215fa96005f747ad0bf15093a62c",
+      "subject": "docs: record refactor design calibration findings",
+      "type": "commit",
+      "resource": {
+        "sha": "26c47ddcd4a9215fa96005f747ad0bf15093a62c"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:1f8ba7554ef10f866f5d23fdadef9793be6f1641",
+      "timestamp": "2026-07-28T10:06:39Z",
+      "localDate": "2026-07-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:1f8ba7554ef10f866f5d23fdadef9793be6f1641"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/1f8ba7554ef10f866f5d23fdadef9793be6f1641",
+      "subject": "feat(restructure-documentation): add documentation architecture skill",
+      "type": "commit",
+      "resource": {
+        "sha": "1f8ba7554ef10f866f5d23fdadef9793be6f1641"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:30ecd753fbc56a8008c4ef04b37f91e6607780d3",
+      "timestamp": "2026-07-27T18:31:34Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:30ecd753fbc56a8008c4ef04b37f91e6607780d3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/30ecd753fbc56a8008c4ef04b37f91e6607780d3",
+      "subject": "fix(refactor-design): correct calibration behavior",
+      "type": "commit",
+      "resource": {
+        "sha": "30ecd753fbc56a8008c4ef04b37f91e6607780d3"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:4bce2e989080cc1cd59f1961986cd26723f24974",
+      "timestamp": "2026-07-27T17:33:13Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:4bce2e989080cc1cd59f1961986cd26723f24974"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/4bce2e989080cc1cd59f1961986cd26723f24974",
+      "subject": "docs: record refactor design suite audit",
+      "type": "commit",
+      "resource": {
+        "sha": "4bce2e989080cc1cd59f1961986cd26723f24974"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:362e565ccac18d89500ac3cef30ccacaf3d1ec74",
+      "timestamp": "2026-07-27T17:33:04Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:362e565ccac18d89500ac3cef30ccacaf3d1ec74"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/362e565ccac18d89500ac3cef30ccacaf3d1ec74",
+      "subject": "docs(refactor-design): archive full suite audit",
+      "type": "commit",
+      "resource": {
+        "sha": "362e565ccac18d89500ac3cef30ccacaf3d1ec74"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:067f7c46b1a8d84b3fdebc2da9cebb0df8c3bb07",
+      "timestamp": "2026-07-27T16:55:07Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:067f7c46b1a8d84b3fdebc2da9cebb0df8c3bb07"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/067f7c46b1a8d84b3fdebc2da9cebb0df8c3bb07",
+      "subject": "docs(refactor-design): clarify evaluation evidence status",
+      "type": "commit",
+      "resource": {
+        "sha": "067f7c46b1a8d84b3fdebc2da9cebb0df8c3bb07"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:7e451ed1b07cdb92b03817b6f52dd07e90e3f10f",
+      "timestamp": "2026-07-27T16:54:56Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:7e451ed1b07cdb92b03817b6f52dd07e90e3f10f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/7e451ed1b07cdb92b03817b6f52dd07e90e3f10f",
+      "subject": "docs: ground coverage guidance in refactor design",
+      "type": "commit",
+      "resource": {
+        "sha": "7e451ed1b07cdb92b03817b6f52dd07e90e3f10f"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:673dfb98aefc470d7fac3b3c822d87e7e0f6fba4",
+      "timestamp": "2026-07-27T16:54:53Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:673dfb98aefc470d7fac3b3c822d87e7e0f6fba4"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/673dfb98aefc470d7fac3b3c822d87e7e0f6fba4",
+      "subject": "docs(refactor-design): ground coverage guidance in example",
+      "type": "commit",
+      "resource": {
+        "sha": "673dfb98aefc470d7fac3b3c822d87e7e0f6fba4"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:b89247c7abb4fd0666e819fe090c17326a285571",
+      "timestamp": "2026-07-27T16:49:33Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b89247c7abb4fd0666e819fe090c17326a285571"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/b89247c7abb4fd0666e819fe090c17326a285571",
+      "subject": "docs: clarify refactor design coverage evidence",
+      "type": "commit",
+      "resource": {
+        "sha": "b89247c7abb4fd0666e819fe090c17326a285571"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:ed8516a3c2c3cbd5d30a39a02870fd99329772e4",
+      "timestamp": "2026-07-27T16:40:34Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ed8516a3c2c3cbd5d30a39a02870fd99329772e4"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/ed8516a3c2c3cbd5d30a39a02870fd99329772e4",
+      "subject": "docs: record refactor design coverage execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "ed8516a3c2c3cbd5d30a39a02870fd99329772e4"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:bb1079d6d5986df82496c13d3d44909814dc9b27",
+      "timestamp": "2026-07-27T16:24:50Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:bb1079d6d5986df82496c13d3d44909814dc9b27"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/bb1079d6d5986df82496c13d3d44909814dc9b27",
+      "subject": "feat(refactor-design): add traceable eval coverage",
+      "type": "commit",
+      "resource": {
+        "sha": "bb1079d6d5986df82496c13d3d44909814dc9b27"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:d254fa1e14cc2cf9cbe9511c95bbc76cc8aa329b",
+      "timestamp": "2026-07-27T14:59:36Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:d254fa1e14cc2cf9cbe9511c95bbc76cc8aa329b"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/d254fa1e14cc2cf9cbe9511c95bbc76cc8aa329b",
+      "subject": "chore(refactor-design): archive exploratory evaluation",
+      "type": "commit",
+      "resource": {
+        "sha": "d254fa1e14cc2cf9cbe9511c95bbc76cc8aa329b"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:df071de113555e4cee022fae6248efaf79e80bee",
+      "timestamp": "2026-07-27T14:33:26Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:df071de113555e4cee022fae6248efaf79e80bee"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/df071de113555e4cee022fae6248efaf79e80bee",
+      "subject": "docs: record README documentation restructure execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "df071de113555e4cee022fae6248efaf79e80bee"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:e925ee1b478cda968101e0d204a777268d88fe22",
+      "timestamp": "2026-07-27T14:33:20Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e925ee1b478cda968101e0d204a777268d88fe22"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/e925ee1b478cda968101e0d204a777268d88fe22",
+      "subject": "docs: restructure README as landing page",
+      "type": "commit",
+      "resource": {
+        "sha": "e925ee1b478cda968101e0d204a777268d88fe22"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:7a43c60e4d2be9f7079057c3a59201fe90c76861",
+      "timestamp": "2026-07-27T14:21:50Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:7a43c60e4d2be9f7079057c3a59201fe90c76861"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/7a43c60e4d2be9f7079057c3a59201fe90c76861",
+      "subject": "docs: complete economic runtime guidance execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "7a43c60e4d2be9f7079057c3a59201fe90c76861"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:0279e400da74402a080116526c07a3a7eac23efa",
+      "timestamp": "2026-07-27T14:17:12Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:0279e400da74402a080116526c07a3a7eac23efa"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/0279e400da74402a080116526c07a3a7eac23efa",
+      "subject": "docs: restructure Codex CLI cookbook",
+      "type": "commit",
+      "resource": {
+        "sha": "0279e400da74402a080116526c07a3a7eac23efa"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:1ee2733676088b70a0356fea4ae60a9e6d346cfd",
+      "timestamp": "2026-07-27T14:16:53Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:1ee2733676088b70a0356fea4ae60a9e6d346cfd"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/1ee2733676088b70a0356fea4ae60a9e6d346cfd",
+      "subject": "docs: record Codex CLI documentation restructure execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "1ee2733676088b70a0356fea4ae60a9e6d346cfd"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:96477b41142effe5f80178eddd1944ea63a50540",
+      "timestamp": "2026-07-27T14:15:13Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:96477b41142effe5f80178eddd1944ea63a50540"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/96477b41142effe5f80178eddd1944ea63a50540",
+      "subject": "feat(develop-skill-with-evals): add economic runtime guidance",
+      "type": "commit",
+      "resource": {
+        "sha": "96477b41142effe5f80178eddd1944ea63a50540"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:954d8e30164d214c66c0f2f61c75ad5314dcfcc0",
+      "timestamp": "2026-07-27T13:46:11Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:954d8e30164d214c66c0f2f61c75ad5314dcfcc0"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/954d8e30164d214c66c0f2f61c75ad5314dcfcc0",
+      "subject": "docs: record evaluation documentation restructure execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "954d8e30164d214c66c0f2f61c75ad5314dcfcc0"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:5ec46884a197cb70d137517abf04992e730db848",
+      "timestamp": "2026-07-27T13:46:05Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:5ec46884a197cb70d137517abf04992e730db848"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/5ec46884a197cb70d137517abf04992e730db848",
+      "subject": "docs(develop-skill-with-evals): restructure evaluation guide",
+      "type": "commit",
+      "resource": {
+        "sha": "5ec46884a197cb70d137517abf04992e730db848"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:c35850e08e8c0ef9bfda633cc36d6679404b8328",
+      "timestamp": "2026-07-27T12:33:13Z",
+      "localDate": "2026-07-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c35850e08e8c0ef9bfda633cc36d6679404b8328"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/c35850e08e8c0ef9bfda633cc36d6679404b8328",
+      "subject": "docs: record economic runtime guidance execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "c35850e08e8c0ef9bfda633cc36d6679404b8328"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:8da0b50e2475a99296eb10a7ec7d32525eb14d8e",
+      "timestamp": "2026-07-27T01:06:20Z",
+      "localDate": "2026-07-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:8da0b50e2475a99296eb10a7ec7d32525eb14d8e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/8da0b50e2475a99296eb10a7ec7d32525eb14d8e",
+      "subject": "feat(develop-skill-with-evals): limit skill creator scaffold eval",
+      "type": "commit",
+      "resource": {
+        "sha": "8da0b50e2475a99296eb10a7ec7d32525eb14d8e"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:a037aadfe36d923ccc2a668c7aa231498ddecbf5",
+      "timestamp": "2026-07-27T01:04:44Z",
+      "localDate": "2026-07-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:a037aadfe36d923ccc2a668c7aa231498ddecbf5"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/a037aadfe36d923ccc2a668c7aa231498ddecbf5",
+      "subject": "docs: record bounded skill creator scaffold evaluation",
+      "type": "commit",
+      "resource": {
+        "sha": "a037aadfe36d923ccc2a668c7aa231498ddecbf5"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:721d345f4a900334268a4a123d19c50e2a56075e",
+      "timestamp": "2026-07-26T23:39:11Z",
+      "localDate": "2026-07-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:721d345f4a900334268a4a123d19c50e2a56075e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/721d345f4a900334268a4a123d19c50e2a56075e",
+      "subject": "feat(develop-skill-with-evals): archive evaluation reports",
+      "type": "commit",
+      "resource": {
+        "sha": "721d345f4a900334268a4a123d19c50e2a56075e"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:9ae48f21437c3ed255387f8bd58364c31f062edf",
+      "timestamp": "2026-07-26T22:17:03Z",
+      "localDate": "2026-07-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:9ae48f21437c3ed255387f8bd58364c31f062edf"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/9ae48f21437c3ed255387f8bd58364c31f062edf",
+      "subject": "docs: record public evaluation documentation alignment",
+      "type": "commit",
+      "resource": {
+        "sha": "9ae48f21437c3ed255387f8bd58364c31f062edf"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:f1f2d836e6d8787ca3a7ee0a40dba3358cbfd944",
+      "timestamp": "2026-07-26T22:15:44Z",
+      "localDate": "2026-07-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:f1f2d836e6d8787ca3a7ee0a40dba3358cbfd944"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/f1f2d836e6d8787ca3a7ee0a40dba3358cbfd944",
+      "subject": "docs(develop-skill-with-evals): document evaluation evidence",
+      "type": "commit",
+      "resource": {
+        "sha": "f1f2d836e6d8787ca3a7ee0a40dba3358cbfd944"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:be43fa2f0efe17af6d7ccd0a769870202e26a63e",
+      "timestamp": "2026-07-26T17:33:26Z",
+      "localDate": "2026-07-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:be43fa2f0efe17af6d7ccd0a769870202e26a63e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/be43fa2f0efe17af6d7ccd0a769870202e26a63e",
+      "subject": "docs: record skill evaluation evidence and cost dossier",
+      "type": "commit",
+      "resource": {
+        "sha": "be43fa2f0efe17af6d7ccd0a769870202e26a63e"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:cefcfd1f64f32ba037838275ff9314be502f6b21",
+      "timestamp": "2026-07-26T17:30:27Z",
+      "localDate": "2026-07-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:cefcfd1f64f32ba037838275ff9314be502f6b21"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/cefcfd1f64f32ba037838275ff9314be502f6b21",
+      "subject": "feat(develop-skill-with-evals): persist evaluation evidence",
+      "type": "commit",
+      "resource": {
+        "sha": "cefcfd1f64f32ba037838275ff9314be502f6b21"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:28e7b782dc1145cc9b83e5816dfa0b6cb4b8c4d8",
+      "timestamp": "2026-07-24T21:03:44Z",
+      "localDate": "2026-07-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:28e7b782dc1145cc9b83e5816dfa0b6cb4b8c4d8"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/28e7b782dc1145cc9b83e5816dfa0b6cb4b8c4d8",
+      "subject": "docs: record cost-efficient skill evaluation execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "28e7b782dc1145cc9b83e5816dfa0b6cb4b8c4d8"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:de90eea09769cbc634ae7bcbe6bad2ebe47fb9eb",
+      "timestamp": "2026-07-24T20:55:52Z",
+      "localDate": "2026-07-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:de90eea09769cbc634ae7bcbe6bad2ebe47fb9eb"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/de90eea09769cbc634ae7bcbe6bad2ebe47fb9eb",
+      "subject": "feat(develop-skill-with-evals): reduce evaluation cost",
+      "type": "commit",
+      "resource": {
+        "sha": "de90eea09769cbc634ae7bcbe6bad2ebe47fb9eb"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:e03d5c04c47e8f37a7b997d807d8f2697aa500b0",
+      "timestamp": "2026-07-24T01:12:56Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e03d5c04c47e8f37a7b997d807d8f2697aa500b0"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/e03d5c04c47e8f37a7b997d807d8f2697aa500b0",
+      "subject": "docs: complete auditable runtime execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "e03d5c04c47e8f37a7b997d807d8f2697aa500b0"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:3a358b167e0e81f71095bbc4473de473153bd219",
+      "timestamp": "2026-07-24T01:06:35Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:3a358b167e0e81f71095bbc4473de473153bd219"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/3a358b167e0e81f71095bbc4473de473153bd219",
+      "subject": "feat(develop-skill-with-evals): enforce auditable eval runtime",
+      "type": "commit",
+      "resource": {
+        "sha": "3a358b167e0e81f71095bbc4473de473153bd219"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:b0aef7fc6df3283957b08cce8d3f9b72de45ecc5",
+      "timestamp": "2026-07-23T17:30:47Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b0aef7fc6df3283957b08cce8d3f9b72de45ecc5"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/b0aef7fc6df3283957b08cce8d3f9b72de45ecc5",
+      "subject": "docs: archive cost-aware evaluation execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "b0aef7fc6df3283957b08cce8d3f9b72de45ecc5"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:16c4b120ad0d8ad0af0dd8c8a622aa3774fd4011",
+      "timestamp": "2026-07-23T17:19:59Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:16c4b120ad0d8ad0af0dd8c8a622aa3774fd4011"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/16c4b120ad0d8ad0af0dd8c8a622aa3774fd4011",
+      "subject": "docs(develop-skill-with-evals): restore complete evaluation guide",
+      "type": "commit",
+      "resource": {
+        "sha": "16c4b120ad0d8ad0af0dd8c8a622aa3774fd4011"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:32df65a49c76309024ee8827911b40ce9b7487a3",
+      "timestamp": "2026-07-23T17:19:46Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:32df65a49c76309024ee8827911b40ce9b7487a3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/32df65a49c76309024ee8827911b40ce9b7487a3",
+      "subject": "docs: record evaluation guide restoration",
+      "type": "commit",
+      "resource": {
+        "sha": "32df65a49c76309024ee8827911b40ce9b7487a3"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:d591c60a84c9062e648bf6b086512062365db437",
+      "timestamp": "2026-07-23T17:03:13Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:d591c60a84c9062e648bf6b086512062365db437"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/d591c60a84c9062e648bf6b086512062365db437",
+      "subject": "docs: add cost-aware skill evaluation execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "d591c60a84c9062e648bf6b086512062365db437"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:6453473a3c184ebd4d9aaeb6cdb865f4a98956e1",
+      "timestamp": "2026-07-23T17:01:02Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:6453473a3c184ebd4d9aaeb6cdb865f4a98956e1"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/6453473a3c184ebd4d9aaeb6cdb865f4a98956e1",
+      "subject": "feat(develop-skill-with-evals): add impact-aware evaluation gates",
+      "type": "commit",
+      "resource": {
+        "sha": "6453473a3c184ebd4d9aaeb6cdb865f4a98956e1"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:78a3ec32f66323bce94b2b61aff3c3471d41d153",
+      "timestamp": "2026-07-23T16:07:42Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:78a3ec32f66323bce94b2b61aff3c3471d41d153"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/78a3ec32f66323bce94b2b61aff3c3471d41d153",
+      "subject": "docs: archive completed skill development execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "78a3ec32f66323bce94b2b61aff3c3471d41d153"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:2265f8ec3e42283edae3963397d522d01ec8ff3b",
+      "timestamp": "2026-07-23T16:02:49Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:2265f8ec3e42283edae3963397d522d01ec8ff3b"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/2265f8ec3e42283edae3963397d522d01ec8ff3b",
+      "subject": "docs: add auditable skill eval runtime execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "2265f8ec3e42283edae3963397d522d01ec8ff3b"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:adbc165e75e11ae4273fb295a2b2bf8e0f63ef9d",
+      "timestamp": "2026-07-23T15:39:14Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:adbc165e75e11ae4273fb295a2b2bf8e0f63ef9d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/adbc165e75e11ae4273fb295a2b2bf8e0f63ef9d",
+      "subject": "docs(develop-skill-with-evals): correct runner command guidance",
+      "type": "commit",
+      "resource": {
+        "sha": "adbc165e75e11ae4273fb295a2b2bf8e0f63ef9d"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:0b2767f75b4180e57182e72dab55e01bb1486d4a",
+      "timestamp": "2026-07-23T15:27:02Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:0b2767f75b4180e57182e72dab55e01bb1486d4a"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/0b2767f75b4180e57182e72dab55e01bb1486d4a",
+      "subject": "feat(develop-skill-with-evals): add runner progress output",
+      "type": "commit",
+      "resource": {
+        "sha": "0b2767f75b4180e57182e72dab55e01bb1486d4a"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:488f94ea213a56bd4326376b5423b2bcd8e4a5f6",
+      "timestamp": "2026-07-23T14:29:53Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:488f94ea213a56bd4326376b5423b2bcd8e4a5f6"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/488f94ea213a56bd4326376b5423b2bcd8e4a5f6",
+      "subject": "docs: add repository contribution guidelines",
+      "type": "commit",
+      "resource": {
+        "sha": "488f94ea213a56bd4326376b5423b2bcd8e4a5f6"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:32be7fa10bfb1f942dcff1549e63edeecdc7d134",
+      "timestamp": "2026-07-23T13:27:59Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:32be7fa10bfb1f942dcff1549e63edeecdc7d134"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/32be7fa10bfb1f942dcff1549e63edeecdc7d134",
+      "subject": "docs: improve skills documentation clarity",
+      "type": "commit",
+      "resource": {
+        "sha": "32be7fa10bfb1f942dcff1549e63edeecdc7d134"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:980c67bb902de0229cb7b5d88a481c13561a3bba",
+      "timestamp": "2026-07-23T12:36:15Z",
+      "localDate": "2026-07-23",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:980c67bb902de0229cb7b5d88a481c13561a3bba"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/980c67bb902de0229cb7b5d88a481c13561a3bba",
+      "subject": "docs: mark legacy TDD skills as disabled",
+      "type": "commit",
+      "resource": {
+        "sha": "980c67bb902de0229cb7b5d88a481c13561a3bba"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:b228a31d72d0c96057d34b63d0af8bb20ecb051c",
+      "timestamp": "2026-07-22T19:40:19Z",
+      "localDate": "2026-07-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b228a31d72d0c96057d34b63d0af8bb20ecb051c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/b228a31d72d0c96057d34b63d0af8bb20ecb051c",
+      "subject": "docs: add Codex CLI skills cookbook",
+      "type": "commit",
+      "resource": {
+        "sha": "b228a31d72d0c96057d34b63d0af8bb20ecb051c"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:6a06ba92ce9ba1ab4f00e938d71e36b9dc6ec281",
+      "timestamp": "2026-07-22T17:03:02Z",
+      "localDate": "2026-07-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:6a06ba92ce9ba1ab4f00e938d71e36b9dc6ec281"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/6a06ba92ce9ba1ab4f00e938d71e36b9dc6ec281",
+      "subject": "docs: add skill evaluation guide",
+      "type": "commit",
+      "resource": {
+        "sha": "6a06ba92ce9ba1ab4f00e938d71e36b9dc6ec281"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:b7529210be4a1741b64fcc86f14bf160677a45ee",
+      "timestamp": "2026-07-22T16:49:28Z",
+      "localDate": "2026-07-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b7529210be4a1741b64fcc86f14bf160677a45ee"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/b7529210be4a1741b64fcc86f14bf160677a45ee",
+      "subject": "docs: correct skill evaluation test command",
+      "type": "commit",
+      "resource": {
+        "sha": "b7529210be4a1741b64fcc86f14bf160677a45ee"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:5e3fd031f79cd966f758a7def28a0da1696e4bee",
+      "timestamp": "2026-07-22T16:43:24Z",
+      "localDate": "2026-07-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:5e3fd031f79cd966f758a7def28a0da1696e4bee"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/5e3fd031f79cd966f758a7def28a0da1696e4bee",
+      "subject": "docs: add skills catalog and usage guide",
+      "type": "commit",
+      "resource": {
+        "sha": "5e3fd031f79cd966f758a7def28a0da1696e4bee"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:ff65bd18519a791c4c0fd3b50b68d7c3d69f8b42",
+      "timestamp": "2026-07-22T16:34:14Z",
+      "localDate": "2026-07-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ff65bd18519a791c4c0fd3b50b68d7c3d69f8b42"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/ff65bd18519a791c4c0fd3b50b68d7c3d69f8b42",
+      "subject": "feat(develop-skill-with-evals): add skill evaluation workflow",
+      "type": "commit",
+      "resource": {
+        "sha": "ff65bd18519a791c4c0fd3b50b68d7c3d69f8b42"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:79bd8b61303f7220a56825edfca10c50d0c862e3",
+      "timestamp": "2026-07-22T16:32:41Z",
+      "localDate": "2026-07-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:79bd8b61303f7220a56825edfca10c50d0c862e3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/79bd8b61303f7220a56825edfca10c50d0c862e3",
+      "subject": "docs: add skill evaluation development execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "79bd8b61303f7220a56825edfca10c50d0c862e3"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:e3439b18752830310f99631c0518d352a2a7c79b",
+      "timestamp": "2026-07-22T16:29:41Z",
+      "localDate": "2026-07-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e3439b18752830310f99631c0518d352a2a7c79b"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/e3439b18752830310f99631c0518d352a2a7c79b",
+      "subject": "chore: ignore IntelliJ IDEA project files",
+      "type": "commit",
+      "resource": {
+        "sha": "e3439b18752830310f99631c0518d352a2a7c79b"
+      }
+    },
+    {
+      "id": "repo:1309020271:commit:bb5aa8a149e334fb9377fb0870ef84954af7bfe6",
+      "timestamp": "2026-07-22T16:17:52Z",
+      "localDate": "2026-07-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1309020271,
+        "name": "renanfranca/codex-skills-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:bb5aa8a149e334fb9377fb0870ef84954af7bfe6"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills-ai-context/commit/bb5aa8a149e334fb9377fb0870ef84954af7bfe6",
+      "subject": "Initial commit",
+      "type": "commit",
+      "resource": {
+        "sha": "bb5aa8a149e334fb9377fb0870ef84954af7bfe6"
+      }
+    },
+    {
+      "id": "repo:1186432609:commit:5bb4c167f6a8f7787bf405f5b8c44184da647c97",
+      "timestamp": "2026-07-22T15:56:27Z",
+      "localDate": "2026-07-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1186432609,
+        "name": "renanfranca/seed4j-cli-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:5bb4c167f6a8f7787bf405f5b8c44184da647c97"
+        }
+      ],
+      "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/5bb4c167f6a8f7787bf405f5b8c44184da647c97",
+      "subject": "docs(shared): add refactor design skill exec plan",
+      "type": "commit",
+      "resource": {
+        "sha": "5bb4c167f6a8f7787bf405f5b8c44184da647c97"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:e8f987a131f3c33e84e0e03874f37f82f199994e",
+      "timestamp": "2026-07-22T14:35:07Z",
+      "localDate": "2026-07-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e8f987a131f3c33e84e0e03874f37f82f199994e"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/e8f987a131f3c33e84e0e03874f37f82f199994e",
+      "subject": "docs(agents): route post-green design reviews",
+      "type": "commit",
+      "resource": {
+        "sha": "e8f987a131f3c33e84e0e03874f37f82f199994e"
+      }
+    },
+    {
+      "id": "repo:1187295620:commit:d6600802acb92113495d1c3e6790d94be08b4cce",
+      "timestamp": "2026-07-22T14:33:06Z",
+      "localDate": "2026-07-22",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1187295620,
+        "name": "renanfranca/codex-skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:d6600802acb92113495d1c3e6790d94be08b4cce"
+        }
+      ],
+      "url": "https://github.com/renanfranca/codex-skills/commit/d6600802acb92113495d1c3e6790d94be08b4cce",
+      "subject": "feat(refactor-design): add post-green design review skill",
+      "type": "commit",
+      "resource": {
+        "sha": "d6600802acb92113495d1c3e6790d94be08b4cce"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:feeb528d8ef43a362b8183a2f4b7c9180a5260fa",
+      "timestamp": "2026-07-21T18:48:11Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:feeb528d8ef43a362b8183a2f4b7c9180a5260fa"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/feeb528d8ef43a362b8183a2f4b7c9180a5260fa",
+      "subject": "docs(agents): document code quality guidance",
+      "type": "commit",
+      "resource": {
+        "sha": "feeb528d8ef43a362b8183a2f4b7c9180a5260fa"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:pr_merged:300",
+      "timestamp": "2026-07-21T18:19:05Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:300"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/pull/300",
+      "subject": "add read only multi module plan",
+      "type": "pr_merged",
+      "resource": {
+        "number": 300
+      }
+    },
+    {
+      "id": "repo:967390439:commit:0c3538531fa89f764a437c935e65f5c89c29f6cf",
+      "timestamp": "2026-07-21T18:19:04Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:0c3538531fa89f764a437c935e65f5c89c29f6cf"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/0c3538531fa89f764a437c935e65f5c89c29f6cf",
+      "subject": "Merge pull request #300 from renanfranca/296-add-read-only-multi-module-plan",
+      "type": "commit",
+      "resource": {
+        "sha": "0c3538531fa89f764a437c935e65f5c89c29f6cf"
+      }
+    },
+    {
+      "id": "repo:1186432609:commit:16b55895b02e64e9a5499ba4083f66216e1365f8",
+      "timestamp": "2026-07-21T18:18:45Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1186432609,
+        "name": "renanfranca/seed4j-cli-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:16b55895b02e64e9a5499ba4083f66216e1365f8"
+        }
+      ],
+      "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/16b55895b02e64e9a5499ba4083f66216e1365f8",
+      "subject": "docs(shared): archive apply-set read-only exec plan",
+      "type": "commit",
+      "resource": {
+        "sha": "16b55895b02e64e9a5499ba4083f66216e1365f8"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:0acae9be6c6f90be74773cec39bb5573dbdba0d8",
+      "timestamp": "2026-07-21T17:59:23Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:0acae9be6c6f90be74773cec39bb5573dbdba0d8"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/0acae9be6c6f90be74773cec39bb5573dbdba0d8",
+      "subject": "refactor(command): use Spring-managed module set adapters",
+      "type": "commit",
+      "resource": {
+        "sha": "0acae9be6c6f90be74773cec39bb5573dbdba0d8"
+      }
+    },
+    {
+      "id": "repo:1186432609:commit:d218335cbefd146f374863a704ee2b11a818d97a",
+      "timestamp": "2026-07-21T17:59:22Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1186432609,
+        "name": "renanfranca/seed4j-cli-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:d218335cbefd146f374863a704ee2b11a818d97a"
+        }
+      ],
+      "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/d218335cbefd146f374863a704ee2b11a818d97a",
+      "subject": "docs(shared): record Spring-managed adapter milestone",
+      "type": "commit",
+      "resource": {
+        "sha": "d218335cbefd146f374863a704ee2b11a818d97a"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:31aae1416a0ef21774625ac26dcbaf2fe4cf0711",
+      "timestamp": "2026-07-21T17:04:36Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:31aae1416a0ef21774625ac26dcbaf2fe4cf0711"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/31aae1416a0ef21774625ac26dcbaf2fe4cf0711",
+      "subject": "refactor(command): remove unused planner parameter",
+      "type": "commit",
+      "resource": {
+        "sha": "31aae1416a0ef21774625ac26dcbaf2fe4cf0711"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:issue_opened:301",
+      "timestamp": "2026-07-21T16:59:19Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "issue_opened:301"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/issues/301",
+      "subject": "Add module slug autocomplete for `apply-set`",
+      "type": "issue_opened",
+      "resource": {
+        "number": 301
+      }
+    },
+    {
+      "id": "repo:967390439:commit:4d985e87d52890d4c4ddcfc4017ab94e0d0290b6",
+      "timestamp": "2026-07-21T16:48:42Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:4d985e87d52890d4c4ddcfc4017ab94e0d0290b6"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/4d985e87d52890d4c4ddcfc4017ab94e0d0290b6",
+      "subject": "refactor(command): address Sonar findings",
+      "type": "commit",
+      "resource": {
+        "sha": "4d985e87d52890d4c4ddcfc4017ab94e0d0290b6"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:pr_opened:300",
+      "timestamp": "2026-07-21T16:36:39Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_opened:300"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/pull/300",
+      "subject": "add read only multi module plan",
+      "type": "pr_opened",
+      "resource": {
+        "number": 300
+      }
+    },
+    {
+      "id": "repo:967390439:commit:4f97724c596339422616cfca3d34d844cf574841",
+      "timestamp": "2026-07-21T16:24:01Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:4f97724c596339422616cfca3d34d844cf574841"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/4f97724c596339422616cfca3d34d844cf574841",
+      "subject": "refactor(command): simplify apply-set property typing",
+      "type": "commit",
+      "resource": {
+        "sha": "4f97724c596339422616cfca3d34d844cf574841"
+      }
+    },
+    {
+      "id": "repo:1186432609:commit:fec245ea311b3845a41d5bae80771e7c3d8fd416",
+      "timestamp": "2026-07-21T16:23:52Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1186432609,
+        "name": "renanfranca/seed4j-cli-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:fec245ea311b3845a41d5bae80771e7c3d8fd416"
+        }
+      ],
+      "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/fec245ea311b3845a41d5bae80771e7c3d8fd416",
+      "subject": "docs(shared): record apply-set coverage validation",
+      "type": "commit",
+      "resource": {
+        "sha": "fec245ea311b3845a41d5bae80771e7c3d8fd416"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:1a29f44c2e3c2e40fdc90d57a4fee49ac201138d",
+      "timestamp": "2026-07-21T15:10:22Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:1a29f44c2e3c2e40fdc90d57a4fee49ac201138d"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/1a29f44c2e3c2e40fdc90d57a4fee49ac201138d",
+      "subject": "test(command): group apply-set command tests",
+      "type": "commit",
+      "resource": {
+        "sha": "1a29f44c2e3c2e40fdc90d57a4fee49ac201138d"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:ee35ecb66cbbc72907616c3c9848ba4e3d78c2bd",
+      "timestamp": "2026-07-21T14:49:31Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ee35ecb66cbbc72907616c3c9848ba4e3d78c2bd"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/ee35ecb66cbbc72907616c3c9848ba4e3d78c2bd",
+      "subject": "fix(command): correct coverage exclusion reason typo",
+      "type": "commit",
+      "resource": {
+        "sha": "ee35ecb66cbbc72907616c3c9848ba4e3d78c2bd"
+      }
+    },
+    {
+      "id": "repo:1186432609:commit:b83f527b02a85ee2a7e01bbd083abd1787beb7e1",
+      "timestamp": "2026-07-21T14:46:52Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1186432609,
+        "name": "renanfranca/seed4j-cli-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b83f527b02a85ee2a7e01bbd083abd1787beb7e1"
+        }
+      ],
+      "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/b83f527b02a85ee2a7e01bbd083abd1787beb7e1",
+      "subject": "docs(shared): add apply-set read-only exec plan",
+      "type": "commit",
+      "resource": {
+        "sha": "b83f527b02a85ee2a7e01bbd083abd1787beb7e1"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:3c55c1842253fa0a8f96e2f132f9815b09bb92a9",
+      "timestamp": "2026-07-21T14:41:01Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:3c55c1842253fa0a8f96e2f132f9815b09bb92a9"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/3c55c1842253fa0a8f96e2f132f9815b09bb92a9",
+      "subject": "feat(command): add read-only multi-module planning",
+      "type": "commit",
+      "resource": {
+        "sha": "3c55c1842253fa0a8f96e2f132f9815b09bb92a9"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:issue_opened:299",
+      "timestamp": "2026-07-21T12:59:54Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "issue_opened:299"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/issues/299",
+      "subject": "Apply Seed4J presets from the CLI",
+      "type": "issue_opened",
+      "resource": {
+        "number": 299
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:issue_opened:298",
+      "timestamp": "2026-07-21T12:59:10Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "issue_opened:298"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/issues/298",
+      "subject": "Apply multiple modules after successful preflight validation",
+      "type": "issue_opened",
+      "resource": {
+        "number": 298
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:issue_opened:297",
+      "timestamp": "2026-07-21T12:58:25Z",
+      "localDate": "2026-07-21",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "issue_opened:297"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/issues/297",
+      "subject": "Define transaction, commit, and partial-failure semantics for multi-module application",
+      "type": "issue_opened",
+      "resource": {
+        "number": 297
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:issue_opened:296",
+      "timestamp": "2026-07-21T01:39:40Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "issue_opened:296"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/issues/296",
+      "subject": "Add a read-only plan for applying multiple modules",
+      "type": "issue_opened",
+      "resource": {
+        "number": 296
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:issue_opened:295",
+      "timestamp": "2026-07-21T01:37:17Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "issue_opened:295"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/issues/295",
+      "subject": "Support safe multi-module application from the Seed4J CLI",
+      "type": "issue_opened",
+      "resource": {
+        "number": 295
+      }
+    },
+    {
+      "id": "repo:1186432609:commit:8a0c238490c85ee63624c5b23795b1b4e100c1e9",
+      "timestamp": "2026-07-20T19:19:12Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1186432609,
+        "name": "renanfranca/seed4j-cli-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:8a0c238490c85ee63624c5b23795b1b4e100c1e9"
+        }
+      ],
+      "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/8a0c238490c85ee63624c5b23795b1b4e100c1e9",
+      "subject": "docs(shared): archive block apply missing dependencies exec plan",
+      "type": "commit",
+      "resource": {
+        "sha": "8a0c238490c85ee63624c5b23795b1b4e100c1e9"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:pr_merged:294",
+      "timestamp": "2026-07-20T19:19:01Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:294"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/pull/294",
+      "subject": "block apply missing dependencies",
+      "type": "pr_merged",
+      "resource": {
+        "number": 294
+      }
+    },
+    {
+      "id": "repo:967390439:commit:52231f64b568bfa75de67deb4bfb18323cac1e8a",
+      "timestamp": "2026-07-20T19:19:00Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:52231f64b568bfa75de67deb4bfb18323cac1e8a"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/52231f64b568bfa75de67deb4bfb18323cac1e8a",
+      "subject": "Merge pull request #294 from renanfranca/200-block-apply-missing-dependencies",
+      "type": "commit",
+      "resource": {
+        "sha": "52231f64b568bfa75de67deb4bfb18323cac1e8a"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:pr_opened:294",
+      "timestamp": "2026-07-20T19:05:53Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_opened:294"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/pull/294",
+      "subject": "block apply missing dependencies",
+      "type": "pr_opened",
+      "resource": {
+        "number": 294
+      }
+    },
+    {
+      "id": "repo:967390439:commit:a3fbd42602f42cfe68cb50e43d1cf4c361736343",
+      "timestamp": "2026-07-20T19:05:17Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:a3fbd42602f42cfe68cb50e43d1cf4c361736343"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/a3fbd42602f42cfe68cb50e43d1cf4c361736343",
+      "subject": "docs(agents): document business predicate guidance",
+      "type": "commit",
+      "resource": {
+        "sha": "a3fbd42602f42cfe68cb50e43d1cf4c361736343"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:1ef2f6a52679e39ca7735092bbbcadc5a574205e",
+      "timestamp": "2026-07-20T18:58:32Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:1ef2f6a52679e39ca7735092bbbcadc5a574205e"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/1ef2f6a52679e39ca7735092bbbcadc5a574205e",
+      "subject": "refactor(command): remove negated dependency readiness check",
+      "type": "commit",
+      "resource": {
+        "sha": "1ef2f6a52679e39ca7735092bbbcadc5a574205e"
+      }
+    },
+    {
+      "id": "repo:1186432609:commit:2aec578314f25f2437499d020d3073bc89b74a0a",
+      "timestamp": "2026-07-20T18:46:19Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1186432609,
+        "name": "renanfranca/seed4j-cli-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:2aec578314f25f2437499d020d3073bc89b74a0a"
+        }
+      ],
+      "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/2aec578314f25f2437499d020d3073bc89b74a0a",
+      "subject": "docs(shared): add exec plan for block apply missing dependencies",
+      "type": "commit",
+      "resource": {
+        "sha": "2aec578314f25f2437499d020d3073bc89b74a0a"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:104e6fa5e78860493cd2f8305b1886be9c085d84",
+      "timestamp": "2026-07-20T18:45:49Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:104e6fa5e78860493cd2f8305b1886be9c085d84"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/104e6fa5e78860493cd2f8305b1886be9c085d84",
+      "subject": "feat(command)!: block apply when dependencies are missing",
+      "type": "commit",
+      "resource": {
+        "sha": "104e6fa5e78860493cd2f8305b1886be9c085d84"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:pr_merged:292",
+      "timestamp": "2026-07-20T16:05:48Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:292"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/pull/292",
+      "subject": "add opt-in PIT mutation testing",
+      "type": "pr_merged",
+      "resource": {
+        "number": 292
+      }
+    },
+    {
+      "id": "repo:967390439:commit:cd32376e33f99d2fbd9b6410cbb2bd61aff9503f",
+      "timestamp": "2026-07-20T16:05:47Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:cd32376e33f99d2fbd9b6410cbb2bd61aff9503f"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/cd32376e33f99d2fbd9b6410cbb2bd61aff9503f",
+      "subject": "Merge pull request #292 from renanfranca/255-add-opt-in-pitest-mutation-testing",
+      "type": "commit",
+      "resource": {
+        "sha": "cd32376e33f99d2fbd9b6410cbb2bd61aff9503f"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:issue_opened:293",
+      "timestamp": "2026-07-20T16:04:17Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "issue_opened:293"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/issues/293",
+      "subject": "Evaluate a GitHub Actions strategy for PIT mutation testing",
+      "type": "issue_opened",
+      "resource": {
+        "number": 293
+      }
+    },
+    {
+      "id": "repo:1186432609:commit:64527f8f6b5f21b2d5a2ef40490bb5d5bb5063d8",
+      "timestamp": "2026-07-20T15:53:37Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1186432609,
+        "name": "renanfranca/seed4j-cli-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:64527f8f6b5f21b2d5a2ef40490bb5d5bb5063d8"
+        }
+      ],
+      "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/64527f8f6b5f21b2d5a2ef40490bb5d5bb5063d8",
+      "subject": "docs(shared): record pitest baseline validation",
+      "type": "commit",
+      "resource": {
+        "sha": "64527f8f6b5f21b2d5a2ef40490bb5d5bb5063d8"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:pr_opened:292",
+      "timestamp": "2026-07-20T15:53:25Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_opened:292"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/pull/292",
+      "subject": "add opt-in PIT mutation testing",
+      "type": "pr_opened",
+      "resource": {
+        "number": 292
+      }
+    },
+    {
+      "id": "repo:967390439:commit:793b3f5552776887f5abda282926ea1c9ffe43e8",
+      "timestamp": "2026-07-20T15:48:12Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:793b3f5552776887f5abda282926ea1c9ffe43e8"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/793b3f5552776887f5abda282926ea1c9ffe43e8",
+      "subject": "test: add opt-in PIT mutation testing",
+      "type": "commit",
+      "resource": {
+        "sha": "793b3f5552776887f5abda282926ea1c9ffe43e8"
+      }
+    },
+    {
+      "id": "repo:1186432609:commit:b2d6434fa24711cc61812ee86fa82c8baac04e37",
+      "timestamp": "2026-07-20T15:48:03Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1186432609,
+        "name": "renanfranca/seed4j-cli-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b2d6434fa24711cc61812ee86fa82c8baac04e37"
+        }
+      ],
+      "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/b2d6434fa24711cc61812ee86fa82c8baac04e37",
+      "subject": "docs(shared): archive pitest mutation testing exec plan",
+      "type": "commit",
+      "resource": {
+        "sha": "b2d6434fa24711cc61812ee86fa82c8baac04e37"
+      }
+    },
+    {
+      "id": "repo:1186432609:commit:dcb68dd3fc951d5b8089f3eee9693430dcdc2c09",
+      "timestamp": "2026-07-20T14:29:28Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1186432609,
+        "name": "renanfranca/seed4j-cli-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:dcb68dd3fc951d5b8089f3eee9693430dcdc2c09"
+        }
+      ],
+      "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/dcb68dd3fc951d5b8089f3eee9693430dcdc2c09",
+      "subject": "docs(shared): archive plan dependency ordering refactor exec plan",
+      "type": "commit",
+      "resource": {
+        "sha": "dcb68dd3fc951d5b8089f3eee9693430dcdc2c09"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:pr_merged:291",
+      "timestamp": "2026-07-20T14:29:14Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:291"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/pull/291",
+      "subject": "order apply plan dependencies",
+      "type": "pr_merged",
+      "resource": {
+        "number": 291
+      }
+    },
+    {
+      "id": "repo:967390439:commit:f328ddb280fbeecf39cec267b3f6b4cd9646a50f",
+      "timestamp": "2026-07-20T14:29:13Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:f328ddb280fbeecf39cec267b3f6b4cd9646a50f"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/f328ddb280fbeecf39cec267b3f6b4cd9646a50f",
+      "subject": "Merge pull request #291 from renanfranca/290-fix-plan-dependency-order",
+      "type": "commit",
+      "resource": {
+        "sha": "f328ddb280fbeecf39cec267b3f6b4cd9646a50f"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:7b8ba1de6e9fd4112eea47d58546ba93c7c0addf",
+      "timestamp": "2026-07-20T14:23:09Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:7b8ba1de6e9fd4112eea47d58546ba93c7c0addf"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/7b8ba1de6e9fd4112eea47d58546ba93c7c0addf",
+      "subject": "refactor(command): remove unused apply command imports",
+      "type": "commit",
+      "resource": {
+        "sha": "7b8ba1de6e9fd4112eea47d58546ba93c7c0addf"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:374babcf9fb0af269305c65e85973611b714e5f9",
+      "timestamp": "2026-07-20T14:15:38Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:374babcf9fb0af269305c65e85973611b714e5f9"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/374babcf9fb0af269305c65e85973611b714e5f9",
+      "subject": "docs(agents): document intermediate variable guidance",
+      "type": "commit",
+      "resource": {
+        "sha": "374babcf9fb0af269305c65e85973611b714e5f9"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:22d8e299da9013a2b1e6a87fa2803917c088d508",
+      "timestamp": "2026-07-20T14:14:47Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:22d8e299da9013a2b1e6a87fa2803917c088d508"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/22d8e299da9013a2b1e6a87fa2803917c088d508",
+      "subject": "refactor(command): inline apply planner inputs",
+      "type": "commit",
+      "resource": {
+        "sha": "22d8e299da9013a2b1e6a87fa2803917c088d508"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:83f09e482102813407708fe6a806da41ca588717",
+      "timestamp": "2026-07-20T14:08:59Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:83f09e482102813407708fe6a806da41ca588717"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/83f09e482102813407708fe6a806da41ca588717",
+      "subject": "refactor(command): order plan dependencies by landscape",
+      "type": "commit",
+      "resource": {
+        "sha": "83f09e482102813407708fe6a806da41ca588717"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:pr_opened:291",
+      "timestamp": "2026-07-20T13:07:07Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_opened:291"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/pull/291",
+      "subject": "order apply plan dependencies",
+      "type": "pr_opened",
+      "resource": {
+        "number": 291
+      }
+    },
+    {
+      "id": "repo:1186432609:commit:28acf84e7a797a51dbf6088b21e7e6eed0b0b669",
+      "timestamp": "2026-07-20T13:04:31Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1186432609,
+        "name": "renanfranca/seed4j-cli-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:28acf84e7a797a51dbf6088b21e7e6eed0b0b669"
+        }
+      ],
+      "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/28acf84e7a797a51dbf6088b21e7e6eed0b0b669",
+      "subject": "docs(shared): archive plan dependency order exec plan",
+      "type": "commit",
+      "resource": {
+        "sha": "28acf84e7a797a51dbf6088b21e7e6eed0b0b669"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:c3402dfe1a5829a7acb1f2fb9737a95e2afcdd81",
+      "timestamp": "2026-07-20T13:03:46Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c3402dfe1a5829a7acb1f2fb9737a95e2afcdd81"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/c3402dfe1a5829a7acb1f2fb9737a95e2afcdd81",
+      "subject": "fix(command): order apply plan dependencies",
+      "type": "commit",
+      "resource": {
+        "sha": "c3402dfe1a5829a7acb1f2fb9737a95e2afcdd81"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:issue_opened:290",
+      "timestamp": "2026-07-20T12:50:12Z",
+      "localDate": "2026-07-20",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "issue_opened:290"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/issues/290",
+      "subject": "`--plan` should list module dependencies in landscape application order",
+      "type": "issue_opened",
+      "resource": {
+        "number": 290
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:pr_merged:289",
+      "timestamp": "2026-07-17T14:22:34Z",
+      "localDate": "2026-07-17",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:289"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/pull/289",
+      "subject": "refactor apply module subcommand helpers",
+      "type": "pr_merged",
+      "resource": {
+        "number": 289
+      }
+    },
+    {
+      "id": "repo:967390439:commit:21d6317e2a54db2c9b82a53187f99014ad0db8db",
+      "timestamp": "2026-07-17T14:22:33Z",
+      "localDate": "2026-07-17",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:21d6317e2a54db2c9b82a53187f99014ad0db8db"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/21d6317e2a54db2c9b82a53187f99014ad0db8db",
+      "subject": "Merge pull request #289 from renanfranca/274-refactor-apply-module-subcommand-helpers",
+      "type": "commit",
+      "resource": {
+        "sha": "21d6317e2a54db2c9b82a53187f99014ad0db8db"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:ba19bfaca941c78fde50b5a19a21213b64dbd8d7",
+      "timestamp": "2026-07-17T14:18:55Z",
+      "localDate": "2026-07-17",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ba19bfaca941c78fde50b5a19a21213b64dbd8d7"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/ba19bfaca941c78fde50b5a19a21213b64dbd8d7",
+      "subject": "refactor(command): inline apply plan helpers",
+      "type": "commit",
+      "resource": {
+        "sha": "ba19bfaca941c78fde50b5a19a21213b64dbd8d7"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:pr_opened:289",
+      "timestamp": "2026-07-17T14:16:12Z",
+      "localDate": "2026-07-17",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_opened:289"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/pull/289",
+      "subject": "refactor apply module subcommand helpers",
+      "type": "pr_opened",
+      "resource": {
+        "number": 289
+      }
+    },
+    {
+      "id": "repo:1186432609:commit:08a68a5f52a4b82f79a54b04068367406f9d3769",
+      "timestamp": "2026-07-17T14:15:15Z",
+      "localDate": "2026-07-17",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1186432609,
+        "name": "renanfranca/seed4j-cli-ai-context"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:08a68a5f52a4b82f79a54b04068367406f9d3769"
+        }
+      ],
+      "url": "https://github.com/renanfranca/seed4j-cli-ai-context/commit/08a68a5f52a4b82f79a54b04068367406f9d3769",
+      "subject": "docs(shared): archive completed exec plans",
+      "type": "commit",
+      "resource": {
+        "sha": "08a68a5f52a4b82f79a54b04068367406f9d3769"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:2a2d8830ed56d462c04b4f7c6daf9d03e8c9d28e",
+      "timestamp": "2026-07-17T14:12:07Z",
+      "localDate": "2026-07-17",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:2a2d8830ed56d462c04b4f7c6daf9d03e8c9d28e"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/2a2d8830ed56d462c04b4f7c6daf9d03e8c9d28e",
+      "subject": "refactor(command): reduce apply helper lifetime",
+      "type": "commit",
+      "resource": {
+        "sha": "2a2d8830ed56d462c04b4f7c6daf9d03e8c9d28e"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:0c182ae8841361cf69a1b3154f03b140147e19bb",
+      "timestamp": "2026-07-17T13:59:28Z",
+      "localDate": "2026-07-17",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:0c182ae8841361cf69a1b3154f03b140147e19bb"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/0c182ae8841361cf69a1b3154f03b140147e19bb",
+      "subject": "docs(agents): clarify agent validation gate",
+      "type": "commit",
+      "resource": {
+        "sha": "0c182ae8841361cf69a1b3154f03b140147e19bb"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:e927513bc6fffbd7314cb18795b64eb840c2c756",
+      "timestamp": "2026-07-17T13:42:24Z",
+      "localDate": "2026-07-17",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e927513bc6fffbd7314cb18795b64eb840c2c756"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/e927513bc6fffbd7314cb18795b64eb840c2c756",
+      "subject": "ci(release): disable npm package manager cache",
+      "type": "commit",
+      "resource": {
+        "sha": "e927513bc6fffbd7314cb18795b64eb840c2c756"
+      }
+    },
+    {
+      "id": "repo:967390439:commit:e544278fdcf3544372d6b8bf99464d1a1a885b97",
+      "timestamp": "2026-07-17T13:42:07Z",
+      "localDate": "2026-07-17",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e544278fdcf3544372d6b8bf99464d1a1a885b97"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/e544278fdcf3544372d6b8bf99464d1a1a885b97",
+      "subject": "Merge pull request #288 from seed4j/renovate/actions-setup-node-7.x",
+      "type": "commit",
+      "resource": {
+        "sha": "e544278fdcf3544372d6b8bf99464d1a1a885b97"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:69d018afe881f15bd07058942582e83b18aa0846",
+      "timestamp": "2026-07-16T15:24:39Z",
+      "localDate": "2026-07-16",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:69d018afe881f15bd07058942582e83b18aa0846"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/69d018afe881f15bd07058942582e83b18aa0846",
+      "subject": "Add files via upload",
+      "type": "commit",
+      "resource": {
+        "sha": "69d018afe881f15bd07058942582e83b18aa0846"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:21b973e5cd2656fb980af9b8b3fcd142feb7f3c5",
+      "timestamp": "2026-07-16T15:14:38Z",
+      "localDate": "2026-07-16",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:21b973e5cd2656fb980af9b8b3fcd142feb7f3c5"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/21b973e5cd2656fb980af9b8b3fcd142feb7f3c5",
+      "subject": "Fix link formatting in architectural tests section",
+      "type": "commit",
+      "resource": {
+        "sha": "21b973e5cd2656fb980af9b8b3fcd142feb7f3c5"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:ccd04dcf489b763d919dcfec732af2c87dd649af",
+      "timestamp": "2026-07-16T15:13:53Z",
+      "localDate": "2026-07-16",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ccd04dcf489b763d919dcfec732af2c87dd649af"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/ccd04dcf489b763d919dcfec732af2c87dd649af",
+      "subject": "Add post on agentic loops in coding workflow",
+      "type": "commit",
+      "resource": {
+        "sha": "ccd04dcf489b763d919dcfec732af2c87dd649af"
+      }
+    },
+    {
+      "id": "repo:seed4j/seed4j-cli:issue_opened:287",
+      "timestamp": "2026-07-13T01:34:56Z",
+      "localDate": "2026-07-12",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "issue_opened:287"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/issues/287",
+      "subject": "Improve GitHub Actions with setup-java v5.5.0 security and Maven enhancements",
+      "type": "issue_opened",
+      "resource": {
+        "number": 287
+      }
+    },
+    {
+      "id": "repo:967390439:commit:a509a3ae56e3fe82f1b41da3707df056306c1743",
+      "timestamp": "2026-07-12T12:00:23Z",
+      "localDate": "2026-07-12",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 967390439,
+        "name": "seed4j/seed4j-cli"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:a509a3ae56e3fe82f1b41da3707df056306c1743"
+        }
+      ],
+      "url": "https://github.com/seed4j/seed4j-cli/commit/a509a3ae56e3fe82f1b41da3707df056306c1743",
+      "subject": "Merge pull request #202 from Kronos279/fix/174-show-example-values-in-help",
+      "type": "commit",
+      "resource": {
+        "sha": "a509a3ae56e3fe82f1b41da3707df056306c1743"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:664a7c33c52204f4acd87a63069cec43eea74703",
+      "timestamp": "2026-07-12T02:03:56Z",
+      "localDate": "2026-07-11",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:664a7c33c52204f4acd87a63069cec43eea74703"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/664a7c33c52204f4acd87a63069cec43eea74703",
+      "subject": "Fix typo in TDD process description",
+      "type": "commit",
+      "resource": {
+        "sha": "664a7c33c52204f4acd87a63069cec43eea74703"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:7c46727731cee60140ef7cc83409e3221753754f",
+      "timestamp": "2026-07-11T01:22:18Z",
+      "localDate": "2026-07-10",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:7c46727731cee60140ef7cc83409e3221753754f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/7c46727731cee60140ef7cc83409e3221753754f",
+      "subject": "Revise workflow for TDD with AI agent",
+      "type": "commit",
+      "resource": {
+        "sha": "7c46727731cee60140ef7cc83409e3221753754f"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:859023594bb74018920989085620db79966f34cb",
+      "timestamp": "2026-07-10T23:00:04Z",
+      "localDate": "2026-07-10",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:859023594bb74018920989085620db79966f34cb"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/859023594bb74018920989085620db79966f34cb",
+      "subject": "Fix formatting and clarity in TDD discussion",
+      "type": "commit",
+      "resource": {
+        "sha": "859023594bb74018920989085620db79966f34cb"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:a66fdaed9a1526366a6099bc5f63abdb4ea1c5bb",
+      "timestamp": "2026-07-10T22:45:46Z",
+      "localDate": "2026-07-10",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:a66fdaed9a1526366a6099bc5f63abdb4ea1c5bb"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/a66fdaed9a1526366a6099bc5f63abdb4ea1c5bb",
+      "subject": "Fix grammar issues in TDD AI agent article",
+      "type": "commit",
+      "resource": {
+        "sha": "a66fdaed9a1526366a6099bc5f63abdb4ea1c5bb"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:99863491d517fa5600b51fc8356657010bf8b484",
+      "timestamp": "2026-07-10T22:33:04Z",
+      "localDate": "2026-07-10",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:99863491d517fa5600b51fc8356657010bf8b484"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/99863491d517fa5600b51fc8356657010bf8b484",
+      "subject": "Fix typo in TDD experience description",
+      "type": "commit",
+      "resource": {
+        "sha": "99863491d517fa5600b51fc8356657010bf8b484"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:64ababd774a30d37a30c8d2d89f7022133c54097",
+      "timestamp": "2026-07-10T22:32:06Z",
+      "localDate": "2026-07-10",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:64ababd774a30d37a30c8d2d89f7022133c54097"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/64ababd774a30d37a30c8d2d89f7022133c54097",
+      "subject": "Fix hyphenation in pull request review section",
+      "type": "commit",
+      "resource": {
+        "sha": "64ababd774a30d37a30c8d2d89f7022133c54097"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:7c822ed846e5246afb40c743ce7572fc0a1ad0ef",
+      "timestamp": "2026-07-10T22:17:22Z",
+      "localDate": "2026-07-10",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:7c822ed846e5246afb40c743ce7572fc0a1ad0ef"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/7c822ed846e5246afb40c743ce7572fc0a1ad0ef",
+      "subject": "Fix markdown links in TDD blog post",
+      "type": "commit",
+      "resource": {
+        "sha": "7c822ed846e5246afb40c743ce7572fc0a1ad0ef"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:131d6d08ce8c060858132bb37625511bfa43178e",
+      "timestamp": "2026-07-10T21:38:53Z",
+      "localDate": "2026-07-10",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:131d6d08ce8c060858132bb37625511bfa43178e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/131d6d08ce8c060858132bb37625511bfa43178e",
+      "subject": "Add files via upload",
+      "type": "commit",
+      "resource": {
+        "sha": "131d6d08ce8c060858132bb37625511bfa43178e"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:89059af44a5854a2f7aec77958c42e7e9023e9b6",
+      "timestamp": "2026-07-10T20:59:43Z",
+      "localDate": "2026-07-10",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:89059af44a5854a2f7aec77958c42e7e9023e9b6"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/89059af44a5854a2f7aec77958c42e7e9023e9b6",
+      "subject": "Document AI's role in evolving TDD practices",
+      "type": "commit",
+      "resource": {
+        "sha": "89059af44a5854a2f7aec77958c42e7e9023e9b6"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:960f1edb1454e199fd5b54e78dfd1816cd4e918f",
+      "timestamp": "2026-07-07T20:51:54Z",
+      "localDate": "2026-07-07",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:960f1edb1454e199fd5b54e78dfd1816cd4e918f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/960f1edb1454e199fd5b54e78dfd1816cd4e918f",
+      "subject": "Add files via upload",
+      "type": "commit",
+      "resource": {
+        "sha": "960f1edb1454e199fd5b54e78dfd1816cd4e918f"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:0aa9c248ba1bdf487a9644b6c7ccb955bd9bfcce",
+      "timestamp": "2026-07-07T20:44:08Z",
+      "localDate": "2026-07-07",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:0aa9c248ba1bdf487a9644b6c7ccb955bd9bfcce"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/0aa9c248ba1bdf487a9644b6c7ccb955bd9bfcce",
+      "subject": "Add blog post on TDD as a therapeutic approach",
+      "type": "commit",
+      "resource": {
+        "sha": "0aa9c248ba1bdf487a9644b6c7ccb955bd9bfcce"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:40c6cc5ea635a784a113c072dcccf1629d9989e1",
+      "timestamp": "2026-07-07T17:42:42Z",
+      "localDate": "2026-07-07",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:40c6cc5ea635a784a113c072dcccf1629d9989e1"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/40c6cc5ea635a784a113c072dcccf1629d9989e1",
+      "subject": "Fix introduction text in intention post",
+      "type": "commit",
+      "resource": {
+        "sha": "40c6cc5ea635a784a113c072dcccf1629d9989e1"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:0cf5896ccfe734863a272d983f5b1544823cd9e2",
+      "timestamp": "2026-07-05T16:35:00Z",
+      "localDate": "2026-07-05",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:0cf5896ccfe734863a272d983f5b1544823cd9e2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/0cf5896ccfe734863a272d983f5b1544823cd9e2",
+      "subject": "Add link to details about document creation process",
+      "type": "commit",
+      "resource": {
+        "sha": "0cf5896ccfe734863a272d983f5b1544823cd9e2"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:e0c8e3243d9b3394a949f136d6c730610b71387a",
+      "timestamp": "2026-07-05T16:28:40Z",
+      "localDate": "2026-07-05",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e0c8e3243d9b3394a949f136d6c730610b71387a"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/e0c8e3243d9b3394a949f136d6c730610b71387a",
+      "subject": "Fix markdown link formatting in blog post",
+      "type": "commit",
+      "resource": {
+        "sha": "e0c8e3243d9b3394a949f136d6c730610b71387a"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:1b3c2d216a56c054208bcffcf7fbf05fcf8b7411",
+      "timestamp": "2026-07-05T16:24:50Z",
+      "localDate": "2026-07-05",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:1b3c2d216a56c054208bcffcf7fbf05fcf8b7411"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/1b3c2d216a56c054208bcffcf7fbf05fcf8b7411",
+      "subject": "Change cover image and permalink for the post",
+      "type": "commit",
+      "resource": {
+        "sha": "1b3c2d216a56c054208bcffcf7fbf05fcf8b7411"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:98773448cfa8d0fb1c9ac144b31c11c724d5147c",
+      "timestamp": "2026-07-05T16:22:15Z",
+      "localDate": "2026-07-05",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:98773448cfa8d0fb1c9ac144b31c11c724d5147c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/98773448cfa8d0fb1c9ac144b31c11c724d5147c",
+      "subject": "Add files via upload",
+      "type": "commit",
+      "resource": {
+        "sha": "98773448cfa8d0fb1c9ac144b31c11c724d5147c"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:e1a33229ef26a8ef148b584b7f7d525eb5125c80",
+      "timestamp": "2026-07-05T16:01:17Z",
+      "localDate": "2026-07-05",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e1a33229ef26a8ef148b584b7f7d525eb5125c80"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/e1a33229ef26a8ef148b584b7f7d525eb5125c80",
+      "subject": "Add blog post on milestone-based execution plans",
+      "type": "commit",
+      "resource": {
+        "sha": "e1a33229ef26a8ef148b584b7f7d525eb5125c80"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:7218f0a39d818227e6c7b0a482be44e71dcf3792",
+      "timestamp": "2026-07-03T02:33:14Z",
+      "localDate": "2026-07-02",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:7218f0a39d818227e6c7b0a482be44e71dcf3792"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/7218f0a39d818227e6c7b0a482be44e71dcf3792",
+      "subject": "Mention seed4j-cli project in blog post",
+      "type": "commit",
+      "resource": {
+        "sha": "7218f0a39d818227e6c7b0a482be44e71dcf3792"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:097f946ac4d6ce864ebe3b0a249430287242d1db",
+      "timestamp": "2026-07-03T02:29:38Z",
+      "localDate": "2026-07-02",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:097f946ac4d6ce864ebe3b0a249430287242d1db"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/097f946ac4d6ce864ebe3b0a249430287242d1db",
+      "subject": "Update link format for AGENTS.md in documentation",
+      "type": "commit",
+      "resource": {
+        "sha": "097f946ac4d6ce864ebe3b0a249430287242d1db"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:1d14761cfc9d3f378c91dcd6e397af130177f0c3",
+      "timestamp": "2026-07-02T22:55:16Z",
+      "localDate": "2026-07-02",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:1d14761cfc9d3f378c91dcd6e397af130177f0c3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/1d14761cfc9d3f378c91dcd6e397af130177f0c3",
+      "subject": "Update introduction in intention-in-portuguese post",
+      "type": "commit",
+      "resource": {
+        "sha": "1d14761cfc9d3f378c91dcd6e397af130177f0c3"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:12091414bad3594a7856366a8cd2e4f0d3a80baf",
+      "timestamp": "2026-07-02T22:48:26Z",
+      "localDate": "2026-07-02",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:12091414bad3594a7856366a8cd2e4f0d3a80baf"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/12091414bad3594a7856366a8cd2e4f0d3a80baf",
+      "subject": "Add files via upload",
+      "type": "commit",
+      "resource": {
+        "sha": "12091414bad3594a7856366a8cd2e4f0d3a80baf"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:93b9bb677f813598c9aaefd5f4d1b4a2429ea553",
+      "timestamp": "2026-07-02T22:37:33Z",
+      "localDate": "2026-07-02",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:93b9bb677f813598c9aaefd5f4d1b4a2429ea553"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/93b9bb677f813598c9aaefd5f4d1b4a2429ea553",
+      "subject": "Create blog post on coding in Portuguese and English",
+      "type": "commit",
+      "resource": {
+        "sha": "93b9bb677f813598c9aaefd5f4d1b4a2429ea553"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:f99e81163f78058bf976b9d033f5d84a30a79022",
+      "timestamp": "2026-07-02T20:22:03Z",
+      "localDate": "2026-07-02",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:f99e81163f78058bf976b9d033f5d84a30a79022"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/f99e81163f78058bf976b9d033f5d84a30a79022",
+      "subject": "Revise post on sharing AI agent workflow insights",
+      "type": "commit",
+      "resource": {
+        "sha": "f99e81163f78058bf976b9d033f5d84a30a79022"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:c447344ad5c31b7fed28a5b228546ed9ede95031",
+      "timestamp": "2026-07-02T20:18:30Z",
+      "localDate": "2026-07-02",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c447344ad5c31b7fed28a5b228546ed9ede95031"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/c447344ad5c31b7fed28a5b228546ed9ede95031",
+      "subject": "Fix typo in AI agent workflow post",
+      "type": "commit",
+      "resource": {
+        "sha": "c447344ad5c31b7fed28a5b228546ed9ede95031"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:39e3369bd193c17f0bc926e580b4ba8e205bfcfa",
+      "timestamp": "2026-07-02T17:31:57Z",
+      "localDate": "2026-07-02",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:39e3369bd193c17f0bc926e580b4ba8e205bfcfa"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/39e3369bd193c17f0bc926e580b4ba8e205bfcfa",
+      "subject": "Correct punctuation in AI agent workflow postchore: trigger github pages deploy",
+      "type": "commit",
+      "resource": {
+        "sha": "39e3369bd193c17f0bc926e580b4ba8e205bfcfa"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:d6884df96904473ba22b1469d07d8fb2bab63a39",
+      "timestamp": "2026-07-02T15:46:31Z",
+      "localDate": "2026-07-02",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:d6884df96904473ba22b1469d07d8fb2bab63a39"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/d6884df96904473ba22b1469d07d8fb2bab63a39",
+      "subject": "Add files via upload",
+      "type": "commit",
+      "resource": {
+        "sha": "d6884df96904473ba22b1469d07d8fb2bab63a39"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:164eea8266f724102035e6bf50bb021abcab3542",
+      "timestamp": "2026-07-02T15:29:36Z",
+      "localDate": "2026-07-02",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:164eea8266f724102035e6bf50bb021abcab3542"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/164eea8266f724102035e6bf50bb021abcab3542",
+      "subject": "Update 2026-07-02-sharing-pieces-of-my-ai-agent-workflow.md",
+      "type": "commit",
+      "resource": {
+        "sha": "164eea8266f724102035e6bf50bb021abcab3542"
+      }
+    },
+    {
+      "id": "repo:462761496:commit:700e606918eaa14eb204a03e209cc95187573e33",
+      "timestamp": "2026-07-02T15:26:43Z",
+      "localDate": "2026-07-02",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 462761496,
+        "name": "renanfranca/renanfranca.github.io"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:700e606918eaa14eb204a03e209cc95187573e33"
+        }
+      ],
+      "url": "https://github.com/renanfranca/renanfranca.github.io/commit/700e606918eaa14eb204a03e209cc95187573e33",
+      "subject": "Create 2026-07-02-sharing-pieces-of-my-ai-agent-workflow.md",
+      "type": "commit",
+      "resource": {
+        "sha": "700e606918eaa14eb204a03e209cc95187573e33"
+      }
+    }
+  ]
+}
