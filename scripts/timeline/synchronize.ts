@@ -176,7 +176,7 @@ export async function acquireSearch(client: GitHubRest, period: Period, known = 
 }
 
 export type PollState = { nextPollAt: number }
-export type CollectorState = { poll?: PollState; retryAt?: number }
+export type CollectorState = { poll?: PollState; retryAt?: number; publicRetryAt?: number }
 
 export async function acquireEvents(
   client: GitHubRest, period: Period, previous: PollState | undefined, now = Date.now(),
@@ -364,5 +364,5 @@ export async function synchronize(
     snapshot = captured.snapshot
     context = captured.summary
   } catch { /* Context remains pending for a later synchronization or the backfill command. */ }
-  return { snapshot, failed, configError, context, archiveManual: automatic && history.enabled, state: { poll, retryAt: client.retryAt || undefined } }
+  return { snapshot, failed, configError, context, archiveManual: automatic && history.enabled, state: { poll, retryAt: client.retryAt || undefined, publicRetryAt: client.publicRetryAt || undefined } }
 }

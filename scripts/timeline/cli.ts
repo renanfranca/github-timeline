@@ -57,7 +57,7 @@ try {
     if (values.recent && (values.from || values.to) || !values.recent && (!values.from || !values.to)) throw new Error('Use --recent or --from YYYY-MM-DD --to YYYY-MM-DD')
     const period = values.recent ? 'recent' : parsePeriod(new URLSearchParams({ from: values.from!, to: values.to! }), '')
     const state = readCollectorState()
-    const client = new GitHubRest({ token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN, retryAt: state.retryAt })
+    const client = new GitHubRest({ token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN, retryAt: state.retryAt, publicRetryAt: state.publicRetryAt })
     const result = await synchronize(store, client, period, state, Date.now(), {
       enabled: process.env.TIMELINE_HISTORY_ENABLED, from: process.env.TIMELINE_HISTORY_FROM,
     })
@@ -77,9 +77,9 @@ try {
     if (!values.from !== !values.to) throw new Error('Use [--from YYYY-MM-DD --to YYYY-MM-DD]')
     const period = values.from ? parsePeriod(new URLSearchParams({ from: values.from, to: values.to! }), '') : undefined
     const state = readCollectorState()
-    const client = new GitHubRest({ token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN, retryAt: state.retryAt })
+    const client = new GitHubRest({ token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN, retryAt: state.retryAt, publicRetryAt: state.publicRetryAt })
     const result = await backfillContext(store, client, period, Date.now())
-    saveCollectorState({ ...state, retryAt: client.retryAt || undefined })
+    saveCollectorState({ ...state, retryAt: client.retryAt || undefined, publicRetryAt: client.publicRetryAt || undefined })
     console.log(summaryLine(result.summary))
     if (result.exitCode) console.error('Context capture incomplete because of rate limits or transient failures. Run the command again to continue.')
     process.exitCode = result.exitCode
