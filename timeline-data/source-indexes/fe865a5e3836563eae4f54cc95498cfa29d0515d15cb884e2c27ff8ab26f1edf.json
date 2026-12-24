@@ -8243,6 +8243,214 @@
   },
   {
     "source": "rest-events",
+    "identity": "24575985942",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:25.187Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:6",
+        "timestamp": "2026-12-23T12:48:44Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "24575985942"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/6",
+        "subject": "feat: show inline details and repository cards in the timeline",
+        "type": "pr_opened",
+        "resource": {
+          "number": 6
+        }
+      }
+    ],
+    "digest": "0978adddad42f4387e1fcce4ae470708998bf3d0e6dfbc8ef43502bbb0e849aa"
+  },
+  {
+    "source": "rest-events",
+    "identity": "24576430277",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:25.187Z",
+    "kind": "original",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "d5a932cc0c58f2df1608c1395c75db06b3f2d3fdc02f75af21c3461868e3bd0f"
+  },
+  {
+    "source": "rest-events",
+    "identity": "24600435617",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:25.187Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:7",
+        "timestamp": "2026-12-23T15:54:32Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "24600435617"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/7",
+        "subject": "Store commit evidence without diffs and add an LLM reading guide",
+        "type": "pr_opened",
+        "resource": {
+          "number": 7
+        }
+      }
+    ],
+    "digest": "1ad731053e3196594de6e6e68822e3d9c67ca5004c974b70bddfd5133fc2eddc"
+  },
+  {
+    "source": "rest-events",
+    "identity": "24601007057",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:25.187Z",
+    "kind": "original",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "8d4b03926e345e0edc53634d4dc06ddf24625eec8250beeefc89f9c473259683"
+  },
+  {
+    "source": "rest-events",
+    "identity": "24621785858",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:25.187Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:8",
+        "timestamp": "2026-12-23T18:38:05Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "24621785858"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/8",
+        "subject": "fix: accept GitHub App logins so bot merges settle their day",
+        "type": "pr_opened",
+        "resource": {
+          "number": 8
+        }
+      }
+    ],
+    "digest": "622c27b734ccde031a914dadc474a48fb574cb20cec6f31853e0e7104b8e7028"
+  },
+  {
+    "source": "rest-events",
+    "identity": "24622263067",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:25.187Z",
+    "kind": "original",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "200a3fcb5f722418fe2d9c692e1227d7709c5a552fa49f2afe43a76b95f3d7f7"
+  },
+  {
+    "source": "rest-events",
+    "identity": "24629166413",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:25.187Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:pr_opened:68",
+        "timestamp": "2026-12-23T19:38:23Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "24629166413"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/68",
+        "subject": "fix: give the commit gate 180 s of mutation, keep the Stop at 90 s",
+        "type": "pr_opened",
+        "resource": {
+          "number": 68
+        }
+      }
+    ],
+    "digest": "c968cc1f3d09cbd50af448f9115eecfd4dea0b5736497ab7266141a414f53906"
+  },
+  {
+    "source": "rest-events",
+    "identity": "24629616136",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:25.187Z",
+    "kind": "original",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "218c9e964c9946b34651b69b7c2ef39294588162a68fdc3acf3a0707c5ae4187"
+  },
+  {
+    "source": "rest-events",
     "identity": "29022367064",
     "day": "2026-12-03",
     "capturedAt": "2026-12-23T21:55:12.068Z",
@@ -12713,6 +12921,90 @@
       }
     ],
     "digest": "e06075b01039ce2a11560b79e1f4a018f0e718939d5386c63fa2996d9aef82c6"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31082400155",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:25.187Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31082400155",
+        "timestamp": "2026-12-23T18:42:00Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31082400155"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline",
+        "subject": "refs/heads/main",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/main",
+          "before": "4b6a937c8f4cd88fd1f82211d97000d0e81e7f35",
+          "head": "d33ab6631c08f3224cd927c3396504bbe75ab81b"
+        }
+      }
+    ],
+    "retryable": true,
+    "gaps": [
+      "unverified-commit-comparison"
+    ],
+    "digest": "4316c5071f4f1c7fccd38b5fc1cf526d4e83eb9f12baf6cf26a4c6440a1e23f8"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31124006339",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:25.187Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31124006339",
+        "timestamp": "2026-12-23T12:45:38Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31124006339"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline",
+        "subject": "refs/heads/feat/timeline-inline-context",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/feat/timeline-inline-context",
+          "before": "9901365b43108e43316df83cc8b52e674f42d2ef",
+          "head": "381cc07b9a325a77a2a32601e3b3f4e541caeaec"
+        }
+      }
+    ],
+    "retryable": true,
+    "gaps": [
+      "unverified-commit-comparison"
+    ],
+    "digest": "9acc88492ac38a0e451932d7ac19cc5267ce48d0d7b0744c20088c088cf12426"
   },
   {
     "source": "rest-search",
@@ -20248,6 +20540,86 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:2c74c92bafab084f02541ba23e401ae83f1f6b99",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:2c74c92bafab084f02541ba23e401ae83f1f6b99",
+        "timestamp": "2026-12-23T15:03:44Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:2c74c92bafab084f02541ba23e401ae83f1f6b99"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/2c74c92bafab084f02541ba23e401ae83f1f6b99",
+        "subject": "docs: guide LLM readers and document history from 2021",
+        "type": "commit",
+        "resource": {
+          "sha": "2c74c92bafab084f02541ba23e401ae83f1f6b99"
+        }
+      }
+    ],
+    "digest": "2cf6f2c6b2bc6bc5fe5ac83652c0d659499be773764c34e18cd3caaf4fad8dcb"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:381cc07b9a325a77a2a32601e3b3f4e541caeaec",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:381cc07b9a325a77a2a32601e3b3f4e541caeaec",
+        "timestamp": "2026-12-23T12:45:36Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:381cc07b9a325a77a2a32601e3b3f4e541caeaec"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/381cc07b9a325a77a2a32601e3b3f4e541caeaec",
+        "subject": "docs: document when pending context events are cleared",
+        "type": "commit",
+        "resource": {
+          "sha": "381cc07b9a325a77a2a32601e3b3f4e541caeaec"
+        }
+      }
+    ],
+    "digest": "e31148808109bfe18afb22eeb214c76ef2cc6de028f9e0f97221304a99d267bb"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:3a716000564ec2897e33c6baee119ebd93a7b139",
     "day": "2026-12-20",
     "capturedAt": "2026-12-21T15:56:52.874Z",
@@ -20328,6 +20700,46 @@
       }
     ],
     "digest": "931a7901d6a14c86434e24b1b245f4bce2a35f090beeaea68c07ace792240638"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:4b6a937c8f4cd88fd1f82211d97000d0e81e7f35",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:4b6a937c8f4cd88fd1f82211d97000d0e81e7f35",
+        "timestamp": "2026-12-23T16:50:25Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:4b6a937c8f4cd88fd1f82211d97000d0e81e7f35"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/4b6a937c8f4cd88fd1f82211d97000d0e81e7f35",
+        "subject": "chore: backfill inline context",
+        "type": "commit",
+        "resource": {
+          "sha": "4b6a937c8f4cd88fd1f82211d97000d0e81e7f35"
+        }
+      }
+    ],
+    "digest": "da0dba44ff4d08e6c35a4978732067a4fc5670446ce08c0567ec206784214945"
   },
   {
     "source": "rest-search",
@@ -20454,6 +20866,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:5a777328100a96bbf4f4806fa572f2443f0fa1bf",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:5a777328100a96bbf4f4806fa572f2443f0fa1bf",
+        "timestamp": "2026-12-23T12:52:17Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:5a777328100a96bbf4f4806fa572f2443f0fa1bf"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/5a777328100a96bbf4f4806fa572f2443f0fa1bf",
+        "subject": "Merge pull request #6 from renanfranca/feat/timeline-inline-context",
+        "type": "commit",
+        "resource": {
+          "sha": "5a777328100a96bbf4f4806fa572f2443f0fa1bf"
+        }
+      }
+    ],
+    "digest": "b96c2a5103e72903e80b7719fffb6a5be14770b48ff6c95f13785805c921ba19"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:5b21eadb215eec33fea1da6fba51af5911d68dea",
     "day": "2026-12-20",
     "capturedAt": "2026-12-21T15:56:52.874Z",
@@ -20497,6 +20949,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:62c73847562e1a96e2b45a53f65c233ad80dde46",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:62c73847562e1a96e2b45a53f65c233ad80dde46",
+        "timestamp": "2026-12-23T18:23:03Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:62c73847562e1a96e2b45a53f65c233ad80dde46"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/62c73847562e1a96e2b45a53f65c233ad80dde46",
+        "subject": "docs: record the stopped 2026 history fill and its blocker",
+        "type": "commit",
+        "resource": {
+          "sha": "62c73847562e1a96e2b45a53f65c233ad80dde46"
+        }
+      }
+    ],
+    "digest": "de43c27e851f067aefda8bdd23e4948c4c5cebc623cfad85be50408bfb59e055"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:6aefdf256fbaf2208399f1dc465794ec4bac46f9",
     "day": "2026-12-22",
     "capturedAt": "2026-12-23T12:52:42.962Z",
@@ -20534,6 +21026,46 @@
       }
     ],
     "digest": "30e27700de4b4876b63bbe17e179c75b1ba7a920c16b35e58e8ea2b57ec277c0"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:6b2e7a07a76e450d0e2724bc14866e120d4e64cc",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:6b2e7a07a76e450d0e2724bc14866e120d4e64cc",
+        "timestamp": "2026-12-23T15:50:13Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:6b2e7a07a76e450d0e2724bc14866e120d4e64cc"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/6b2e7a07a76e450d0e2724bc14866e120d4e64cc",
+        "subject": "docs: keep the LLM guide free of concrete sample data",
+        "type": "commit",
+        "resource": {
+          "sha": "6b2e7a07a76e450d0e2724bc14866e120d4e64cc"
+        }
+      }
+    ],
+    "digest": "84e4bde34b7e46103f77496a61ef334eb01ae1b2c9e487d787718fa5a828c800"
   },
   {
     "source": "rest-search",
@@ -20697,6 +21229,86 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:82af6c050b4644bd856f377a65173466286c1fdc",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:82af6c050b4644bd856f377a65173466286c1fdc",
+        "timestamp": "2026-12-23T15:58:37Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:82af6c050b4644bd856f377a65173466286c1fdc"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/82af6c050b4644bd856f377a65173466286c1fdc",
+        "subject": "Merge pull request #7 from renanfranca/feat/compact-commit-evidence",
+        "type": "commit",
+        "resource": {
+          "sha": "82af6c050b4644bd856f377a65173466286c1fdc"
+        }
+      }
+    ],
+    "digest": "fe7594aa23d5e291e0aa9c650b107a2e08ab5caad555ffd993585646eb8c2765"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:840781400dbe946d3a3cf97e32c7e7772b0353ad",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:840781400dbe946d3a3cf97e32c7e7772b0353ad",
+        "timestamp": "2026-12-23T18:23:03Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:840781400dbe946d3a3cf97e32c7e7772b0353ad"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/840781400dbe946d3a3cf97e32c7e7772b0353ad",
+        "subject": "fix: accept GitHub App logins so bot merges settle their day",
+        "type": "commit",
+        "resource": {
+          "sha": "840781400dbe946d3a3cf97e32c7e7772b0353ad"
+        }
+      }
+    ],
+    "digest": "f9211f6e012c696e0ef72c5e936dd1629548ec6fb537cf7b5420ec1c38ee2a70"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:8a05ad28b59e031c493569af7c1122127042a1f2",
     "day": "2026-12-20",
     "capturedAt": "2026-12-21T15:56:52.874Z",
@@ -20777,6 +21389,46 @@
       }
     ],
     "digest": "f2f7b4b4bc25de9ac5f385f9c46e3190637d5c550e927b0453d2b7803cabbf7f"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:9901365b43108e43316df83cc8b52e674f42d2ef",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:9901365b43108e43316df83cc8b52e674f42d2ef",
+        "timestamp": "2026-12-23T12:20:29Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:9901365b43108e43316df83cc8b52e674f42d2ef"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/9901365b43108e43316df83cc8b52e674f42d2ef",
+        "subject": "test: cover cleanup of pending context outcomes after a removal",
+        "type": "commit",
+        "resource": {
+          "sha": "9901365b43108e43316df83cc8b52e674f42d2ef"
+        }
+      }
+    ],
+    "digest": "4019eda64070ac906889881361a97f186c64d7c0bf3494774789f10c3f0c146e"
   },
   {
     "source": "rest-search",
@@ -20940,6 +21592,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:d33ab6631c08f3224cd927c3396504bbe75ab81b",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:d33ab6631c08f3224cd927c3396504bbe75ab81b",
+        "timestamp": "2026-12-23T18:41:58Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:d33ab6631c08f3224cd927c3396504bbe75ab81b"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/d33ab6631c08f3224cd927c3396504bbe75ab81b",
+        "subject": "Merge pull request #8 from renanfranca/fix/accept-github-app-logins",
+        "type": "commit",
+        "resource": {
+          "sha": "d33ab6631c08f3224cd927c3396504bbe75ab81b"
+        }
+      }
+    ],
+    "digest": "41816c6f8a9734e0e045f2365fef58c1533ef1e0f00e46ff97df77260a8a7239"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:dc14781444b9cd8f2e0d3efe62df76378cb65c76",
     "day": "2026-12-21",
     "capturedAt": "2026-12-22T18:01:46.590Z",
@@ -21017,6 +21709,46 @@
       }
     ],
     "digest": "df1f4467b77abdf28e30801ea91cc42abfbb3147f8166de0c397eedd2fed1470"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:e6a6ddf472294d9df607c93757a44a2fcecb309a",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:e6a6ddf472294d9df607c93757a44a2fcecb309a",
+        "timestamp": "2026-12-23T15:03:44Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:e6a6ddf472294d9df607c93757a44a2fcecb309a"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/e6a6ddf472294d9df607c93757a44a2fcecb309a",
+        "subject": "feat: store commit evidence without diffs",
+        "type": "commit",
+        "resource": {
+          "sha": "e6a6ddf472294d9df607c93757a44a2fcecb309a"
+        }
+      }
+    ],
+    "digest": "8c882bb92cdc1e5efe5dea4a9de65251005ac82d00be70d7c0c94ef611bb9b4f"
   },
   {
     "source": "rest-search",
@@ -21878,6 +22610,86 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/kof-sifuture:b7c2ab0728b71250882f8201c428e09c5d356c3c",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:commit:b7c2ab0728b71250882f8201c428e09c5d356c3c",
+        "timestamp": "2026-12-23T18:35:03Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:b7c2ab0728b71250882f8201c428e09c5d356c3c"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/b7c2ab0728b71250882f8201c428e09c5d356c3c",
+        "subject": "fix: give the commit gate 180 s of mutation, keep the Stop at 90 s",
+        "type": "commit",
+        "resource": {
+          "sha": "b7c2ab0728b71250882f8201c428e09c5d356c3c"
+        }
+      }
+    ],
+    "digest": "c2b6bde92c0c26f28ab9d32eea10713d70b44430aa9f1fb1f36c5208347e948e"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/kof-sifuture:bbf1c6b3e49c7607da6be23fde70353c825be1d8",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:commit:bbf1c6b3e49c7607da6be23fde70353c825be1d8",
+        "timestamp": "2026-12-23T19:37:24Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:bbf1c6b3e49c7607da6be23fde70353c825be1d8"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/bbf1c6b3e49c7607da6be23fde70353c825be1d8",
+        "subject": "docs: remove the mutation commit limit ExecPlans",
+        "type": "commit",
+        "resource": {
+          "sha": "bbf1c6b3e49c7607da6be23fde70353c825be1d8"
+        }
+      }
+    ],
+    "digest": "dd5657b5d8744dbf7e49a17e708ca790f70fa7de46159d620ceb35ce4ca402c9"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/kof-sifuture:bdfcea273aa6704e9a724c29d359d5c0083b98f3",
     "day": "2026-12-21",
     "capturedAt": "2026-12-22T18:01:46.590Z",
@@ -22081,6 +22893,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/kof-sifuture:c89f50873ff750c750f0d21d53b799e1888d610c",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:commit:c89f50873ff750c750f0d21d53b799e1888d610c",
+        "timestamp": "2026-12-23T19:42:03Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:c89f50873ff750c750f0d21d53b799e1888d610c"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/c89f50873ff750c750f0d21d53b799e1888d610c",
+        "subject": "Merge pull request #68 from renanfranca/fix/mutation-commit-limit",
+        "type": "commit",
+        "resource": {
+          "sha": "c89f50873ff750c750f0d21d53b799e1888d610c"
+        }
+      }
+    ],
+    "digest": "0d8fc83c1ddc783adc7016e74f0e23b412f3af297500b7763d1ede56ad9be14a"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/kof-sifuture:cf132d893dfd4ebb8f746f79e3337bd4e1aaa3f4",
     "day": "2026-12-22",
     "capturedAt": "2026-12-23T12:52:42.962Z",
@@ -22161,6 +23013,46 @@
       "unverified-resource"
     ],
     "digest": "55d888e9b865fdf4cdf3fca117360d15510ac4973a22532825b5402f33c5bf29"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/kof-sifuture:d8b8294690c0e5ca8ef869e8287807e0e1b60f48",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:22.305Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:commit:d8b8294690c0e5ca8ef869e8287807e0e1b60f48",
+        "timestamp": "2026-12-23T19:36:35Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:d8b8294690c0e5ca8ef869e8287807e0e1b60f48"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/d8b8294690c0e5ca8ef869e8287807e0e1b60f48",
+        "subject": "docs: tell the two mutation limit measurements apart",
+        "type": "commit",
+        "resource": {
+          "sha": "d8b8294690c0e5ca8ef869e8287807e0e1b60f48"
+        }
+      }
+    ],
+    "digest": "42ddd8f9f5ebbc8327f22ac6fae4b72cfb3fa5e9275da60a66f239a020d804e5"
   },
   {
     "source": "rest-search",
@@ -22361,6 +23253,58 @@
       }
     ],
     "digest": "707d5a9ad9a9ed964328b140ed35f87469a3743cd2d4c260bf7ae799456b7615"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:https://api.github.com/repos/renanfranca/github-timeline:7216245501",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:21.336Z",
+    "kind": "original",
+    "events": [],
+    "retryable": true,
+    "gaps": [
+      "unverified-resource"
+    ],
+    "digest": "d13e625e801db730fb3552753349eb864af2d0bd7c75350888f3e79095cdd8c4"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:https://api.github.com/repos/renanfranca/github-timeline:7220896650",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:21.336Z",
+    "kind": "original",
+    "events": [],
+    "retryable": true,
+    "gaps": [
+      "unverified-resource"
+    ],
+    "digest": "c8b3acb630bb79964b00d0e974df5d26ae2233d77f720f813bf186a27daaa03b"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:https://api.github.com/repos/renanfranca/github-timeline:7224811032",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:21.336Z",
+    "kind": "original",
+    "events": [],
+    "retryable": true,
+    "gaps": [
+      "unverified-resource"
+    ],
+    "digest": "e9efa5d3d22b6b3a7b07abdfa153f0f47d9552d7de9aca7e3f7b2837e87d2238"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:https://api.github.com/repos/renanfranca/kof-sifuture:7226195468",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:21.336Z",
+    "kind": "original",
+    "events": [],
+    "retryable": true,
+    "gaps": [
+      "unverified-resource"
+    ],
+    "digest": "0ca9d643065695cda3e8aaf2e24ebf1af9530caff7f4308658e52d548668fda4"
   },
   {
     "source": "rest-search",
@@ -22876,6 +23820,126 @@
   },
   {
     "source": "rest-search",
+    "identity": "pr_opened:renanfranca/github-timeline:7216245501",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:20.969Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:6",
+        "timestamp": "2026-12-23T12:48:44Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:6"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/6",
+        "subject": "feat: show inline details and repository cards in the timeline",
+        "type": "pr_opened",
+        "resource": {
+          "number": 6
+        }
+      }
+    ],
+    "digest": "d13e625e801db730fb3552753349eb864af2d0bd7c75350888f3e79095cdd8c4"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:renanfranca/github-timeline:7220896650",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:20.969Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:7",
+        "timestamp": "2026-12-23T15:54:32Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:7"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/7",
+        "subject": "Store commit evidence without diffs and add an LLM reading guide",
+        "type": "pr_opened",
+        "resource": {
+          "number": 7
+        }
+      }
+    ],
+    "digest": "c8b3acb630bb79964b00d0e974df5d26ae2233d77f720f813bf186a27daaa03b"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:renanfranca/github-timeline:7224811032",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:20.969Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:8",
+        "timestamp": "2026-12-23T18:38:05Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:8"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/8",
+        "subject": "fix: accept GitHub App logins so bot merges settle their day",
+        "type": "pr_opened",
+        "resource": {
+          "number": 8
+        }
+      }
+    ],
+    "digest": "e9efa5d3d22b6b3a7b07abdfa153f0f47d9552d7de9aca7e3f7b2837e87d2238"
+  },
+  {
+    "source": "rest-search",
     "identity": "pr_opened:renanfranca/kof-sifuture:7142845009",
     "day": "2026-12-20",
     "capturedAt": "2026-12-21T15:56:51.287Z",
@@ -22993,5 +24057,45 @@
       }
     ],
     "digest": "10feba5be18fcee3f9209cb35e6bf5b9d55192aeed84ba198252002c5698dc83"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:renanfranca/kof-sifuture:7226195468",
+    "day": "2026-12-23",
+    "capturedAt": "2026-12-24T15:00:20.969Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:pr_opened:68",
+        "timestamp": "2026-12-23T19:38:23Z",
+        "localDate": "2026-12-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:68"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/68",
+        "subject": "fix: give the commit gate 180 s of mutation, keep the Stop at 90 s",
+        "type": "pr_opened",
+        "resource": {
+          "number": 68
+        }
+      }
+    ],
+    "digest": "0ca9d643065695cda3e8aaf2e24ebf1af9530caff7f4308658e52d548668fda4"
   }
 ]

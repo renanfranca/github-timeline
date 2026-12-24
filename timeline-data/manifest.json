@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-23T22:57:02.918Z",
+  "lastUpdated": "2026-12-24T15:00:26.591Z",
   "window": {
     "from": "2026-01-01",
-    "through": "2026-12-22"
+    "through": "2026-12-23"
   },
   "recentThrough": "2026-12-22",
   "months": [
     {
       "month": "2026-12",
       "filename": "2026/2026-12.json",
-      "digest": "271f705a81be491ad591e0140514eb6500fce03a60609b2fbcd8797699759f40",
-      "count": 379,
+      "digest": "103527f6e25602ca3219a5a8fe232e1f301aff2efea58d1a533809eb8d770802",
+      "count": 400,
       "coverage": [
         {
           "source": "rest-events",
@@ -48,12 +48,33 @@
           ]
         },
         {
+          "source": "rest-events",
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "status": "partial",
+          "reasons": [
+            "events-retention-limit",
+            "unsupported-action",
+            "unverified-commit-comparison"
+          ]
+        },
+        {
           "source": "rest-search",
           "from": "2026-12-01",
           "to": "2026-12-22",
           "status": "consulted",
           "reasons": [
             "search-index-and-default-branch-limits"
+          ]
+        },
+        {
+          "source": "rest-search",
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "status": "partial",
+          "reasons": [
+            "search-index-and-default-branch-limits",
+            "unverified-resource"
           ]
         }
       ]
@@ -435,7 +456,7 @@
     "2026-09": "86b9365cb28ddae2876fc83d136145e6b1fb94455f2e6b6d6a5de3f079eecab6",
     "2026-10": "c1a7ad52e4200a95e5b9f76126cdb6d0bbc1380ff27428e72d3ed5a6dd0b4e01",
     "2026-11": "fd2b0a4d711027a2582ab837c1eeead16e025b763b1fdd648b9d853e68d28459",
-    "2026-12": "ab417dd72f20639b76711f375b6922110b121b238d0e6cc28c45083f12f8205c"
+    "2026-12": "fe865a5e3836563eae4f54cc95498cfa29d0515d15cb884e2c27ff8ab26f1edf"
   },
   "legacySources": {
     "346779cee9cdbf3bbf57e2db124be92461083a0a370f8c7b656424900d1be441": "recovered",
