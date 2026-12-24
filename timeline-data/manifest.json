@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-24T17:49:52.367Z",
+  "lastUpdated": "2026-12-24T22:49:56.987Z",
   "window": {
     "from": "2026-01-01",
     "through": "2026-12-23"
@@ -61,8 +61,8 @@
     {
       "month": "2026-11",
       "filename": "2026/2026-11.json",
-      "digest": "d8190359053a7a8669da920bc7cb547a2a9f8d33edde83f231f055d1df167654",
-      "count": 357,
+      "digest": "6129431e7424e6ab9cd427485435945742d44e27f806b87c291ddb22abf79ef1",
+      "count": 364,
       "coverage": [
         {
           "source": "rest-events",
@@ -434,7 +434,7 @@
     "2026-08": "b8e58fdc28bf4deaf790448e9e3be01781725b1e9038f089d5476db8a5798f21",
     "2026-09": "86b9365cb28ddae2876fc83d136145e6b1fb94455f2e6b6d6a5de3f079eecab6",
     "2026-10": "c1a7ad52e4200a95e5b9f76126cdb6d0bbc1380ff27428e72d3ed5a6dd0b4e01",
-    "2026-11": "a8f7cef7e27e7c90f6ab073cf3bb3dd87213832b5e5992b5feec20c0e219d3c2",
+    "2026-11": "1933c02c99cca221b6d84a0d6f1714a53571a2d70d5741bc0797a9174eb269e2",
     "2026-12": "ea2e43ac6869398b5249c1a9499e3b91f0edcabe7f732dbeb54c145b878782f0"
   },
   "legacySources": {
@@ -746,8 +746,8 @@
     "a22932d6ae99fbc4a469520b0ac97c9fa7062a85d4ce6f8e7073151e7da84087": "recovered",
     "02304ab87d1880f1a892842d28cc1cbffaf1339036097b0e1939d73128982a7d": "recovered",
     "0e51b49c2b45ea127acbf15947aab484eff3bcb9a6bda6d2d286d1a4fbf00576": "recovered",
-    "e379c26962909eb875ee21f0583517995669a17944222087674c3f65aa72c78b": "missing",
-    "1b2237998cf419738dc5da29bd9713a4eee4dd9f325f2b2a98ee946a2a82c62d": "missing",
+    "e379c26962909eb875ee21f0583517995669a17944222087674c3f65aa72c78b": "recovered",
+    "1b2237998cf419738dc5da29bd9713a4eee4dd9f325f2b2a98ee946a2a82c62d": "recovered",
     "32a2d1fdb592a263e92a664dd1fd7f13dc995679248e70a7264a84fcbaee9dca": "recovered",
     "bae1473877e000979082f67f73a7b2626aaa72ce2b05928cedc3720399403c33": "recovered",
     "4bdf4e950326ff21a298a1bc44bbc72bd15aa64616c2b5b56325ad5f0ad3f6fe": "recovered",
@@ -756,31 +756,31 @@
     "1bc5c180c2e7777688cc41999ced1faa1ed88ae92082b86391f09dd9107b193e": "recovered",
     "f217df1503d031f31ca04322a3bc95716ecb219b79219a12cc9cc6788bad84a7": "recovered",
     "260c205d1e3619c715b0a8d8ed61ec9f6bc4f43f24b91076b46ba8ccdfdb9f4e": "recovered",
-    "e3095c25977c6546ab4e1781e1eef279552a028f1855c02a34e325b28aa542cd": "missing",
-    "3d7484b2ebac317807b1e31a0f51da6f64bfaded4c8ac56eee131c85e9b039a9": "missing",
-    "f05914da78a5c85ec2f0db1dc71f7ba28cca697295695218267122e50db6727a": "missing",
+    "e3095c25977c6546ab4e1781e1eef279552a028f1855c02a34e325b28aa542cd": "recovered",
+    "3d7484b2ebac317807b1e31a0f51da6f64bfaded4c8ac56eee131c85e9b039a9": "recovered",
+    "f05914da78a5c85ec2f0db1dc71f7ba28cca697295695218267122e50db6727a": "recovered",
     "f1336c3f102a0298c77c3b97e4625f2b0175cd3b974c1c8b51758e394190b18d": "recovered",
     "ff6667c14e302045bcc3174f554843f7352f67b279ffa75e352bf5f62447d943": "recovered",
     "6c2f0445accd964652be64ba5f190be1cbc0344d46fbe3420d90adebd3af3657": "recovered",
-    "e5ab856502333a1bd6bd9c67ea4ccceb2e25ddae64a9699b408272e94955e298": "missing",
+    "e5ab856502333a1bd6bd9c67ea4ccceb2e25ddae64a9699b408272e94955e298": "recovered",
     "0c6ba5ab57eb691fe34587a8dbb6ba01a839bd087fb6c591fadf9fc302280685": "recovered",
     "61d952c3f421042917ed4b65706868fa062ae71bad1131615ebc8ea44e8bab17": "recovered",
     "c3ae3f2d3ef189bdc23f0843ef2e547988f020a3ab2b1ae94f4334a9c6ad7dfa": "recovered",
-    "6999ad8eb2f13e7437e665e7ea0bada865cf587b040770f8d378fda521159243": "missing",
+    "6999ad8eb2f13e7437e665e7ea0bada865cf587b040770f8d378fda521159243": "recovered",
     "ac76cd7b223c91a04e61bbf1752a5eb3fe0b8e06421b4b1d0c58ed74133836d2": "recovered",
     "c1f505e080a189b84347a2ce90a2539a299edd7d67fddc1665fa5f43c6857b94": "recovered",
-    "9537e401cdbce66b3bc077c01ea79c5f4560f68de5e7a15a668ed9f7b10e06de": "missing",
+    "9537e401cdbce66b3bc077c01ea79c5f4560f68de5e7a15a668ed9f7b10e06de": "recovered",
     "28d8b82511c079ba6166fa2abd36899e01c1877b691029802ea26d48713839bc": "recovered",
-    "13d4b8f53c233af61e260f437d56ea880ee9d0b90e4f519fe7d7b4697f35cea1": "missing",
+    "13d4b8f53c233af61e260f437d56ea880ee9d0b90e4f519fe7d7b4697f35cea1": "recovered",
     "0958c8cc8dd2e77daddd0f2a8c27880a9195e0600f55a7d7652be0133b5dd9bd": "recovered",
     "52f50d538e520f42799ff09eda994d043361ee4483855a6757a49cdc4ff167cc": "recovered",
     "a200a2dab2243b62bcb4e33cc9066985f7f81e26d90db01c64e54bc75591082e": "recovered",
     "a689c08b33258cdaad5130aea0f7e3300fa849f82e7d8ea80206467ad7be5df1": "recovered",
     "89d06c5da8bbb3b114193552c599ce9768a422d9a52e97cce8df08e56ac6e66a": "recovered",
-    "568ffbd60b533b8d60d517f279ffc5d86908aeb33c7963248790ab80a724343b": "missing",
-    "1f12a565bca69be2ad063787493bf5baf8913dbf08161f86baebb7e682c226f0": "missing",
-    "b26d78440d52d7ae949753bbb742042d89a487bf80d07b876b0917e9bb7db9a4": "missing",
-    "6615cb17373e0e215fc296d115a35e85b0edb8b5b4ec9bf692d42b3dbb8d4b3a": "missing",
+    "568ffbd60b533b8d60d517f279ffc5d86908aeb33c7963248790ab80a724343b": "recovered",
+    "1f12a565bca69be2ad063787493bf5baf8913dbf08161f86baebb7e682c226f0": "unavailable",
+    "b26d78440d52d7ae949753bbb742042d89a487bf80d07b876b0917e9bb7db9a4": "recovered",
+    "6615cb17373e0e215fc296d115a35e85b0edb8b5b4ec9bf692d42b3dbb8d4b3a": "recovered",
     "7fd6c524b4fb91169c7b853c85e67722608fae56e2e7b48293cb2c8e83d6bcad": "recovered",
     "50bdc97fe20db333d1dbddb3cb99ccb3ac762d3c1dd1d1446e6198daa36f547f": "recovered",
     "0ca17712a9078998ddb8247883d79145e20a7e5f94e9d86c8c20b2523c7c9970": "recovered",
@@ -1113,6 +1113,10 @@
   "legacyRecovery": {
     "settled": {
       "rest-events": [
+        {
+          "from": "2026-11-24",
+          "to": "2026-11-24"
+        },
         {
           "from": "2026-11-26",
           "to": "2026-11-26"

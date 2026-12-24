@@ -112,6 +112,18 @@
   },
   {
     "source": "rest-events",
+    "identity": "/repos/Rede-ENois/enois-backend/pulls/1091",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:55.048Z",
+    "kind": "later-recovery",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "856c017dcf44d0cbbf31c924dc1b0ed6eca1c82850b77e1f766ae405c387c073"
+  },
+  {
+    "source": "rest-events",
     "identity": "/repos/Rede-ENois/enois-frontend/issues/1147",
     "day": "2026-11-23",
     "capturedAt": "2026-12-23T16:42:19.505Z",
@@ -311,6 +323,190 @@
   },
   {
     "source": "rest-events",
+    "identity": "/repos/renanfranca/enois-backend/compare/bf5ac293952331cdcee7926ccb66c6cd96629d34...c556613f9bc04efb6d72a949c97cf3662d0411bf?page=1",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:53.033Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28186936674",
+        "timestamp": "2026-11-24T14:19:09Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1431704985,
+          "name": "renanfranca/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28186936674"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-backend",
+        "subject": "refs/heads/fix/connection-request-notice-read",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/fix/connection-request-notice-read",
+          "before": "bf5ac293952331cdcee7926ccb66c6cd96629d34",
+          "head": "c556613f9bc04efb6d72a949c97cf3662d0411bf"
+        }
+      },
+      {
+        "id": "repo:1431704985:commit:c556613f9bc04efb6d72a949c97cf3662d0411bf",
+        "timestamp": "2026-11-24T14:17:41Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1431704985,
+          "name": "renanfranca/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:c556613f9bc04efb6d72a949c97cf3662d0411bf"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-backend/commit/c556613f9bc04efb6d72a949c97cf3662d0411bf",
+        "subject": "fix(rede): convite resolvido marca o proprio aviso como lido",
+        "type": "commit",
+        "resource": {
+          "sha": "c556613f9bc04efb6d72a949c97cf3662d0411bf"
+        }
+      }
+    ],
+    "gaps": [
+      "push-compare-diverged"
+    ],
+    "digest": "6c4edfa226f1b25800bd3797c50d8980979b934e686f2b5a8b69d498533e178c"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/enois-backend/compare/c556613f9bc04efb6d72a949c97cf3662d0411bf...54cced2b85fa5da3e3afbcff890913f9d60bc9f4?page=1",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:52.497Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28193817073",
+        "timestamp": "2026-11-24T15:44:39Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1431704985,
+          "name": "renanfranca/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28193817073"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-backend",
+        "subject": "refs/heads/fix/connection-request-notice-read",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/fix/connection-request-notice-read",
+          "before": "c556613f9bc04efb6d72a949c97cf3662d0411bf",
+          "head": "54cced2b85fa5da3e3afbcff890913f9d60bc9f4"
+        }
+      },
+      {
+        "id": "repo:1431704985:commit:54cced2b85fa5da3e3afbcff890913f9d60bc9f4",
+        "timestamp": "2026-11-24T14:17:41Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1431704985,
+          "name": "renanfranca/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:54cced2b85fa5da3e3afbcff890913f9d60bc9f4"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-backend/commit/54cced2b85fa5da3e3afbcff890913f9d60bc9f4",
+        "subject": "fix(rede): convite resolvido marca o proprio aviso como lido",
+        "type": "commit",
+        "resource": {
+          "sha": "54cced2b85fa5da3e3afbcff890913f9d60bc9f4"
+        }
+      }
+    ],
+    "gaps": [
+      "push-compare-diverged",
+      "push-compare-unattributed"
+    ],
+    "digest": "c74a07c957270f0724290f913a5f2e7325897d46c0e87ab43892968ff7e435fd"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/enois-backend/compare/ec016af0f9b9c0db492f88a0067d7f0a1a952691...d7f0087418fab735814e72102adbd46926cbc8c6?page=1",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:54.146Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28182571845",
+        "timestamp": "2026-11-24T14:29:08Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1431704985,
+          "name": "renanfranca/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28182571845"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-backend",
+        "subject": "refs/heads/qa",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/qa",
+          "before": "ec016af0f9b9c0db492f88a0067d7f0a1a952691",
+          "head": "d7f0087418fab735814e72102adbd46926cbc8c6"
+        }
+      }
+    ],
+    "gaps": [
+      "push-compare-unattributed"
+    ],
+    "digest": "6732da5a1c4591afcb0b369206c6ef6e5a1a3b403d475e053f003fd623ec112b"
+  },
+  {
+    "source": "rest-events",
     "identity": "/repos/renanfranca/enois-design-system/compare/ae60b1e591686ba9c796c03f0eca2488bafd841b...ef690b0b2dad0b97ea6c657d129bf4a7b8126a1a?page=1",
     "day": "2026-11-29",
     "capturedAt": "2026-12-23T22:56:44.689Z",
@@ -480,6 +676,890 @@
       "push-compare-diverged"
     ],
     "digest": "8901e1ed0f2b8fd42ae3fd565056bcd1edf97072b66c8b803e81fecf9b4f4581"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-mut/compare/1dffa555bbc347b320177c873af4fed51a9ac37d...855a2d2c2f525d9b961e841efc5c9efa6f6abfc7?page=1",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:51.177Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28275814260",
+        "timestamp": "2026-11-24T20:49:26Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28275814260"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "refs/heads/main",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/main",
+          "before": "1dffa555bbc347b320177c873af4fed51a9ac37d",
+          "head": "855a2d2c2f525d9b961e841efc5c9efa6f6abfc7"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:8544fd99b4ce3095239619d9619e84e9d7b5a9ce",
+        "timestamp": "2026-11-23T19:03:29Z",
+        "localDate": "2026-11-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:8544fd99b4ce3095239619d9619e84e9d7b5a9ce"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:8544fd99b4ce3095239619d9619e84e9d7b5a9ce"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/8544fd99b4ce3095239619d9619e84e9d7b5a9ce",
+        "subject": "perf: measure stop budget overhead",
+        "type": "commit",
+        "resource": {
+          "sha": "8544fd99b4ce3095239619d9619e84e9d7b5a9ce"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:ff2e7569a91c4d526575f57343c21a57a1fe40cc",
+        "timestamp": "2026-11-24T12:58:00Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:ff2e7569a91c4d526575f57343c21a57a1fe40cc"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:ff2e7569a91c4d526575f57343c21a57a1fe40cc"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/ff2e7569a91c4d526575f57343c21a57a1fe40cc",
+        "subject": "test: fix parallel runner lock race",
+        "type": "commit",
+        "resource": {
+          "sha": "ff2e7569a91c4d526575f57343c21a57a1fe40cc"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0",
+        "timestamp": "2026-11-24T13:41:57Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0",
+        "subject": "docs: record slow run diagnosis",
+        "type": "commit",
+        "resource": {
+          "sha": "594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:8dfd35fd042590f999b48dd8c31c2e33c1b8e058",
+        "timestamp": "2026-11-24T16:45:51Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:8dfd35fd042590f999b48dd8c31c2e33c1b8e058"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:8dfd35fd042590f999b48dd8c31c2e33c1b8e058"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/8dfd35fd042590f999b48dd8c31c2e33c1b8e058",
+        "subject": "perf: measure JVM command conditions",
+        "type": "commit",
+        "resource": {
+          "sha": "8dfd35fd042590f999b48dd8c31c2e33c1b8e058"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9",
+        "timestamp": "2026-11-24T17:01:12Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9",
+        "subject": "Merge pull request #4 from renanfranca/perf/jvm-short-commands",
+        "type": "commit",
+        "resource": {
+          "sha": "b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:4a863734669f3058ddc7681bedb87e67809bc64f",
+        "timestamp": "2026-11-24T17:48:47Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:4a863734669f3058ddc7681bedb87e67809bc64f"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:4a863734669f3058ddc7681bedb87e67809bc64f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/4a863734669f3058ddc7681bedb87e67809bc64f",
+        "subject": "perf: record performance power profile",
+        "type": "commit",
+        "resource": {
+          "sha": "4a863734669f3058ddc7681bedb87e67809bc64f"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:838907e6cb697343729871012043dd7171144bf3",
+        "timestamp": "2026-11-24T20:21:16Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:838907e6cb697343729871012043dd7171144bf3"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:838907e6cb697343729871012043dd7171144bf3"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/838907e6cb697343729871012043dd7171144bf3",
+        "subject": "perf: measure fan and intermediate profiles",
+        "type": "commit",
+        "resource": {
+          "sha": "838907e6cb697343729871012043dd7171144bf3"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:d8aab773411a7d13a47df4c83f5461847e2761cf",
+        "timestamp": "2026-11-24T20:22:51Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:d8aab773411a7d13a47df4c83f5461847e2761cf"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:d8aab773411a7d13a47df4c83f5461847e2761cf"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/d8aab773411a7d13a47df4c83f5461847e2761cf",
+        "subject": "Merge pull request #5 from renanfranca/perf/jvm-short-commands",
+        "type": "commit",
+        "resource": {
+          "sha": "d8aab773411a7d13a47df4c83f5461847e2761cf"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:855a2d2c2f525d9b961e841efc5c9efa6f6abfc7",
+        "timestamp": "2026-11-24T20:49:24Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:855a2d2c2f525d9b961e841efc5c9efa6f6abfc7"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:855a2d2c2f525d9b961e841efc5c9efa6f6abfc7"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/855a2d2c2f525d9b961e841efc5c9efa6f6abfc7",
+        "subject": "Merge pull request #6 from renanfranca/perf/stop-budget-timings",
+        "type": "commit",
+        "resource": {
+          "sha": "855a2d2c2f525d9b961e841efc5c9efa6f6abfc7"
+        }
+      }
+    ],
+    "digest": "61756fd6ae0f52993beab3e8a5568d83a378852db1d9402285cb2f822e43be77"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-mut/compare/855a2d2c2f525d9b961e841efc5c9efa6f6abfc7...3d3b2093e530ff1e055a2b342486cb1212f50fe4?page=1",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.754Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28279547808",
+        "timestamp": "2026-11-24T22:23:11Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28279547808"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "refs/heads/main",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/main",
+          "before": "855a2d2c2f525d9b961e841efc5c9efa6f6abfc7",
+          "head": "3d3b2093e530ff1e055a2b342486cb1212f50fe4"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:0617147c996fac5336f38813c8f0a343e8d4d0aa",
+        "timestamp": "2026-11-24T22:18:45Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:0617147c996fac5336f38813c8f0a343e8d4d0aa"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:0617147c996fac5336f38813c8f0a343e8d4d0aa"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/0617147c996fac5336f38813c8f0a343e8d4d0aa",
+        "subject": "test: measure cleanup deadline from blocked command",
+        "type": "commit",
+        "resource": {
+          "sha": "0617147c996fac5336f38813c8f0a343e8d4d0aa"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:3d3b2093e530ff1e055a2b342486cb1212f50fe4",
+        "timestamp": "2026-11-24T22:23:09Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:3d3b2093e530ff1e055a2b342486cb1212f50fe4"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:3d3b2093e530ff1e055a2b342486cb1212f50fe4"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/3d3b2093e530ff1e055a2b342486cb1212f50fe4",
+        "subject": "Merge pull request #7 from renanfranca/test/check-duration-origin",
+        "type": "commit",
+        "resource": {
+          "sha": "3d3b2093e530ff1e055a2b342486cb1212f50fe4"
+        }
+      }
+    ],
+    "digest": "bd1753309666de4a21aee42b03665fd183504e4619dc7e86dc4050e00b6bf05a"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-mut/compare/8dfd35fd042590f999b48dd8c31c2e33c1b8e058...838907e6cb697343729871012043dd7171144bf3?page=1",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:51.530Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28272902775",
+        "timestamp": "2026-11-24T20:22:01Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28272902775"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "refs/heads/perf/jvm-short-commands",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/perf/jvm-short-commands",
+          "before": "8dfd35fd042590f999b48dd8c31c2e33c1b8e058",
+          "head": "838907e6cb697343729871012043dd7171144bf3"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:4a863734669f3058ddc7681bedb87e67809bc64f",
+        "timestamp": "2026-11-24T17:48:47Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:4a863734669f3058ddc7681bedb87e67809bc64f"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:4a863734669f3058ddc7681bedb87e67809bc64f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/4a863734669f3058ddc7681bedb87e67809bc64f",
+        "subject": "perf: record performance power profile",
+        "type": "commit",
+        "resource": {
+          "sha": "4a863734669f3058ddc7681bedb87e67809bc64f"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:838907e6cb697343729871012043dd7171144bf3",
+        "timestamp": "2026-11-24T20:21:16Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:838907e6cb697343729871012043dd7171144bf3"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:838907e6cb697343729871012043dd7171144bf3"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/838907e6cb697343729871012043dd7171144bf3",
+        "subject": "perf: measure fan and intermediate profiles",
+        "type": "commit",
+        "resource": {
+          "sha": "838907e6cb697343729871012043dd7171144bf3"
+        }
+      }
+    ],
+    "digest": "595e8f86e1535fd8a8e66af08e79d54e0dafdbb10b9ce522393fc40b05385f04"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-mut/compare/b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9...d8aab773411a7d13a47df4c83f5461847e2761cf?page=1",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:51.978Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28231306859",
+        "timestamp": "2026-11-24T20:22:53Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28231306859"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "refs/heads/perf/stop-budget-timings",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/perf/stop-budget-timings",
+          "before": "b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9",
+          "head": "d8aab773411a7d13a47df4c83f5461847e2761cf"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:4a863734669f3058ddc7681bedb87e67809bc64f",
+        "timestamp": "2026-11-24T17:48:47Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:4a863734669f3058ddc7681bedb87e67809bc64f"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:4a863734669f3058ddc7681bedb87e67809bc64f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/4a863734669f3058ddc7681bedb87e67809bc64f",
+        "subject": "perf: record performance power profile",
+        "type": "commit",
+        "resource": {
+          "sha": "4a863734669f3058ddc7681bedb87e67809bc64f"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:838907e6cb697343729871012043dd7171144bf3",
+        "timestamp": "2026-11-24T20:21:16Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:838907e6cb697343729871012043dd7171144bf3"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:838907e6cb697343729871012043dd7171144bf3"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/838907e6cb697343729871012043dd7171144bf3",
+        "subject": "perf: measure fan and intermediate profiles",
+        "type": "commit",
+        "resource": {
+          "sha": "838907e6cb697343729871012043dd7171144bf3"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:d8aab773411a7d13a47df4c83f5461847e2761cf",
+        "timestamp": "2026-11-24T20:22:51Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:d8aab773411a7d13a47df4c83f5461847e2761cf"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:d8aab773411a7d13a47df4c83f5461847e2761cf"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/d8aab773411a7d13a47df4c83f5461847e2761cf",
+        "subject": "Merge pull request #5 from renanfranca/perf/jvm-short-commands",
+        "type": "commit",
+        "resource": {
+          "sha": "d8aab773411a7d13a47df4c83f5461847e2761cf"
+        }
+      }
+    ],
+    "digest": "6f9c23d0a0f326d5961ba4fbec9b55eb5327cc6ba7900e02e33ec10ca9ad10ad"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-mut/compare/ff2e7569a91c4d526575f57343c21a57a1fe40cc...b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9?page=1",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:54.544Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28170360732",
+        "timestamp": "2026-11-24T17:01:14Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28170360732"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "refs/heads/perf/stop-budget-timings",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/perf/stop-budget-timings",
+          "before": "ff2e7569a91c4d526575f57343c21a57a1fe40cc",
+          "head": "b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0",
+        "timestamp": "2026-11-24T13:41:57Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0",
+        "subject": "docs: record slow run diagnosis",
+        "type": "commit",
+        "resource": {
+          "sha": "594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:8dfd35fd042590f999b48dd8c31c2e33c1b8e058",
+        "timestamp": "2026-11-24T16:45:51Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:8dfd35fd042590f999b48dd8c31c2e33c1b8e058"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:8dfd35fd042590f999b48dd8c31c2e33c1b8e058"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/8dfd35fd042590f999b48dd8c31c2e33c1b8e058",
+        "subject": "perf: measure JVM command conditions",
+        "type": "commit",
+        "resource": {
+          "sha": "8dfd35fd042590f999b48dd8c31c2e33c1b8e058"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9",
+        "timestamp": "2026-11-24T17:01:12Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9",
+        "subject": "Merge pull request #4 from renanfranca/perf/jvm-short-commands",
+        "type": "commit",
+        "resource": {
+          "sha": "b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+        }
+      }
+    ],
+    "digest": "57056d5bca67541f13b2f669209fd9e0ca0c4366fdde382deae624b498edb3b6"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-mut/pulls/4",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:55.522Z",
+    "kind": "later-recovery",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "5ed4b2603cfdd14589e8dda7603968abc54bbe65fd9be5b34d0b23d4986db81a"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-mut/pulls/5",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:55.365Z",
+    "kind": "later-recovery",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "d21791c8af5904ede2539d513c44d7522b0e8c981292b6b7274edf8d8475fc0c"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-mut/pulls/6",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:55.197Z",
+    "kind": "later-recovery",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "323ec69e3333804722e9e0f195185044901182cbf40275bf766766767d22275a"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-mut/pulls/7",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:54.744Z",
+    "kind": "later-recovery",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "4edd5fcf9993c5063ef83d4abd96187f616e8dfb254b348407116cfe9de45757"
   },
   {
     "source": "rest-events",
@@ -1080,6 +2160,468 @@
   },
   {
     "source": "rest-events",
+    "identity": "21150116734",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "repo:1261351211:pr_opened:1091",
+        "timestamp": "2026-11-24T16:00:16Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1261351211,
+          "name": "Rede-ENois/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "21150116734"
+          },
+          {
+            "source": "rest-search",
+            "id": "pr_opened:1091"
+          }
+        ],
+        "url": "https://github.com/Rede-ENois/enois-backend/pull/1091",
+        "subject": "fix(rede): convite resolvido marca o próprio aviso como lido (refs enois-frontend#1147)",
+        "type": "pr_opened",
+        "resource": {
+          "number": 1091
+        }
+      }
+    ],
+    "digest": "7897a6c5e0d058e1d52309be04362f0b6c6a1d8ee3bcc257e7234c5eed06798f"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21156687519",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "repo:1422266036:pr_opened:4",
+        "timestamp": "2026-11-24T17:00:31Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "21156687519"
+          },
+          {
+            "source": "rest-search",
+            "id": "pr_opened:4"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/pull/4",
+        "subject": "perf: validate C1 only JVM option for SiFuture commands",
+        "type": "pr_opened",
+        "resource": {
+          "number": 4
+        }
+      }
+    ],
+    "digest": "26f5eb8c42f6d7187a050ef3efe9a0f9235e5a7562b1689aa6a66e2514f87832"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21156763660",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "1fc4fe89ef9bfbb2e0d0b57b81e25b695d8c31f4b94d14dfc826500d807f0e37"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21157347418",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "repo:1260901380:issue_comment:7130763262",
+        "timestamp": "2026-11-24T11:57:11Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1260901380,
+          "name": "Rede-ENois/enois-frontend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "21157347418"
+          }
+        ],
+        "url": "https://github.com/Rede-ENois/enois-frontend/issues/1147#issuecomment-7130763262",
+        "subject": "Sino fica com 1 aviso não lido que não aparece em lugar nenhum do painel",
+        "type": "issue_comment",
+        "resource": {
+          "number": 1147,
+          "id": 7130763262
+        }
+      }
+    ],
+    "digest": "ebbdabab8d01286676ecf6f7fccb37783f2c539c0be393b889cf5be2f69c5520"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21162273759",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:21162273759",
+        "timestamp": "2026-11-24T17:53:20Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1365006221,
+          "name": "LeandroDukievicz/dukielist"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "21162273759"
+          }
+        ],
+        "url": "https://github.com/LeandroDukievicz/dukielist",
+        "subject": "LeandroDukievicz/dukielist",
+        "type": "star",
+        "resource": {}
+      }
+    ],
+    "digest": "d820e69314a2ba73e6c0edde67e2cc9cdd961ea0657f408b6aa95b0a901e273a"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21178026267",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "repo:1422266036:pr_opened:5",
+        "timestamp": "2026-11-24T20:22:46Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "21178026267"
+          },
+          {
+            "source": "rest-search",
+            "id": "pr_opened:5"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/pull/5",
+        "subject": "perf: measure power profiles and fan speed",
+        "type": "pr_opened",
+        "resource": {
+          "number": 5
+        }
+      }
+    ],
+    "digest": "0585e97dd8ba278f78a801e3fa2e861cb7958a8ac0e13b083b422c1b49fd1d24"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21178035651",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "2cbe62e26da32d5753d10edb48e80e5872125454c855126a5806210e88f1cb70"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21180642350",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "repo:1422266036:pr_opened:6",
+        "timestamp": "2026-11-24T20:49:14Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "21180642350"
+          },
+          {
+            "source": "rest-search",
+            "id": "pr_opened:6"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/pull/6",
+        "subject": "perf: measure stop budget performance",
+        "type": "pr_opened",
+        "resource": {
+          "number": 6
+        }
+      }
+    ],
+    "digest": "f5b7fb38a138b8895a26f2e4041bc5f34ac824766747a9184b7a97382e74b944"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21180662855",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "1f9bf9342a99c02e95c69b68c981dfff959d222ad46b8e6fd1b429d0834591e3"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21183278424",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "0767ec9721626c0f2ee67f037466898b3c6aec294bf67a62ed218abfdf3c69f2"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21185211465",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "repo:1261351211:issue_comment:7145143549",
+        "timestamp": "2026-11-24T21:36:01Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1261351211,
+          "name": "Rede-ENois/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "21185211465"
+          }
+        ],
+        "url": "https://github.com/Rede-ENois/enois-backend/pull/1091#issuecomment-7145143549",
+        "subject": "fix(rede): convite resolvido marca o próprio aviso como lido (refs enois-frontend#1147)",
+        "type": "issue_comment",
+        "resource": {
+          "number": 1091,
+          "id": 7145143549
+        }
+      }
+    ],
+    "digest": "f985d2049a7b0d1386fb9017d7aee565e5b370a0b92004f0b21b13dfd89bce31"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21186565718",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "repo:1261351211:issue_comment:7145452408",
+        "timestamp": "2026-11-24T21:50:12Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1261351211,
+          "name": "Rede-ENois/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "21186565718"
+          }
+        ],
+        "url": "https://github.com/Rede-ENois/enois-backend/pull/1091#issuecomment-7145452408",
+        "subject": "fix(rede): convite resolvido marca o próprio aviso como lido (refs enois-frontend#1147)",
+        "type": "issue_comment",
+        "resource": {
+          "number": 1091,
+          "id": 7145452408
+        }
+      }
+    ],
+    "digest": "71b3df2f95be5684869b467aa544648deec7f9effcb944fb540f9a1c580f989a"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21189212247",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "repo:1261351211:issue_comment:7146074819",
+        "timestamp": "2026-11-24T22:18:48Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1261351211,
+          "name": "Rede-ENois/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "21189212247"
+          }
+        ],
+        "url": "https://github.com/Rede-ENois/enois-backend/pull/1091#issuecomment-7146074819",
+        "subject": "fix(rede): convite resolvido marca o próprio aviso como lido (refs enois-frontend#1147)",
+        "type": "issue_comment",
+        "resource": {
+          "number": 1091,
+          "id": 7146074819
+        }
+      }
+    ],
+    "digest": "84fe60df241d4f26bef704cd40d2c1163f29ee41c69fe8a6a74b033b689f071f"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21189594340",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "repo:1422266036:pr_opened:7",
+        "timestamp": "2026-11-24T22:23:02Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "21189594340"
+          },
+          {
+            "source": "rest-search",
+            "id": "pr_opened:7"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/pull/7",
+        "subject": "test: measure cleanup deadline from blocked command",
+        "type": "pr_opened",
+        "resource": {
+          "number": 7
+        }
+      }
+    ],
+    "digest": "442533a4d8299aaae71f8b17984fc277747dc898886525e830d6f3db9bce938a"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21189606062",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "cd84e69f1752dabf97ddd2064a4857ee01b4b983aff6d8ff000f92b4320a9ae7"
+  },
+  {
+    "source": "rest-events",
     "identity": "21370633174",
     "day": "2026-11-26",
     "capturedAt": "2026-12-24T17:49:49.809Z",
@@ -1148,6 +2690,1322 @@
       }
     ],
     "digest": "65f0be607a71385383ddbaffe5facda47bf2cec56d746bbfbd994083de0ab737"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28170360732",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28170360732",
+        "timestamp": "2026-11-24T17:01:14Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28170360732"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "refs/heads/perf/stop-budget-timings",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/perf/stop-budget-timings",
+          "before": "ff2e7569a91c4d526575f57343c21a57a1fe40cc",
+          "head": "b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0",
+        "timestamp": "2026-11-24T13:41:57Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0",
+        "subject": "docs: record slow run diagnosis",
+        "type": "commit",
+        "resource": {
+          "sha": "594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:8dfd35fd042590f999b48dd8c31c2e33c1b8e058",
+        "timestamp": "2026-11-24T16:45:51Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:8dfd35fd042590f999b48dd8c31c2e33c1b8e058"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:8dfd35fd042590f999b48dd8c31c2e33c1b8e058"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/8dfd35fd042590f999b48dd8c31c2e33c1b8e058",
+        "subject": "perf: measure JVM command conditions",
+        "type": "commit",
+        "resource": {
+          "sha": "8dfd35fd042590f999b48dd8c31c2e33c1b8e058"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9",
+        "timestamp": "2026-11-24T17:01:12Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9",
+        "subject": "Merge pull request #4 from renanfranca/perf/jvm-short-commands",
+        "type": "commit",
+        "resource": {
+          "sha": "b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+        }
+      }
+    ],
+    "digest": "00fa6c3d5d81e66d95ad7262d5fb7de1b7103b8fbe3ab1320f03d5bf18b7f4bd"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28180787144",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28180787144",
+        "timestamp": "2026-11-24T13:48:40Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1431704985,
+          "name": "renanfranca/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28180787144"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-backend",
+        "subject": "fix/connection-request-notice-read",
+        "type": "ref_created",
+        "resource": {
+          "kind": "branch",
+          "ref": "fix/connection-request-notice-read"
+        }
+      }
+    ],
+    "digest": "e746b2f8c8533a6eec7274e054a88e00c623f0a6267d1cd126b2cc7b226b4a19"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28182571845",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28182571845",
+        "timestamp": "2026-11-24T14:29:08Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1431704985,
+          "name": "renanfranca/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28182571845"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-backend",
+        "subject": "refs/heads/qa",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/qa",
+          "before": "ec016af0f9b9c0db492f88a0067d7f0a1a952691",
+          "head": "d7f0087418fab735814e72102adbd46926cbc8c6"
+        }
+      }
+    ],
+    "gaps": [
+      "push-compare-unattributed"
+    ],
+    "digest": "fdd053902eb41e4ee59e8f63768748fe008ae99944c98f89672a832eb49f4884"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28186936674",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28186936674",
+        "timestamp": "2026-11-24T14:19:09Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1431704985,
+          "name": "renanfranca/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28186936674"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-backend",
+        "subject": "refs/heads/fix/connection-request-notice-read",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/fix/connection-request-notice-read",
+          "before": "bf5ac293952331cdcee7926ccb66c6cd96629d34",
+          "head": "c556613f9bc04efb6d72a949c97cf3662d0411bf"
+        }
+      },
+      {
+        "id": "repo:1431704985:commit:c556613f9bc04efb6d72a949c97cf3662d0411bf",
+        "timestamp": "2026-11-24T14:17:41Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1431704985,
+          "name": "renanfranca/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:c556613f9bc04efb6d72a949c97cf3662d0411bf"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-backend/commit/c556613f9bc04efb6d72a949c97cf3662d0411bf",
+        "subject": "fix(rede): convite resolvido marca o proprio aviso como lido",
+        "type": "commit",
+        "resource": {
+          "sha": "c556613f9bc04efb6d72a949c97cf3662d0411bf"
+        }
+      }
+    ],
+    "gaps": [
+      "push-compare-diverged"
+    ],
+    "digest": "aa4f9e7aa0dfd903464b84f96624ad2258fbbaed964575624e4946d31121f528"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28193817073",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28193817073",
+        "timestamp": "2026-11-24T15:44:39Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1431704985,
+          "name": "renanfranca/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28193817073"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-backend",
+        "subject": "refs/heads/fix/connection-request-notice-read",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/fix/connection-request-notice-read",
+          "before": "c556613f9bc04efb6d72a949c97cf3662d0411bf",
+          "head": "54cced2b85fa5da3e3afbcff890913f9d60bc9f4"
+        }
+      },
+      {
+        "id": "repo:1431704985:commit:54cced2b85fa5da3e3afbcff890913f9d60bc9f4",
+        "timestamp": "2026-11-24T14:17:41Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1431704985,
+          "name": "renanfranca/enois-backend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:54cced2b85fa5da3e3afbcff890913f9d60bc9f4"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-backend/commit/54cced2b85fa5da3e3afbcff890913f9d60bc9f4",
+        "subject": "fix(rede): convite resolvido marca o proprio aviso como lido",
+        "type": "commit",
+        "resource": {
+          "sha": "54cced2b85fa5da3e3afbcff890913f9d60bc9f4"
+        }
+      }
+    ],
+    "gaps": [
+      "push-compare-diverged",
+      "push-compare-unattributed"
+    ],
+    "digest": "e6b3b7fd8c84fd8fd0016616101921f8a03bff78353dc16131eb8911d2e4375d"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28209712860",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28209712860",
+        "timestamp": "2026-11-24T22:18:57Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28209712860"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "test/check-duration-origin",
+        "type": "ref_created",
+        "resource": {
+          "kind": "branch",
+          "ref": "test/check-duration-origin"
+        }
+      }
+    ],
+    "digest": "de15b7374667999b8a156544bb7c8c97d5f813122461410b69f6a0e82e454a05"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28216260451",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28216260451",
+        "timestamp": "2026-11-24T12:58:25Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28216260451"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "perf/stop-budget-timings",
+        "type": "ref_created",
+        "resource": {
+          "kind": "branch",
+          "ref": "perf/stop-budget-timings"
+        }
+      }
+    ],
+    "digest": "7989f4f136312eb529022880af34d6cd3ce0d1bfab468169c501e27828ffa46d"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28231306859",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28231306859",
+        "timestamp": "2026-11-24T20:22:53Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28231306859"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "refs/heads/perf/stop-budget-timings",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/perf/stop-budget-timings",
+          "before": "b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9",
+          "head": "d8aab773411a7d13a47df4c83f5461847e2761cf"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:4a863734669f3058ddc7681bedb87e67809bc64f",
+        "timestamp": "2026-11-24T17:48:47Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:4a863734669f3058ddc7681bedb87e67809bc64f"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:4a863734669f3058ddc7681bedb87e67809bc64f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/4a863734669f3058ddc7681bedb87e67809bc64f",
+        "subject": "perf: record performance power profile",
+        "type": "commit",
+        "resource": {
+          "sha": "4a863734669f3058ddc7681bedb87e67809bc64f"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:838907e6cb697343729871012043dd7171144bf3",
+        "timestamp": "2026-11-24T20:21:16Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:838907e6cb697343729871012043dd7171144bf3"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:838907e6cb697343729871012043dd7171144bf3"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/838907e6cb697343729871012043dd7171144bf3",
+        "subject": "perf: measure fan and intermediate profiles",
+        "type": "commit",
+        "resource": {
+          "sha": "838907e6cb697343729871012043dd7171144bf3"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:d8aab773411a7d13a47df4c83f5461847e2761cf",
+        "timestamp": "2026-11-24T20:22:51Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:d8aab773411a7d13a47df4c83f5461847e2761cf"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:d8aab773411a7d13a47df4c83f5461847e2761cf"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/d8aab773411a7d13a47df4c83f5461847e2761cf",
+        "subject": "Merge pull request #5 from renanfranca/perf/jvm-short-commands",
+        "type": "commit",
+        "resource": {
+          "sha": "d8aab773411a7d13a47df4c83f5461847e2761cf"
+        }
+      }
+    ],
+    "digest": "7b078ba1a1d6e85ddec6703a01819507bd8209ce0161bb62324fe9258c76f5f3"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28235566360",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28235566360",
+        "timestamp": "2026-11-24T20:51:31Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28235566360"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "perf/jvm-short-commands",
+        "type": "ref_deleted",
+        "resource": {
+          "kind": "branch",
+          "ref": "perf/jvm-short-commands"
+        }
+      }
+    ],
+    "digest": "b66efd7df9eaebf14c55771f1a6d9c851e109bd977641d5bf207878f99079571"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28258856203",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28258856203",
+        "timestamp": "2026-11-24T18:50:05Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1431705266,
+          "name": "renanfranca/enois-frontend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28258856203"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-frontend",
+        "subject": "fix/1147-notifications-unread-first",
+        "type": "ref_created",
+        "resource": {
+          "kind": "branch",
+          "ref": "fix/1147-notifications-unread-first"
+        }
+      }
+    ],
+    "digest": "225a7bca8eb7e465457f55f865c43484b4f95bea9b2dbd3e57bb94a6a05054a2"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28272902775",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28272902775",
+        "timestamp": "2026-11-24T20:22:01Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28272902775"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "refs/heads/perf/jvm-short-commands",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/perf/jvm-short-commands",
+          "before": "8dfd35fd042590f999b48dd8c31c2e33c1b8e058",
+          "head": "838907e6cb697343729871012043dd7171144bf3"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:4a863734669f3058ddc7681bedb87e67809bc64f",
+        "timestamp": "2026-11-24T17:48:47Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:4a863734669f3058ddc7681bedb87e67809bc64f"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:4a863734669f3058ddc7681bedb87e67809bc64f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/4a863734669f3058ddc7681bedb87e67809bc64f",
+        "subject": "perf: record performance power profile",
+        "type": "commit",
+        "resource": {
+          "sha": "4a863734669f3058ddc7681bedb87e67809bc64f"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:838907e6cb697343729871012043dd7171144bf3",
+        "timestamp": "2026-11-24T20:21:16Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:838907e6cb697343729871012043dd7171144bf3"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:838907e6cb697343729871012043dd7171144bf3"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/838907e6cb697343729871012043dd7171144bf3",
+        "subject": "perf: measure fan and intermediate profiles",
+        "type": "commit",
+        "resource": {
+          "sha": "838907e6cb697343729871012043dd7171144bf3"
+        }
+      }
+    ],
+    "digest": "8d4e8d6a23597577ef93f7d8485be22bf05c404171a421de37d58dc87b023d63"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28275814260",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28275814260",
+        "timestamp": "2026-11-24T20:49:26Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28275814260"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "refs/heads/main",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/main",
+          "before": "1dffa555bbc347b320177c873af4fed51a9ac37d",
+          "head": "855a2d2c2f525d9b961e841efc5c9efa6f6abfc7"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:8544fd99b4ce3095239619d9619e84e9d7b5a9ce",
+        "timestamp": "2026-11-23T19:03:29Z",
+        "localDate": "2026-11-23",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:8544fd99b4ce3095239619d9619e84e9d7b5a9ce"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:8544fd99b4ce3095239619d9619e84e9d7b5a9ce"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/8544fd99b4ce3095239619d9619e84e9d7b5a9ce",
+        "subject": "perf: measure stop budget overhead",
+        "type": "commit",
+        "resource": {
+          "sha": "8544fd99b4ce3095239619d9619e84e9d7b5a9ce"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:ff2e7569a91c4d526575f57343c21a57a1fe40cc",
+        "timestamp": "2026-11-24T12:58:00Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:ff2e7569a91c4d526575f57343c21a57a1fe40cc"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:ff2e7569a91c4d526575f57343c21a57a1fe40cc"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/ff2e7569a91c4d526575f57343c21a57a1fe40cc",
+        "subject": "test: fix parallel runner lock race",
+        "type": "commit",
+        "resource": {
+          "sha": "ff2e7569a91c4d526575f57343c21a57a1fe40cc"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0",
+        "timestamp": "2026-11-24T13:41:57Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0",
+        "subject": "docs: record slow run diagnosis",
+        "type": "commit",
+        "resource": {
+          "sha": "594b1ee28cc1569ecd2a72d6c2a9078ebd51a1c0"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:8dfd35fd042590f999b48dd8c31c2e33c1b8e058",
+        "timestamp": "2026-11-24T16:45:51Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:8dfd35fd042590f999b48dd8c31c2e33c1b8e058"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:8dfd35fd042590f999b48dd8c31c2e33c1b8e058"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/8dfd35fd042590f999b48dd8c31c2e33c1b8e058",
+        "subject": "perf: measure JVM command conditions",
+        "type": "commit",
+        "resource": {
+          "sha": "8dfd35fd042590f999b48dd8c31c2e33c1b8e058"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9",
+        "timestamp": "2026-11-24T17:01:12Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9",
+        "subject": "Merge pull request #4 from renanfranca/perf/jvm-short-commands",
+        "type": "commit",
+        "resource": {
+          "sha": "b11eb3d48c7ba2a743b7cb22ab9715c5d767ceb9"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:4a863734669f3058ddc7681bedb87e67809bc64f",
+        "timestamp": "2026-11-24T17:48:47Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:4a863734669f3058ddc7681bedb87e67809bc64f"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:4a863734669f3058ddc7681bedb87e67809bc64f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/4a863734669f3058ddc7681bedb87e67809bc64f",
+        "subject": "perf: record performance power profile",
+        "type": "commit",
+        "resource": {
+          "sha": "4a863734669f3058ddc7681bedb87e67809bc64f"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:838907e6cb697343729871012043dd7171144bf3",
+        "timestamp": "2026-11-24T20:21:16Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:838907e6cb697343729871012043dd7171144bf3"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:838907e6cb697343729871012043dd7171144bf3"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/838907e6cb697343729871012043dd7171144bf3",
+        "subject": "perf: measure fan and intermediate profiles",
+        "type": "commit",
+        "resource": {
+          "sha": "838907e6cb697343729871012043dd7171144bf3"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:d8aab773411a7d13a47df4c83f5461847e2761cf",
+        "timestamp": "2026-11-24T20:22:51Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:d8aab773411a7d13a47df4c83f5461847e2761cf"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:d8aab773411a7d13a47df4c83f5461847e2761cf"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/d8aab773411a7d13a47df4c83f5461847e2761cf",
+        "subject": "Merge pull request #5 from renanfranca/perf/jvm-short-commands",
+        "type": "commit",
+        "resource": {
+          "sha": "d8aab773411a7d13a47df4c83f5461847e2761cf"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:855a2d2c2f525d9b961e841efc5c9efa6f6abfc7",
+        "timestamp": "2026-11-24T20:49:24Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:855a2d2c2f525d9b961e841efc5c9efa6f6abfc7"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:855a2d2c2f525d9b961e841efc5c9efa6f6abfc7"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/855a2d2c2f525d9b961e841efc5c9efa6f6abfc7",
+        "subject": "Merge pull request #6 from renanfranca/perf/stop-budget-timings",
+        "type": "commit",
+        "resource": {
+          "sha": "855a2d2c2f525d9b961e841efc5c9efa6f6abfc7"
+        }
+      }
+    ],
+    "digest": "c4a8a043d6f8a182f9a7b041fc345dc104ab0367ce758183a1e0b8eb4429e6b2"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28279547808",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28279547808",
+        "timestamp": "2026-11-24T22:23:11Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28279547808"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "refs/heads/main",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/main",
+          "before": "855a2d2c2f525d9b961e841efc5c9efa6f6abfc7",
+          "head": "3d3b2093e530ff1e055a2b342486cb1212f50fe4"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:0617147c996fac5336f38813c8f0a343e8d4d0aa",
+        "timestamp": "2026-11-24T22:18:45Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:0617147c996fac5336f38813c8f0a343e8d4d0aa"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:0617147c996fac5336f38813c8f0a343e8d4d0aa"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/0617147c996fac5336f38813c8f0a343e8d4d0aa",
+        "subject": "test: measure cleanup deadline from blocked command",
+        "type": "commit",
+        "resource": {
+          "sha": "0617147c996fac5336f38813c8f0a343e8d4d0aa"
+        }
+      },
+      {
+        "id": "repo:1422266036:commit:3d3b2093e530ff1e055a2b342486cb1212f50fe4",
+        "timestamp": "2026-11-24T22:23:09Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:3d3b2093e530ff1e055a2b342486cb1212f50fe4"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:3d3b2093e530ff1e055a2b342486cb1212f50fe4"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut/commit/3d3b2093e530ff1e055a2b342486cb1212f50fe4",
+        "subject": "Merge pull request #7 from renanfranca/test/check-duration-origin",
+        "type": "commit",
+        "resource": {
+          "sha": "3d3b2093e530ff1e055a2b342486cb1212f50fe4"
+        }
+      }
+    ],
+    "digest": "0bbdd9147dbc38ef69ab1111d3bc47ce2092a84abd62b1cb0ef097508b30ba2c"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28286016964",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28286016964",
+        "timestamp": "2026-11-24T22:23:13Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28286016964"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "test/check-duration-origin",
+        "type": "ref_deleted",
+        "resource": {
+          "kind": "branch",
+          "ref": "test/check-duration-origin"
+        }
+      }
+    ],
+    "digest": "7321b88b1636c251df462981a17564e65abefcb51b42e6392ea46bdc8eabaea4"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28310353620",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28310353620",
+        "timestamp": "2026-11-24T16:46:06Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28310353620"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "perf/jvm-short-commands",
+        "type": "ref_created",
+        "resource": {
+          "kind": "branch",
+          "ref": "perf/jvm-short-commands"
+        }
+      }
+    ],
+    "digest": "28ae5ff8709ab3e4ce96014a6c6a6876e905703e253f92089ed4cebd787881b0"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28340657006",
+    "day": "2026-11-24",
+    "capturedAt": "2026-12-24T22:49:50.097Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28340657006",
+        "timestamp": "2026-11-24T20:51:31Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1422266036,
+          "name": "renanfranca/kof-mut"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28340657006"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-mut",
+        "subject": "perf/stop-budget-timings",
+        "type": "ref_deleted",
+        "resource": {
+          "kind": "branch",
+          "ref": "perf/stop-budget-timings"
+        }
+      }
+    ],
+    "digest": "587ca1977cf82e0ee78d3358828fd95ed8df14612e435e8ea501ad4f05fcd4a8"
   },
   {
     "source": "rest-events",
