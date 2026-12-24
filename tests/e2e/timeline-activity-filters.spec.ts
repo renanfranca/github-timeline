@@ -1,5 +1,5 @@
-import { expect, test, type Page, type Locator } from '@playwright/test'
-import { fixtureData } from '../fixtures/browser-data'
+import { expect, test, type Locator } from '@playwright/test'
+import { fixtureData, monthlyRequests } from '../fixtures/browser-data'
 import { opening } from '../fixtures/activity'
 import type { TimelineEvent } from '../../src/timeline/events'
 
@@ -12,14 +12,6 @@ function acceptedPR(number: number, month: string, overrides: Partial<Pick<Timel
     url: 'https://github.com/example/project/pull/' + number, subject: 'Accepted PR ' + number,
     ...overrides,
   })
-}
-
-function monthlyRequests(page: Page) {
-  const requests: string[] = []
-  page.on('request', request => {
-    if (/\/data\/\d{4}\//.test(request.url())) requests.push(new URL(request.url()).pathname.split('/data/')[1])
-  })
-  return requests
 }
 
 const groups = [

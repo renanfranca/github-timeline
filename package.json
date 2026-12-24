@@ -23,7 +23,9 @@
     "timeline:query": "tsx scripts/timeline/cli.ts query",
     "timeline:import": "tsx scripts/timeline/cli.ts import",
     "timeline:context": "tsx scripts/timeline/cli.ts context",
-    "verify": "npm run lint && npm run typecheck && npm run test:unit && npm run timeline:validate && npm run docs:build && npm run test:e2e"
+    "verify": "npm run lint && npm run dup:sensor && npm run typecheck && npm run test:unit && npm run timeline:validate && npm run docs:build && npm run test:e2e",
+    "dup:sensor": "node scripts/jscpd-sensor.mjs",
+    "secret:sensor": "node scripts/gitleaks-sensor.mjs"
   },
   "engines": {
     "node": ">=24 <25"
@@ -42,6 +44,7 @@
     "@vue/test-utils": "^2.6.0",
     "eslint": "^9.39.5",
     "eslint-plugin-vue": "^10.13.0",
+    "jscpd": "^5.4.4",
     "jsdom": "^26.1.0",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",

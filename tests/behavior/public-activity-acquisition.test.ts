@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
@@ -13,6 +13,7 @@ import { parsePeriod } from '../../src/timeline/calendar'
 import { eventSchema } from '../../src/timeline/events'
 
 const renan = { id: 6011616, login: 'renanfranca' }
+const profile = { ...renan, created_at: '2013-11-22T16:03:44Z' }
 const maintainer = { id: 99, login: 'maintainer' }
 const repo = { id: 42, full_name: 'example/project', private: false, visibility: 'public', html_url: 'https://github.com/example/project' }
 const pr = {
@@ -21,6 +22,26 @@ const pr = {
   html_url: 'https://github.com/example/project/pull/7',
 }
 const json = (value: unknown) => new Response(JSON.stringify(value), { headers: { 'content-type': 'application/json' } })
+
+const legacySettled = (searchFrom: string) => ({
+  'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }],
+  'rest-search': [{ from: searchFrom, to: '2026-12-19' }],
+})
+
+function migrateFromStorageVersion3(store: SnapshotStore, root: string, manifest: ReturnType<SnapshotStore['update']>['manifest']) {
+  const { version, lastUpdated, window, recentThrough, months, gaps, collector } = manifest
+  writeFileSync(join(root, 'manifest.json'), JSON.stringify({ version, lastUpdated, window, recentThrough, months, gaps, collector, storageVersion: 3 }))
+  store.migrate()
+  return manifest
+}
+
+const emptySearchClient = (queries: string[]) => new GitHubRest({ transport: async input => {
+  const url = new URL(String(input))
+  if (url.pathname === '/users/renanfranca') return json(profile)
+  if (url.pathname.endsWith('/events/public')) return json([])
+  queries.push(url.searchParams.get('q') ?? '')
+  return json({ total_count: 0, incomplete_results: false, items: [] })
+} })
 
 const searchedPullRequestClient = (detail: typeof pr, queries: string[] = []) => new GitHubRest({ transport: async input => {
   const url = new URL(String(input))
@@ -280,7 +301,7 @@ it('settles successful empty days independently and retries only pending daily w
     const client = () => new GitHubRest({ sleep: async () => {}, transport: async input => {
       const url = new URL(String(input))
       calls.push(url.searchParams.get('q') ?? url.pathname)
-      if (url.pathname === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (url.pathname === '/users/renanfranca') return json(profile)
       if (url.pathname.endsWith('/events/public')) return json([])
       if (failSearch && url.pathname === '/search/commits') return new Response(null, { status: 503 })
       return json({ total_count: 0, incomplete_results: false, items: [] })
@@ -318,7 +339,7 @@ it('collects the latest eligible day despite a failed day from the previous mont
     let failOld = true
     const client = () => new GitHubRest({ sleep: async () => {}, transport: async input => {
       const url = new URL(String(input))
-      if (url.pathname === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (url.pathname === '/users/renanfranca') return json(profile)
       if (url.pathname.endsWith('/events/public')) { eventsRequests++; return json([]) }
       const query = url.searchParams.get('q') ?? ''
       queries.push(query)
@@ -360,7 +381,7 @@ it('recovers older and newer pending Events dates in one feed poll without proce
     const client = new GitHubRest({ transport: async input => {
       const path = new URL(String(input)).pathname
       calls.push(path)
-      if (path === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (path === '/users/renanfranca') return json(profile)
       if (path.endsWith('/events/public')) return json([21, 20, 19].map(day => ({
         id: String(day), type: 'WatchEvent', actor: renan, created_at: `2026-12-${day}T12:00:00Z`,
         repo: { id: day === 20 ? 43 : 42, name: day === 20 ? 'example/settled' : repo.full_name }, payload: { action: 'started' },
@@ -413,7 +434,7 @@ it('does not enrich irrelevant out-of-window Search hits', async () => {
     const client = new GitHubRest({ sleep: async () => {}, transport: async input => {
       const url = new URL(String(input))
       calls.push(url.pathname)
-      if (url.pathname === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (url.pathname === '/users/renanfranca') return json(profile)
       if (url.pathname.endsWith('/events/public')) return json([])
       if (url.pathname.startsWith('/search/')) {
         const items = url.searchParams.get('q')?.includes('is:pr') && url.searchParams.get('q')?.includes('created:') ? hits : []
@@ -440,7 +461,7 @@ it('reports unresolved conflicting official identity and leaves the affected day
     const original = { id: '900', type: 'WatchEvent', actor: renan, repo: { id: 42, name: 'example/project' }, created_at: '2026-12-19T10:00:00Z', payload: { action: 'started' } }
     const client = (conflict: boolean) => new GitHubRest({ transport: async input => {
       const path = new URL(String(input)).pathname
-      if (path === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (path === '/users/renanfranca') return json(profile)
       if (path.endsWith('/events/public')) return json([conflict ? { ...original, created_at: '2026-12-20T10:00:00Z', repo: { id: 43, name: 'example/other' } } : original])
       if (path === '/repos/example/project') return json(repo)
       if (path === '/repos/example/other') return json({ ...repo, id: 43, full_name: 'example/other', html_url: 'https://github.com/example/other' })
@@ -477,7 +498,7 @@ it('retries an unfinished push comparison and adds an older authored child witho
     const client = () => new GitHubRest({ sleep: async () => {}, transport: async input => {
       const url = new URL(String(input))
       calls.push(url.pathname)
-      if (url.pathname === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (url.pathname === '/users/renanfranca') return json(profile)
       if (url.pathname.endsWith('/events/public')) return json([push])
       if (url.pathname === '/repos/example/project') return json(repo)
       if (url.pathname.includes('/compare/')) return fail ? new Response(null, { status: 503 }) : json({
@@ -522,13 +543,7 @@ it('pauses and resumes missing historical Search slices while daily work and the
     store.initialize()
     store.update({ recentFrom: '2026-12-20', settled: { 'rest-search': [{ from: '2026-11-01', to: '2026-12-19' }] } })
     const queries: string[] = []
-    const client = () => new GitHubRest({ transport: async input => {
-      const url = new URL(String(input))
-      if (url.pathname === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
-      if (url.pathname.endsWith('/events/public')) return json([])
-      queries.push(url.searchParams.get('q') ?? '')
-      return json({ total_count: 0, incomplete_results: false, items: [] })
-    } })
+    const client = () => emptySearchClient(queries)
     const run = (day: number, enabled?: string, from?: string) => synchronize(
       new SnapshotStore(root), client(), 'recent', {}, Date.parse('2026-12-' + day + 'T12:00:00Z'), { enabled, from },
     )
@@ -573,7 +588,7 @@ it('preserves previous Events consultation evidence when historical Search reach
 
     const client = new GitHubRest({ transport: async input => {
       const path = new URL(String(input)).pathname
-      if (path === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (path === '/users/renanfranca') return json(profile)
       if (path.startsWith('/search/')) return json({ total_count: 0, incomplete_results: false, items: [] })
       throw new Error('Expired Events interval should not be requested')
     } })
@@ -653,13 +668,7 @@ it('persists the first eligible anchor before transport failure and recovers the
     expect(failed.snapshot.manifest.collector.recentFrom).toBe('2026-12-18')
     expect(failed.snapshot.manifest.collector.settled).toEqual({})
     const queries: string[] = []
-    const next = await synchronize(new SnapshotStore(root), new GitHubRest({ transport: async input => {
-      const url = new URL(String(input))
-      if (url.pathname === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
-      if (url.pathname.endsWith('/events/public')) return json([])
-      queries.push(url.searchParams.get('q') ?? '')
-      return json({ total_count: 0, incomplete_results: false, items: [] })
-    } }), 'recent', {}, Date.parse('2026-12-21T12:00:00Z'))
+    const next = await synchronize(new SnapshotStore(root), emptySearchClient(queries), 'recent', {}, Date.parse('2026-12-21T12:00:00Z'))
     expect(next.failed).toBe(false)
     expect(queries).toHaveLength(8)
     expect(queries.slice(0, 4).every(query => query.includes('2026-12-20T03:00:00Z..2026-12-21T02:59:59Z'))).toBe(true)
@@ -678,7 +687,7 @@ it('captures a historically public action with its complete original record with
       payload: { action: 'opened', issue: { number: 8, user: renan, title: 'Contact public@example.test', body: 'Original description', labels: [{ name: 'help' }] } } }
     const client = new GitHubRest({ transport: async input => {
       const path = new URL(String(input)).pathname
-      if (path === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (path === '/users/renanfranca') return json(profile)
       if (path.endsWith('/events/public')) return json([raw])
       if (path.startsWith('/search/')) return json({ total_count: 0, incomplete_results: false, items: [] })
       throw new Error('Unexpected detail request')
@@ -700,13 +709,8 @@ it('recovers legacy evidence only with enabled history and persists later public
       id: '901', type: 'PullRequestEvent', actor: renan, repo: { id: 42, name: 'example/project' },
       created_at: pr.created_at, payload: { action: 'opened', pull_request: pr },
     }, 'gharchive')
-    const baseline = store.update({ events: legacy.events, recentFrom: '2026-12-19',
-      settled: { 'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }],
-        'rest-search': [{ from: '2026-11-30', to: '2026-12-19' }] } })
-    const { version, lastUpdated, window, recentThrough, months, gaps, collector } = baseline.manifest
-    const { writeFileSync } = await import('node:fs')
-    writeFileSync(join(root, 'manifest.json'), JSON.stringify({ version, lastUpdated, window, recentThrough, months, gaps, collector, storageVersion: 3 }))
-    store.migrate()
+    const baseline = store.update({ events: legacy.events, recentFrom: '2026-12-19', settled: legacySettled('2026-11-30') })
+    migrateFromStorageVersion3(store, root, baseline.manifest)
     const calls: string[] = []
     const client = () => new GitHubRest({ transport: async (input, init) => {
       const path = new URL(String(input)).pathname
@@ -743,7 +747,7 @@ it('preserves original numeric precision in public evidence while processing oth
     const exact = JSON.stringify(raw).replace('"action":"started"', '"action":"started","large":9007199254740993,"fraction":0.123456789012345678901,"__proto__":{"value":true}')
     const client = new GitHubRest({ transport: async input => {
       const path = new URL(String(input)).pathname
-      if (path === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (path === '/users/renanfranca') return json(profile)
       if (path.endsWith('/events/public')) return new Response('[' + exact + ',' + JSON.stringify({ ...raw, id: '991' }) + ']')
       if (path.startsWith('/search/')) return json({ total_count: 0, incomplete_results: false, items: [] })
       return new Response(null, { status: 404 })
@@ -771,7 +775,7 @@ it('settles a public action with a factual fallback after anonymous optional det
     const client = () => new GitHubRest({ token: 'fixture-token', transport: async (input, init) => {
       const path = new URL(String(input)).pathname
       calls.push(path)
-      if (path === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (path === '/users/renanfranca') return json(profile)
       if (path.endsWith('/events/public')) return json([raw])
       if (path.startsWith('/search/')) return json({ total_count: 0, incomplete_results: false, items: [] })
       expect(new Headers(init?.headers).has('authorization')).toBe(false)
@@ -796,20 +800,14 @@ it('records terminal legacy gaps, retries transient failures and preserves other
   const root = mkdtempSync(join(tmpdir(), 'timeline-legacy-gaps-'))
   try {
     const { opening } = await import('../fixtures/activity')
-    const { writeFileSync } = await import('node:fs')
     const store = new SnapshotStore(root)
     store.initialize()
     const events = [8, 9, 10].map(number => opening({
       id: 'repo:42:pr_opened:' + number, resource: { number }, url: 'https://github.com/example/project/pull/' + number,
       sourceRefs: [{ source: 'rest-search', id: 'pr_opened:' + number }],
     }))
-    const initial = store.update({ events, recentFrom: '2026-12-19', settled: {
-      'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }],
-      'rest-search': [{ from: '2026-11-30', to: '2026-12-19' }],
-    } })
-    const { version, lastUpdated, window, recentThrough, months, gaps, collector } = initial.manifest
-    writeFileSync(join(root, 'manifest.json'), JSON.stringify({ version, lastUpdated, window, recentThrough, months, gaps, collector, storageVersion: 3 }))
-    store.migrate()
+    const initial = store.update({ events, recentFrom: '2026-12-19', settled: legacySettled('2026-11-30') })
+    migrateFromStorageVersion3(store, root, initial.manifest)
     let unavailable = true
     const calls: string[] = []
     const client = () => new GitHubRest({ sleep: async () => {}, transport: async input => {
@@ -854,7 +852,7 @@ it.each(['together', 'search-first', 'events-first'])('reconciles an issue with 
     const client = (search: boolean, events: boolean) => new GitHubRest({ token: 'fixture-token', transport: async (input, init) => {
       const url = new URL(String(input))
       calls.push(url.pathname)
-      if (url.pathname === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (url.pathname === '/users/renanfranca') return json(profile)
       if (url.pathname.endsWith('/events/public')) return json(events ? [raw] : [])
       if (url.pathname.startsWith('/search/')) {
         const items = search && url.searchParams.get('q')?.includes('is:issue') ? [hit] : []
@@ -900,7 +898,7 @@ it.each(['search-first', 'events-first'])('keeps removed provisional or numeric 
       payload: { ...raw.payload, issue: { ...raw.payload.issue, title: 'Different repository', created_at: '2026-12-19T13:00:00Z' } } }
     const client = (search: boolean, events: unknown[]) => new GitHubRest({ token: 'fixture-token', transport: async input => {
       const url = new URL(String(input))
-      if (url.pathname === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (url.pathname === '/users/renanfranca') return json(profile)
       if (url.pathname.endsWith('/events/public')) return json(events)
       if (url.pathname.startsWith('/search/')) {
         const items = search && url.searchParams.get('q')?.includes('is:issue') ? [hit] : []
@@ -940,7 +938,6 @@ it('retains all complete Search records from a legacy day even when more than tw
   const root = mkdtempSync(join(tmpdir(), 'timeline-legacy-complete-day-'))
   try {
     const { opening } = await import('../fixtures/activity')
-    const { writeFileSync } = await import('node:fs')
     const now = Date.parse('2026-12-20T12:00:00Z')
     const store = new SnapshotStore(root)
     store.initialize()
@@ -948,13 +945,8 @@ it('retains all complete Search records from a legacy day even when more than tw
       id: 'repo:42:pr_opened:' + (index + 1), resource: { number: index + 1 }, url: 'https://github.com/example/project/pull/' + (index + 1),
       sourceRefs: [{ source: 'rest-search', id: 'pr_opened:' + (index + 1) }],
     }))
-    const initial = store.update({ events, recentFrom: '2026-12-19', recentEligible: '2026-12-19', settled: {
-      'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }],
-      'rest-search': [{ from: '2026-11-30', to: '2026-12-19' }],
-    } })
-    const { version, lastUpdated, window, recentThrough, months, gaps, collector } = initial.manifest
-    writeFileSync(join(root, 'manifest.json'), JSON.stringify({ version, lastUpdated, window, recentThrough, months, gaps, collector, storageVersion: 3 }))
-    store.migrate()
+    const initial = store.update({ events, recentFrom: '2026-12-19', recentEligible: '2026-12-19', settled: legacySettled('2026-11-30') })
+    const { recentThrough, collector } = migrateFromStorageVersion3(store, root, initial.manifest)
     const records = events.map((_, index) => ({ number: index + 1, user: renan, created_at: pr.created_at,
       title: 'Later title ' + index, repository_url: 'https://api.github.com/repos/example/project',
       pull_request: { html_url: 'https://github.com/example/project/pull/' + (index + 1) },
@@ -999,19 +991,14 @@ it.each([false, true])('keeps discoveries, removed originals and unresolved evid
   const root = mkdtempSync(join(tmpdir(), 'timeline-legacy-discovery-'))
   try {
     const { opening } = await import('../fixtures/activity')
-    const { writeFileSync, readFileSync } = await import('node:fs')
+    const { readFileSync } = await import('node:fs')
     const store = new SnapshotStore(root)
     store.initialize()
     const initial = store.update({ events: [opening(), opening({
       id: 'repo:42:pr_opened:9', resource: { number: 9 }, url: 'https://github.com/example/project/pull/9',
       sourceRefs: [{ source: 'rest-search', id: 'pr_opened:9' }],
-    })], recentFrom: '2026-12-19', recentEligible: '2026-12-19', settled: {
-      'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }],
-      'rest-search': [{ from: '2026-11-30', to: '2026-12-19' }],
-    } })
-    const { version, lastUpdated, window, recentThrough, months, gaps, collector } = initial.manifest
-    writeFileSync(join(root, 'manifest.json'), JSON.stringify({ version, lastUpdated, window, recentThrough, months, gaps, collector, storageVersion: 3 }))
-    store.migrate()
+    })], recentFrom: '2026-12-19', recentEligible: '2026-12-19', settled: legacySettled('2026-11-30') })
+    const { recentThrough, collector } = migrateFromStorageVersion3(store, root, initial.manifest)
     if (incomplete) store.remove('repo:42:pr_opened:9')
     let removedDuringQuery = incomplete
     const records = [7, 8, 9].map(number => ({ ...pr, number, title: 'Later title ' + number,
@@ -1066,7 +1053,6 @@ it('continues bounded complementary legacy resource lookups after a completed so
   const root = mkdtempSync(join(tmpdir(), 'timeline-legacy-bounded-details-'))
   try {
     const { opening } = await import('../fixtures/activity')
-    const { writeFileSync } = await import('node:fs')
     const store = new SnapshotStore(root)
     store.initialize()
     const events = Array.from({ length: 15 }, (_, index) => opening({
@@ -1074,13 +1060,8 @@ it('continues bounded complementary legacy resource lookups after a completed so
       sourceRefs: [{ source: 'rest-search', id: 'pr_opened:' + (index + 1) }],
       url: 'https://github.com/example/project/pull/' + (index + 1),
     }))
-    const initial = store.update({ events, recentFrom: '2026-12-19', recentEligible: '2026-12-19', settled: {
-      'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }],
-      'rest-search': [{ from: '2026-11-30', to: '2026-12-19' }],
-    } })
-    const { version, lastUpdated, window, recentThrough, months, gaps, collector } = initial.manifest
-    writeFileSync(join(root, 'manifest.json'), JSON.stringify({ version, lastUpdated, window, recentThrough, months, gaps, collector, storageVersion: 3 }))
-    store.migrate()
+    const initial = store.update({ events, recentFrom: '2026-12-19', recentEligible: '2026-12-19', settled: legacySettled('2026-11-30') })
+    const { recentThrough, collector } = migrateFromStorageVersion3(store, root, initial.manifest)
     const record = { ...pr, number: 1, repository_url: 'https://api.github.com/repos/example/project', body: 'Complete Search record' }
     let transient = true
     const calls: string[] = []
@@ -1129,19 +1110,13 @@ it('continues bounded complementary legacy resource lookups after a completed so
 it('retains all relevant Events recovery records and their eligible older child actions without reopening settled days', async () => {
   const root = mkdtempSync(join(tmpdir(), 'timeline-legacy-feed-'))
   try {
-    const { writeFileSync } = await import('node:fs')
     const store = new SnapshotStore(root)
     store.initialize()
     const star = { id: '901', type: 'WatchEvent', actor: renan, repo: { id: 42, name: 'example/project' },
       created_at: '2026-11-30T13:00:00Z', payload: { action: 'started', nested: { public: true } } }
     const legacy = await normalizeEvent(new GitHubRest({ transport: async () => { throw new Error('Network forbidden') } }), star, 'gharchive')
-    const initial = store.update({ events: legacy.events, recentFrom: '2026-12-19', recentEligible: '2026-12-19', settled: {
-      'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }],
-      'rest-search': [{ from: '2026-11-29', to: '2026-12-19' }],
-    } })
-    const { version, lastUpdated, window, recentThrough, months, gaps, collector } = initial.manifest
-    writeFileSync(join(root, 'manifest.json'), JSON.stringify({ version, lastUpdated, window, recentThrough, months, gaps, collector, storageVersion: 3 }))
-    store.migrate()
+    const initial = store.update({ events: legacy.events, recentFrom: '2026-12-19', recentEligible: '2026-12-19', settled: legacySettled('2026-11-29') })
+    const { recentThrough, collector } = migrateFromStorageVersion3(store, root, initial.manifest)
     const commit = (sha: string, date: string) => ({ sha, author: renan, commit: { author: { date }, message: 'Original commit', nested: [1, 2] } })
     const push = { ...star, id: '902', type: 'PushEvent', payload: { ref: 'refs/heads/main', commits: [
       commit('a'.repeat(40), '2026-11-29T12:00:00Z'),
@@ -1185,7 +1160,7 @@ it('reports a conflicting repeatable transition even when the two records claim 
     const conflict = { ...raw, payload: { ...raw.payload, issue: { number: 9, title: 'Issue 9' } } }
     const client = (record: unknown) => new GitHubRest({ transport: async input => {
       const path = new URL(String(input)).pathname
-      if (path === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (path === '/users/renanfranca') return json(profile)
       if (path.endsWith('/events/public')) return json([record])
       if (path.startsWith('/search/')) return json({ total_count: 0, incomplete_results: false, items: [] })
       throw new Error('Unexpected detail request')
@@ -1216,7 +1191,7 @@ it('returns the anonymous rate limit deadline when a merged PR detail cannot be 
       if (url.pathname === '/repos/example/project/pulls/7' && !authenticated) {
         return new Response(null, { status: 403, headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': String(reset) } })
       }
-      if (url.pathname === '/users/renanfranca') return json({ ...renan, created_at: '2013-11-22T16:03:44Z' })
+      if (url.pathname === '/users/renanfranca') return json(profile)
       if (url.pathname.endsWith('/events/public')) return json([])
       if (url.pathname === '/repos/example/project') return json(repo)
       const query = url.searchParams.get('q') ?? ''

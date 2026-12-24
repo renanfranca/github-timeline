@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
-import { fixtureData } from '../fixtures/browser-data'
+import { fixtureData, monthlyRequests } from '../fixtures/browser-data'
 import { createHash } from 'node:crypto'
 import { opening } from '../fixtures/activity'
 
@@ -17,30 +17,24 @@ function monthRows(month: string, count: number) {
   })
 }
 
-function monthlyRequests(page: Page) {
-  const requests: string[] = []
-  page.on('request', request => {
-    if (/\/data\/\d{4}\//.test(request.url())) requests.push(new URL(request.url()).pathname.split('/data/')[1])
-  })
-  return requests
-}
-
-test('automatically appends bounded batches, consuming cached rows before older months', async ({ page }) => {
+async function loadTwoMonthFeed(page: Page) {
   const december = monthRows('2026-12', 65)
   const november = monthRows('2026-11', 8)
   await fixtureData(page, undefined, { '2026-11': november, '2026-12': [...december, opening({ id: 'star', type: 'star', resource: {}, timestamp: '2026-12-14T12:00:00Z', localDate: '2026-12-14', subject: 'Hidden star' })] })
-  const requests = monthlyRequests(page)
   const rows = page.locator('.timeline-day li')
-  const subjects = rows.locator('a:last-child')
+  return { december, november, requests: monthlyRequests(page), rows, subjects: rows.locator('a:last-child') }
+}
 
+type TwoMonthFeed = Awaited<ReturnType<typeof loadTwoMonthFeed>>
+
+async function expectFirstBatch(page: Page, { december, requests, rows, subjects }: TwoMonthFeed) {
   await page.goto('./')
   await expect(rows).toHaveCount(30)
   expect(requests).toEqual(['2026/2026-12.json'])
   await expect(subjects).toHaveText(december.slice(0, 30).map(row => row.subject))
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
-  await expect(rows).toHaveCount(60)
-  expect(requests).toEqual(['2026/2026-12.json'])
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+}
+
+async function expectEveryRowLoaded(page: Page, { december, november, requests, rows, subjects }: TwoMonthFeed) {
   await expect(rows).toHaveCount(73)
   expect(requests).toEqual(['2026/2026-12.json', '2026/2026-11.json'])
   await expect(subjects).toHaveText([...december, ...november].map(row => row.subject))
@@ -49,20 +43,24 @@ test('automatically appends bounded batches, consuming cached rows before older 
   await expect(page.getByText('End of available results.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Load more' })).toHaveCount(0)
   expect(new URL(page.url()).search).toBe('')
+}
+
+test('automatically appends bounded batches, consuming cached rows before older months', async ({ page }) => {
+  const twoMonths = await loadTwoMonthFeed(page)
+  const { rows, requests } = twoMonths
+
+  await expectFirstBatch(page, twoMonths)
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await expect(rows).toHaveCount(60)
+  expect(requests).toEqual(['2026/2026-12.json'])
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await expectEveryRowLoaded(page, twoMonths)
 })
 
 test('automatically continues after a rapid second scroll between rendered batches', async ({ page }) => {
-  const december = monthRows('2026-12', 65)
-  const november = monthRows('2026-11', 8)
-  await fixtureData(page, undefined, { '2026-11': november, '2026-12': [...december, opening({ id: 'star', type: 'star', resource: {}, timestamp: '2026-12-14T12:00:00Z', localDate: '2026-12-14', subject: 'Hidden star' })] })
-  const requests = monthlyRequests(page)
-  const rows = page.locator('.timeline-day li')
-  const subjects = rows.locator('a:last-child')
+  const twoMonths = await loadTwoMonthFeed(page)
 
-  await page.goto('./')
-  await expect(rows).toHaveCount(30)
-  expect(requests).toEqual(['2026/2026-12.json'])
-  await expect(subjects).toHaveText(december.slice(0, 30).map(row => row.subject))
+  await expectFirstBatch(page, twoMonths)
   const rapidScroll = await page.evaluate(() => new Promise<{ rows: number; moved: boolean }>(resolve => {
     const feed = document.querySelector('.timeline')!
     const observer = new MutationObserver(() => {
@@ -79,14 +77,7 @@ test('automatically continues after a rapid second scroll between rendered batch
     window.scrollTo(0, document.body.scrollHeight)
   }))
   expect(rapidScroll).toEqual({ rows: 60, moved: true })
-  await expect(rows).toHaveCount(73)
-  expect(requests).toEqual(['2026/2026-12.json', '2026/2026-11.json'])
-  await expect(subjects).toHaveText([...december, ...november].map(row => row.subject))
-  expect(await subjects.evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual([...december, ...november].map(row => row.url))
-  await expect(page.locator('.timeline-day h2')).toHaveCount(2)
-  await expect(page.getByText('End of available results.')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Load more' })).toHaveCount(0)
-  expect(new URL(page.url()).search).toBe('')
+  await expectEveryRowLoaded(page, twoMonths)
 })
 
 for (const locale of ['en', 'pt'] as const) {
