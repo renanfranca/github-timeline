@@ -944,6 +944,36 @@
       }
     },
     {
+      "id": "repo:1431705266:commit:190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d",
+      "timestamp": "2026-11-26T13:15:25Z",
+      "localDate": "2026-11-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d",
+      "subject": "refactor(notificacoes): tipa a página da lista e explica o porquê dos comentários",
+      "type": "commit",
+      "resource": {
+        "sha": "190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d"
+      }
+    },
+    {
       "id": "repo:388727019:issue_comment:7189739952",
       "timestamp": "2026-11-26T10:43:06Z",
       "localDate": "2026-11-26",
@@ -1738,6 +1768,36 @@
       "type": "commit",
       "resource": {
         "sha": "4747a1353ef5f3938125ccde1c09d917a26908d0"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:6776928ec1b2cde467254bb5d1de3c9bcf01acc4",
+      "timestamp": "2026-11-24T18:48:53Z",
+      "localDate": "2026-11-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:6776928ec1b2cde467254bb5d1de3c9bcf01acc4"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/6776928ec1b2cde467254bb5d1de3c9bcf01acc4",
+      "subject": "fix(notificacoes): prioriza avisos nao lidos",
+      "type": "commit",
+      "resource": {
+        "sha": "6776928ec1b2cde467254bb5d1de3c9bcf01acc4"
       }
     },
     {

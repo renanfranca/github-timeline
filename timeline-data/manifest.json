@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-24T15:05:21.816Z",
+  "lastUpdated": "2026-12-24T17:49:52.367Z",
   "window": {
     "from": "2026-01-01",
     "through": "2026-12-23"
@@ -61,8 +61,8 @@
     {
       "month": "2026-11",
       "filename": "2026/2026-11.json",
-      "digest": "85dce7bbc2d21e6b3b0559b5eefe2c98ff3d5b219d782747c65cdba3113299e5",
-      "count": 355,
+      "digest": "d8190359053a7a8669da920bc7cb547a2a9f8d33edde83f231f055d1df167654",
+      "count": 357,
       "coverage": [
         {
           "source": "rest-events",
@@ -434,7 +434,7 @@
     "2026-08": "b8e58fdc28bf4deaf790448e9e3be01781725b1e9038f089d5476db8a5798f21",
     "2026-09": "86b9365cb28ddae2876fc83d136145e6b1fb94455f2e6b6d6a5de3f079eecab6",
     "2026-10": "c1a7ad52e4200a95e5b9f76126cdb6d0bbc1380ff27428e72d3ed5a6dd0b4e01",
-    "2026-11": "fd2b0a4d711027a2582ab837c1eeead16e025b763b1fdd648b9d853e68d28459",
+    "2026-11": "a8f7cef7e27e7c90f6ab073cf3bb3dd87213832b5e5992b5feec20c0e219d3c2",
     "2026-12": "ea2e43ac6869398b5249c1a9499e3b91f0edcabe7f732dbeb54c145b878782f0"
   },
   "legacySources": {
@@ -740,8 +740,8 @@
     "5581f8aa386ea1cba39c4cbcde8da424a72863acdcba9b217d63ca58248d40fc": "recovered",
     "1bb64ba0717651101d636d676cc6dbb0a0438e5d4b6143e0db64aabdb4112240": "missing",
     "1186763c1342ada27a09f90a26c07c5d01d77116c545129374f2191db4ce82db": "recovered",
-    "c6cda500da3a93bf0384c52b99643ebc7ea63b2f5c752e424adafe30766a0983": "missing",
-    "f60e42edaf138c67da24f0c7fdcecfa663da88bb1706d6510486cb1a834ec561": "missing",
+    "c6cda500da3a93bf0384c52b99643ebc7ea63b2f5c752e424adafe30766a0983": "recovered",
+    "f60e42edaf138c67da24f0c7fdcecfa663da88bb1706d6510486cb1a834ec561": "recovered",
     "b5c67afb4887cf0f1b38e15b50516e7ff1e378113d0cd65bcd27877857014392": "recovered",
     "a22932d6ae99fbc4a469520b0ac97c9fa7062a85d4ce6f8e7073151e7da84087": "recovered",
     "02304ab87d1880f1a892842d28cc1cbffaf1339036097b0e1939d73128982a7d": "recovered",
@@ -1113,6 +1113,10 @@
   "legacyRecovery": {
     "settled": {
       "rest-events": [
+        {
+          "from": "2026-11-26",
+          "to": "2026-11-26"
+        },
         {
           "from": "2026-11-29",
           "to": "2026-11-29"

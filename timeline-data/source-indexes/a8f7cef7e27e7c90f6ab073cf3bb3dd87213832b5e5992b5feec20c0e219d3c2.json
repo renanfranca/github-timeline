@@ -382,6 +382,107 @@
   },
   {
     "source": "rest-events",
+    "identity": "/repos/renanfranca/enois-frontend/compare/a86e7420de025932d68893e81eca81b8c2674e9f...190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d?page=1",
+    "day": "2026-11-26",
+    "capturedAt": "2026-12-24T17:49:50.236Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28353678143",
+        "timestamp": "2026-11-26T13:25:33Z",
+        "localDate": "2026-11-26",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1431705266,
+          "name": "renanfranca/enois-frontend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28353678143"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-frontend",
+        "subject": "refs/heads/fix/1147-notifications-unread-first",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/fix/1147-notifications-unread-first",
+          "before": "a86e7420de025932d68893e81eca81b8c2674e9f",
+          "head": "190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d"
+        }
+      },
+      {
+        "id": "repo:1431705266:commit:6776928ec1b2cde467254bb5d1de3c9bcf01acc4",
+        "timestamp": "2026-11-24T18:48:53Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1431705266,
+          "name": "renanfranca/enois-frontend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:6776928ec1b2cde467254bb5d1de3c9bcf01acc4"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-frontend/commit/6776928ec1b2cde467254bb5d1de3c9bcf01acc4",
+        "subject": "fix(notificacoes): prioriza avisos nao lidos",
+        "type": "commit",
+        "resource": {
+          "sha": "6776928ec1b2cde467254bb5d1de3c9bcf01acc4"
+        }
+      },
+      {
+        "id": "repo:1431705266:commit:190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d",
+        "timestamp": "2026-11-26T13:15:25Z",
+        "localDate": "2026-11-26",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1431705266,
+          "name": "renanfranca/enois-frontend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-frontend/commit/190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d",
+        "subject": "refactor(notificacoes): tipa a página da lista e explica o porquê dos comentários",
+        "type": "commit",
+        "resource": {
+          "sha": "190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d"
+        }
+      }
+    ],
+    "gaps": [
+      "push-compare-diverged"
+    ],
+    "digest": "8901e1ed0f2b8fd42ae3fd565056bcd1edf97072b66c8b803e81fecf9b4f4581"
+  },
+  {
+    "source": "rest-events",
     "identity": "/repos/renanfranca/kof-sifuture/issues/2",
     "day": "2026-11-23",
     "capturedAt": "2026-12-23T16:44:25.516Z",
@@ -976,6 +1077,178 @@
       }
     ],
     "digest": "e0521f08bd71d4141273ffaf1409b70ee7bf8cab4565d68ae9808e6621f99f84"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21370633174",
+    "day": "2026-11-26",
+    "capturedAt": "2026-12-24T17:49:49.809Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "repo:388727019:issue_comment:7189739952",
+        "timestamp": "2026-11-26T10:43:06Z",
+        "localDate": "2026-11-26",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 388727019,
+          "name": "seed4j/seed4j"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "21370633174"
+          }
+        ],
+        "url": "https://github.com/seed4j/seed4j/issues/14926#issuecomment-7189739952",
+        "subject": "Proposal: split Seed4J into a Maven multi-module build (api / engine / core-modules / server)",
+        "type": "issue_comment",
+        "resource": {
+          "number": 14926,
+          "id": 7189739952
+        }
+      }
+    ],
+    "digest": "f5321cde9d368d8bc2b79047e16089e701bb1fb4075eb8eb9d34a802d8f2e2f8"
+  },
+  {
+    "source": "rest-events",
+    "identity": "21397715515",
+    "day": "2026-11-26",
+    "capturedAt": "2026-12-24T17:49:49.809Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:21397715515",
+        "timestamp": "2026-11-26T15:30:31Z",
+        "localDate": "2026-11-26",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1159234860,
+          "name": "Gentleman-Programming/engram"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "21397715515"
+          }
+        ],
+        "url": "https://github.com/Gentleman-Programming/engram",
+        "subject": "Gentleman-Programming/engram",
+        "type": "star",
+        "resource": {}
+      }
+    ],
+    "digest": "65f0be607a71385383ddbaffe5facda47bf2cec56d746bbfbd994083de0ab737"
+  },
+  {
+    "source": "rest-events",
+    "identity": "28353678143",
+    "day": "2026-11-26",
+    "capturedAt": "2026-12-24T17:49:49.809Z",
+    "kind": "later-recovery",
+    "events": [
+      {
+        "id": "event:28353678143",
+        "timestamp": "2026-11-26T13:25:33Z",
+        "localDate": "2026-11-26",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1431705266,
+          "name": "renanfranca/enois-frontend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "28353678143"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-frontend",
+        "subject": "refs/heads/fix/1147-notifications-unread-first",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/fix/1147-notifications-unread-first",
+          "before": "a86e7420de025932d68893e81eca81b8c2674e9f",
+          "head": "190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d"
+        }
+      },
+      {
+        "id": "repo:1431705266:commit:6776928ec1b2cde467254bb5d1de3c9bcf01acc4",
+        "timestamp": "2026-11-24T18:48:53Z",
+        "localDate": "2026-11-24",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1431705266,
+          "name": "renanfranca/enois-frontend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:6776928ec1b2cde467254bb5d1de3c9bcf01acc4"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-frontend/commit/6776928ec1b2cde467254bb5d1de3c9bcf01acc4",
+        "subject": "fix(notificacoes): prioriza avisos nao lidos",
+        "type": "commit",
+        "resource": {
+          "sha": "6776928ec1b2cde467254bb5d1de3c9bcf01acc4"
+        }
+      },
+      {
+        "id": "repo:1431705266:commit:190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d",
+        "timestamp": "2026-11-26T13:15:25Z",
+        "localDate": "2026-11-26",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1431705266,
+          "name": "renanfranca/enois-frontend"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-frontend/commit/190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d",
+        "subject": "refactor(notificacoes): tipa a página da lista e explica o porquê dos comentários",
+        "type": "commit",
+        "resource": {
+          "sha": "190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d"
+        }
+      }
+    ],
+    "gaps": [
+      "push-compare-diverged"
+    ],
+    "digest": "1d3184170d768daa17917c5cef9ae9731019b760f4296db6d7dc4b90152627ee"
   },
   {
     "source": "rest-events",
