@@ -135,17 +135,30 @@ export function participantsAgree(first: ActionIdentity, second: ActionIdentity)
     (first.authorId === undefined || second.authorId === undefined || first.authorId === second.authorId)
 }
 
+function conflictingResource(first: ActionIdentity, second: ActionIdentity): boolean {
+  return first.resourceKey !== undefined && second.resourceKey !== undefined && first.resourceKey !== second.resourceKey
+}
+
+function sameInstant(first: ActionIdentity, second: ActionIdentity): boolean {
+  return first.timestamp !== undefined && second.timestamp !== undefined &&
+    Number.isFinite(Date.parse(first.timestamp)) && Number.isFinite(Date.parse(second.timestamp)) &&
+    Temporal.Instant.compare(first.timestamp, second.timestamp) === 0
+}
+
+function bothNameAParticipant(first: ActionIdentity, second: ActionIdentity): boolean {
+  return first.actorId !== undefined && second.actorId !== undefined || first.authorId !== undefined && second.authorId !== undefined
+}
+
+function corroboratedByName(first: ActionIdentity, second: ActionIdentity): boolean {
+  return sameNamedResource(first, second) && participantsAgree(first, second) && sameInstant(first, second) && bothNameAParticipant(first, second)
+}
+
 export function sameAction(first: ActionIdentity, second: ActionIdentity): boolean {
-  if (first.type !== second.type || numericConflict(first, second)) return false
-  if (first.resourceKey !== undefined && second.resourceKey !== undefined && first.resourceKey !== second.resourceKey) return false
+  if (first.type !== second.type || numericConflict(first, second) || conflictingResource(first, second)) return false
   if (sameOfficial(first, second)) return true
   if (first.resourceKey === undefined || first.resourceKey !== second.resourceKey) return false
   if (first.repository.id !== undefined && first.repository.id === second.repository.id) return true
-  return sameNamedResource(first, second) && participantsAgree(first, second) &&
-    first.timestamp !== undefined && second.timestamp !== undefined &&
-    Number.isFinite(Date.parse(first.timestamp)) && Number.isFinite(Date.parse(second.timestamp)) &&
-    Temporal.Instant.compare(first.timestamp, second.timestamp) === 0 &&
-    (first.actorId !== undefined && second.actorId !== undefined || first.authorId !== undefined && second.authorId !== undefined)
+  return corroboratedByName(first, second)
 }
 
 export function withRepositoryId(event: TimelineEvent, id: number | undefined): TimelineEvent {

@@ -165,8 +165,10 @@ export async function acquireSearch(client: GitHubRest, period: Period, known = 
           const key = typeof rawKey === 'string' || typeof rawKey === 'number' ? String(rawKey) : 'unresolved'
           const rawScope = candidate?.repository.name ?? raw.repository_url ?? (isSourceObject(raw.repository) ? raw.repository.full_name : undefined)
           const scope = typeof rawScope === 'string' ? rawScope : 'unresolved'
-          const records = evidence.captures('rest-search', query.action + ':' + scope + ':' + key, timestamp ?? selected.start, raw, candidate ? [candidate] : [], known.suppressed, retryable,
-            retryable ? ['unverified-resource'] : evidence.optionalFailure ? ['optional-detail-unavailable'] : [])
+          const records = evidence.captures('rest-search', query.action + ':' + scope + ':' + key, raw, {
+            timestamp: timestamp ?? selected.start, events: candidate ? [candidate] : [], suppressed: known.suppressed, retryable,
+            gaps: retryable ? ['unverified-resource'] : evidence.optionalFailure ? ['optional-detail-unavailable'] : [],
+          })
           captures.push(...records.map(record => timestamp ? record : { ...record, actionRange: periodOf(selected), dateUnknown: true }))
         }
       }
@@ -235,7 +237,7 @@ export async function acquireEvents(
         } finally {
           if (relevant && timestamp) {
             const id = object(item).id
-            captures.push(...evidence.captures('rest-events', typeof id === 'string' || typeof id === 'number' ? String(id) : 'unresolved', timestamp, item, projected, known.suppressed, retryable, gaps))
+            captures.push(...evidence.captures('rest-events', typeof id === 'string' || typeof id === 'number' ? String(id) : 'unresolved', item, { timestamp, events: projected, suppressed: known.suppressed, retryable, gaps }))
           }
         }
       }
@@ -338,7 +340,11 @@ export async function synchronize(
         await runLane('rest-search', range)
       }
       if (client.retryAt <= now) {
-        const recovery = await recoverLegacy(store, snapshot, client, history.from, through, now, poll, acquireSearch, acquireEvents)
+        const recovery = await recoverLegacy(store, snapshot, client, {
+          from: history.from, through, now, poll,
+          search: (period, known) => acquireSearch(client, period, known),
+          feed: (period, state, known) => acquireEvents(client, period, state, now, known),
+        })
         snapshot = recovery.snapshot
         poll = recovery.poll
         failed ||= recovery.failed

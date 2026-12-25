@@ -5,6 +5,8 @@ import { GitHubRest, object, type JsonObject } from './adapters/github-rest'
 import { explicitlyPrivate } from './visibility'
 import type { Capture } from './adapters/source-store'
 
+export type Observation = { timestamp: string; events: TimelineEvent[]; suppressed: boolean; retryable?: boolean; gaps?: string[] }
+
 export class Evidence {
   private readonly complements: { kind: 'detail' | 'comparison'; identity: string; record: JsonObject; capturedAt: string }[] = []
   optionalFailure = false
@@ -29,7 +31,8 @@ export class Evidence {
     this.complements.push({ kind: 'comparison', identity: url.pathname + '?page=' + (/^\d+$/.test(page) ? page : 'unknown'), record, capturedAt })
   }
 
-  captures(source: Source, identity: string, timestamp: string, record: unknown, events: TimelineEvent[], suppressed: boolean, retryable = false, gaps: string[] = []): Capture[] {
+  captures(source: Source, identity: string, record: unknown, observation: Observation): Capture[] {
+    const { timestamp, events, suppressed, retryable = false, gaps = [] } = observation
     const common = { source, day: localDate(timestamp), capturedAt: this.capturedAt, events, ...(suppressed ? { suppressed: true } : {}), ...(retryable ? { retryable: true } : {}), ...(gaps.length ? { gaps: [...new Set(gaps)].sort() } : {}) }
     return [
       { ...common, kind: 'original', identity: identity.length <= 2048 ? identity : 'sha256:' + createHash('sha256').update(identity).digest('hex'), record: object(record) },
