@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { parseSourceJson, isSourceObject } from './source-store'
+import { boundedBody, rateLimitDeadline, secondaryLimit } from './github-response'
 
 export type JsonObject = Record<string, unknown>
 export function object(value: unknown): JsonObject {
@@ -32,27 +33,15 @@ type Options = {
 }
 export type GitHubResponse = { body: unknown; headers: Headers; status: number; capturedAt: string }
 type Observation = { record: JsonObject; capturedAt: string }
+type Lane = { limit: () => number; defer: (until: number) => void }
+type Attempt = { response: GitHubResponse } | { next: URL }
 
-async function secondaryLimit(response: Response): Promise<boolean> {
-  const reader = response.body?.getReader()
-  if (!reader) return false
-  const decoder = new TextDecoder()
-  let bytes = 0
-  let message = ''
-  try {
-    while (bytes < 8192) {
-      const { done, value } = await reader.read()
-      if (done) {
-        const data = JSON.parse(message + decoder.decode())
-        return typeof data.message === 'string' && /secondary rate limit/i.test(data.message)
-      }
-      bytes += value.length
-      if (bytes > 8192) return false
-      message += decoder.decode(value, { stream: true })
-    }
-  } catch { return false }
-  finally { await reader.cancel().catch(() => {}) }
-  return false
+function redirectTarget(url: URL, response: Response): URL {
+  const location = response.headers.get('location')
+  if (!location) throw new GitHubError(response.status)
+  const redirected = new URL(location, url)
+  if (!samePublicScope(url, redirected)) throw new Error('Invalid public-source redirect')
+  return redirected
 }
 
 export class GitHubRest {
@@ -82,63 +71,81 @@ export class GitHubRest {
 
   async request(path: string, anonymous = false): Promise<GitHubResponse> {
     let url = new URL(path, apiOrigin)
-    const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
-    if (this.token && !anonymous) headers.Authorization = 'Bearer ' + this.token
-    const limit = () => anonymous ? this.anonymousLimitedUntil : this.limitedUntil
-    const defer = (until: number) => {
-      if (anonymous) this.anonymousLimitedUntil = until
-      else this.limitedUntil = until
-    }
+    const headers = this.headers(anonymous)
+    const lane = this.lane(anonymous)
     for (let attempt = 0; attempt < 3; attempt++) {
-      if (url.origin !== apiOrigin || url.username || url.password) throw new Error('Invalid GitHub API URL')
-      if (limit() > this.now()) throw new GitHubError(429, limit())
-      let response: Response
-      try {
-        response = await this.transport(url.href, { headers, redirect: 'manual', signal: AbortSignal.timeout(30000) })
-      } catch {
-        if (attempt === 2) throw new GitHubError(0)
-        await this.sleep(250 * (attempt + 1))
-        continue
-      }
-      if (/\/events\/public$/.test(url.pathname)) {
-        const interval = Number(response.headers.get('x-poll-interval'))
-        if (Number.isFinite(interval) && interval > 0) this.pollingUntil = Math.max(this.pollingUntil, this.now() + interval * 1000)
-      }
-      if (response.status === 301 || response.status === 302 || response.status === 307 || response.status === 308) {
-        const location = response.headers.get('location')
-        if (!location) throw new GitHubError(response.status)
-        const redirected = new URL(location, url)
-        if (!samePublicScope(url, redirected)) throw new Error('Invalid public-source redirect')
-        url = redirected
-        continue
-      }
-      if (response.ok) {
-        if (response.headers.get('x-ratelimit-remaining') === '0') {
-          defer(Math.max(limit(), Number(response.headers.get('x-ratelimit-reset')) * 1000))
-        }
-        return { status: response.status, body: parseSourceJson(await boundedBody(response)), headers: response.headers, capturedAt: new Date().toISOString() }
-      }
-      const remaining = response.headers.get('x-ratelimit-remaining')
-      const retry = response.headers.get('retry-after')
-      const limited = response.status === 429 || (response.status === 403 && (remaining === '0' || retry !== null || await secondaryLimit(response)))
-      if (limited) {
-        const retryTime = retry && /^\d+$/.test(retry) ? this.now() + Number(retry) * 1000 : retry ? Date.parse(retry) : NaN
-        const reset = Number(response.headers.get('x-ratelimit-reset')) * 1000
-        const until = Number.isFinite(retryTime) ? retryTime : remaining === '0' && reset > this.now() ? reset : this.now() + 60000
-        defer(Math.max(this.now() + 1000, until))
-        if (attempt < 2 && limit() - this.now() <= 5000) {
-          await this.sleep(limit() - this.now())
-          continue
-        }
-        throw new GitHubError(response.status, limit())
-      }
-      if (response.status >= 500 && attempt < 2) {
-        await this.sleep(250 * (attempt + 1))
-        continue
-      }
-      throw new GitHubError(response.status)
+      const outcome = await this.attempt(url, headers, lane, attempt)
+      if ('response' in outcome) return outcome.response
+      url = outcome.next
     }
     throw new GitHubError(0)
+  }
+
+  private headers(anonymous: boolean): Record<string, string> {
+    const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
+    if (this.token && !anonymous) headers.Authorization = 'Bearer ' + this.token
+    return headers
+  }
+
+  private lane(anonymous: boolean): Lane {
+    return {
+      limit: () => anonymous ? this.anonymousLimitedUntil : this.limitedUntil,
+      defer: until => {
+        if (anonymous) this.anonymousLimitedUntil = until
+        else this.limitedUntil = until
+      },
+    }
+  }
+
+  private async attempt(url: URL, headers: Record<string, string>, lane: Lane, attempt: number): Promise<Attempt> {
+    if (url.origin !== apiOrigin || url.username || url.password) throw new Error('Invalid GitHub API URL')
+    if (lane.limit() > this.now()) throw new GitHubError(429, lane.limit())
+    const response = await this.send(url, headers, attempt)
+    if (!response) return { next: url }
+    this.notePollInterval(url, response)
+    if ([301, 302, 307, 308].includes(response.status)) return { next: redirectTarget(url, response) }
+    if (response.ok) return { response: await this.accept(response, lane) }
+    await this.recoverFromFailure(response, lane, attempt)
+    return { next: url }
+  }
+
+  private async send(url: URL, headers: Record<string, string>, attempt: number): Promise<Response | undefined> {
+    try {
+      return await this.transport(url.href, { headers, redirect: 'manual', signal: AbortSignal.timeout(30000) })
+    } catch {
+      if (attempt === 2) throw new GitHubError(0)
+      await this.sleep(250 * (attempt + 1))
+      return undefined
+    }
+  }
+
+  private notePollInterval(url: URL, response: Response): void {
+    if (!/\/events\/public$/.test(url.pathname)) return
+    const interval = Number(response.headers.get('x-poll-interval'))
+    if (Number.isFinite(interval) && interval > 0) this.pollingUntil = Math.max(this.pollingUntil, this.now() + interval * 1000)
+  }
+
+  private async accept(response: Response, lane: Lane): Promise<GitHubResponse> {
+    if (response.headers.get('x-ratelimit-remaining') === '0') {
+      lane.defer(Math.max(lane.limit(), Number(response.headers.get('x-ratelimit-reset')) * 1000))
+    }
+    return { status: response.status, body: parseSourceJson(await boundedBody(response)), headers: response.headers, capturedAt: new Date().toISOString() }
+  }
+
+  private async recoverFromFailure(response: Response, lane: Lane, attempt: number): Promise<void> {
+    const remaining = response.headers.get('x-ratelimit-remaining')
+    const retry = response.headers.get('retry-after')
+    const limited = response.status === 429 || (response.status === 403 && (remaining === '0' || retry !== null || await secondaryLimit(response)))
+    if (limited) return this.waitForLimit(response, lane, attempt)
+    if (response.status >= 500 && attempt < 2) return this.sleep(250 * (attempt + 1))
+    throw new GitHubError(response.status)
+  }
+
+  private async waitForLimit(response: Response, lane: Lane, attempt: number): Promise<void> {
+    const until = rateLimitDeadline(response.headers, this.now)
+    lane.defer(Math.max(this.now() + 1000, until))
+    if (attempt < 2 && lane.limit() - this.now() <= 5000) return this.sleep(lane.limit() - this.now())
+    throw new GitHubError(response.status, lane.limit())
   }
 
   async detail(path: string, anonymous = false): Promise<JsonObject> {
@@ -154,23 +161,6 @@ export class GitHubRest {
     }
     return pending
   }
-}
-
-async function boundedBody(response: Response): Promise<string> {
-  const reader = response.body?.getReader()
-  if (!reader) throw new Error('Missing GitHub response body')
-  const decoder = new TextDecoder('utf-8', { fatal: true })
-  let bytes = 0
-  let body = ''
-  try {
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) return body + decoder.decode()
-      bytes += value.length
-      if (bytes > 64 * 1024 * 1024) throw new Error('GitHub response exceeds bounded size')
-      body += decoder.decode(value, { stream: true })
-    }
-  } finally { await reader.cancel().catch(() => {}) }
 }
 
 function samePublicScope(previous: URL, next: URL): boolean {
