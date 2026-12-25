@@ -3,6 +3,892 @@
   "month": "2026-12",
   "events": [
     {
+      "id": "repo:1378454064:commit:97fd694f01e23e47a5ce7efa8364191047b153ab",
+      "timestamp": "2026-12-25T02:45:13Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:97fd694f01e23e47a5ce7efa8364191047b153ab"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/97fd694f01e23e47a5ce7efa8364191047b153ab",
+      "subject": "refactor: turn menu rules into functions of the game",
+      "type": "commit",
+      "resource": {
+        "sha": "97fd694f01e23e47a5ce7efa8364191047b153ab"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:3eb95b10657fdde5b6b0b15c4c89c8525f43d384",
+      "timestamp": "2026-12-25T02:41:10Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:3eb95b10657fdde5b6b0b15c4c89c8525f43d384"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/3eb95b10657fdde5b6b0b15c4c89c8525f43d384",
+      "subject": "refactor: decide the ranking offer in main",
+      "type": "commit",
+      "resource": {
+        "sha": "3eb95b10657fdde5b6b0b15c4c89c8525f43d384"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:5b37cea42ede971af5c938b0c5774e2612fb5f1e",
+      "timestamp": "2026-12-25T02:36:42Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:5b37cea42ede971af5c938b0c5774e2612fb5f1e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/5b37cea42ede971af5c938b0c5774e2612fb5f1e",
+      "subject": "refactor: read the menu choice count from menu rules in control keys",
+      "type": "commit",
+      "resource": {
+        "sha": "5b37cea42ede971af5c938b0c5774e2612fb5f1e"
+      }
+    },
+    {
+      "id": "event:31233983968",
+      "timestamp": "2026-12-25T02:35:00Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31233983968"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "chore/install-sensors",
+      "type": "ref_deleted",
+      "resource": {
+        "kind": "branch",
+        "ref": "chore/install-sensors"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:35605fd01a182564bb8d24ecfe46d9f51d728248",
+      "timestamp": "2026-12-25T02:34:35Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:35605fd01a182564bb8d24ecfe46d9f51d728248"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/35605fd01a182564bb8d24ecfe46d9f51d728248",
+      "subject": "refactor: derive the menu choice count in menu rules",
+      "type": "commit",
+      "resource": {
+        "sha": "35605fd01a182564bb8d24ecfe46d9f51d728248"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:30947f18dcd0fda5e54bfe5cf6453a31b296a4f2",
+      "timestamp": "2026-12-25T02:33:04Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:30947f18dcd0fda5e54bfe5cf6453a31b296a4f2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/30947f18dcd0fda5e54bfe5cf6453a31b296a4f2",
+      "subject": "docs: record the evaluation of Luna real task 3",
+      "type": "commit",
+      "resource": {
+        "sha": "30947f18dcd0fda5e54bfe5cf6453a31b296a4f2"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:674e0b18e4c91ac9c22037ddabba7853012de482",
+      "timestamp": "2026-12-25T02:32:27Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:674e0b18e4c91ac9c22037ddabba7853012de482"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/674e0b18e4c91ac9c22037ddabba7853012de482",
+      "subject": "docs: plan the ranking menu design fixes",
+      "type": "commit",
+      "resource": {
+        "sha": "674e0b18e4c91ac9c22037ddabba7853012de482"
+      }
+    },
+    {
+      "id": "event:31233432186",
+      "timestamp": "2026-12-25T02:30:41Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31233432186"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/main",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/main",
+        "before": "4506a4c95118b246edb4aba1c0b56985a92e9c71",
+        "head": "f98b3c5c901ae9df741fc123bfea8bbf62785ad1"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:f98b3c5c901ae9df741fc123bfea8bbf62785ad1",
+      "timestamp": "2026-12-25T02:30:40Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:f98b3c5c901ae9df741fc123bfea8bbf62785ad1"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:f98b3c5c901ae9df741fc123bfea8bbf62785ad1"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/f98b3c5c901ae9df741fc123bfea8bbf62785ad1",
+      "subject": "Merge pull request #11 from renanfranca/chore/install-sensors",
+      "type": "commit",
+      "resource": {
+        "sha": "f98b3c5c901ae9df741fc123bfea8bbf62785ad1"
+      }
+    },
+    {
+      "id": "repo:renanfranca/github-timeline:pr_merged:11",
+      "timestamp": "2026-12-25T02:30:40Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:11"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/11",
+      "subject": "Install duplication, secret and edit sensors",
+      "type": "pr_merged",
+      "resource": {
+        "number": 11
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:11",
+      "timestamp": "2026-12-25T02:26:23Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24808662470"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:11"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/11",
+      "subject": "Install duplication, secret and edit sensors",
+      "type": "pr_opened",
+      "resource": {
+        "number": 11
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:607242d3ab21b447fde6c30adea598f397b37a7c",
+      "timestamp": "2026-12-25T02:26:12Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:607242d3ab21b447fde6c30adea598f397b37a7c"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:607242d3ab21b447fde6c30adea598f397b37a7c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/607242d3ab21b447fde6c30adea598f397b37a7c",
+      "subject": "chore: drop a comment pointing to a missing document",
+      "type": "commit",
+      "resource": {
+        "sha": "607242d3ab21b447fde6c30adea598f397b37a7c"
+      }
+    },
+    {
+      "id": "event:31222319912",
+      "timestamp": "2026-12-25T01:40:08Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1510737093,
+        "name": "renanfranca/enois-blog"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31222319912"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-blog",
+      "subject": "refs/heads/main",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/main",
+        "before": "f4642ccc3cba503f32e1e886827a4539ace87882",
+        "head": "b004e1d54236b615ffab234611793a799d9090b7"
+      }
+    },
+    {
+      "id": "repo:1510737093:commit:b004e1d54236b615ffab234611793a799d9090b7",
+      "timestamp": "2026-12-25T01:40:06Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1510737093,
+        "name": "renanfranca/enois-blog"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:b004e1d54236b615ffab234611793a799d9090b7"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:b004e1d54236b615ffab234611793a799d9090b7"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-blog/commit/b004e1d54236b615ffab234611793a799d9090b7",
+      "subject": "feat: require blog invitation and raise page limit to 100,000",
+      "type": "commit",
+      "resource": {
+        "sha": "b004e1d54236b615ffab234611793a799d9090b7"
+      }
+    },
+    {
+      "id": "repo:1510737093:commit:f4642ccc3cba503f32e1e886827a4539ace87882",
+      "timestamp": "2026-12-24T23:46:10Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1510737093,
+        "name": "renanfranca/enois-blog"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:f4642ccc3cba503f32e1e886827a4539ace87882"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-blog/commit/f4642ccc3cba503f32e1e886827a4539ace87882",
+      "subject": "feat: add Énóis blog archive and formatting instructions",
+      "type": "commit",
+      "resource": {
+        "sha": "f4642ccc3cba503f32e1e886827a4539ace87882"
+      }
+    },
+    {
+      "id": "event:31206716678",
+      "timestamp": "2026-12-24T23:39:13Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1510737093,
+        "name": "renanfranca/enois-blog"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31206716678"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-blog",
+      "subject": "refs/heads/main",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/main",
+        "before": "ddf3755c47649e8c6984269690fc594cff942248",
+        "head": "5a1eca9d2617c428994dbcb4a1413819d3a03755"
+      }
+    },
+    {
+      "id": "repo:1510737093:commit:5a1eca9d2617c428994dbcb4a1413819d3a03755",
+      "timestamp": "2026-12-24T23:39:03Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1510737093,
+        "name": "renanfranca/enois-blog"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:5a1eca9d2617c428994dbcb4a1413819d3a03755"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-blog/commit/5a1eca9d2617c428994dbcb4a1413819d3a03755",
+      "subject": "Archive nine Énóis posts and add editorial instructions",
+      "type": "commit",
+      "resource": {
+        "sha": "5a1eca9d2617c428994dbcb4a1413819d3a03755"
+      }
+    },
+    {
+      "id": "event:31235758005",
+      "timestamp": "2026-12-24T23:28:39Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31235758005"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "chore/install-sensors",
+      "type": "ref_created",
+      "resource": {
+        "kind": "branch",
+        "ref": "chore/install-sensors"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:443d669a849cd718ea4a1c58d427f933b1c43685",
+      "timestamp": "2026-12-24T23:28:35Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:443d669a849cd718ea4a1c58d427f933b1c43685"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:443d669a849cd718ea4a1c58d427f933b1c43685"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/443d669a849cd718ea4a1c58d427f933b1c43685",
+      "subject": "feat: run the edit sensors after every Claude Code edit",
+      "type": "commit",
+      "resource": {
+        "sha": "443d669a849cd718ea4a1c58d427f933b1c43685"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:0b73cd4e8ae388ece81c646094faff40b1e6673d",
+      "timestamp": "2026-12-24T23:28:34Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:0b73cd4e8ae388ece81c646094faff40b1e6673d"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:0b73cd4e8ae388ece81c646094faff40b1e6673d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/0b73cd4e8ae388ece81c646094faff40b1e6673d",
+      "subject": "feat: add duplication and secret sensors and run duplication in verify",
+      "type": "commit",
+      "resource": {
+        "sha": "0b73cd4e8ae388ece81c646094faff40b1e6673d"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:78be54fe89ec9b03889a4b210b217a34a004ae70",
+      "timestamp": "2026-12-24T22:49:15Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:78be54fe89ec9b03889a4b210b217a34a004ae70"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/78be54fe89ec9b03889a4b210b217a34a004ae70",
+      "subject": "Merge pull request #10 from renanfranca/feat/persist-anonymous-retry-deadline",
+      "type": "commit",
+      "resource": {
+        "sha": "78be54fe89ec9b03889a4b210b217a34a004ae70"
+      }
+    },
+    {
+      "id": "repo:renanfranca/github-timeline:pr_merged:10",
+      "timestamp": "2026-12-24T22:49:15Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:10"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/10",
+      "subject": "feat: save the anonymous rate limit deadline and wait for it in the fill loop",
+      "type": "pr_merged",
+      "resource": {
+        "number": 10
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:10",
+      "timestamp": "2026-12-24T22:44:38Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24791193126"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:10"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/10",
+      "subject": "feat: save the anonymous rate limit deadline and wait for it in the fill loop",
+      "type": "pr_opened",
+      "resource": {
+        "number": 10
+      }
+    },
+    {
+      "id": "event:31252460394",
+      "timestamp": "2026-12-24T15:17:56Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31252460394"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "feat/persist-anonymous-retry-deadline",
+      "type": "ref_created",
+      "resource": {
+        "kind": "branch",
+        "ref": "feat/persist-anonymous-retry-deadline"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:16b058492eded9bfab35adb6210369b58f2367dd",
+      "timestamp": "2026-12-24T15:17:51Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:16b058492eded9bfab35adb6210369b58f2367dd"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/16b058492eded9bfab35adb6210369b58f2367dd",
+      "subject": "feat: save the anonymous rate limit deadline and wait for it in the fill loop",
+      "type": "commit",
+      "resource": {
+        "sha": "16b058492eded9bfab35adb6210369b58f2367dd"
+      }
+    },
+    {
+      "id": "event:31249478495",
+      "timestamp": "2026-12-24T14:59:52Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31249478495"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/main",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/main",
+        "before": "d33ab6631c08f3224cd927c3396504bbe75ab81b",
+        "head": "6981379929b51bad10059c22be6f67d04e87268f"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:6981379929b51bad10059c22be6f67d04e87268f",
+      "timestamp": "2026-12-24T14:59:51Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:6981379929b51bad10059c22be6f67d04e87268f"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:6981379929b51bad10059c22be6f67d04e87268f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/6981379929b51bad10059c22be6f67d04e87268f",
+      "subject": "Merge pull request #9 from renanfranca/chore/history-from-2026",
+      "type": "commit",
+      "resource": {
+        "sha": "6981379929b51bad10059c22be6f67d04e87268f"
+      }
+    },
+    {
+      "id": "repo:renanfranca/github-timeline:pr_merged:9",
+      "timestamp": "2026-12-24T14:59:51Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:9"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/9",
+      "subject": "chore: fill timeline history from 2026-01-01",
+      "type": "pr_merged",
+      "resource": {
+        "number": 9
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:9",
+      "timestamp": "2026-12-24T14:55:54Z",
+      "localDate": "2026-12-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24746926079"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:9"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/9",
+      "subject": "chore: fill timeline history from 2026-01-01",
+      "type": "pr_opened",
+      "resource": {
+        "number": 9
+      }
+    },
+    {
       "id": "repo:1503935792:commit:6da012ed06ab678750d8e26716747a19499d293d",
       "timestamp": "2026-12-23T23:00:37Z",
       "localDate": "2026-12-23",
@@ -20,6 +906,10 @@
         "name": "renanfranca/github-timeline"
       },
       "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:6da012ed06ab678750d8e26716747a19499d293d"
+        },
         {
           "source": "rest-search",
           "id": "commit:6da012ed06ab678750d8e26716747a19499d293d"
@@ -50,6 +940,10 @@
         "name": "renanfranca/github-timeline"
       },
       "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:29dbe3591565cf6b134fc973744cd88fc59d825d"
+        },
         {
           "source": "rest-search",
           "id": "commit:29dbe3591565cf6b134fc973744cd88fc59d825d"
