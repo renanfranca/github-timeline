@@ -8,7 +8,6 @@ const projectRoot = path.resolve(import.meta.dirname, '..');
 
 const HARNESS_FIXTURE = /^test\/scratch\/|__sensor-fixture__/;
 
-// Why the suite sees its own fixtures and a live session does not: context/test-isolation.md
 function suiteIsWatching() {
   return Boolean(process.env.VITEST);
 }
