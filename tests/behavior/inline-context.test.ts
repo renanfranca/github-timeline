@@ -542,12 +542,13 @@ it('records a transient detail failure as pending without changing synchronizati
 
 // A branch creation has no detail, so only a pending repository can bring its repository back into context capture.
 const branchEvent = { id: '2003', type: 'CreateEvent', actor: renan, repo: { id: 42, name: 'example/project' }, created_at: '2026-12-19T15:00:00Z', payload: { ref_type: 'branch', ref: 'feature' } }
+const branchState = (overrides: Partial<SyncState>): SyncState => ({ feed: [branchEvent], pr: { ...pullRequest, user: renan, body: 'Description' }, ...overrides })
 
 it('records a failed repository refresh as pending and retries it in a later synchronization that settles no day', async () => {
   vi.useFakeTimers({ toFake: ['Date'] })
   try {
     const { store, target } = temporaryStore(() => new Date().toISOString())
-    const state: SyncState = { feed: [branchEvent], pr: { ...pullRequest, user: renan, body: 'Description' }, repoStatus: 500 }
+    const state = branchState({ repoStatus: 500 })
     vi.setSystemTime(new Date('2026-12-20T12:00:00Z'))
     const first = await synchronize(store, syncClient(state, []), 'recent', {}, Date.now())
 
@@ -575,7 +576,7 @@ it('records a repository the rate limit kept from being refreshed as pending wit
   vi.useFakeTimers({ toFake: ['Date'] })
   try {
     const { store } = temporaryStore(() => new Date().toISOString())
-    const state: SyncState = { feed: [branchEvent], pr: { ...pullRequest, user: renan, body: 'Description' }, feedExhausted: true }
+    const state = branchState({ feedExhausted: true })
     vi.setSystemTime(new Date('2026-12-20T12:00:00Z'))
     const calls: Call[] = []
     const result = await synchronize(store, syncClient(state, calls), 'recent', {}, Date.now())
@@ -590,7 +591,7 @@ it('clears a pending repository once it is established unavailable and publishes
   vi.useFakeTimers({ toFake: ['Date'] })
   try {
     const { store, target } = temporaryStore(() => new Date().toISOString())
-    const state: SyncState = { feed: [branchEvent], pr: { ...pullRequest, user: renan, body: 'Description' }, repoStatus: 500 }
+    const state = branchState({ repoStatus: 500 })
     vi.setSystemTime(new Date('2026-12-20T12:00:00Z'))
     await synchronize(store, syncClient(state, []), 'recent', {}, Date.now())
 

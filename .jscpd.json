@@ -1,0 +1,24 @@
+{
+  "path": ["src", "scripts", "docs/components", "tests"],
+  "format": ["typescript", "javascript", "vue"],
+  "minTokens": 70,
+  "minLines": 5,
+  "reporters": ["json"],
+  "output": "reports/jscpd",
+  "gitignore": true,
+  "silent": true,
+  "absolute": true,
+  "ignore": [
+    "**/.scratch/**",
+    "**/node_modules/**",
+    "**/timeline-data/**",
+    "**/docs/public/data/**",
+    "**/docs/.vitepress/dist/**",
+    "**/docs/.vitepress/cache/**",
+    "**/imports/**",
+    "**/.timeline-state/**",
+    "**/test-results/**",
+    "**/playwright-report/**",
+    "**/reports/**"
+  ]
+}

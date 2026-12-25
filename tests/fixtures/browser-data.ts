@@ -57,3 +57,11 @@ export async function fixtureData(page: Page, view?: { from: string; through: st
   })
   return files
 }
+
+export function monthlyRequests(page: Page) {
+  const requests: string[] = []
+  page.on('request', request => {
+    if (/\/data\/\d{4}\//.test(request.url())) requests.push(new URL(request.url()).pathname.split('/data/')[1])
+  })
+  return requests
+}

@@ -7,6 +7,20 @@ import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
 import { importHistory } from '../../scripts/timeline/import-history'
 import { archiveQuery } from '../../scripts/timeline/adapters/gharchive'
 
+const archiveUser = { login: 'renanfranca', id: 6011616, created_at: '2013-11-22T16:03:44Z' }
+const listedRepository = { id: 42, full_name: 'example/project', private: false, html_url: 'https://github.com/example/project' }
+const publicRepository = { ...listedRepository, visibility: 'public' }
+
+function archiveClient(repository: object, requests: string[] = []) {
+  return new GitHubRest({ transport: async input => {
+    const path = new URL(String(input)).pathname
+    requests.push(path)
+    if (path === '/users/renanfranca') return new Response(JSON.stringify(archiveUser))
+    if (path === '/repos/example/project') return new Response(JSON.stringify(repository))
+    return new Response(null, { status: 404 })
+  } })
+}
+
 it('queries the exact local November interval with only the adjacent UTC boundary partition', () => {
   const sql = archiveQuery('2026-11')
   expect(sql).toContain('`githubarchive.month.202611`')
@@ -28,12 +42,7 @@ it('imports bounded NDJSON with partial sample coverage, then replaces it with a
     const record = { id: '100', type: 'WatchEvent', actor, repo: { id: 42, name: 'example/project' },
       created_at: '2026-11-01 03:00:00 UTC', payload: JSON.stringify({ action: 'started' }) }
     writeFileSync(file, JSON.stringify(record) + '\n')
-    const client = new GitHubRest({ transport: async input => {
-      const path = new URL(String(input)).pathname
-      if (path === '/users/renanfranca') return new Response(JSON.stringify({ ...actor, created_at: '2013-11-22T16:03:44Z' }))
-      if (path === '/repos/example/project') return new Response(JSON.stringify({ id: 42, full_name: 'example/project', private: false, visibility: 'public', html_url: 'https://github.com/example/project' }))
-      return new Response(null, { status: 404 })
-    } })
+    const client = archiveClient(publicRepository)
     await importHistory(store, client, file)
     expect(store.validate().manifest.months[0].coverage[0].status).toBe('partial')
     const result = await importHistory(store, client, file, '2026-11')
@@ -56,12 +65,7 @@ it('excludes conflicting identity and out-of-period records, supports corroborat
     const store = new SnapshotStore(join(directory, 'data'))
     store.initialize()
     const file = join(directory, 'events.json')
-    const client = new GitHubRest({ transport: async input => {
-      const path = new URL(String(input)).pathname
-      if (path === '/users/renanfranca') return new Response(JSON.stringify({ login: 'renanfranca', id: 6011616, created_at: '2013-11-22T16:03:44Z' }))
-      if (path === '/repos/example/project') return new Response(JSON.stringify({ id: 42, full_name: 'example/project', private: false, visibility: 'public', html_url: 'https://github.com/example/project' }))
-      return new Response(null, { status: 404 })
-    } })
+    const client = archiveClient(publicRepository)
     const record = { id: '100', type: 'WatchEvent', actor: { login: 'renanfranca' }, repo: { id: '42', name: 'example/project' }, created_at: '2026-11-01T03:00:00Z', payload: { action: 'started' } }
     writeFileSync(file, JSON.stringify([
       record,
@@ -92,13 +96,7 @@ it('excludes a removed archive action on replay without another resource detail 
     const file = join(directory, 'events.ndjson')
     writeFileSync(file, JSON.stringify(record) + '\n')
     const requests: string[] = []
-    const client = () => new GitHubRest({ transport: async input => {
-      const path = new URL(String(input)).pathname
-      requests.push(path)
-      if (path === '/users/renanfranca') return new Response(JSON.stringify({ ...actor, created_at: '2013-11-22T16:03:44Z' }))
-      if (path === '/repos/example/project') return new Response(JSON.stringify({ id: 42, full_name: 'example/project', private: false, html_url: 'https://github.com/example/project' }))
-      return new Response(null, { status: 404 })
-    } })
+    const client = () => archiveClient(listedRepository, requests)
     const imported = await importHistory(store, client(), file, '2026-11')
     store.remove(imported.snapshot.events[0].id)
     requests.length = 0
@@ -118,12 +116,7 @@ it('keeps full archive consultation with inherent limitations when later samples
     const actor = { id: 6011616, login: 'renanfranca' }
     const record = { id: '900', type: 'WatchEvent', actor, repo: { id: 42, name: 'example/project' },
       created_at: '2026-11-01T03:00:00Z', payload: { action: 'started' } }
-    const client = () => new GitHubRest({ transport: async input => {
-      const path = new URL(String(input)).pathname
-      if (path === '/users/renanfranca') return new Response(JSON.stringify({ ...actor, created_at: '2013-11-22T16:03:44Z' }))
-      if (path === '/repos/example/project') return new Response(JSON.stringify({ id: 42, full_name: 'example/project', private: false, html_url: 'https://github.com/example/project' }))
-      return new Response(null, { status: 404 })
-    } })
+    const client = () => archiveClient(listedRepository)
     writeFileSync(file, [record, { ...record, id: '901', type: 'UnsupportedEvent' }].map(row => JSON.stringify(row)).join('\n'))
     const full = await importHistory(store, client(), file, '2026-11')
     expect(full.failed).toBe(false)
