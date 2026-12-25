@@ -36,13 +36,14 @@ export function legacyStore(root: string, events: TimelineEvent[], captures: Cap
   return store
 }
 
-type Route = (path: string) => Response | undefined
+type Route = (path: string, query: string) => Response | undefined
 
 export function legacyClient(calls: string[], route: Route = () => undefined, now = legacyNow): GitHubRest {
   return new GitHubRest({ now: () => now, sleep: async () => {}, transport: async input => {
-    const path = new URL(String(input)).pathname
+    const url = new URL(String(input))
+    const path = url.pathname
     calls.push(path)
-    const answer = route(path)
+    const answer = route(path, url.searchParams.get('q') ?? '')
     if (answer) return answer
     if (path.startsWith('/search/')) return json({ total_count: 0, incomplete_results: false, items: [] })
     if (path.endsWith('/events/public')) return json([])

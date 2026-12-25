@@ -41,10 +41,16 @@ it('marks a star outside the Events retention window unavailable even while the 
 it('works on one legacy day per run and consults Search only for that day', async () => {
   const store = legacyStore(root(), [pullRequest(8), pullRequest(9, onDay('2026-11-29'))])
   const calls: string[] = []
+  const periods = new Set<string>()
+  const route = (path: string, query: string) => {
+    if (path.startsWith('/search/')) periods.add(query.split(' ').at(-1)?.replace(/^[a-z-]+:/, '') ?? '')
+    return undefined
+  }
 
-  await recoverLegacy(store, legacyClient(calls))
+  await recoverLegacy(store, legacyClient(calls, route))
 
   expect(pulls(calls)).toEqual(['/repos/example/project/pulls/8'])
+  expect([...periods]).toEqual(['2026-11-30T03:00:00Z..2026-12-01T02:59:59Z'])
 })
 
 it('does not consult Search for a day whose missing actions Search cannot find', async () => {
