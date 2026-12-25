@@ -1,9 +1,12 @@
 import { expect, test, type Locator } from '@playwright/test'
 import { expectVisibleFilterFocus } from './support/filter-focus'
+import { fixtureData } from '../fixtures/browser-data'
+import { monthRows } from './support/feed-rows'
 
 for (const locale of ['en', 'pt'] as const) {
   test(`keyboard focus stays visible across activity groups at the scroll boundary in ${locale}`, async ({ page }, testInfo) => {
     const pt = locale === 'pt'
+    await fixtureData(page, undefined, { '2026-12': monthRows('2026-12', 30) })
     await page.goto(pt ? 'pt/' : './')
     const outer = page.getByRole('button', { name: pt ? 'Filtros' : 'Filters', exact: true })
     const picker = page.getByLabel(pt ? 'Tipo de atividade' : 'Activity type', { exact: true })

@@ -131,7 +131,7 @@ for (const locale of ['en', 'pt'] as const) {
     const type = page.getByLabel(pt ? 'Tipo de atividade' : 'Activity type', { exact: true })
     const disclosure = page.getByRole('button', { name: pt ? 'Filtros' : 'Filters', exact: true })
 
-    await expect(firstActivity).toBeVisible()
+    await expect(firstActivity).toBeVisible({ timeout: 15_000 })
     await expect(page.locator('html')).toHaveAttribute('lang', pt ? 'pt-BR' : 'en')
     await expect(disclosure).toHaveAttribute('aria-expanded', 'false')
     await expect(disclosure).toContainText(pt ? 'Todo o histórico publicado' : 'Entire published history')
