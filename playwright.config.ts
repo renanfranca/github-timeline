@@ -1,6 +1,9 @@
+import { availableParallelism } from 'node:os'
 import { defineConfig, devices } from '@playwright/test'
 export default defineConfig({
   testDir: './tests/e2e',
+  // Half the cores, as by default, but at most ten: past that, pages that load the real projection contend for CPU.
+  workers: Math.min(10, Math.max(1, Math.floor(availableParallelism() / 2))),
   use: { baseURL: 'http://127.0.0.1:4173/github-timeline/', actionTimeout: 5000, trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
