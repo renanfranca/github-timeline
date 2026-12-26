@@ -4,7 +4,7 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import Timeline from '../../docs/components/Timeline.vue'
 import { getManifest, getMonth } from '../../docs/components/timeline/data-access'
 import { filterEvents } from '../../src/timeline/filters'
-import { monthFilename, type Manifest } from '../../src/timeline/dataset'
+import { monthFilename, UnsupportedVersionError, type Manifest } from '../../src/timeline/dataset'
 import type { TimelineEvent } from '../../src/timeline/events'
 import { opening } from '../fixtures/activity'
 
@@ -178,4 +178,14 @@ it('intersects an explicit search, type, repository and clipped interval while d
   const view = await open('?from=2026-11-01&to=2026-12-15&type=pr_opened&repo=EXAMPLE%2FPROJECT&q=nEeDlE')
   expect(subjects(view)).toEqual(['Needle 2026-12-000', 'Needle older'])
   expect(visitedIds()).toEqual([...december, ...november].map(row => row.id))
+})
+
+it('asks for a later reload instead of a retry when the published data version is unsupported', async () => {
+  vi.mocked(getManifest).mockRejectedValue(new UnsupportedVersionError())
+
+  const view = await open()
+
+  expect(view.text()).toContain('This page does not support the published data version. Reload the page later.')
+  expect(view.text()).not.toContain('Could not load all requested data.')
+  expect(requestedMonths()).toEqual([])
 })

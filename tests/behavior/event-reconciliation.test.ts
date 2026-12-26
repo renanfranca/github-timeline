@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
 import { reconcile } from '../../src/timeline/reconcile'
+import type { TimelineEvent } from '../../src/timeline/events'
 import { opening } from '../fixtures/activity'
 
 it('retains opening and acceptance separately while joining source evidence across repository renames', () => {
@@ -84,4 +85,76 @@ it('does not assign accepted provisional provenance to the first of two equally 
   const result = reconcile([provisional], [first, second], true)
   expect(result.conflicts).toContain(provisional.id)
   expect(result.events).toEqual([first, second, provisional])
+})
+
+const provisional = (overrides: Partial<TimelineEvent> = {}) => opening({
+  id: 'repo:example/project:pr_opened:7', repository: { name: 'example/project' }, ...overrides,
+})
+
+it('reports a named action as a conflict when its instant differs from the known numeric action', () => {
+  const previous = opening()
+  const incoming = provisional({ timestamp: '2026-11-30T12:10:00Z' })
+
+  const result = reconcile([previous], [incoming])
+
+  expect(result.events).toEqual([previous])
+  expect(result.conflicts).toEqual([incoming.id])
+})
+
+it('compares action instants by time rather than by their written form', () => {
+  const result = reconcile([opening()], [provisional({ timestamp: '2026-11-30T12:09:08.000Z' })])
+
+  expect(result.conflicts).toEqual([])
+  expect(result.events).toHaveLength(1)
+})
+
+it('flags every source involved when a named action matches actions in two numeric repositories', () => {
+  const named = provisional()
+  const twins = [
+    opening({ sourceRefs: [{ source: 'rest-events', id: '900' }] }),
+    opening({ id: 'repo:43:pr_opened:7', repository: { id: 43, name: 'example/project' }, sourceRefs: [{ source: 'gharchive', id: '901' }] }),
+  ]
+
+  const result = reconcile([named], twins)
+
+  expect(result.conflictSources).toEqual(new Set(['rest-search', 'rest-events', 'gharchive']))
+})
+
+it('reports an action that cites the official ids of two known actions as a conflict', () => {
+  const release = (id: string, sourceRefs: TimelineEvent['sourceRefs']) => opening({ type: 'release', id, resource: { id: 22, tag: 'v1' }, sourceRefs })
+  const known = [release('event:200', [{ source: 'rest-events', id: '200' }]), release('event:201', [{ source: 'rest-events', id: '201' }])]
+  const incoming = release('event:202', [{ source: 'gharchive', id: '200' }, { source: 'gharchive', id: '201' }])
+
+  const result = reconcile(known, [incoming])
+
+  expect(result.events.map(event => event.id)).toEqual(['event:200', 'event:201'])
+  expect(result.conflicts).toEqual([incoming.id])
+})
+
+it('keeps the previous subject only when asked to preserve existing facts', () => {
+  const archived = opening({ sourceRefs: [{ source: 'gharchive', id: '900' }] })
+  const searched = opening({ subject: 'New subject' })
+
+  expect(reconcile([archived], [searched], true).events.map(event => event.subject)).toEqual(['Add timeline'])
+  expect(reconcile([archived], [searched]).events.map(event => event.subject)).toEqual(['New subject'])
+})
+
+it('keeps a Search subject when a less authoritative archive record arrives', () => {
+  const archived = opening({ subject: 'New subject', sourceRefs: [{ source: 'gharchive', id: '900' }] })
+
+  expect(reconcile([opening()], [archived]).events.map(event => event.subject)).toEqual(['Add timeline'])
+})
+
+it('reports two named actions with different instants as a conflict', () => {
+  const incoming = provisional({ timestamp: '2026-11-30T12:10:00Z' })
+
+  expect(reconcile([provisional()], [incoming]).conflicts).toEqual([incoming.id])
+})
+
+it('prefers the Events subject over the archive subject in either arrival order', () => {
+  const feed = opening({ subject: 'Feed subject', sourceRefs: [{ source: 'rest-events', id: '900' }] })
+  const archive = opening({ subject: 'Archive subject', sourceRefs: [{ source: 'gharchive', id: '900' }] })
+
+  expect(reconcile([feed], [archive]).events.map(event => event.subject)).toEqual(['Feed subject'])
+  expect(reconcile([archive], [feed]).events.map(event => event.subject)).toEqual(['Feed subject'])
 })
