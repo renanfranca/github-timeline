@@ -261,8 +261,7 @@ export async function captureContext(
   const settle = (events: TimelineEvent[], outcome: Outcome) => events.forEach(event => outcomes.set(event.id, outcome))
   const markUnavailable = (events: TimelineEvent[]) => {
     settle(events, 'unavailable')
-    const legacy = Object.fromEntries(events.flatMap(event => snapshot.manifest.legacySources[logicalHash(event.id)] === 'missing' ? [[logicalHash(event.id), 'unavailable' as const]] : []))
-    persist({ context: { unavailable: Object.fromEntries(events.map(event => [logicalHash(event.id), stamp])) }, legacySources: legacy, successful: false })
+    persist({ context: { unavailable: Object.fromEntries(events.map(event => [logicalHash(event.id), stamp])) }, successful: false })
   }
 
   for (const [key, item] of [...repositories].sort(([a], [b]) => compareText(a, b))) {
@@ -292,14 +291,10 @@ export async function captureContext(
         const identity = '/repos/' + fullName + path
         const { record, capturedAt } = await client.observeDetail(identity, false)
         if (explicitlyPrivate(record) || !events.every(event => resourceRecord(event, record))) throw new WithheldResource()
-        const captures: Capture[] = []
-        for (const day of [...new Set(events.map(event => event.localDate))].sort()) {
-          for (const kind of ['later-recovery', 'detail'] as const) {
-            const associated = events.filter(event => event.localDate === day &&
-              (snapshot.manifest.legacySources[logicalHash(event.id)] === 'missing') === (kind === 'later-recovery'))
-            if (associated.length) captures.push({ source: associated[0].sourceRefs[0].source, identity, day, capturedAt, kind, events: associated, record })
-          }
-        }
+        const captures: Capture[] = [...new Set(events.map(event => event.localDate))].sort().map(day => {
+          const associated = events.filter(event => event.localDate === day)
+          return { source: associated[0].sourceRefs[0].source, identity, day, capturedAt, kind: 'detail', events: associated, record }
+        })
         persist({ captures, successful: true })
         for (const event of events) outcomes.set(event.id, event.type === 'commit' || resourceRecord(event, record)?.authorId === subjectId ? 'captured' : 'not-authored')
       } catch (error) {

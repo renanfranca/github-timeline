@@ -6,17 +6,17 @@ import {
   renameSync, rmSync, writeFileSync,
 } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { coverageSchema, detailFileSchema, detailFilename, digestSchema, emptyManifest, manifestSchema, monthEntrySchema, monthlySchema, monthFilename, publicMonthlySchema, publicVersion, repositoryFileSchema, repositoriesFilename, serialize, storageManifestBase, windowSchema, type Coverage, type Manifest, type PublicEvent } from '../../../src/timeline/dataset'
+import { coverageSchema, detailFileSchema, detailFilename, digestSchema, emptyManifest, manifestSchema, monthlySchema, monthFilename, publicMonthlySchema, publicVersion, repositoryFileSchema, repositoriesFilename, serialize, storageManifestBase, windowSchema, type Coverage, type Manifest, type PublicEvent } from '../../../src/timeline/dataset'
 import { ContextIndex, repositoryHash } from '../context'
 import { actionIdentity, sameAction, withRepositoryId, compareEvents, compareText, daySchema, timestampSchema, type TimelineEvent, type Source } from '../../../src/timeline/events'
 import { bridgeHashes, exclusionHashes, logicalHash, removalHashes, removedIdHash } from '../known-events'
 import { reconcile, resourceConflicts } from '../../../src/timeline/reconcile'
-import { civilDate, eligibleDay, localDate, parsePeriod, periodMonths, shiftDay, utcBounds } from '../../../src/timeline/calendar'
+import { civilDate, eligibleDay, parsePeriod, periodMonths } from '../../../src/timeline/calendar'
 
 import { analysisHashes, exportEvidence } from '../analysis-export'
-import { SourceStore, sourceIndexesSchema, legacySourcesSchema, type Capture, type StoredCapture } from './source-store'
+import { SourceStore, sourceIndexesSchema, type Capture, type StoredCapture } from './source-store'
 
-import { consultationThrough, settledSchema, unionRanges, missingRanges, type Settled } from '../day-progress'
+import { consultationThrough, settledSchema, unionRanges, type Settled } from '../day-progress'
 
 export function digest(data: string | Buffer): string {
   return createHash('sha256').update(data).digest('hex')
@@ -41,37 +41,17 @@ function atomicWrite(file: string, contents: string): void {
   }
 }
 
-const v2CollectorSchema = z.strictObject({
-  checkpoints: z.strictObject({
-    'rest-search': timestampSchema.optional(),
-    'rest-events': timestampSchema.optional(),
-  }),
-  exclusions: z.array(digestSchema).refine(values => new Set(values).size === values.length),
-})
-const v2Schema = storageManifestBase.safeExtend({
-  storageVersion: z.literal(2),
-  collector: v2CollectorSchema,
-})
 const collectorSchema = z.strictObject({
   recentFrom: daySchema.nullable(),
   settled: settledSchema,
-  exclusions: v2CollectorSchema.shape.exclusions,
-})
-const v3Schema = storageManifestBase.safeExtend({
-  storageVersion: z.literal(3),
-  window: windowSchema,
-  recentThrough: daySchema.nullable(),
-  collector: collectorSchema,
+  exclusions: z.array(digestSchema).refine(values => new Set(values).size === values.length),
 })
 const storageSchema = storageManifestBase.safeExtend({
   window: windowSchema,
   recentThrough: daySchema.nullable(),
   collector: collectorSchema,
-  storageVersion: z.literal(4),
+  storageVersion: z.literal(5),
   sourceIndexes: sourceIndexesSchema,
-  legacySources: legacySourcesSchema,
-  legacyAttempts: z.record(digestSchema, timestampSchema),
-  legacyRecovery: z.strictObject({ settled: settledSchema, pending: settledSchema }).optional(),
   analysisExclusions: z.array(digestSchema),
   context: z.strictObject({
     pending: z.array(digestSchema).refine(values => new Set(values).size === values.length),
@@ -82,71 +62,6 @@ const storageSchema = storageManifestBase.safeExtend({
 })
 type StorageManifest = z.infer<typeof storageSchema>
 const emptyCollector: StorageManifest['collector'] = { recentFrom: null, settled: {}, exclusions: [] }
-
-const legacyCoverage = z.strictObject({ ...coverageSchema.shape, source: z.union([coverageSchema.shape.source, z.literal('visibility')]) })
-  .refine(record => record.from <= record.to, 'Reversed coverage interval')
-const legacyMonth = z.strictObject({ ...monthEntrySchema.shape, coverage: z.array(legacyCoverage) })
-  .refine(entry => entry.filename === monthFilename(entry.month), 'Invalid monthly public path')
-const legacySchema = z.strictObject({ ...storageManifestBase.shape, months: z.array(legacyMonth) })
-  .refine(manifest => new Set(manifest.months.map(entry => entry.month)).size === manifest.months.length, 'Duplicate months')
-
-
-function migrateLegacy(raw: unknown): z.infer<typeof v2Schema> {
-  const legacy = legacySchema.parse(raw)
-  const months = legacy.months.map(entry => ({
-    ...entry,
-    coverage: entry.coverage.flatMap(record => record.source === 'visibility' ? [] : [coverageSchema.parse(record)]),
-  }))
-  const search = months.flatMap(entry => entry.coverage)
-    .filter(record => record.source === 'rest-search')
-    .sort((a, b) => a.from.localeCompare(b.from))
-  let end: string | undefined
-  for (const record of search) {
-    if (record.status !== 'consulted' || end && record.from > end) break
-    const next = civilDate(record.to).add({ days: 1 }).toString()
-    if (!end || next > end) end = next
-  }
-  if (end && legacy.lastUpdated && end > localDate(legacy.lastUpdated)) end = localDate(legacy.lastUpdated)
-  if (!legacy.lastUpdated) end = undefined
-  const checkpoints = end ? { 'rest-search': utcBounds({ kind: 'date', from: end, to: end }).start } : {}
-  return v2Schema.parse({ ...legacy, months, storageVersion: 2, collector: { checkpoints, exclusions: [] } })
-}
-
-function migrateManifest(raw: unknown): z.infer<typeof v3Schema> {
-  const version = (raw as { storageVersion?: number }).storageVersion
-  if (version === 3) return v3Schema.parse(raw)
-  const legacy = version === undefined ? migrateLegacy(raw) : v2Schema.parse(raw)
-  const checkpoints = legacy.collector.checkpoints
-  const dates = Object.values(checkpoints).map(localDate).sort()
-  const recentFrom = dates[0] ?? (legacy.lastUpdated ? localDate(legacy.lastUpdated) : null)
-  const settled: Settled = {}
-  const months = legacy.months.map(entry => ({
-    ...entry,
-    coverage: entry.coverage.flatMap(record => {
-      const checkpoint = record.source === 'gharchive' ? undefined : checkpoints[record.source]
-      const through = checkpoint ? shiftDay(localDate(checkpoint), -1) : null
-      const full = record.source === 'gharchive' && (record.status === 'consulted' || fullArchiveConsultation(record))
-      const end = full ? record.to : through && record.to > through ? through : record.to
-      if ((full || record.status === 'consulted' && checkpoint) && end >= record.from) {
-        settled[record.source] = unionRanges([...(settled[record.source] ?? []), { from: record.from, to: end }])
-      }
-      if (record.status === 'consulted' && through && record.to > through) {
-        return [
-          ...(record.from <= through ? [{ ...record, to: through }] : []),
-          { ...record, from: record.from > through ? record.from : shiftDay(through, 1), status: 'partial' as const,
-            reasons: [...new Set([...record.reasons, 'partial-day'])].sort() },
-        ]
-      }
-      return [record]
-    }),
-  }))
-  return v3Schema.parse({
-    ...legacy, months, storageVersion: 3,
-    window: { from: null, through: legacy.lastUpdated ? eligibleDay(legacy.lastUpdated) : null },
-    recentThrough: null,
-    collector: { recentFrom, settled, exclusions: legacy.collector.exclusions },
-  })
-}
 
 function subtractCoverage(record: Coverage, interval: Coverage): Coverage[] {
   if (record.source !== interval.source || record.to < interval.from || record.from > interval.to) return [record]
@@ -206,9 +121,6 @@ export type Update = {
   events?: TimelineEvent[]
   captures?: Capture[]
   rebuild?: boolean
-  legacySources?: StorageManifest['legacySources']
-  legacyAttempts?: StorageManifest['legacyAttempts']
-  recoveryConsultation?: { source: Source; day: string; complete: boolean }
   preserveExisting?: boolean
   recentFrom?: string
   settled?: Settled
@@ -251,16 +163,14 @@ export class SnapshotStore {
   initialize(): void {
     this.locked(() => {
       mkdirSync(this.objectsPath, { recursive: true })
-      if (!existsSync(this.manifestPath)) atomicWrite(this.manifestPath, serialize(storageSchema.parse({ ...emptyManifest, storageVersion: 4, sourceIndexes: {}, legacySources: {}, legacyAttempts: {}, analysisExclusions: [], window: { from: null, through: eligibleDay(this.clock()) }, recentThrough: null, collector: emptyCollector })))
+      if (!existsSync(this.manifestPath)) atomicWrite(this.manifestPath, serialize(storageSchema.parse({ ...emptyManifest, storageVersion: 5, sourceIndexes: {}, analysisExclusions: [], window: { from: null, through: eligibleDay(this.clock()) }, recentThrough: null, collector: emptyCollector })))
     })
   }
 
-  private readUnlocked(requireClean = false, migrate = false): Snapshot {
+  private readUnlocked(requireClean = false): Snapshot {
     const raw = JSON.parse(readFileSync(this.manifestPath, 'utf8'))
-    if (raw.storageVersion !== 4 && !migrate) throw new Error('Legacy dataset; run npm run timeline:migrate')
-    const manifest = raw.storageVersion !== 4
-      ? storageSchema.parse({ ...migrateManifest(raw), storageVersion: 4, sourceIndexes: {}, legacySources: {}, legacyAttempts: {}, analysisExclusions: [] })
-      : storageSchema.parse(raw)
+    if (raw?.storageVersion !== 5) throw new Error('Unsupported storage version: ' + String(raw?.storageVersion))
+    const manifest = storageSchema.parse(raw)
     const events: TimelineEvent[] = []
     const ids = new Set<string>()
     const active = new Set<string>()
@@ -280,24 +190,9 @@ export class SnapshotStore {
     }
     if (manifest.months.some((entry, index) => index > 0 && manifest.months[index - 1].month <= entry.month)) throw new Error('Manifest months out of order')
     if (requireClean && existsSync(this.objectsPath) && readdirSync(this.objectsPath).some(name => !active.has(name))) throw new Error('Unreferenced snapshot objects; prepare or recover the store')
-    if (raw.storageVersion !== 4) {
-      manifest.legacySources = Object.fromEntries(events.map(event => [logicalHash(event.id), 'missing']))
-    }
     const sources = this.sourceStore.read(manifest.sourceIndexes)
     if (requireClean) this.sourceStore.check(manifest.sourceIndexes, sources, false)
     return { manifest, events: events.sort(compareEvents), sources }
-  }
-
-  migrate(checkpoint?: (phase: 'staged' | 'committed') => void): Snapshot {
-    return this.locked(() => {
-      const snapshot = this.readUnlocked(false, true)
-      const contents = serialize(snapshot.manifest)
-      checkpoint?.('staged')
-      if (contents !== readFileSync(this.manifestPath, 'utf8')) atomicWrite(this.manifestPath, contents)
-      checkpoint?.('committed')
-      this.prune(snapshot.manifest)
-      return snapshot
-    })
   }
 
   read(): Snapshot {
@@ -471,56 +366,8 @@ export class SnapshotStore {
       const sourceIndexes = captures.length || serialize(previousSources.map(capture => capture.events)) !== serialize(previous.sources.map(capture => capture.events))
         ? this.sourceStore.stage(previousSources, captures) : previous.manifest.sourceIndexes
       this.sourceStore.read(sourceIndexes)
-      const legacySources = { ...previous.manifest.legacySources }
-      const legacyAttempts = { ...previous.manifest.legacyAttempts }
-      for (const event of previous.events) {
-        const active = accepted(event)
-        if (!active || active.id === event.id) continue
-        const old = logicalHash(event.id)
-        const key = logicalHash(active.id)
-        if (legacySources[old] !== undefined) {
-          if (legacySources[key] === undefined || legacySources[old] === 'recovered' ||
-              legacySources[key] === 'missing' && legacySources[old] === 'unavailable') legacySources[key] = legacySources[old]
-          delete legacySources[old]
-        }
-        if (legacyAttempts[old] !== undefined) {
-          if (!legacyAttempts[key] || legacyAttempts[old] > legacyAttempts[key]) legacyAttempts[key] = legacyAttempts[old]
-          delete legacyAttempts[old]
-        }
-      }
-      for (const [key, status] of Object.entries(update.legacySources ?? {})) {
-        if (legacySources[key] === 'missing') legacySources[key] = status
-      }
-      for (const capture of captures) {
-        for (const event of capture.events) {
-          const key = logicalHash(event.id)
-          if (eligible(event) && legacySources[key] !== undefined) legacySources[key] = 'recovered'
-        }
-      }
-      for (const [key, timestamp] of Object.entries(update.legacyAttempts ?? {})) {
-        if (!legacyAttempts[key] || timestamp > legacyAttempts[key]) legacyAttempts[key] = timestamp
-      }
-      for (const key of Object.keys(legacyAttempts)) {
-        if (legacySources[key] !== 'missing') delete legacyAttempts[key]
-      }
       const context = this.nextContext(previous, update, captures, result.events, accepted)
-      let legacyRecovery = previous.manifest.legacyRecovery
-      if (update.recoveryConsultation) {
-        const { source, day, complete } = update.recoveryConsultation
-        const range = { from: day, to: day }
-        const recovered = { ...legacyRecovery?.settled }
-        const pending = { ...legacyRecovery?.pending }
-        if (complete && !result.conflictSources.has(source)) {
-          recovered[source] = unionRanges([...(recovered[source] ?? []), range])
-          const remaining = (pending[source] ?? []).flatMap(item => missingRanges(item, [range]))
-          if (remaining.length) pending[source] = remaining
-          else delete pending[source]
-        } else if (missingRanges(range, recovered[source]).length) {
-          pending[source] = unionRanges([...(pending[source] ?? []), range])
-        }
-        legacyRecovery = { settled: recovered, pending }
-      }
-      const next = { ...previous.manifest, collector, months, gaps, window, recentThrough, sourceIndexes, legacySources, legacyAttempts, ...(legacyRecovery ? { legacyRecovery } : {}), analysisExclusions: [...analysisExclusions].sort(), ...(context ? { context } : {}) }
+      const next = { ...previous.manifest, collector, months, gaps, window, recentThrough, sourceIndexes, analysisExclusions: [...analysisExclusions].sort(), ...(context ? { context } : {}) }
       const unchanged = serialize(next) === serialize(previous.manifest)
       const manifest = storageSchema.parse({ ...next, lastUpdated: unchanged || update.successful === false ? previous.manifest.lastUpdated : this.clock() })
       checkpoint?.('staged')
@@ -531,7 +378,7 @@ export class SnapshotStore {
     })
   }
 
-  // Context outcomes follow logical IDs like legacy status; a capture or an
+  // Context outcomes follow logical IDs; a capture or an
   // unavailable outcome settles a pending event.
   private nextContext(previous: Snapshot, update: Update, captures: Capture[], active: TimelineEvent[],
     accepted: (event: TimelineEvent) => TimelineEvent | undefined): StorageManifest['context'] {

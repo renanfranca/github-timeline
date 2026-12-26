@@ -1,6 +1,3 @@
-import { writeFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
 import { GitHubRest } from '../../scripts/timeline/adapters/github-rest'
 
 export const renan = { id: 6011616, login: 'renanfranca' }
@@ -13,18 +10,6 @@ export const pr = {
   html_url: 'https://github.com/example/project/pull/7',
 }
 export const json = (value: unknown) => new Response(JSON.stringify(value), { headers: { 'content-type': 'application/json' } })
-
-export const legacySettled = (searchFrom: string) => ({
-  'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }],
-  'rest-search': [{ from: searchFrom, to: '2026-12-19' }],
-})
-
-export function migrateFromStorageVersion3(store: SnapshotStore, root: string, manifest: ReturnType<SnapshotStore['update']>['manifest']) {
-  const { version, lastUpdated, window, recentThrough, months, gaps, collector } = manifest
-  writeFileSync(join(root, 'manifest.json'), JSON.stringify({ version, lastUpdated, window, recentThrough, months, gaps, collector, storageVersion: 3 }))
-  store.migrate()
-  return manifest
-}
 
 export const emptySearchClient = (queries: string[]) => new GitHubRest({ transport: async input => {
   const url = new URL(String(input))

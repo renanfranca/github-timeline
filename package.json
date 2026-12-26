@@ -17,7 +17,6 @@
     "timeline:export": "tsx scripts/timeline/cli.ts export",
     "timeline:rebuild": "tsx scripts/timeline/cli.ts rebuild",
     "timeline:remove": "tsx scripts/timeline/cli.ts remove",
-    "timeline:migrate": "tsx scripts/timeline/cli.ts migrate",
     "timeline:prepare": "tsx scripts/timeline/cli.ts prepare",
     "timeline:sync": "tsx scripts/timeline/cli.ts sync",
     "timeline:query": "tsx scripts/timeline/cli.ts query",

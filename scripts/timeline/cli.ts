@@ -2,7 +2,7 @@ import { parseArgs } from 'node:util'
 import { parsePeriod } from '../../src/timeline/calendar'
 import { SnapshotStore } from './adapters/snapshot-store'
 import { GitHubRest } from './adapters/github-rest'
-import { migrateCollectorState, readCollectorState, saveCollectorState } from './collector-state'
+import { readCollectorState, saveCollectorState } from './collector-state'
 import { synchronize } from './synchronize'
 import { archiveQuery } from './adapters/gharchive'
 import { importHistory } from './import-history'
@@ -11,11 +11,7 @@ import { backfillContext, summaryLine } from './context'
 const [command, ...args] = process.argv.slice(2)
 try {
   const store = new SnapshotStore()
-  if (command === 'migrate' && args.length === 0) {
-    const snapshot = store.migrate()
-    migrateCollectorState()
-    console.log('Migrated ' + snapshot.events.length + ' events.')
-  } else if (command === 'validate') {
+  if (command === 'validate') {
     parseArgs({ args, options: {} })
     const snapshot = store.validate()
     console.log(`Validated ${snapshot.events.length} events across ${snapshot.manifest.months.length} months.`)
@@ -84,7 +80,7 @@ try {
     if (result.exitCode) console.error('Context capture incomplete because of rate limits or transient failures. Run the command again to continue.')
     process.exitCode = result.exitCode
   } else {
-    throw new Error('Expected migrate, validate, validate-public, prepare, query, import, sync, context, export, rebuild, or remove with valid arguments')
+    throw new Error('Expected validate, validate-public, prepare, query, import, sync, context, export, rebuild, or remove with valid arguments')
   }
 } catch (error) {
   console.error(error instanceof Error ? error.message : 'Timeline operation failed')
