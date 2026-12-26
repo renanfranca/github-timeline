@@ -61,6 +61,36 @@
       }
     },
     {
+      "id": "repo:1431705266:commit:55e8656b1c6262ee2a75287d605c331ad6619bf8",
+      "timestamp": "2026-11-30T15:19:57Z",
+      "localDate": "2026-11-30",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:55e8656b1c6262ee2a75287d605c331ad6619bf8"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/55e8656b1c6262ee2a75287d605c331ad6619bf8",
+      "subject": "fix(notificacoes): carregar mais avança só a lista da aba aberta",
+      "type": "commit",
+      "resource": {
+        "sha": "55e8656b1c6262ee2a75287d605c331ad6619bf8"
+      }
+    },
+    {
       "id": "repo:1431705266:commit:ac6ab01241f66d9602b39e0f70811574c74d701b",
       "timestamp": "2026-11-30T15:19:57Z",
       "localDate": "2026-11-30",
@@ -329,6 +359,36 @@
       }
     },
     {
+      "id": "repo:1431705266:commit:342a67d9537380d5688b1bda6202313af669e6db",
+      "timestamp": "2026-11-28T23:07:01Z",
+      "localDate": "2026-11-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:342a67d9537380d5688b1bda6202313af669e6db"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/342a67d9537380d5688b1bda6202313af669e6db",
+      "subject": "test(notificacoes): prova que carregar mais só avança a lista com próxima página",
+      "type": "commit",
+      "resource": {
+        "sha": "342a67d9537380d5688b1bda6202313af669e6db"
+      }
+    },
+    {
       "id": "repo:1260901380:commit:ac0b27baa0f6d7fa7d13b5a92a3a441232411160",
       "timestamp": "2026-11-28T21:54:22Z",
       "localDate": "2026-11-28",
@@ -356,6 +416,66 @@
       "type": "commit",
       "resource": {
         "sha": "ac0b27baa0f6d7fa7d13b5a92a3a441232411160"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:2ca2f0d046665d380e7c5dfef641944c1d63e636",
+      "timestamp": "2026-11-28T21:54:22Z",
+      "localDate": "2026-11-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:2ca2f0d046665d380e7c5dfef641944c1d63e636"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/2ca2f0d046665d380e7c5dfef641944c1d63e636",
+      "subject": "refactor(notificacoes): nomeia a renovação completa e trata o cursor como opaco",
+      "type": "commit",
+      "resource": {
+        "sha": "2ca2f0d046665d380e7c5dfef641944c1d63e636"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:3b3ebed0631a1d25c9abd70a919ee5f7e93a0fe4",
+      "timestamp": "2026-11-28T21:54:22Z",
+      "localDate": "2026-11-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:3b3ebed0631a1d25c9abd70a919ee5f7e93a0fe4"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/3b3ebed0631a1d25c9abd70a919ee5f7e93a0fe4",
+      "subject": "refactor(notificacoes): nomeia a renovação completa e trata o cursor como opaco",
+      "type": "commit",
+      "resource": {
+        "sha": "3b3ebed0631a1d25c9abd70a919ee5f7e93a0fe4"
       }
     },
     {
@@ -474,6 +594,36 @@
       }
     },
     {
+      "id": "repo:1431705266:commit:348fb459f3394699fa269b079804695199c9db93",
+      "timestamp": "2026-11-27T17:57:45Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:348fb459f3394699fa269b079804695199c9db93"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/348fb459f3394699fa269b079804695199c9db93",
+      "subject": "test(notificacoes): cobre a recarga de cada lista sem o stream",
+      "type": "commit",
+      "resource": {
+        "sha": "348fb459f3394699fa269b079804695199c9db93"
+      }
+    },
+    {
       "id": "repo:1431705266:commit:393114c4fceec4f2f43761b0608989ac01bda42b",
       "timestamp": "2026-11-27T17:57:45Z",
       "localDate": "2026-11-27",
@@ -504,6 +654,66 @@
       }
     },
     {
+      "id": "repo:1431705266:commit:7426ea77087aa6efc752203d85eedde62bdbebe0",
+      "timestamp": "2026-11-27T17:57:45Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:7426ea77087aa6efc752203d85eedde62bdbebe0"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/7426ea77087aa6efc752203d85eedde62bdbebe0",
+      "subject": "test(notificacoes): cobre a recarga de cada lista sem o stream",
+      "type": "commit",
+      "resource": {
+        "sha": "7426ea77087aa6efc752203d85eedde62bdbebe0"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:da95f86f1e950795c763f818639dbc90e9cf467f",
+      "timestamp": "2026-11-27T17:57:45Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:da95f86f1e950795c763f818639dbc90e9cf467f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/da95f86f1e950795c763f818639dbc90e9cf467f",
+      "subject": "test(notificacoes): cobre a recarga de cada lista sem o stream",
+      "type": "commit",
+      "resource": {
+        "sha": "da95f86f1e950795c763f818639dbc90e9cf467f"
+      }
+    },
+    {
       "id": "repo:1260901380:commit:94a2d88778be537745ec1bcffd130c88d046ecfb",
       "timestamp": "2026-11-27T16:37:42Z",
       "localDate": "2026-11-27",
@@ -531,6 +741,96 @@
       "type": "commit",
       "resource": {
         "sha": "94a2d88778be537745ec1bcffd130c88d046ecfb"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:0fb0df20bd1222ae665dd574357374f8a915b557",
+      "timestamp": "2026-11-27T16:37:42Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:0fb0df20bd1222ae665dd574357374f8a915b557"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/0fb0df20bd1222ae665dd574357374f8a915b557",
+      "subject": "test(notificacoes): nomeia a lista pela aba que ela alimenta",
+      "type": "commit",
+      "resource": {
+        "sha": "0fb0df20bd1222ae665dd574357374f8a915b557"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:10c44ae050b98fb46388fa5b14257ad79a3ef86f",
+      "timestamp": "2026-11-27T16:37:42Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:10c44ae050b98fb46388fa5b14257ad79a3ef86f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/10c44ae050b98fb46388fa5b14257ad79a3ef86f",
+      "subject": "test(notificacoes): nomeia a lista pela aba que ela alimenta",
+      "type": "commit",
+      "resource": {
+        "sha": "10c44ae050b98fb46388fa5b14257ad79a3ef86f"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:36417820f018ff31e22e4ebe9a9dbfa237d28147",
+      "timestamp": "2026-11-27T16:37:42Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:36417820f018ff31e22e4ebe9a9dbfa237d28147"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/36417820f018ff31e22e4ebe9a9dbfa237d28147",
+      "subject": "test(notificacoes): nomeia a lista pela aba que ela alimenta",
+      "type": "commit",
+      "resource": {
+        "sha": "36417820f018ff31e22e4ebe9a9dbfa237d28147"
       }
     },
     {
@@ -624,6 +924,96 @@
       }
     },
     {
+      "id": "repo:1431705266:commit:bbcc829a248087df745c253306f921d24297338f",
+      "timestamp": "2026-11-27T15:32:41Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:bbcc829a248087df745c253306f921d24297338f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/bbcc829a248087df745c253306f921d24297338f",
+      "subject": "refactor(notificacoes): dá nome à regra que escolhe a versão do aviso na união",
+      "type": "commit",
+      "resource": {
+        "sha": "bbcc829a248087df745c253306f921d24297338f"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:bc7afafb908a71e486e6a1492a1ab48f84db5e6d",
+      "timestamp": "2026-11-27T15:32:41Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:bc7afafb908a71e486e6a1492a1ab48f84db5e6d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/bc7afafb908a71e486e6a1492a1ab48f84db5e6d",
+      "subject": "refactor(notificacoes): dá nome à regra que escolhe a versão do aviso na união",
+      "type": "commit",
+      "resource": {
+        "sha": "bc7afafb908a71e486e6a1492a1ab48f84db5e6d"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:da6e27874e7f9af13740f67e6ef21ae049f20b70",
+      "timestamp": "2026-11-27T15:32:41Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:da6e27874e7f9af13740f67e6ef21ae049f20b70"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/da6e27874e7f9af13740f67e6ef21ae049f20b70",
+      "subject": "refactor(notificacoes): dá nome à regra que escolhe a versão do aviso na união",
+      "type": "commit",
+      "resource": {
+        "sha": "da6e27874e7f9af13740f67e6ef21ae049f20b70"
+      }
+    },
+    {
       "id": "repo:1260901380:commit:893c3e8cfefaed28071abd5605b1106626b49930",
       "timestamp": "2026-11-27T14:32:14Z",
       "localDate": "2026-11-27",
@@ -654,6 +1044,66 @@
       }
     },
     {
+      "id": "repo:1431705266:commit:41384eb8646488eeec9f2175910d5cd1d844b4a9",
+      "timestamp": "2026-11-27T14:32:14Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:41384eb8646488eeec9f2175910d5cd1d844b4a9"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/41384eb8646488eeec9f2175910d5cd1d844b4a9",
+      "subject": "fix(notificacoes): mantém a mesma ação de renovar entre renders",
+      "type": "commit",
+      "resource": {
+        "sha": "41384eb8646488eeec9f2175910d5cd1d844b4a9"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:8669d41af9801552ec4120fbf7d2102f968aa25f",
+      "timestamp": "2026-11-27T14:32:14Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:8669d41af9801552ec4120fbf7d2102f968aa25f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/8669d41af9801552ec4120fbf7d2102f968aa25f",
+      "subject": "fix(notificacoes): mantém a mesma ação de renovar entre renders",
+      "type": "commit",
+      "resource": {
+        "sha": "8669d41af9801552ec4120fbf7d2102f968aa25f"
+      }
+    },
+    {
       "id": "repo:1431705266:commit:893c3e8cfefaed28071abd5605b1106626b49930",
       "timestamp": "2026-11-27T14:32:14Z",
       "localDate": "2026-11-27",
@@ -681,6 +1131,36 @@
       "type": "commit",
       "resource": {
         "sha": "893c3e8cfefaed28071abd5605b1106626b49930"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:e77203556ead9f6755c0eb460f7c082e48072c95",
+      "timestamp": "2026-11-27T14:32:14Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:e77203556ead9f6755c0eb460f7c082e48072c95"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/e77203556ead9f6755c0eb460f7c082e48072c95",
+      "subject": "fix(notificacoes): mantém a mesma ação de renovar entre renders",
+      "type": "commit",
+      "resource": {
+        "sha": "e77203556ead9f6755c0eb460f7c082e48072c95"
       }
     },
     {
@@ -744,6 +1224,96 @@
       }
     },
     {
+      "id": "repo:1431705266:commit:6a4f6d6ef97eed3128d3569933284a10ebf9041c",
+      "timestamp": "2026-11-27T13:24:58Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:6a4f6d6ef97eed3128d3569933284a10ebf9041c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/6a4f6d6ef97eed3128d3569933284a10ebf9041c",
+      "subject": "test(notificacoes): tipa os doubles da lista de avisos pela API real",
+      "type": "commit",
+      "resource": {
+        "sha": "6a4f6d6ef97eed3128d3569933284a10ebf9041c"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:c5a80130b498f612f70e3e22cae6971692258b08",
+      "timestamp": "2026-11-27T13:24:58Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:c5a80130b498f612f70e3e22cae6971692258b08"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/c5a80130b498f612f70e3e22cae6971692258b08",
+      "subject": "test(notificacoes): tipa os doubles da lista de avisos pela API real",
+      "type": "commit",
+      "resource": {
+        "sha": "c5a80130b498f612f70e3e22cae6971692258b08"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:dd80456a4a52de581b743ef6b82386d95f73723c",
+      "timestamp": "2026-11-27T13:24:58Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:dd80456a4a52de581b743ef6b82386d95f73723c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/dd80456a4a52de581b743ef6b82386d95f73723c",
+      "subject": "test(notificacoes): tipa os doubles da lista de avisos pela API real",
+      "type": "commit",
+      "resource": {
+        "sha": "dd80456a4a52de581b743ef6b82386d95f73723c"
+      }
+    },
+    {
       "id": "event:28639503030",
       "timestamp": "2026-11-27T12:04:57Z",
       "localDate": "2026-11-27",
@@ -802,6 +1372,66 @@
       }
     },
     {
+      "id": "repo:1431705266:commit:4c358204fb800841e84850fd370d976f5a2d8927",
+      "timestamp": "2026-11-27T12:04:41Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:4c358204fb800841e84850fd370d976f5a2d8927"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/4c358204fb800841e84850fd370d976f5a2d8927",
+      "subject": "test(notificacoes): cobre parâmetros da lista",
+      "type": "commit",
+      "resource": {
+        "sha": "4c358204fb800841e84850fd370d976f5a2d8927"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:50ebdfcd3e311f27ad4c74dcaa1b1f9a1c3a79fe",
+      "timestamp": "2026-11-27T12:04:41Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:50ebdfcd3e311f27ad4c74dcaa1b1f9a1c3a79fe"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/50ebdfcd3e311f27ad4c74dcaa1b1f9a1c3a79fe",
+      "subject": "test(notificacoes): cobre parâmetros da lista",
+      "type": "commit",
+      "resource": {
+        "sha": "50ebdfcd3e311f27ad4c74dcaa1b1f9a1c3a79fe"
+      }
+    },
+    {
       "id": "repo:1431705266:commit:734340db69dcac334e41557707612dbcf5c8d8df",
       "timestamp": "2026-11-27T12:04:41Z",
       "localDate": "2026-11-27",
@@ -829,6 +1459,66 @@
       "type": "commit",
       "resource": {
         "sha": "734340db69dcac334e41557707612dbcf5c8d8df"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:7d42635749162355f81c9a2e944566793225cbdd",
+      "timestamp": "2026-11-27T12:04:41Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:7d42635749162355f81c9a2e944566793225cbdd"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/7d42635749162355f81c9a2e944566793225cbdd",
+      "subject": "test(notificacoes): cobre parâmetros da lista",
+      "type": "commit",
+      "resource": {
+        "sha": "7d42635749162355f81c9a2e944566793225cbdd"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:d77d7c348884f104cc01dccd6515562efc1e4e5e",
+      "timestamp": "2026-11-27T12:04:41Z",
+      "localDate": "2026-11-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:d77d7c348884f104cc01dccd6515562efc1e4e5e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/d77d7c348884f104cc01dccd6515562efc1e4e5e",
+      "subject": "test(notificacoes): cobre parâmetros da lista",
+      "type": "commit",
+      "resource": {
+        "sha": "d77d7c348884f104cc01dccd6515562efc1e4e5e"
       }
     },
     {
@@ -914,6 +1604,36 @@
       }
     },
     {
+      "id": "repo:1431705266:commit:17cb93dcc99fd1ca548c32e2c6203d58570f117f",
+      "timestamp": "2026-11-26T13:15:25Z",
+      "localDate": "2026-11-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:17cb93dcc99fd1ca548c32e2c6203d58570f117f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/17cb93dcc99fd1ca548c32e2c6203d58570f117f",
+      "subject": "refactor(notificacoes): tipa a página da lista e explica o porquê dos comentários",
+      "type": "commit",
+      "resource": {
+        "sha": "17cb93dcc99fd1ca548c32e2c6203d58570f117f"
+      }
+    },
+    {
       "id": "repo:1431705266:commit:1816b1badd5e1761c11a974942f44ee69f2afb66",
       "timestamp": "2026-11-26T13:15:25Z",
       "localDate": "2026-11-26",
@@ -971,6 +1691,66 @@
       "type": "commit",
       "resource": {
         "sha": "190e2b1bcfabd3b3341a75226dc79aa6c4fd3f7d"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:5f1a2841e13ac0f0294489fd11344ead912e5b65",
+      "timestamp": "2026-11-26T13:15:25Z",
+      "localDate": "2026-11-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:5f1a2841e13ac0f0294489fd11344ead912e5b65"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/5f1a2841e13ac0f0294489fd11344ead912e5b65",
+      "subject": "refactor(notificacoes): tipa a página da lista e explica o porquê dos comentários",
+      "type": "commit",
+      "resource": {
+        "sha": "5f1a2841e13ac0f0294489fd11344ead912e5b65"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:6a1b25881a820dc9514d24deb751a757862c5c76",
+      "timestamp": "2026-11-26T13:15:25Z",
+      "localDate": "2026-11-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:6a1b25881a820dc9514d24deb751a757862c5c76"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/6a1b25881a820dc9514d24deb751a757862c5c76",
+      "subject": "refactor(notificacoes): tipa a página da lista e explica o porquê dos comentários",
+      "type": "commit",
+      "resource": {
+        "sha": "6a1b25881a820dc9514d24deb751a757862c5c76"
       }
     },
     {
@@ -1815,6 +2595,36 @@
       }
     },
     {
+      "id": "repo:1431705266:commit:3075378e019a130bf7fc84edb359f14c7292428a",
+      "timestamp": "2026-11-24T18:48:53Z",
+      "localDate": "2026-11-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:3075378e019a130bf7fc84edb359f14c7292428a"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/3075378e019a130bf7fc84edb359f14c7292428a",
+      "subject": "fix(notificacoes): prioriza avisos nao lidos",
+      "type": "commit",
+      "resource": {
+        "sha": "3075378e019a130bf7fc84edb359f14c7292428a"
+      }
+    },
+    {
       "id": "repo:1431705266:commit:4747a1353ef5f3938125ccde1c09d917a26908d0",
       "timestamp": "2026-11-24T18:48:53Z",
       "localDate": "2026-11-24",
@@ -1845,6 +2655,36 @@
       }
     },
     {
+      "id": "repo:1431705266:commit:67537d05d754614725f1acf5070a9a8ec7b65b60",
+      "timestamp": "2026-11-24T18:48:53Z",
+      "localDate": "2026-11-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:67537d05d754614725f1acf5070a9a8ec7b65b60"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/67537d05d754614725f1acf5070a9a8ec7b65b60",
+      "subject": "fix(notificacoes): prioriza avisos nao lidos",
+      "type": "commit",
+      "resource": {
+        "sha": "67537d05d754614725f1acf5070a9a8ec7b65b60"
+      }
+    },
+    {
       "id": "repo:1431705266:commit:6776928ec1b2cde467254bb5d1de3c9bcf01acc4",
       "timestamp": "2026-11-24T18:48:53Z",
       "localDate": "2026-11-24",
@@ -1872,6 +2712,36 @@
       "type": "commit",
       "resource": {
         "sha": "6776928ec1b2cde467254bb5d1de3c9bcf01acc4"
+      }
+    },
+    {
+      "id": "repo:1431705266:commit:79499514d80df992282e91cd80b59d1982d336a3",
+      "timestamp": "2026-11-24T18:48:53Z",
+      "localDate": "2026-11-24",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1431705266,
+        "name": "renanfranca/enois-frontend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:79499514d80df992282e91cd80b59d1982d336a3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-frontend/commit/79499514d80df992282e91cd80b59d1982d336a3",
+      "subject": "fix(notificacoes): prioriza avisos nao lidos",
+      "type": "commit",
+      "resource": {
+        "sha": "79499514d80df992282e91cd80b59d1982d336a3"
       }
     },
     {
