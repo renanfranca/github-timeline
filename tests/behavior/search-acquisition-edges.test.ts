@@ -114,10 +114,7 @@ it('keeps Search settled with fallback subject when optional issue detail is una
 it('records dateUnknown and actionRange on unresolved Search hits and clears them once detail provides merged_at', async () => {
   const unresolved = syncRouteClient((url, call) => {
     if (url.pathname === '/search/issues' && call.query.includes('is:merged')) {
-      return json(searchBody([{
-        number: 7, user: renan, repository_url: 'https://api.github.com/repos/example/project',
-        pull_request: { merged_at: 'not-a-date' },
-      }]))
+      return json(searchBody([mergedPrHit('not-a-date')]))
     }
     if (url.pathname === '/repos/example/project/pulls/7') return new Response(null, { status: 503 })
   })
@@ -131,10 +128,7 @@ it('records dateUnknown and actionRange on unresolved Search hits and clears the
 
   const resolved = syncRouteClient((url, call) => {
     if (url.pathname === '/search/issues' && call.query.includes('is:merged')) {
-      return json(searchBody([{
-        number: 7, user: renan, repository_url: 'https://api.github.com/repos/example/project',
-        pull_request: {},
-      }]))
+      return json(searchBody([mergedPrHit()]))
     }
     if (url.pathname === '/repos/example/project/pulls/7') {
       return json({ ...pr, merged_at: '2026-12-19T12:28:52Z' })

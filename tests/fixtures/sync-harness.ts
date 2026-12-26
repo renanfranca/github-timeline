@@ -3,9 +3,9 @@ import { GitHubRest } from '../../scripts/timeline/adapters/github-rest'
 import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
 import { json, profile, renan, repo } from './public-activity'
 
-export type RecordedCall = { path: string; query: string; page: string; authenticated: boolean }
+export type RecordedCall = { path: string; query: string; page: string }
 export type RouteHandler = (url: URL, call: RecordedCall) => Response | undefined | Promise<Response | undefined>
-export type ClientOptions = { token?: string; now?: () => number; retryAt?: number; publicRetryAt?: number }
+export type ClientOptions = { token?: string; now?: () => number; retryAt?: number }
 
 export function syncStore(root: string, clock?: () => string): SnapshotStore {
   const store = new SnapshotStore(root, clock)
@@ -20,8 +20,8 @@ export const searchBody = (items: unknown[] = [], overrides: Record<string, unkn
   total_count: items.length, incomplete_results: false, items, ...overrides,
 })
 
-export function pagedJson(value: unknown, nextUrl?: string, extraHeaders: Record<string, string> = {}): Response {
-  const headers = new Headers({ 'content-type': 'application/json', ...extraHeaders })
+export function pagedJson(value: unknown, nextUrl?: string): Response {
+  const headers = new Headers({ 'content-type': 'application/json' })
   if (nextUrl) headers.set('link', `<${nextUrl}>; rel="next"`)
   return new Response(JSON.stringify(value), { headers })
 }
@@ -71,13 +71,12 @@ export function syncRouteClient(route: RouteHandler = () => undefined, options: 
   const client = new GitHubRest({
     ...options,
     sleep: async () => {},
-    transport: async (input, init) => {
+    transport: async input => {
       const url = new URL(String(input))
       const call: RecordedCall = {
         path: url.pathname,
         query: url.searchParams.get('q') ?? '',
         page: url.searchParams.get('page') ?? '1',
-        authenticated: new Headers(init?.headers).has('authorization'),
       }
       calls.push(call)
       return (await route(url, call)) ?? defaultResponse(url)

@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { synchronize } from '../../scripts/timeline/synchronize'
 import { json } from '../fixtures/public-activity'
 import { temporaryRoots } from '../fixtures/temporary-roots'
-import { commitHit, day, pushEvent, searchBody, syncRouteClient, syncStore } from '../fixtures/sync-harness'
+import { commitHit, day, pushEvent, syncRouteClient, syncStore } from '../fixtures/sync-harness'
 
 const tempRoot = temporaryRoots('timeline-sync-orch-')
 
@@ -46,10 +46,7 @@ it.each([
   const now = Date.parse('2026-12-20T12:00:00Z')
   const store = syncStore(tempRoot())
   store.update({ recentFrom, settled })
-  const { client, calls } = syncRouteClient(
-    url => url.pathname.startsWith('/search/') ? json(searchBody()) : undefined,
-    { now: () => now, retryAt: retryOffset > 0 ? now + retryOffset : now },
-  )
+  const { client, calls } = syncRouteClient(undefined, { now: () => now, retryAt: now + retryOffset })
 
   const result = await synchronize(store, client, 'recent', {}, now, { enabled: 'true', from: '2026-10-01' })
 

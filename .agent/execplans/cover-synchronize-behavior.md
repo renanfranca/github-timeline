@@ -8,7 +8,7 @@ After this plan is complete:
 
 - Every behavioral scenario in Milestones 1 through 5 has an automated Vitest test under `tests/behavior/` exercising only public exports (`synchronize`, `acquireSearch`, `acquireEvents`) with fake `GitHubRest` transport and temporary `SnapshotStore` directories.
 - Each milestone's scenarios are proven to catch a corresponding fault via targeted mutation in an isolated temporary copy outside the repository (deleted afterward).
-- No production file changes (`src/`, `scripts/`, `docs/`, `timeline-data/`, `.github/`, config files stay identical to `main`).
+- No other production, configuration, or data file changes beyond the maintainer-approved bugfix `b8d15e2` in `scripts/timeline/synchronize.ts` (`src/`, `docs/`, `timeline-data/`, `.github/`, config files, and all other `scripts/` files stay identical to `main`).
 - All repository sensors pass (`npm run verify` and `npm run secret:sensor`), with zero new mocks (`vi.mock`, `vi.fn`, `vi.spyOn`), zero `jscpd` duplication findings, and every new or updated test/fixture file within ESLint's 200 counted-line limit.
 - A final Stryker 10 confirmation pass on `scripts/timeline/synchronize.ts` in an isolated temporary copy (deleted afterward) measures the mutation-score improvement and records the remaining justified survivors in `Progress`.
 
@@ -33,7 +33,7 @@ After this plan is complete:
 
 **Hard limits:**
 
-- Change only files under `tests/` and this plan file. Do not edit any production code, configuration, or data file. If a scenario reveals a genuine production bug, stop and report it rather than silently altering production code.
+- Change only files under `tests/` and this plan file (except the maintainer-approved bugfix `b8d15e2` in `scripts/timeline/synchronize.ts`, recorded in Decision 4). Do not edit any other production code, configuration, or data file. If a scenario reveals a genuine production bug, stop and report it rather than silently altering production code.
 - Keep every existing unit test name and assertion intact.
 - Add no `vi.mock`, `vi.fn`, or `vi.spyOn` calls. Use `GitHubRest` with a fake `transport` (and `sleep: async () => {}`) and `SnapshotStore` in temporary directories via `tests/fixtures/temporary-roots.ts`.
 - Assert only observable outputs and side effects (events, coverage status/reasons, settled ranges, `manifest.lastUpdated`, `manifest.recentThrough`, returned `state`/`archiveManual`/`context`, saved/omitted `sources`, HTTP requests made or avoided, rejection). Do not assert internal error message strings or internal helper details.
@@ -213,7 +213,7 @@ Final validation commands to run after Milestone 6 (every item must exit 0 or pr
 - `export PATH="$HOME/.nvm/versions/node/v24.22.3/bin:$HOME/.local/bin:$PATH"`
 - `npm run verify` — exits 0 (ESLint, `dup:sensor` with 0 clones, `typecheck`, full Vitest suite retaining all 183 baseline test names plus the new tests, `timeline:validate`, `docs:build`, and full Playwright e2e suite).
 - `npm run secret:sensor` — prints `SENSOR gitleaks: PASS (0 findings)` (never `UNAVAILABLE`).
-- `git diff --exit-code main -- src scripts docs timeline-data .github playwright.config.ts eslint.config.js .jscpd.json package.json` — exits 0 (zero production or config changes).
+- `git diff --exit-code main -- src scripts ':!scripts/timeline/synchronize.ts' docs timeline-data .github playwright.config.ts eslint.config.js .jscpd.json package.json` — exits 0 (no production or config changes beyond `b8d15e2` in `scripts/timeline/synchronize.ts`).
 - `git status --porcelain --untracked-files=all` — shows only files under `tests/` and `.agent/execplans/cover-synchronize-behavior.md`.
 - `git diff --check` — exits 0.
 - Confirm no temporary `/tmp/stryker-*` or mutation copy remains on disk.
