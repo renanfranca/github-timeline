@@ -148,13 +148,13 @@ it('retries an unfinished push comparison and adds an older authored child witho
       })
       return json({ total_count: 0, incomplete_results: false, items: [] })
     } })
-    const first = await synchronize(store, client(), 'recent', {}, Date.parse('2026-12-21T12:00:00Z'))
+    const first = await synchronize(store, client(), 'recent', { now: Date.parse('2026-12-21T12:00:00Z') })
     expect(first.failed).toBe(true)
     expect(first.snapshot.events.map(row => row.type)).toEqual(['push'])
     expect(first.snapshot.manifest.collector.settled['rest-events']).toEqual([{ from: '2026-12-19', to: '2026-12-19' }])
     fail = false
     calls.length = 0
-    const retry = await synchronize(new SnapshotStore(root), client(), 'recent', {}, Date.parse('2026-12-21T18:00:00Z'))
+    const retry = await synchronize(new SnapshotStore(root), client(), 'recent', { now: Date.parse('2026-12-21T18:00:00Z') })
     expect(retry.failed).toBe(false)
     expect(retry.snapshot.events.map(row => [row.type, row.localDate])).toEqual([
       ['push', '2026-12-20'], ['commit', '2026-12-20'], ['commit', '2026-12-19'],
@@ -167,7 +167,7 @@ it('retries an unfinished push comparison and adds an older authored child witho
     expect(calls.filter(path => path.startsWith('/search/'))).toEqual([])
     expect(retry.snapshot.manifest.collector.settled['rest-events']).toEqual([{ from: '2026-12-19', to: '2026-12-20' }])
     calls.length = 0
-    await synchronize(store, client(), 'recent', {}, Date.parse('2026-12-21T19:00:00Z'))
+    await synchronize(store, client(), 'recent', { now: Date.parse('2026-12-21T19:00:00Z') })
     expect(calls).toEqual([])
   } finally { rmSync(root, { recursive: true, force: true }) }
 })

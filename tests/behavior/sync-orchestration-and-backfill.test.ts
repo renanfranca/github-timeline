@@ -28,7 +28,7 @@ it.each([
     }
   })
 
-  const result = await synchronize(store, client, day('2026-12-19'), {}, Date.parse('2026-12-20T12:00:00Z'))
+  const result = await synchronize(store, client, day('2026-12-19'), { now: Date.parse('2026-12-20T12:00:00Z') })
 
   expect(result.failed).toBe(false)
   expect(calls.some(c => c.path.includes('/compare/'))).toBe(expectedCompare)
@@ -48,7 +48,7 @@ it.each([
   store.update({ recentFrom, settled })
   const { client, calls } = syncRouteClient(undefined, { now: () => now, retryAt: now + retryOffset })
 
-  const result = await synchronize(store, client, 'recent', {}, now, { enabled: 'true', from: '2026-10-01' })
+  const result = await synchronize(store, client, 'recent', { now, config: { enabled: 'true', from: '2026-10-01' } })
 
   expect(result.failed).toBe(false)
   const historyQueries = calls.filter(c => c.path.startsWith('/search/') && c.query.includes(targetPrefix))
@@ -73,7 +73,7 @@ it('marks rest-events missed on historical backfill only at or beyond the 30-day
       'rest-search': [{ from: '2026-12-18', to: '2026-12-18' }],
     },
   })
-  const within = await synchronize(storeWithin, syncRouteClient().client, 'recent', {}, now, { enabled: 'true', from: '2026-11-19' })
+  const within = await synchronize(storeWithin, syncRouteClient().client, 'recent', { now, config: { enabled: 'true', from: '2026-11-19' } })
   expect(within.failed).toBe(false)
   expect(within.snapshot.manifest.collector.settled['rest-search']).toEqual([{ from: '2026-12-01', to: '2026-12-18' }])
   expect(within.snapshot.manifest.collector.settled['rest-events']).toEqual([{ from: '2026-12-18', to: '2026-12-18' }])
@@ -87,7 +87,7 @@ it('marks rest-events missed on historical backfill only at or beyond the 30-day
       'rest-search': [{ from: '2026-11-20', to: '2026-12-18' }],
     },
   })
-  const expired = await synchronize(storeExpired, syncRouteClient().client, 'recent', {}, now, { enabled: 'true', from: '2026-11-19' })
+  const expired = await synchronize(storeExpired, syncRouteClient().client, 'recent', { now, config: { enabled: 'true', from: '2026-11-19' } })
   expect(expired.failed).toBe(false)
   expect(expired.snapshot.manifest.collector.settled['rest-events']).toEqual([
     { from: '2026-11-19', to: '2026-11-19' },

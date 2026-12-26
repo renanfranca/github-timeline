@@ -54,7 +54,7 @@ it('recovers older and newer pending Events dates in one feed poll without proce
       throw new Error('Closed day should not be processed')
     } })
 
-    const result = await synchronize(store, client, 'recent', {}, Date.parse('2026-12-22T12:00:00Z'))
+    const result = await synchronize(store, client, 'recent', { now: Date.parse('2026-12-22T12:00:00Z') })
     expect(result.failed).toBe(false)
     expect(result.snapshot.events.map(event => event.localDate)).toEqual(['2026-12-21', '2026-12-19'])
     expect(result.snapshot.manifest.collector.settled['rest-events']).toEqual([{ from: '2026-12-19', to: '2026-12-21' }])

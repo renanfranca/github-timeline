@@ -18,7 +18,7 @@ it('advances manifest.lastUpdated only when a run records events or settled days
   const allFail = clockedStore()
   allFail.store.update({ window: { from: null, through: '2026-12-17' } })
   allFail.setClock(t1)
-  const rA = await synchronize(allFail.store, syncRouteClient(() => new Response(null, { status: 503 })).client, 'recent', {}, Date.parse(t1))
+  const rA = await synchronize(allFail.store, syncRouteClient(() => new Response(null, { status: 503 })).client, 'recent', { now: Date.parse(t1) })
   expect(rA.failed).toBe(true)
   expect(rA.snapshot.manifest.lastUpdated).toBe(t0)
 
@@ -35,7 +35,7 @@ it('advances manifest.lastUpdated only when a run records events or settled days
   const rB = await synchronize(
     histFail.store,
     syncRouteClient(url => url.pathname.startsWith('/search/') ? new Response(null, { status: 503 }) : undefined).client,
-    'recent', {}, Date.parse(t1), { enabled: 'true', from: '2026-10-01' },
+    'recent', { now: Date.parse(t1), config: { enabled: 'true', from: '2026-10-01' } },
   )
   expect(rB.failed).toBe(true)
   expect(rB.snapshot.manifest.lastUpdated).toBe(t0)
@@ -52,7 +52,7 @@ it('advances manifest.lastUpdated only when a run records events or settled days
       }
       if (url.pathname === '/repos/example/project/pulls/7') return new Response(null, { status: 503 })
     }).client,
-    interval('2026-12-18', '2026-12-19'), {}, Date.parse(t1),
+    interval('2026-12-18', '2026-12-19'), { now: Date.parse(t1) },
   )
   expect(rC.failed).toBe(true)
   expect(rC.snapshot.manifest.lastUpdated).toBe(t1)
@@ -72,7 +72,7 @@ it('advances manifest.lastUpdated only when a run records events or settled days
       }
       if (url.pathname.endsWith('/events/public')) return new Response(null, { status: 503 })
     }).client,
-    day('2026-12-19'), {}, Date.parse(t1),
+    day('2026-12-19'), { now: Date.parse(t1) },
   )
   expect(rD.failed).toBe(true)
   expect(rD.snapshot.manifest.lastUpdated).toBe(t1)
@@ -99,7 +99,7 @@ it('scopes context repository refreshes strictly to repositories active on consu
     return json({ id: match.id, full_name: match.name, private: false, visibility: 'public', html_url: `https://github.com/${match.name}` })
   })
 
-  const result = await synchronize(store, client, day('2026-12-19'), {}, Date.parse('2026-12-21T12:00:00Z'))
+  const result = await synchronize(store, client, day('2026-12-19'), { now: Date.parse('2026-12-21T12:00:00Z') })
 
   expect(result.failed).toBe(false)
   expect(result.context?.repositories.refreshed).toBe(1)
@@ -114,12 +114,12 @@ it('returns retryAt from rate limits and disables archiveManual when history is 
       : undefined,
     { token: 'test-token', now: () => now },
   )
-  const rLimited = await synchronize(syncStore(tempRoot()), limited.client, day('2026-12-19'), {}, now)
+  const rLimited = await synchronize(syncStore(tempRoot()), limited.client, day('2026-12-19'), { now })
   expect(rLimited.failed).toBe(true)
   expect(rLimited.state.retryAt).toBe(now + 300000)
 
   const automatic = syncRouteClient(undefined, { now: () => now })
-  const rAuto = await synchronize(syncStore(tempRoot()), automatic.client, 'recent', {}, now, { enabled: 'false', from: '2026-01-01' })
+  const rAuto = await synchronize(syncStore(tempRoot()), automatic.client, 'recent', { now, config: { enabled: 'false', from: '2026-01-01' } })
   expect(rAuto.failed).toBe(false)
   expect(rAuto.archiveManual).toBe(false)
   expect(rAuto.state.retryAt).toBeUndefined()

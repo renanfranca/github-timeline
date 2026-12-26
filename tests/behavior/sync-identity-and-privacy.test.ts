@@ -16,7 +16,7 @@ it.each([
     if (url.pathname === '/users/renanfranca') return json(mismatched)
   })
 
-  const result = await synchronize(store, client, day('2026-12-19'), {}, Date.parse('2026-12-20T12:00:00Z'))
+  const result = await synchronize(store, client, day('2026-12-19'), { now: Date.parse('2026-12-20T12:00:00Z') })
 
   expect(result.failed).toBe(true)
   expect(result.snapshot.events).toEqual([])
@@ -100,7 +100,7 @@ it('preserves stored historical subject while merging sourceRefs during re-synch
     }
   })
 
-  const result = await synchronize(store, client, day('2026-11-30'), {}, Date.parse('2026-12-01T12:00:00Z'))
+  const result = await synchronize(store, client, day('2026-11-30'), { now: Date.parse('2026-12-01T12:00:00Z') })
 
   expect(result.failed).toBe(false)
   expect(result.snapshot.events).toHaveLength(1)

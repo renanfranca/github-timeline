@@ -41,7 +41,7 @@ it('retains confirmed history when unrelated acquisition fails', async () => {
       if (path === '/repos/example/project') return json(repo('example/project', 42, true))
       return new Response(null, { status: 503 })
     } })
-    const result = await synchronize(store, client, parsePeriod(new URLSearchParams('month=2026-11'), ''), {}, Date.parse('2026-12-01T10:00:00Z'))
+    const result = await synchronize(store, client, parsePeriod(new URLSearchParams('month=2026-11'), ''), { now: Date.parse('2026-12-01T10:00:00Z') })
     expect(result.failed).toBe(true)
     expect(requests).not.toContain('/repos/example/project')
     expect(store.validate().events).toEqual([opening()])
@@ -79,7 +79,7 @@ it('reuses known Search and Events identities without details while verifying a 
       return new Response(null, { status: 404 })
     } })
     const period = parsePeriod(new URLSearchParams('month=2026-11'), '')
-    const result = await synchronize(store, client(), period, {}, Date.parse('2026-12-01T10:00:00Z'))
+    const result = await synchronize(store, client(), period, { now: Date.parse('2026-12-01T10:00:00Z') })
     expect(result.failed).toBe(false)
     expect(result.snapshot.events.find(event => event.type === 'pr_opened')).toEqual({
       ...previous, sourceRefs: [{ source: 'rest-events', id: '900' }, { source: 'rest-search', id: 'pr_opened:7' }],
@@ -91,7 +91,7 @@ it('reuses known Search and Events identities without details while verifying a 
 
     store.remove(previous.id)
     requests.length = 0
-    const replay = await synchronize(new SnapshotStore(root), client(), period, {}, Date.parse('2026-12-01T10:00:00Z'))
+    const replay = await synchronize(new SnapshotStore(root), client(), period, { now: Date.parse('2026-12-01T10:00:00Z') })
     expect(replay.failed).toBe(false)
     expect(replay.snapshot.events.map(event => event.type)).toEqual(['pr_merged'])
     expect(requests.filter(path => path.startsWith('/repos/'))).toEqual(['/repos/example/project'])

@@ -54,8 +54,10 @@ try {
     const period = values.recent ? 'recent' : parsePeriod(new URLSearchParams({ from: values.from!, to: values.to! }), '')
     const state = readCollectorState()
     const client = new GitHubRest({ token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN, retryAt: state.retryAt, publicRetryAt: state.publicRetryAt })
-    const result = await synchronize(store, client, period, state, Date.now(), {
-      enabled: process.env.TIMELINE_HISTORY_ENABLED, from: process.env.TIMELINE_HISTORY_FROM,
+    const result = await synchronize(store, client, period, {
+      state,
+      now: Date.now(),
+      config: { enabled: process.env.TIMELINE_HISTORY_ENABLED, from: process.env.TIMELINE_HISTORY_FROM },
     })
     saveCollectorState(result.state)
     console.log(`Snapshot: ${result.snapshot.events.length} events, ${result.snapshot.manifest.months.length} months.`)

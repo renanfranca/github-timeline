@@ -13,7 +13,7 @@ it.each([
   const store = syncStore(tempRoot())
   const { client, calls } = syncRouteClient()
 
-  await expect(synchronize(store, client, day('2026-12-20'), {}, Date.parse(nowIso))).rejects.toThrow()
+  await expect(synchronize(store, client, day('2026-12-20'), { now: Date.parse(nowIso) })).rejects.toThrow()
   expect(calls).toEqual([])
 })
 
@@ -33,9 +33,7 @@ it('clamps ongoing manual days to now, leaves recentThrough unchanged, and disab
     store,
     client,
     interval('2026-12-19', '2026-12-20'),
-    {},
-    Date.parse('2026-12-20T15:00:00Z'),
-    { enabled: 'true', from: '2026-01-01' },
+    { now: Date.parse('2026-12-20T15:00:00Z'), config: { enabled: 'true', from: '2026-01-01' } },
   )
 
   expect(result.failed).toBe(false)
