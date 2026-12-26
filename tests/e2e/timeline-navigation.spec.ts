@@ -125,11 +125,12 @@ for (const locale of ['en', 'pt'] as const) {
   test(`real projection has a compact accessible feed in ${locale}`, async ({ page }, testInfo) => {
     const pt = locale === 'pt'
     await page.goto(pt ? 'pt/' : './')
+    const filters = page.locator('.filters')
     const firstActivity = page.locator('.event-row').first()
-    const search = page.getByLabel(pt ? 'Buscar títulos' : 'Search titles')
-    const period = page.getByLabel(pt ? 'Período' : 'Period')
-    const type = page.getByLabel(pt ? 'Tipo de atividade' : 'Activity type', { exact: true })
-    const disclosure = page.getByRole('button', { name: pt ? 'Filtros' : 'Filters', exact: true })
+    const search = filters.getByLabel(pt ? 'Buscar títulos' : 'Search titles', { exact: true })
+    const period = filters.getByLabel(pt ? 'Período' : 'Period')
+    const type = filters.getByLabel(pt ? 'Tipo de atividade' : 'Activity type', { exact: true })
+    const disclosure = filters.getByRole('button', { name: pt ? 'Filtros' : 'Filters', exact: true })
 
     await expect(firstActivity).toBeVisible({ timeout: 15_000 })
     await expect(page.locator('html')).toHaveAttribute('lang', pt ? 'pt-BR' : 'en')
