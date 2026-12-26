@@ -125,9 +125,9 @@ it('rejects the retired migrate CLI command without listing it in usage', async 
 
   const failure = await run(process.execPath, [tsx, cli, 'migrate'], { cwd: root }).catch((error: { code: number; stderr: string }) => error)
 
-  expect(failure).toMatchObject({ code: 1 })
-  if ('stderr' in failure) {
-    expect(failure.stderr).toContain('Expected validate, validate-public, prepare, query, import, sync, context, export, rebuild, or remove')
-    expect(failure.stderr).not.toContain('migrate')
-  }
+  expect(failure).toMatchObject({
+    code: 1,
+    stderr: expect.stringContaining('Expected validate, validate-public, prepare, query, import, sync, context, export, rebuild, or remove'),
+  })
+  expect(failure.stderr).not.toContain('migrate')
 })

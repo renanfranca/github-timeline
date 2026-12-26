@@ -179,6 +179,7 @@ Acceptance: canonical documentation and specification accurately name `storageVe
   - `npm run timeline:validate`: exit 0, `Validated 2746 events across 12 months.`
   - `npm run timeline:prepare && npx --no-install tsx scripts/timeline/cli.ts validate-public`: exit 0, `bc4fd5d3dd696f76ffb741b1d4eccf5a0369b7a8c56c6edbf4105f46015b0866`.
   - `git diff --check` and `git diff --exit-code -- .github/workflows`: exit 0.
+- [x] Post-review fixes (2026-12-26 on `refactor/retire-legacy-recovery`): scoped real projection filter locators to `.filters` in `tests/e2e/timeline-navigation.spec.ts` (`ba04462`, fixing strict-mode collision exposed by `origin/main` commit `5bc280d`), merged `origin/main` (`1fd17b8`) as `ce15c88`, reconciled `.agent/specifications/personal-github-timeline.md` §6.1 wording, and removed the conditional `if ('stderr' in failure)` guard in B5 (`tests/behavior/snapshot-transactions.test.ts`). Merged snapshot validated at `2786` events across 12 months with `validate-public` SHA-256 `41f1b642389f64c1fca3b9d57fa28c66b11d1993ba564957b23d0905917bd29b`.
 
 ## Validation
 
