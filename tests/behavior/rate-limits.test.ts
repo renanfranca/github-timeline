@@ -62,7 +62,7 @@ it('returns the anonymous rate limit deadline when a merged PR detail cannot be 
       return json({ total_count: items.length, incomplete_results: false, items })
     } })
 
-    const result = await synchronize(store, client, parsePeriod(new URLSearchParams('date=2026-11-30'), ''), {}, now)
+    const result = await synchronize(store, client, parsePeriod(new URLSearchParams('date=2026-11-30'), ''), { now })
 
     expect(result.failed).toBe(true)
     expect(result.state.publicRetryAt).toBe(reset * 1000)

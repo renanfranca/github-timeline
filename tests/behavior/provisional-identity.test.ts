@@ -32,10 +32,10 @@ it.each(['together', 'search-first', 'events-first'])('reconciles an issue with 
     } })
     const now = Date.parse('2026-12-20T12:00:00Z')
     const period = parsePeriod(new URLSearchParams('date=2026-12-19'), '')
-    const first = await synchronize(store, client(order !== 'events-first', order !== 'search-first'), 'recent', {}, now)
+    const first = await synchronize(store, client(order !== 'events-first', order !== 'search-first'), 'recent', { now })
     expect(first.failed).toBe(false)
     if (order !== 'events-first') expect(calls).toContain('/repos/example/project')
-    const result = order === 'together' ? first : await synchronize(new SnapshotStore(root), client(order === 'events-first', order === 'search-first'), period, {}, now)
+    const result = order === 'together' ? first : await synchronize(new SnapshotStore(root), client(order === 'events-first', order === 'search-first'), period, { now })
     expect(result.failed).toBe(false)
     expect(result.snapshot.events).toHaveLength(1)
     expect(result.snapshot.events[0]).toMatchObject({ id: 'repo:42:issue_opened:8', subject: order === 'events-first' ? 'Events title' : 'Search title', timestamp,
@@ -77,14 +77,14 @@ it.each(['search-first', 'events-first'])('keeps removed provisional or numeric 
     } })
     const now = Date.parse('2026-12-20T12:00:00Z')
     const period = parsePeriod(new URLSearchParams('date=2026-12-19'), '')
-    const first = await synchronize(store, client(order === 'search-first', order === 'events-first' ? [raw] : []), 'recent', {}, now)
+    const first = await synchronize(store, client(order === 'search-first', order === 'events-first' ? [raw] : []), 'recent', { now })
     expect(first.failed).toBe(false)
     expect(first.snapshot.events).toHaveLength(1)
     const removed = first.snapshot.events[0].id
     expect(removed).toBe(order === 'search-first' ? 'repo:example/project:issue_opened:8' : 'repo:42:issue_opened:8')
     store.remove(removed)
 
-    const replay = await synchronize(new SnapshotStore(root), client(order === 'events-first', order === 'search-first' ? [raw, other, reusedName] : [other, reusedName]), period, {}, now)
+    const replay = await synchronize(new SnapshotStore(root), client(order === 'events-first', order === 'search-first' ? [raw, other, reusedName] : [other, reusedName]), period, { now })
     expect(replay.failed).toBe(false)
     const restarted = new SnapshotStore(root)
     const expected = ['repo:42:issue_opened:9', 'repo:43:issue_opened:8']

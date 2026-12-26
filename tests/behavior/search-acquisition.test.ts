@@ -129,7 +129,7 @@ it('does not enrich irrelevant out-of-window Search hits', async () => {
       if (hit.number === 1 || hit.number === 4) return new Response(null, { status: 503 })
       return json({ ...hit, title: 'Verified title', html_url: 'https://github.com/example/project/pull/' + hit.number })
     } })
-    const result = await synchronize(store, client, 'recent', {}, Date.parse('2026-12-20T18:00:00Z'))
+    const result = await synchronize(store, client, 'recent', { now: Date.parse('2026-12-20T18:00:00Z') })
     expect(result.failed).toBe(false)
     expect(result.snapshot.events.map(event => event.timestamp)).toEqual([timestamps[2], timestamps[1]])
     expect(calls).not.toContain('/repos/example/project/pulls/1')

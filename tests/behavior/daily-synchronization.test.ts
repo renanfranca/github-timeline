@@ -23,7 +23,7 @@ it('settles successful empty days independently and retries only pending daily w
       if (failSearch && url.pathname === '/search/commits') return new Response(null, { status: 503 })
       return json({ total_count: 0, incomplete_results: false, items: [] })
     } })
-    const initial = await synchronize(store, client(), 'recent', {}, Date.parse('2026-12-20T12:00:00Z'))
+    const initial = await synchronize(store, client(), 'recent', { now: Date.parse('2026-12-20T12:00:00Z') })
     expect(initial.failed).toBe(true)
     expect(initial.snapshot.manifest.collector).toMatchObject({
       recentFrom: '2026-12-19', settled: { 'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }] },
@@ -31,15 +31,15 @@ it('settles successful empty days independently and retries only pending daily w
     expect(initial.snapshot.manifest.collector.settled['rest-search']).toBeUndefined()
     failSearch = false
     calls.length = 0
-    const recovered = await synchronize(new SnapshotStore(root), client(), 'recent', {}, Date.parse('2026-12-20T18:00:00Z'))
+    const recovered = await synchronize(new SnapshotStore(root), client(), 'recent', { now: Date.parse('2026-12-20T18:00:00Z') })
     expect(recovered.failed).toBe(false)
     expect(calls.some(call => call.includes('created:2026-12-19T03:00:00Z..2026-12-20T02:59:59Z'))).toBe(true)
     expect(calls.some(call => call.endsWith('/events/public'))).toBe(false)
     expect(recovered.snapshot.manifest.recentThrough).toBe('2026-12-19')
     calls.length = 0
-    await synchronize(new SnapshotStore(root), client(), 'recent', {}, Date.parse('2026-12-20T19:00:00Z'))
+    await synchronize(new SnapshotStore(root), client(), 'recent', { now: Date.parse('2026-12-20T19:00:00Z') })
     expect(calls).toEqual([])
-    const next = await synchronize(store, client(), 'recent', {}, Date.parse('2026-12-21T12:00:00Z'))
+    const next = await synchronize(store, client(), 'recent', { now: Date.parse('2026-12-21T12:00:00Z') })
     expect(next.snapshot.manifest.collector.settled['rest-search']).toEqual([{ from: '2026-12-19', to: '2026-12-20' }])
     expect(calls.filter(call => call.includes('created:')).every(call => call.includes('2026-12-20T03:00:00Z..2026-12-21T02:59:59Z'))).toBe(true)
   } finally { rmSync(root, { recursive: true, force: true }) }
@@ -64,11 +64,11 @@ it('collects the latest eligible day despite a failed day from the previous mont
       return json({ total_count: 0, incomplete_results: false, items: [] })
     } })
 
-    const first = await synchronize(store, client(), 'recent', {}, Date.parse('2027-01-01T12:00:00Z'))
+    const first = await synchronize(store, client(), 'recent', { now: Date.parse('2027-01-01T12:00:00Z') })
     expect(first.failed).toBe(true)
     queries.length = 0
     eventsRequests = 0
-    const next = await synchronize(store, client(), 'recent', {}, Date.parse('2027-01-02T12:00:00Z'))
+    const next = await synchronize(store, client(), 'recent', { now: Date.parse('2027-01-02T12:00:00Z') })
     expect(next.failed).toBe(true)
     expect(queries[0]).toContain('2027-01-01T03:00:00Z..2027-01-02T02:59:59Z')
     expect(queries.some(query => query.includes('2026-12-31T03:00:00Z..2027-01-01T02:59:59Z'))).toBe(true)
@@ -77,7 +77,7 @@ it('collects the latest eligible day despite a failed day from the previous mont
 
     failOld = false
     queries.length = 0
-    const recovered = await synchronize(store, client(), 'recent', {}, Date.parse('2027-01-03T12:00:00Z'))
+    const recovered = await synchronize(store, client(), 'recent', { now: Date.parse('2027-01-03T12:00:00Z') })
     expect(recovered.failed).toBe(false)
     expect(queries[0]).toContain('2027-01-02T03:00:00Z..2027-01-03T02:59:59Z')
     expect(queries.some(query => query.includes('2026-12-31T03:00:00Z..2027-01-01T02:59:59Z'))).toBe(true)
@@ -99,10 +99,10 @@ it('reports unresolved conflicting official identity and leaves the affected day
       if (path === '/repos/example/other') return json({ ...repo, id: 43, full_name: 'example/other', html_url: 'https://github.com/example/other' })
       return json({ total_count: 0, incomplete_results: false, items: [] })
     } })
-    await synchronize(store, client(false), parsePeriod(new URLSearchParams('date=2026-12-19'), ''), {}, Date.parse('2026-12-20T12:00:00Z'))
+    await synchronize(store, client(false), parsePeriod(new URLSearchParams('date=2026-12-19'), ''), { now: Date.parse('2026-12-20T12:00:00Z') })
     store.update({ recentFrom: '2026-12-20' })
 
-    const result = await synchronize(store, client(true), 'recent', {}, Date.parse('2026-12-21T18:00:00Z'))
+    const result = await synchronize(store, client(true), 'recent', { now: Date.parse('2026-12-21T18:00:00Z') })
     expect(result.failed).toBe(true)
     expect(result.snapshot.events.map(event => event.repository.id)).toEqual([42])
     expect(result.snapshot.manifest.gaps).toContain('Unresolved event identity conflict')
@@ -116,12 +116,12 @@ it('persists the first eligible anchor before transport failure and recovers the
   try {
     const store = new SnapshotStore(root)
     store.initialize()
-    const failed = await synchronize(store, new GitHubRest({ sleep: async () => {}, transport: async () => new Response(null, { status: 503 }) }), 'recent', {}, Date.parse('2026-12-20T10:59:59Z'))
+    const failed = await synchronize(store, new GitHubRest({ sleep: async () => {}, transport: async () => new Response(null, { status: 503 }) }), 'recent', { now: Date.parse('2026-12-20T10:59:59Z') })
     expect(failed.failed).toBe(true)
     expect(failed.snapshot.manifest.collector.recentFrom).toBe('2026-12-18')
     expect(failed.snapshot.manifest.collector.settled).toEqual({})
     const queries: string[] = []
-    const next = await synchronize(new SnapshotStore(root), emptySearchClient(queries), 'recent', {}, Date.parse('2026-12-21T12:00:00Z'))
+    const next = await synchronize(new SnapshotStore(root), emptySearchClient(queries), 'recent', { now: Date.parse('2026-12-21T12:00:00Z') })
     expect(next.failed).toBe(false)
     expect(queries).toHaveLength(8)
     expect(queries.slice(0, 4).every(query => query.includes('2026-12-20T03:00:00Z..2026-12-21T02:59:59Z'))).toBe(true)

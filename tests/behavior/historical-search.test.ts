@@ -16,7 +16,7 @@ it('pauses and resumes missing historical Search slices while daily work and the
     const queries: string[] = []
     const client = () => emptySearchClient(queries)
     const run = (day: number, enabled?: string, from?: string) => synchronize(
-      new SnapshotStore(root), client(), 'recent', {}, Date.parse('2026-12-' + day + 'T12:00:00Z'), { enabled, from },
+      new SnapshotStore(root), client(), 'recent', { now: Date.parse('2026-12-' + day + 'T12:00:00Z'), config: { enabled, from } },
     )
     const first = await run(21, 'true', '2020-01-15')
     expect(first.failed).toBe(false)
@@ -63,7 +63,7 @@ it('preserves previous Events consultation evidence when historical Search reach
       if (path.startsWith('/search/')) return json({ total_count: 0, incomplete_results: false, items: [] })
       throw new Error('Expired Events interval should not be requested')
     } })
-    const result = await synchronize(store, client, 'recent', {}, Date.parse('2026-12-20T12:00:00Z'), { enabled: 'true', from: '2026-10-01' })
+    const result = await synchronize(store, client, 'recent', { now: Date.parse('2026-12-20T12:00:00Z'), config: { enabled: 'true', from: '2026-10-01' } })
     expect(result.failed).toBe(false)
     const october = result.snapshot.manifest.months.find(month => month.month === '2026-10')
     expect(october?.coverage.filter(record => record.source === 'rest-events')).toEqual([

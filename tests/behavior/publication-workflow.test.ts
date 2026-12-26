@@ -40,7 +40,7 @@ it('persists an actual partially acquired snapshot and permits publication witho
       if (!failSearch && path.startsWith('/search/')) return json({ total_count: 0, incomplete_results: false, items: [] })
       return new Response(null, { status: 503 })
     } })
-    const acquisition = await synchronize(store, client(), 'recent', {}, Date.parse('2026-12-20T12:00:00Z'))
+    const acquisition = await synchronize(store, client(), 'recent', { now: Date.parse('2026-12-20T12:00:00Z') })
     expect(acquisition.failed).toBe(true)
     expect(acquisition.snapshot.events).toHaveLength(1)
     const output = join(root, 'output')
@@ -71,7 +71,7 @@ it('persists an actual partially acquired snapshot and permits publication witho
     expect(readFileSync(output, 'utf8')).toContain('acquisition=2')
     expect(readFileSync(summary, 'utf8')).toContain('Acquisition incomplete')
     failSearch = false
-    const recovered = await synchronize(new SnapshotStore(store.root), client(), 'recent', {}, Date.parse('2026-12-20T18:00:00Z'))
+    const recovered = await synchronize(new SnapshotStore(store.root), client(), 'recent', { now: Date.parse('2026-12-20T18:00:00Z') })
     expect(recovered.failed).toBe(false)
     expect(recovered.snapshot.events).toHaveLength(1)
     expect(recovered.snapshot.manifest.collector.settled['rest-search']).toEqual([{ from: '2026-12-19', to: '2026-12-19' }])
