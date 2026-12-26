@@ -294,7 +294,7 @@ export async function synchronize(
         result = acquired
       } else result = await acquireSearch(client, selected, known, bounds)
     } catch {
-      result = { events: [], captures: [], failed: true, settled: [], coverage: ranges.map(item => ({ source, ...item, status: 'deferred', reasons: ['identity-or-acquisition-failed'] })) }
+      result = { events: [], captures: [], failed: true, settled: [], coverage: ranges.map(({ from, to }) => ({ source, from, to, status: 'deferred', reasons: ['identity-or-acquisition-failed'] })) }
     }
     consultedDays.push(...result.settled)
     const updated = store.update({
@@ -343,7 +343,8 @@ export async function synchronize(
     const bounds = utcBounds(period)
     if (Date.parse(bounds.start) >= now) throw new Error('Acquisition interval is in the future')
     if (Date.parse(bounds.end) > now) bounds.end = new Date(now).toISOString()
-    for (const source of sources) await runLane(source, periodOf(bounds), bounds)
+    const { from, to } = periodOf(bounds)
+    for (const source of sources) await runLane(source, { from, to }, bounds)
   }
   // Context capture never changes the synchronization outcome or blocks publication.
   let context: ContextSummary | undefined
