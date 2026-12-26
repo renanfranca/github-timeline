@@ -1,7 +1,8 @@
 import { expect, it, vi } from 'vitest'
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { backfillContext } from '../../scripts/timeline/context'
+import { logicalHash } from '../../scripts/timeline/known-events'
 import type { TimelineEvent } from '../../src/timeline/events'
 import { opening } from '../fixtures/activity'
 import { backfillFixture, fakeClient, publicRepo, tree, type Call } from '../fixtures/context-github-fakes'
@@ -66,11 +67,6 @@ it('reports a deleted PR, a private repository and another author without publis
   const foreign = opening({ id: 'repo:42:issue_comment:77', type: 'issue_comment', resource: { number: 3, id: 77 }, url: 'https://github.com/example/project/issues/3#issuecomment-77' } as Partial<TimelineEvent>)
   const leaked = opening({ id: 'repo:42:pr_opened:10', resource: { number: 10 }, url: 'https://github.com/example/project/pull/10' })
   store.update({ events: [deleted, hidden, foreign, leaked] })
-  const manifestPath = join(store.root, 'manifest.json')
-  const raw = JSON.parse(readFileSync(manifestPath, 'utf8'))
-  const { logicalHash } = await import('../../scripts/timeline/known-events')
-  raw.legacySources = Object.fromEntries([deleted, hidden, foreign, leaked].map(event => [logicalHash(event.id), 'missing']).sort())
-  writeFileSync(manifestPath, JSON.stringify(raw, null, 2) + '\n')
   const responses = {
     '/repos/example/project': publicRepo(42, 'example/project'),
     '/repos/example/hidden': { ...publicRepo(44, 'example/hidden'), private: true, visibility: 'private' },
@@ -88,10 +84,10 @@ it('reports a deleted PR, a private repository and another author without publis
   expect(calls.findIndex(call => call.path.startsWith('/repos/example/project/'))).toBeGreaterThan(repositoryCheck)
   const snapshot = store.read()
   expect(JSON.stringify(snapshot.sources)).not.toContain('Private text')
-  expect(snapshot.manifest.legacySources).toEqual(Object.fromEntries([
-    [logicalHash(deleted.id), 'unavailable'], [logicalHash(hidden.id), 'unavailable'],
-    [logicalHash(foreign.id), 'recovered'], [logicalHash(leaked.id), 'unavailable'],
-  ].sort()))
+  expect('legacySources' in snapshot.manifest).toBe(false)
+  expect('legacyAttempts' in snapshot.manifest).toBe(false)
+  expect('legacyRecovery' in snapshot.manifest).toBe(false)
+  expect(snapshot.sources.find(capture => capture.identity.endsWith('/issues/comments/77'))?.kind).toBe('detail')
   expect(Object.keys(snapshot.manifest.context!.unavailable).sort()).toEqual([deleted, hidden, leaked].map(event => logicalHash(event.id)).sort())
   store.prepare(target)
   expect(existsSync(join(target, 'details'))).toBe(false)

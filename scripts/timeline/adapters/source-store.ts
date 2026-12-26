@@ -21,7 +21,6 @@ const metadataSchema = z.strictObject({
 const entrySchema = metadataSchema.extend({ digest: digestSchema })
 const indexSchema = z.array(entrySchema)
 export const sourceIndexesSchema = z.record(monthSchema, digestSchema)
-export const legacySourcesSchema = z.record(digestSchema, z.enum(['missing', 'recovered', 'unavailable']))
 export type Capture = z.infer<typeof metadataSchema> & { record: Record<string, unknown> }
 export type StoredCapture = Capture & { digest: string }
 

@@ -4,7 +4,6 @@ import type { TimelineEvent } from '../../src/timeline/events'
 import { array, GitHubRest, nextPage, object } from './adapters/github-rest'
 import { normalizeEvent, normalizeSearch, sourceTimestamp, identity } from './normalize'
 import { confirmedUnavailable, explicitlyPrivate } from './visibility'
-import { recoverLegacy } from './recover-legacy'
 import { captureContext, repositoryHash, repositoryKey, type ContextSummary } from './context'
 import { logicalHash } from './known-events'
 import { Evidence } from './evidence'
@@ -338,16 +337,6 @@ export async function synchronize(
           })
         }
         await runLane('rest-search', range)
-      }
-      if (client.retryAt <= now) {
-        const recovery = await recoverLegacy(store, snapshot, client, {
-          from: history.from, through, now, poll,
-          search: (period, known) => acquireSearch(client, period, known),
-          feed: (period, state, known) => acquireEvents(client, period, state, now, known),
-        })
-        snapshot = recovery.snapshot
-        poll = recovery.poll
-        failed ||= recovery.failed
       }
     }
   } else {

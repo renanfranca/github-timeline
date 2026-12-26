@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
 import { synchronize } from '../../scripts/timeline/synchronize'
 import { GitHubError, GitHubRest } from '../../scripts/timeline/adapters/github-rest'
+import { collectorStateSchema } from '../../scripts/timeline/collector-state'
 import { parsePeriod } from '../../src/timeline/calendar'
 import { renan, profile, repo, pr, json } from '../fixtures/public-activity'
 
@@ -88,4 +89,12 @@ it('honors a saved anonymous deadline without anonymous requests while authentic
   await client.request('/repos/example/project', true)
 
   expect(seen).toEqual(['authenticated /users/renanfranca', 'anonymous /repos/example/project'])
+})
+
+it('validates publicRetryAt in collector state schema', () => {
+  expect(collectorStateSchema.safeParse({ retryAt: 12345, publicRetryAt: 67890 })).toEqual({
+    success: true,
+    data: { retryAt: 12345, publicRetryAt: 67890 },
+  })
+  expect(collectorStateSchema.safeParse({ retryAt: 12345, publicRetryAt: -1 }).success).toBe(false)
 })

@@ -93,7 +93,7 @@ it('keeps commit exclusions repository-scoped and push exclusions occurrence-sco
   expect(result.events.map(event => event.id).sort()).toEqual([otherCommit.id, otherPush.id].sort())
 })
 
-it('preserves an existing version 4 name-only exclusion and bridges replay using retained original associations', () => {
+it('preserves an existing exact name-only exclusion and bridges replay using retained original associations', () => {
   const root = temporaryRoot()
   const store = new SnapshotStore(root)
   store.initialize()
@@ -107,10 +107,6 @@ it('preserves an existing version 4 name-only exclusion and bridges replay using
   const manifest = { ...removed.manifest, collector: { ...removed.manifest.collector, exclusions: oldExclusions } }
   const manifestPath = join(root, 'manifest.json')
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
-  store.migrate()
-  const migrated = readFileSync(manifestPath, 'utf8')
-  store.migrate()
-  expect(readFileSync(manifestPath, 'utf8')).toBe(migrated)
   expect(store.validate().manifest.collector.exclusions).toEqual(oldExclusions)
 
   const numeric = opening({ sourceRefs: [{ source: 'gharchive', id: '777' }] })

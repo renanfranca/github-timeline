@@ -19,7 +19,7 @@ Other selections: `--month YYYY-MM`, or `--from YYYY-MM-DD --to YYYY-MM-DD` (inc
 
 ## Reading the output
 
-The object has five keys: `from`, `to`, `events`, `legacy` and `records`.
+The object has four keys: `from`, `to`, `events` and `records`.
 
 `events` are the normalized timeline rows, newest first. Each has:
 
@@ -47,8 +47,6 @@ Where the useful text lives inside `record`:
 - Repository description, language and topics: the `/repos/{owner}/{repo}` record.
 
 Stored records never include diffs: the `patch` field of `files[]` entries is removed before storage. A few objects captured before that rule may still carry it.
-
-`legacy` lists events imported before original evidence was kept, as `{ id, status }`: `missing` (no source record stored yet), `recovered` (a later record was found) or `unavailable` (the resource is gone or not public). Such an event is still a verified row; it just has no `records` to quote.
 
 Many days have events but few or no `records`, because detail capture runs separately. Write from the events then, and do not guess the missing text.
 

@@ -4,6 +4,7 @@ import { promisify } from 'node:util'
 import { readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
+import type { TimelineEvent } from '../../src/timeline/events'
 import { opening } from '../fixtures/activity'
 import { temporaryRoots } from '../fixtures/temporary-roots'
 
@@ -56,4 +57,41 @@ it('exports retained evidence by action date and excludes shared originals after
   expect(after.events.map((event: { id: string }) => event.id).sort()).toEqual([second.id, other.id].sort())
   expect(store.validate().sources).toHaveLength(2)
   expect(store.validate().events.map(event => event.id).sort()).toEqual([second.id, other.id].sort())
+})
+
+it('exports four keys without legacy status and preserves later-recovery captures and capture-less events across rebuild', () => {
+  const root = temporaryRoot()
+  const store = new SnapshotStore(root, () => '2026-12-21T12:00:00Z')
+  store.initialize()
+  const recovered = opening()
+  const capture = {
+    source: 'rest-search' as const,
+    identity: '/repos/example/project/pulls/7',
+    day: '2026-11-30',
+    capturedAt: '2026-12-21T12:00:00Z',
+    kind: 'later-recovery' as const,
+    record: { number: 7, title: 'Recovered PR' },
+    events: [recovered],
+  }
+  const star = opening({
+    id: 'event:999',
+    type: 'star',
+    resource: {},
+    subject: 'Starred example/project',
+    url: 'https://github.com/example/project',
+    sourceRefs: [{ source: 'rest-events', id: '999' }],
+  } as Partial<TimelineEvent>)
+
+  store.update({ events: [recovered, star], captures: [capture] })
+  store.validate()
+  const rebuilt = store.rebuild()
+  const exported = store.export({ from: '2026-11-30', to: '2026-11-30' })
+
+  expect(rebuilt.events.map(event => event.id).sort()).toEqual([recovered.id, star.id].sort())
+  expect(Object.keys(exported).sort()).toEqual(['events', 'from', 'records', 'to'])
+  expect(exported.events.map(event => event.id).sort()).toEqual([recovered.id, star.id].sort())
+  expect(exported.records).toHaveLength(1)
+  expect(exported.records[0].provenance).toEqual([
+    expect.objectContaining({ kind: 'later-recovery', logicalIds: [recovered.id] }),
+  ])
 })

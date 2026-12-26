@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import type { TimelineEvent } from '../../src/timeline/events'
 import { isSourceObject, parseSourceJson, type StoredCapture } from './adapters/source-store'
 import type { Snapshot } from './adapters/snapshot-store'
-import { exclusionHashes, logicalHash } from './known-events'
+import { exclusionHashes } from './known-events'
 
 const hash = (parts: unknown[]) => createHash('sha256').update(JSON.stringify(parts)).digest('hex')
 
@@ -81,12 +81,5 @@ export function exportEvidence(snapshot: Snapshot, period: { from: string; to: s
     records.set(digest, entry)
   }
   const events = snapshot.events.filter(event => event.localDate >= from && event.localDate <= to && !exclusionHashes(event).some(key => exclusions.has(key)))
-  return {
-    from, to, events,
-    legacy: events.flatMap(event => {
-      const status = snapshot.manifest.legacySources[logicalHash(event.id)]
-      return status ? [{ id: event.id, status }] : []
-    }),
-    records: [...records.values()],
-  }
+  return { from, to, events, records: [...records.values()] }
 }
