@@ -3,6 +3,1240 @@
   "month": "2026-12",
   "events": [
     {
+      "id": "repo:1503935792:commit:8f16cbe4135e131146b86f301ed71b0f12888ffb",
+      "timestamp": "2026-12-26T00:08:29Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:8f16cbe4135e131146b86f301ed71b0f12888ffb"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/8f16cbe4135e131146b86f301ed71b0f12888ffb",
+      "subject": "Merge pull request #13 from renanfranca/test/cover-unguarded-conditions",
+      "type": "commit",
+      "resource": {
+        "sha": "8f16cbe4135e131146b86f301ed71b0f12888ffb"
+      }
+    },
+    {
+      "id": "repo:renanfranca/github-timeline:pr_merged:13",
+      "timestamp": "2026-12-26T00:08:29Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:13"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/13",
+      "subject": "Cover unguarded collector conditions and steady two end to end tests",
+      "type": "pr_merged",
+      "resource": {
+        "number": 13
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:13",
+      "timestamp": "2026-12-26T00:04:44Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24904909814"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:13"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/13",
+      "subject": "Cover unguarded collector conditions and steady two end to end tests",
+      "type": "pr_opened",
+      "resource": {
+        "number": 13
+      }
+    },
+    {
+      "id": "repo:1422266036:commit:2e7f7399ac70f10aadf002547c01b91e0fe48b4d",
+      "timestamp": "2026-12-25T23:50:12Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:2e7f7399ac70f10aadf002547c01b91e0fe48b4d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/commit/2e7f7399ac70f10aadf002547c01b91e0fe48b4d",
+      "subject": "Merge pull request #19 from renanfranca/feat/warm-test-compiler",
+      "type": "commit",
+      "resource": {
+        "sha": "2e7f7399ac70f10aadf002547c01b91e0fe48b4d"
+      }
+    },
+    {
+      "id": "repo:renanfranca/kof-mut:pr_merged:19",
+      "timestamp": "2026-12-25T23:50:12Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:19"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/pull/19",
+      "subject": "feat: kill mutants through a warm test compiler",
+      "type": "pr_merged",
+      "resource": {
+        "number": 19
+      }
+    },
+    {
+      "id": "repo:1422266036:pr_opened:19",
+      "timestamp": "2026-12-25T23:49:58Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24903932478"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:19"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/pull/19",
+      "subject": "feat: kill mutants through a warm test compiler",
+      "type": "pr_opened",
+      "resource": {
+        "number": 19
+      }
+    },
+    {
+      "id": "event:31332322234",
+      "timestamp": "2026-12-25T23:49:57Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31332322234"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut",
+      "subject": "refs/heads/feat/warm-test-compiler",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/feat/warm-test-compiler",
+        "before": "4f1f19c2dfc34ff531fbcf742c8a853b03e97de3",
+        "head": "cef28b45bc588d6af6f8fa7bd2ccafcee9c1a548"
+      }
+    },
+    {
+      "id": "repo:1422266036:commit:cef28b45bc588d6af6f8fa7bd2ccafcee9c1a548",
+      "timestamp": "2026-12-25T23:49:55Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:cef28b45bc588d6af6f8fa7bd2ccafcee9c1a548"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:cef28b45bc588d6af6f8fa7bd2ccafcee9c1a548"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/commit/cef28b45bc588d6af6f8fa7bd2ccafcee9c1a548",
+      "subject": "docs: correct the full check duration",
+      "type": "commit",
+      "resource": {
+        "sha": "cef28b45bc588d6af6f8fa7bd2ccafcee9c1a548"
+      }
+    },
+    {
+      "id": "event:31305877631",
+      "timestamp": "2026-12-25T23:47:37Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31305877631"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/test/cover-unguarded-conditions",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/test/cover-unguarded-conditions",
+        "before": "c2dbc000f68e11c5207911fe1d34b537983c804d",
+        "head": "5bc280d056535630f7416a738b87a495d4f5dfcb"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:5bc280d056535630f7416a738b87a495d4f5dfcb",
+      "timestamp": "2026-12-25T23:47:32Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:5bc280d056535630f7416a738b87a495d4f5dfcb"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:5bc280d056535630f7416a738b87a495d4f5dfcb"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/5bc280d056535630f7416a738b87a495d4f5dfcb",
+      "subject": "test: check the period legacy recovery sends to Search and correct two notes",
+      "type": "commit",
+      "resource": {
+        "sha": "5bc280d056535630f7416a738b87a495d4f5dfcb"
+      }
+    },
+    {
+      "id": "repo:1422266036:commit:4f1f19c2dfc34ff531fbcf742c8a853b03e97de3",
+      "timestamp": "2026-12-25T22:20:45Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:4f1f19c2dfc34ff531fbcf742c8a853b03e97de3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/commit/4f1f19c2dfc34ff531fbcf742c8a853b03e97de3",
+      "subject": "docs: remove warm test compiler plan",
+      "type": "commit",
+      "resource": {
+        "sha": "4f1f19c2dfc34ff531fbcf742c8a853b03e97de3"
+      }
+    },
+    {
+      "id": "repo:1422266036:commit:c516f87634c521d5c059e034fdc8b7e80cb5b708",
+      "timestamp": "2026-12-25T22:20:41Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c516f87634c521d5c059e034fdc8b7e80cb5b708"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/commit/c516f87634c521d5c059e034fdc8b7e80cb5b708",
+      "subject": "docs: document the warm test compiler in version 0.4.0",
+      "type": "commit",
+      "resource": {
+        "sha": "c516f87634c521d5c059e034fdc8b7e80cb5b708"
+      }
+    },
+    {
+      "id": "event:24894687401",
+      "timestamp": "2026-12-25T21:33:16Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1510737093,
+        "name": "renanfranca/enois-blog"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24894687401"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-blog",
+      "subject": "renanfranca/enois-blog",
+      "type": "star",
+      "resource": {}
+    },
+    {
+      "id": "repo:1510737093:commit:8df88d512a68fd961d4b032b109c4abb2a07a979",
+      "timestamp": "2026-12-25T21:32:16Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1510737093,
+        "name": "renanfranca/enois-blog"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:8df88d512a68fd961d4b032b109c4abb2a07a979"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-blog/commit/8df88d512a68fd961d4b032b109c4abb2a07a979",
+      "subject": "docs: add AGENTS.md for Énóis page formatting",
+      "type": "commit",
+      "resource": {
+        "sha": "8df88d512a68fd961d4b032b109c4abb2a07a979"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:c2dbc000f68e11c5207911fe1d34b537983c804d",
+      "timestamp": "2026-12-25T19:00:06Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c2dbc000f68e11c5207911fe1d34b537983c804d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/c2dbc000f68e11c5207911fe1d34b537983c804d",
+      "subject": "test: cover unguarded collector conditions and steady two e2e tests",
+      "type": "commit",
+      "resource": {
+        "sha": "c2dbc000f68e11c5207911fe1d34b537983c804d"
+      }
+    },
+    {
+      "id": "repo:1422266036:commit:15d39cfbd66a454ef1531b8f0640c78c8fcff8d2",
+      "timestamp": "2026-12-25T17:35:11Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:15d39cfbd66a454ef1531b8f0640c78c8fcff8d2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/commit/15d39cfbd66a454ef1531b8f0640c78c8fcff8d2",
+      "subject": "feat: kill mutants through a warm test compiler",
+      "type": "commit",
+      "resource": {
+        "sha": "15d39cfbd66a454ef1531b8f0640c78c8fcff8d2"
+      }
+    },
+    {
+      "id": "repo:renanfranca/kof-sifuture:pr_merged:70",
+      "timestamp": "2026-12-25T14:14:47Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:70"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/70",
+      "subject": "docs: ask for the design review before each commit",
+      "type": "pr_merged",
+      "resource": {
+        "number": 70
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:45a6459cdd8d9edac7f533243472d906e9449c15",
+      "timestamp": "2026-12-25T14:14:46Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:45a6459cdd8d9edac7f533243472d906e9449c15"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/45a6459cdd8d9edac7f533243472d906e9449c15",
+      "subject": "Merge pull request #70 from renanfranca/docs/design-review-before-commit",
+      "type": "commit",
+      "resource": {
+        "sha": "45a6459cdd8d9edac7f533243472d906e9449c15"
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_opened:70",
+      "timestamp": "2026-12-25T13:34:32Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24859863742"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:70"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/70",
+      "subject": "docs: ask for the design review before each commit",
+      "type": "pr_opened",
+      "resource": {
+        "number": 70
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:e0c5cd35ef25876ebb0833274b93984e411f0a62",
+      "timestamp": "2026-12-25T13:33:21Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e0c5cd35ef25876ebb0833274b93984e411f0a62"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/e0c5cd35ef25876ebb0833274b93984e411f0a62",
+      "subject": "docs: remove the design review ExecPlan",
+      "type": "commit",
+      "resource": {
+        "sha": "e0c5cd35ef25876ebb0833274b93984e411f0a62"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:2ff0dcdc1f26f26ae538127569b4f136a6bf4c7a",
+      "timestamp": "2026-12-25T13:32:20Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:2ff0dcdc1f26f26ae538127569b4f136a6bf4c7a"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/2ff0dcdc1f26f26ae538127569b4f136a6bf4c7a",
+      "subject": "docs: ask for the design review before each commit",
+      "type": "commit",
+      "resource": {
+        "sha": "2ff0dcdc1f26f26ae538127569b4f136a6bf4c7a"
+      }
+    },
+    {
+      "id": "event:31318314786",
+      "timestamp": "2026-12-25T13:20:50Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1482057181,
+        "name": "renanfranca/skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31318314786"
+        }
+      ],
+      "url": "https://github.com/renanfranca/skills",
+      "subject": "refs/heads/main",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/main",
+        "before": "f6f1f47b7d1997a4ba881165750b6d24fdfbfc83",
+        "head": "23c6d091fe8acf2cc35320fab052613b2be8e886"
+      }
+    },
+    {
+      "id": "repo:1482057181:commit:23c6d091fe8acf2cc35320fab052613b2be8e886",
+      "timestamp": "2026-12-25T13:20:48Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1482057181,
+        "name": "renanfranca/skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:23c6d091fe8acf2cc35320fab052613b2be8e886"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:23c6d091fe8acf2cc35320fab052613b2be8e886"
+        }
+      ],
+      "url": "https://github.com/renanfranca/skills/commit/23c6d091fe8acf2cc35320fab052613b2be8e886",
+      "subject": "Exige as revisões do repositório antes de cada commit na skill plan-handoff",
+      "type": "commit",
+      "resource": {
+        "sha": "23c6d091fe8acf2cc35320fab052613b2be8e886"
+      }
+    },
+    {
+      "id": "event:31340408249",
+      "timestamp": "2026-12-25T12:45:25Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31340408249"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/main",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/main",
+        "before": "0676f68e2acae836160ce63b63c47717be3378bc",
+        "head": "1a50c58d7267ab8dc2805c6616b65bbfdc22c184"
+      }
+    },
+    {
+      "id": "repo:renanfranca/github-timeline:pr_merged:12",
+      "timestamp": "2026-12-25T12:45:25Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:12"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/12",
+      "subject": "Enforce structural sensors and split tests and small files",
+      "type": "pr_merged",
+      "resource": {
+        "number": 12
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:1a50c58d7267ab8dc2805c6616b65bbfdc22c184",
+      "timestamp": "2026-12-25T12:45:24Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:1a50c58d7267ab8dc2805c6616b65bbfdc22c184"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:1a50c58d7267ab8dc2805c6616b65bbfdc22c184"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/1a50c58d7267ab8dc2805c6616b65bbfdc22c184",
+      "subject": "Merge pull request #12 from renanfranca/feat/structural-sensors",
+      "type": "commit",
+      "resource": {
+        "sha": "1a50c58d7267ab8dc2805c6616b65bbfdc22c184"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:12",
+      "timestamp": "2026-12-25T12:41:27Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24855910242"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:12"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/12",
+      "subject": "Enforce structural sensors and split tests and small files",
+      "type": "pr_opened",
+      "resource": {
+        "number": 12
+      }
+    },
+    {
+      "id": "event:31285317470",
+      "timestamp": "2026-12-25T12:41:25Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31285317470"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/feat/structural-sensors",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/feat/structural-sensors",
+        "before": "1145889cccc8afbb35681034cd0dcedbd615834c",
+        "head": "e960998f5aa5f84a543c3ca981fbdbaf656cc37a"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:e960998f5aa5f84a543c3ca981fbdbaf656cc37a",
+      "timestamp": "2026-12-25T12:41:23Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:e960998f5aa5f84a543c3ca981fbdbaf656cc37a"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:e960998f5aa5f84a543c3ca981fbdbaf656cc37a"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/e960998f5aa5f84a543c3ca981fbdbaf656cc37a",
+      "subject": "docs: record the approved Playwright worker cap as resolved",
+      "type": "commit",
+      "resource": {
+        "sha": "e960998f5aa5f84a543c3ca981fbdbaf656cc37a"
+      }
+    },
+    {
+      "id": "event:31309702764",
+      "timestamp": "2026-12-25T12:09:43Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31309702764"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "feat/structural-sensors",
+      "type": "ref_created",
+      "resource": {
+        "kind": "branch",
+        "ref": "feat/structural-sensors"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:1145889cccc8afbb35681034cd0dcedbd615834c",
+      "timestamp": "2026-12-25T12:09:36Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:1145889cccc8afbb35681034cd0dcedbd615834c"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:1145889cccc8afbb35681034cd0dcedbd615834c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/1145889cccc8afbb35681034cd0dcedbd615834c",
+      "subject": "feat: enforce the structural sensors with a shrinking pending list",
+      "type": "commit",
+      "resource": {
+        "sha": "1145889cccc8afbb35681034cd0dcedbd615834c"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:2e4b99032b335ac2e8f659489e49c9bd7aeffd41",
+      "timestamp": "2026-12-25T12:09:36Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:2e4b99032b335ac2e8f659489e49c9bd7aeffd41"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:2e4b99032b335ac2e8f659489e49c9bd7aeffd41"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/2e4b99032b335ac2e8f659489e49c9bd7aeffd41",
+      "subject": "refactor: split long production functions into named jobs",
+      "type": "commit",
+      "resource": {
+        "sha": "2e4b99032b335ac2e8f659489e49c9bd7aeffd41"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:3f589e5d0bc58f6745c469d7faa4e35d7e9f5bdc",
+      "timestamp": "2026-12-25T12:09:36Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:3f589e5d0bc58f6745c469d7faa4e35d7e9f5bdc"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:3f589e5d0bc58f6745c469d7faa4e35d7e9f5bdc"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/3f589e5d0bc58f6745c469d7faa4e35d7e9f5bdc",
+      "subject": "test: split long test files by behavior and cap Playwright workers",
+      "type": "commit",
+      "resource": {
+        "sha": "3f589e5d0bc58f6745c469d7faa4e35d7e9f5bdc"
+      }
+    },
+    {
+      "id": "repo:renanfranca/kof-sifuture:pr_merged:69",
+      "timestamp": "2026-12-25T12:04:45Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:69"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/69",
+      "subject": "feat: show the ranking from the main menu",
+      "type": "pr_merged",
+      "resource": {
+        "number": 69
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:5d92eb0ba79d5c3ac6e1fac4a66640ed8b61b855",
+      "timestamp": "2026-12-25T12:04:44Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:5d92eb0ba79d5c3ac6e1fac4a66640ed8b61b855"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/5d92eb0ba79d5c3ac6e1fac4a66640ed8b61b855",
+      "subject": "Merge pull request #69 from renanfranca/feat/ranking-menu-screen",
+      "type": "commit",
+      "resource": {
+        "sha": "5d92eb0ba79d5c3ac6e1fac4a66640ed8b61b855"
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_opened:69",
+      "timestamp": "2026-12-25T11:32:08Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24850810683"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:69"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/69",
+      "subject": "feat: show the ranking from the main menu",
+      "type": "pr_opened",
+      "resource": {
+        "number": 69
+      }
+    },
+    {
+      "id": "event:31354591300",
+      "timestamp": "2026-12-25T11:31:27Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31354591300"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture",
+      "subject": "refs/heads/feat/ranking-menu-screen",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/feat/ranking-menu-screen",
+        "before": "e1959b480b90dd2c9dcb789ecc70ad602ab67e94",
+        "head": "be66fe725ab6dda111ab128f22ccac3e1f1f1ad1"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:be66fe725ab6dda111ab128f22ccac3e1f1f1ad1",
+      "timestamp": "2026-12-25T11:30:01Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:be66fe725ab6dda111ab128f22ccac3e1f1f1ad1"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:be66fe725ab6dda111ab128f22ccac3e1f1f1ad1"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/be66fe725ab6dda111ab128f22ccac3e1f1f1ad1",
+      "subject": "docs: remove the ranking menu ExecPlans and the local phase specification",
+      "type": "commit",
+      "resource": {
+        "sha": "be66fe725ab6dda111ab128f22ccac3e1f1f1ad1"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:a74c1a12a6ddecee804d66d648d5d36fb14ad7cc",
+      "timestamp": "2026-12-25T11:28:44Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:a74c1a12a6ddecee804d66d648d5d36fb14ad7cc"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:a74c1a12a6ddecee804d66d648d5d36fb14ad7cc"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/a74c1a12a6ddecee804d66d648d5d36fb14ad7cc",
+      "subject": "docs: record Luna's third real task in the maintainer notes",
+      "type": "commit",
+      "resource": {
+        "sha": "a74c1a12a6ddecee804d66d648d5d36fb14ad7cc"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:e1959b480b90dd2c9dcb789ecc70ad602ab67e94",
+      "timestamp": "2026-12-25T03:00:04Z",
+      "localDate": "2026-12-25",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e1959b480b90dd2c9dcb789ecc70ad602ab67e94"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/e1959b480b90dd2c9dcb789ecc70ad602ab67e94",
+      "subject": "docs: record the ranking menu design fixes",
+      "type": "commit",
+      "resource": {
+        "sha": "e1959b480b90dd2c9dcb789ecc70ad602ab67e94"
+      }
+    },
+    {
       "id": "repo:1378454064:commit:97fd694f01e23e47a5ce7efa8364191047b153ab",
       "timestamp": "2026-12-25T02:45:13Z",
       "localDate": "2026-12-24",

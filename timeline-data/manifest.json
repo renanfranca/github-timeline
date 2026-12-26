@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-26T03:23:37.087Z",
+  "lastUpdated": "2026-12-26T11:07:10.108Z",
   "window": {
     "from": "2026-01-01",
-    "through": "2026-12-24"
+    "through": "2026-12-25"
   },
-  "recentThrough": "2026-12-24",
+  "recentThrough": "2026-12-25",
   "months": [
     {
       "month": "2026-12",
       "filename": "2026/2026-12.json",
-      "digest": "15f167fed71a950a6120374a96ac75a2aa4743648d80d647f96c1909f3d6f961",
-      "count": 451,
+      "digest": "978ce82d0daeed6a9121074b09426feed4ce15acbf63f0e62e0c3b8f63e27ea1",
+      "count": 491,
       "coverage": [
         {
           "source": "rest-events",
@@ -40,7 +40,7 @@
         {
           "source": "rest-events",
           "from": "2026-12-21",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "status": "partial",
           "reasons": [
             "events-retention-limit",
@@ -50,7 +50,7 @@
         {
           "source": "rest-search",
           "from": "2026-12-01",
-          "to": "2026-12-24",
+          "to": "2026-12-25",
           "status": "consulted",
           "reasons": [
             "search-index-and-default-branch-limits"
@@ -407,7 +407,7 @@
       "rest-search": [
         {
           "from": "2026-01-01",
-          "to": "2026-12-24"
+          "to": "2026-12-25"
         }
       ],
       "rest-events": [
@@ -417,7 +417,7 @@
         },
         {
           "from": "2026-12-20",
-          "to": "2026-12-24"
+          "to": "2026-12-25"
         }
       ]
     },
@@ -435,7 +435,7 @@
     "2026-09": "86b9365cb28ddae2876fc83d136145e6b1fb94455f2e6b6d6a5de3f079eecab6",
     "2026-10": "c1a7ad52e4200a95e5b9f76126cdb6d0bbc1380ff27428e72d3ed5a6dd0b4e01",
     "2026-11": "cf144a5c1a6737e536290235378e5d0c59fe9c45e3cceb99c7f3bc352d4164c6",
-    "2026-12": "0d586cb9e73e25d705ffad9ab9e586c05701b870035fc212616c68f2915d0bb4"
+    "2026-12": "51b1f76f794c4759b95a5967d09de2aa811e1947f2ead60ef6f3da93b7ea7056"
   },
   "analysisExclusions": [],
   "context": {
