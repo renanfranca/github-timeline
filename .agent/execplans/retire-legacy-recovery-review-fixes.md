@@ -129,7 +129,12 @@ Acceptance: A2 and A3 pass, full final validation passes, and the non-merge edit
 - [x] Milestone 2: Updated `.agent/specifications/personal-github-timeline.md` §6.1 line 257 to describe historical `later-recovery` captures in past/retained terms and removed the `if ('stderr' in failure)` guard in `tests/behavior/snapshot-transactions.test.ts` B5 so `code: 1`, the exact command list in `stderr`, and absence of `migrate` are asserted unconditionally.
   - `npx vitest run tests/behavior/snapshot-transactions.test.ts`: exit 0 (7/7 tests passed; the test file has 7 tests rather than 4).
   - `grep -n 'Later recovery of legacy evidence' .agent/specifications/personal-github-timeline.md`: exit 1 (0 matches).
-  - Final validation (`npm run verify`, `npm run secret:sensor`, `npm run timeline:validate`, `npm run timeline:prepare && validate-public`, `git diff --check`, `git diff --exit-code origin/main -- .github/workflows eslint.config.js`): recorded below upon completion before commit.
+  - Final validation on `65ed7ff`:
+    - `npm run verify`: exit 0 (`eslint`, `SENSOR jscpd: PASS (0 findings)`, `vue-tsc`, `vitest` 33 files / 183 tests passed, `timeline:validate`, `docs:build`, Playwright 128 passed in 1.3m).
+    - `npm run secret:sensor`: exit 0, `SENSOR gitleaks: PASS (0 findings)`.
+    - `npm run timeline:validate`: exit 0, `Validated 2786 events across 12 months.`
+    - `npm run timeline:prepare && npx --no-install tsx scripts/timeline/cli.ts validate-public`: exit 0, `41f1b642389f64c1fca3b9d57fa28c66b11d1993ba564957b23d0905917bd29b`.
+    - `git diff --check` and `git diff --exit-code origin/main -- .github/workflows eslint.config.js`: exit 0.
 
 ## Validation
 
