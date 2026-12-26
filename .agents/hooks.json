@@ -1,0 +1,30 @@
+{
+  "edit-sensors": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ../scripts/worktree-baseline.mjs",
+        "timeout": 10
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/post-edit-sensor.mjs",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./hooks/pre-invocation-sensor.mjs",
+        "timeout": 10
+      }
+    ]
+  }
+}
