@@ -4,11 +4,14 @@ import { requestedScope } from '../../scripts/behavior-sensor.mjs'
 import { readHookPayload, sessionId } from '../../scripts/hook-io.mjs'
 import { stamp } from '../../scripts/sensor-liveness.mjs'
 import { agentTierFires } from '../../scripts/sensor-tier.mjs'
-import { antigravityStopAnswer } from '../../scripts/stop-answer.mjs'
+import { stopAnswer, toAntigravityDecision } from '../../scripts/stop-answer.mjs'
 import { verdictFor } from '../../scripts/stop-verdict.mjs'
 
-const DISABLED =
-  'sensors: the agent tier is disabled by SENSORS=git, so the behavioral tier did not run. The commit gate repeats the behavioral tier.\n'
+const DISABLED = [
+  'sensors: the agent tier is disabled by SENSORS=git, so the behavioral tier did not run',
+  'and no design review was asked for. The commit gate repeats the behavioral tier;',
+  'nothing repeats the design tier, so this session has none.\n',
+].join(' ')
 
 function emit(result) {
   process.stdout.write(`${JSON.stringify(result)}\n`)
@@ -29,11 +32,14 @@ if (payload.terminationReason && payload.terminationReason !== 'NO_TOOL_CALL') {
 
 const changed = requestedScope([], sessionId(payload))
 const verdict = verdictFor(changed)
-const answer = antigravityStopAnswer(payload, verdict)
+const raw = stopAnswer(payload, changed, verdict)
+const answer = toAntigravityDecision(raw)
 
 // A Stop hook killed mid-run never reaches this line, which is how the doctor sees it.
 stamp('stop')
 
-if (answer.decision !== 'continue') process.stderr.write(`${verdict.report}\n`)
+if (answer.decision !== 'continue') {
+  process.stderr.write(`${raw.systemMessage ?? verdict.report}\n`)
+}
 
 emit(answer)
