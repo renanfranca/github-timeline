@@ -3,7 +3,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { afterAll, describe, expect, it } from 'vitest'
 
 import { inspect, scopedFiles } from '../../scripts/edit-sensors.mjs'
-import { projectScratch } from './sensor-harness.mjs'
+import { projectScratch, runSensor } from './sensor-harness.mjs'
 
 const scratch = projectScratch('edit-sensors')
 
@@ -90,5 +90,18 @@ describe('the per-edit sensor run', () => {
     expect(verdict.passed).toBe(true)
     expect(verdict.report).toBe('')
     expect(readFileSync(file, 'utf8')).toBe("export const ugly = 'fixed'\n")
+  })
+
+  it('relaxes unused parameters while editing but rejects them at the full gate', () => {
+    const file = scratch.file(
+      'stub.ts',
+      'export function greet(name: string): string {\n  return "hi"\n}\n',
+    )
+    const verdict = inspect([file])
+    const gate = runSensor('node_modules/eslint/bin/eslint.js', file)
+
+    expect(verdict.passed).toBe(true)
+    expect(gate.status).not.toBe(0)
+    expect(gate.output).toContain('@typescript-eslint/no-unused-vars')
   })
 })
