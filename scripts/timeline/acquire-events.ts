@@ -101,7 +101,7 @@ class EventsCollector {
     state.affected = { from: day, to: day }
     if (explicitlyPrivate(raw) || identity(raw.actor).id !== subjectId) return
     state.relevant = true
-    const result = await normalizeEvent(this.client, item, 'rest-events', this.known, true, evidence)
+    const result = await normalizeEvent(this.client, item, 'rest-events', { known: this.known, comparePush: true, evidence })
     const selected = result.events.filter(event => Date.parse(event.timestamp) < Date.parse(this.bounds.end))
     state.projected = selected
     this.events.push(...selected)

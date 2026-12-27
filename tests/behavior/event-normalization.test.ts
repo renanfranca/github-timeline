@@ -107,7 +107,7 @@ it('retains a known push and known child commit while verifying an archived new 
   requests.length = 0
   const result = await normalizeEvent(new GitHubRest({ transport }), {
     ...source, payload: { ...source.payload, commits: [{ sha }, { sha: nextSha }] },
-  }, 'gharchive', new KnownEvents(original.events))
+  }, 'gharchive', { known: new KnownEvents(original.events) })
   expect(requests).toEqual(['/repos/example/project/commits/' + nextSha])
   expect(result.events.map(event => [event.type, event.subject])).toEqual([
     ['push', 'refs/heads/main'], ['commit', 'Known subject'], ['commit', 'Commit ' + nextSha],

@@ -122,7 +122,7 @@ class SearchCollector {
     if (candidateTime && !inBounds(candidateTime, selected)) { state.relevant = false; return }
     if (candidateTime) state.affected = { from: localDate(candidateTime), to: localDate(candidateTime) }
     state.timestamp = candidateTime
-    const candidate = await normalizeSearch(this.client, hit, query.action, this.known, evidence)
+    const candidate = await normalizeSearch(this.client, hit, query.action, { known: this.known, evidence })
     state.candidate = candidate
     if (candidate && inBounds(candidate.timestamp, selected)) {
       state.relevant = true
