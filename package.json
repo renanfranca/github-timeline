@@ -6,7 +6,11 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
+    "format": "prettier --ignore-unknown --write .",
     "lint": "eslint .",
+    "lint:sensor": "eslint . --format ./scripts/eslint-sensor-formatter.mjs",
+    "docs:sensor": "node scripts/docs-sensor.mjs",
+    "sensors:doctor": "node scripts/sensors-doctor.mjs",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
@@ -22,7 +26,7 @@
     "timeline:query": "tsx scripts/timeline/cli.ts query",
     "timeline:import": "tsx scripts/timeline/cli.ts import",
     "timeline:context": "tsx scripts/timeline/cli.ts context",
-    "verify": "npm run lint && npm run dup:sensor && npm run typecheck && npm run test:unit && npm run timeline:validate && npm run docs:build && npm run test:e2e",
+    "verify": "npm run lint:sensor && npm run dup:sensor && npm run docs:sensor && npm run secret:sensor && npm run typecheck && npm run test:unit && npm run timeline:validate && npm run docs:build && npm run test:e2e",
     "dup:sensor": "node scripts/jscpd-sensor.mjs",
     "secret:sensor": "node scripts/gitleaks-sensor.mjs"
   },
@@ -45,6 +49,7 @@
     "eslint-plugin-vue": "^10.13.0",
     "jscpd": "^5.4.4",
     "jsdom": "^26.1.0",
+    "prettier": "^3.10.3",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0",
