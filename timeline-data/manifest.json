@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-27T12:45:27.798Z",
+  "lastUpdated": "2026-12-27T14:20:46.493Z",
   "window": {
     "from": "2026-01-01",
     "through": "2026-12-26"
   },
-  "recentThrough": "2026-12-25",
+  "recentThrough": "2026-12-26",
   "months": [
     {
       "month": "2026-12",
       "filename": "2026/2026-12.json",
-      "digest": "fcb0ca274b8836df602fd679ecd46799c04f4afd8ac84aeec91e74e233d1ed24",
-      "count": 540,
+      "digest": "2d786eb40db899d81559255629c026193f34f9538d2b3e8027a7d19bb1e59d97",
+      "count": 550,
       "coverage": [
         {
           "source": "rest-events",
@@ -40,7 +40,7 @@
         {
           "source": "rest-events",
           "from": "2026-12-21",
-          "to": "2026-12-25",
+          "to": "2026-12-26",
           "status": "partial",
           "reasons": [
             "events-retention-limit",
@@ -48,33 +48,12 @@
           ]
         },
         {
-          "source": "rest-events",
-          "from": "2026-12-26",
-          "to": "2026-12-26",
-          "status": "partial",
-          "reasons": [
-            "events-retention-limit",
-            "unsupported-action",
-            "unverified-commit-comparison"
-          ]
-        },
-        {
           "source": "rest-search",
           "from": "2026-12-01",
-          "to": "2026-12-25",
+          "to": "2026-12-26",
           "status": "consulted",
           "reasons": [
             "search-index-and-default-branch-limits"
-          ]
-        },
-        {
-          "source": "rest-search",
-          "from": "2026-12-26",
-          "to": "2026-12-26",
-          "status": "partial",
-          "reasons": [
-            "search-index-and-default-branch-limits",
-            "unverified-resource"
           ]
         }
       ]
@@ -428,7 +407,7 @@
       "rest-search": [
         {
           "from": "2026-01-01",
-          "to": "2026-12-25"
+          "to": "2026-12-26"
         }
       ],
       "rest-events": [
@@ -438,7 +417,7 @@
         },
         {
           "from": "2026-12-20",
-          "to": "2026-12-25"
+          "to": "2026-12-26"
         }
       ]
     },
@@ -456,7 +435,7 @@
     "2026-09": "86b9365cb28ddae2876fc83d136145e6b1fb94455f2e6b6d6a5de3f079eecab6",
     "2026-10": "c1a7ad52e4200a95e5b9f76126cdb6d0bbc1380ff27428e72d3ed5a6dd0b4e01",
     "2026-11": "cf144a5c1a6737e536290235378e5d0c59fe9c45e3cceb99c7f3bc352d4164c6",
-    "2026-12": "c2cbc50590e22cdc1c43fe4370b841e5ab6dad45107ca5b19c23893e2bdaabd5"
+    "2026-12": "d649f5fbcab3fccd467f6ab8090b115b8b65a3b17f00bc060d1a427b1541981f"
   },
   "analysisExclusions": [],
   "context": {
