@@ -19,8 +19,8 @@ export const design = {
   ],
   'mocking-library': [
     "Feathers' argument as a lint rule: hard-to-test code is badly designed code, so mocking pain is design feedback. A mocking library medicates the pain and throws the feedback away.",
-    'Write a Fake by hand in `test/fakes/` that implements the port. If the Fake is awkward to write, the port is wrong — that is the finding, and it is worth more than the test you were about to write.',
+    'Write a Fake by hand in `tests/fakes/` that implements the port. If the Fake is awkward to write, the port is wrong — that is the finding, and it is worth more than the test you were about to write.',
     'A Fake you own reads plainly, is reused across tests, and breaks loudly when the interface changes. A mock knows the implementation, so it keeps passing after the implementation is wrong.',
     'Not this: reaching for the mocking library because the collaborator is hard to construct. Hard to construct is the same finding wearing a different hat.',
   ],
-};
+}

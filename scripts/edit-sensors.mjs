@@ -48,6 +48,8 @@ const sensors = [
     run: (targets) =>
       node([
         eslintBin,
+        '--config',
+        'eslint.edit.config.mjs',
         ...targets,
         '--no-warn-ignored',
         '--format',
