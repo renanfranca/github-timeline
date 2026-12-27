@@ -10,8 +10,6 @@ const structuralRules = {
   'max-statements': ['error', 25],
 }
 
-const structuralRulesOff = Object.fromEntries(Object.keys(structuralRules).map((rule) => [rule, 'off']))
-
 export default [
   { ignores: ['node_modules/**', 'docs/.vitepress/dist/**', 'docs/.vitepress/cache/**', 'docs/public/data/**', 'test-results/**', 'playwright-report/**', 'imports/**', '.timeline-state/**'] },
   ...tseslint.configs.recommended,
@@ -21,11 +19,4 @@ export default [
   { files: ['tests/**'], rules: { 'max-lines-per-function': 'off', 'max-statements': 'off' } },
   // markdown-it fixes the RenderRule signature (tokens, idx, options, env, self); this code does not choose it.
   { files: ['src/timeline/markdown.ts'], rules: { 'max-params': 'off' } },
-  // Pending refactor list: files leave it as they are refactored and never join it.
-  {
-    files: [
-      'scripts/timeline/context.ts',
-    ],
-    rules: structuralRulesOff,
-  },
 ]
