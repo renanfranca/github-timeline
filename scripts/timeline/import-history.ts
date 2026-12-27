@@ -63,7 +63,7 @@ class ArchiveImport {
       this.reasons.add('unverified-resource')
       return
     }
-    const result = await normalizeEvent(this.client, raw, 'gharchive', this.known, false, evidence)
+    const result = await normalizeEvent(this.client, raw, 'gharchive', { known: this.known, comparePush: false, evidence })
     outcome.projected = result.events
     outcome.gaps = result.gaps
     outcome.retryable = result.gaps.some(reason => reason.startsWith('unverified'))
