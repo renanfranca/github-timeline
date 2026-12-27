@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-26T11:07:10.108Z",
+  "lastUpdated": "2026-12-27T12:45:27.798Z",
   "window": {
     "from": "2026-01-01",
-    "through": "2026-12-25"
+    "through": "2026-12-26"
   },
   "recentThrough": "2026-12-25",
   "months": [
     {
       "month": "2026-12",
       "filename": "2026/2026-12.json",
-      "digest": "978ce82d0daeed6a9121074b09426feed4ce15acbf63f0e62e0c3b8f63e27ea1",
-      "count": 491,
+      "digest": "fcb0ca274b8836df602fd679ecd46799c04f4afd8ac84aeec91e74e233d1ed24",
+      "count": 540,
       "coverage": [
         {
           "source": "rest-events",
@@ -48,12 +48,33 @@
           ]
         },
         {
+          "source": "rest-events",
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "status": "partial",
+          "reasons": [
+            "events-retention-limit",
+            "unsupported-action",
+            "unverified-commit-comparison"
+          ]
+        },
+        {
           "source": "rest-search",
           "from": "2026-12-01",
           "to": "2026-12-25",
           "status": "consulted",
           "reasons": [
             "search-index-and-default-branch-limits"
+          ]
+        },
+        {
+          "source": "rest-search",
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "status": "partial",
+          "reasons": [
+            "search-index-and-default-branch-limits",
+            "unverified-resource"
           ]
         }
       ]
@@ -435,7 +456,7 @@
     "2026-09": "86b9365cb28ddae2876fc83d136145e6b1fb94455f2e6b6d6a5de3f079eecab6",
     "2026-10": "c1a7ad52e4200a95e5b9f76126cdb6d0bbc1380ff27428e72d3ed5a6dd0b4e01",
     "2026-11": "cf144a5c1a6737e536290235378e5d0c59fe9c45e3cceb99c7f3bc352d4164c6",
-    "2026-12": "51b1f76f794c4759b95a5967d09de2aa811e1947f2ead60ef6f3da93b7ea7056"
+    "2026-12": "c2cbc50590e22cdc1c43fe4370b841e5ab6dad45107ca5b19c23893e2bdaabd5"
   },
   "analysisExclusions": [],
   "context": {

@@ -3,6 +3,1506 @@
   "month": "2026-12",
   "events": [
     {
+      "id": "repo:1503935792:issue_opened:21",
+      "timestamp": "2026-12-27T02:16:02Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25010914094"
+        },
+        {
+          "source": "rest-search",
+          "id": "issue_opened:21"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/issues/21",
+      "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+      "type": "issue_opened",
+      "resource": {
+        "number": 21
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:c04fb938889ce157ce835c694a24950fb01864bf",
+      "timestamp": "2026-12-27T01:01:18Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c04fb938889ce157ce835c694a24950fb01864bf"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/c04fb938889ce157ce835c694a24950fb01864bf",
+      "subject": "Merge pull request #20 from renanfranca/refactor/split-context",
+      "type": "commit",
+      "resource": {
+        "sha": "c04fb938889ce157ce835c694a24950fb01864bf"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:20",
+      "timestamp": "2026-12-27T00:56:53Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25005906857"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:20"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/20",
+      "subject": "refactor: split context into cohesive modules",
+      "type": "pr_opened",
+      "resource": {
+        "number": 20
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:ebc3c76cd488cece685f1940857e210dbc9c297c",
+      "timestamp": "2026-12-27T00:56:49Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ebc3c76cd488cece685f1940857e210dbc9c297c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/ebc3c76cd488cece685f1940857e210dbc9c297c",
+      "subject": "refactor: split context into cohesive modules",
+      "type": "commit",
+      "resource": {
+        "sha": "ebc3c76cd488cece685f1940857e210dbc9c297c"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:76038bbc62dc55a06018901a48cf2ee3df4daba9",
+      "timestamp": "2026-12-27T00:27:05Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:76038bbc62dc55a06018901a48cf2ee3df4daba9"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/76038bbc62dc55a06018901a48cf2ee3df4daba9",
+      "subject": "Merge pull request #19 from renanfranca/refactor/split-normalize",
+      "type": "commit",
+      "resource": {
+        "sha": "76038bbc62dc55a06018901a48cf2ee3df4daba9"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:19",
+      "timestamp": "2026-12-27T00:22:41Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25003681556"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:19"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/19",
+      "subject": "refactor: split normalize into cohesive modules",
+      "type": "pr_opened",
+      "resource": {
+        "number": 19
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:b8955df27feeb96db2aa5f8b96f8def3164538a8",
+      "timestamp": "2026-12-27T00:22:38Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b8955df27feeb96db2aa5f8b96f8def3164538a8"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/b8955df27feeb96db2aa5f8b96f8def3164538a8",
+      "subject": "refactor: split normalize into cohesive modules",
+      "type": "commit",
+      "resource": {
+        "sha": "b8955df27feeb96db2aa5f8b96f8def3164538a8"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:8ba67ca85fe4cd8ab0a01130d873367c2ce45461",
+      "timestamp": "2026-12-27T00:12:03Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:8ba67ca85fe4cd8ab0a01130d873367c2ce45461"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/8ba67ca85fe4cd8ab0a01130d873367c2ce45461",
+      "subject": "Merge pull request #18 from renanfranca/refactor/split-snapshot-store",
+      "type": "commit",
+      "resource": {
+        "sha": "8ba67ca85fe4cd8ab0a01130d873367c2ce45461"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:18",
+      "timestamp": "2026-12-27T00:07:44Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25002669147"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:18"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/18",
+      "subject": "refactor: split snapshot store into cohesive modules",
+      "type": "pr_opened",
+      "resource": {
+        "number": 18
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:f48c34ed9238b0ce88d0825418c0a72d40bf0059",
+      "timestamp": "2026-12-27T00:07:36Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:f48c34ed9238b0ce88d0825418c0a72d40bf0059"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/f48c34ed9238b0ce88d0825418c0a72d40bf0059",
+      "subject": "refactor: split snapshot store into cohesive modules",
+      "type": "commit",
+      "resource": {
+        "sha": "f48c34ed9238b0ce88d0825418c0a72d40bf0059"
+      }
+    },
+    {
+      "id": "repo:1482057181:commit:359438ae3115e42f68ba56c7c365959a0a412b16",
+      "timestamp": "2026-12-26T23:57:44Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1482057181,
+        "name": "renanfranca/skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:359438ae3115e42f68ba56c7c365959a0a412b16"
+        }
+      ],
+      "url": "https://github.com/renanfranca/skills/commit/359438ae3115e42f68ba56c7c365959a0a412b16",
+      "subject": "Adiciona README com guia de uso e catálogo das skills",
+      "type": "commit",
+      "resource": {
+        "sha": "359438ae3115e42f68ba56c7c365959a0a412b16"
+      }
+    },
+    {
+      "id": "repo:1482057181:commit:8e4427f0fb8250b867f1f205700139827088c666",
+      "timestamp": "2026-12-26T23:37:56Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1482057181,
+        "name": "renanfranca/skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:8e4427f0fb8250b867f1f205700139827088c666"
+        }
+      ],
+      "url": "https://github.com/renanfranca/skills/commit/8e4427f0fb8250b867f1f205700139827088c666",
+      "subject": "Desacopla a skill plan-behavioral-acceptance de Codex, ExecPlan e handoff",
+      "type": "commit",
+      "resource": {
+        "sha": "8e4427f0fb8250b867f1f205700139827088c666"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:132796a09764c20e92948117ad7daab8d3a18488",
+      "timestamp": "2026-12-26T23:00:08Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:132796a09764c20e92948117ad7daab8d3a18488"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/132796a09764c20e92948117ad7daab8d3a18488",
+      "subject": "Merge pull request #17 from renanfranca/chore/antigravity-sensor-hooks",
+      "type": "commit",
+      "resource": {
+        "sha": "132796a09764c20e92948117ad7daab8d3a18488"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:17",
+      "timestamp": "2026-12-26T22:55:32Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24997740372"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:17"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/17",
+      "subject": "chore: add antigravity edit sensor hooks",
+      "type": "pr_opened",
+      "resource": {
+        "number": 17
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:6fb0e14259c8eb31174a76a16c3c9dbf3d724cd2",
+      "timestamp": "2026-12-26T22:55:28Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:6fb0e14259c8eb31174a76a16c3c9dbf3d724cd2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/6fb0e14259c8eb31174a76a16c3c9dbf3d724cd2",
+      "subject": "chore: add antigravity edit sensor hooks",
+      "type": "commit",
+      "resource": {
+        "sha": "6fb0e14259c8eb31174a76a16c3c9dbf3d724cd2"
+      }
+    },
+    {
+      "id": "event:31435783168",
+      "timestamp": "2026-12-26T19:20:12Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31435783168"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refactor/synchronize-structure",
+      "type": "ref_deleted",
+      "resource": {
+        "kind": "branch",
+        "ref": "refactor/synchronize-structure"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:3b427ccb72506ba5cd09108aac15dcab3affb91e",
+      "timestamp": "2026-12-26T19:20:08Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:3b427ccb72506ba5cd09108aac15dcab3affb91e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/3b427ccb72506ba5cd09108aac15dcab3affb91e",
+      "subject": "Merge pull request #16 from renanfranca/refactor/synchronize-structure",
+      "type": "commit",
+      "resource": {
+        "sha": "3b427ccb72506ba5cd09108aac15dcab3affb91e"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:16",
+      "timestamp": "2026-12-26T19:16:01Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24982102684"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:16"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/16",
+      "subject": "refactor: split synchronize into cohesive acquisition modules",
+      "type": "pr_opened",
+      "resource": {
+        "number": 16
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:39cd52e98a22811c01363a45c8def6c60717bd64",
+      "timestamp": "2026-12-26T19:15:57Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:39cd52e98a22811c01363a45c8def6c60717bd64"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/39cd52e98a22811c01363a45c8def6c60717bd64",
+      "subject": "refactor: split synchronize into cohesive acquisition modules",
+      "type": "commit",
+      "resource": {
+        "sha": "39cd52e98a22811c01363a45c8def6c60717bd64"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:02be4037f26b8ac0c6c1ff3bc0b5e5dd270615b3",
+      "timestamp": "2026-12-26T18:00:05Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:02be4037f26b8ac0c6c1ff3bc0b5e5dd270615b3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/02be4037f26b8ac0c6c1ff3bc0b5e5dd270615b3",
+      "subject": "Merge pull request #71 from renanfranca/perf/warm-test-compiler",
+      "type": "commit",
+      "resource": {
+        "sha": "02be4037f26b8ac0c6c1ff3bc0b5e5dd270615b3"
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_opened:71",
+      "timestamp": "2026-12-26T17:56:49Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24976199336"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:71"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/71",
+      "subject": "perf: enable the warm test compiler in mutation runs",
+      "type": "pr_opened",
+      "resource": {
+        "number": 71
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:58bd0354de42ce463d81a482c3b0fb91ec482d09",
+      "timestamp": "2026-12-26T17:56:04Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:58bd0354de42ce463d81a482c3b0fb91ec482d09"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/58bd0354de42ce463d81a482c3b0fb91ec482d09",
+      "subject": "docs: move the warm test compiler measurement after the gaps",
+      "type": "commit",
+      "resource": {
+        "sha": "58bd0354de42ce463d81a482c3b0fb91ec482d09"
+      }
+    },
+    {
+      "id": "event:31460086225",
+      "timestamp": "2026-12-26T17:53:31Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31460086225"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/main",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/main",
+        "before": "1284002ddeb58d235f45ae6379552886d7b9017c",
+        "head": "88b1b93cffbd99fe2ccf0629dbc74129a8a5ca7e"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:88b1b93cffbd99fe2ccf0629dbc74129a8a5ca7e",
+      "timestamp": "2026-12-26T17:53:30Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:88b1b93cffbd99fe2ccf0629dbc74129a8a5ca7e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/88b1b93cffbd99fe2ccf0629dbc74129a8a5ca7e",
+      "subject": "Merge pull request #15 from renanfranca/test/cover-synchronize-behavior",
+      "type": "commit",
+      "resource": {
+        "sha": "88b1b93cffbd99fe2ccf0629dbc74129a8a5ca7e"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:15",
+      "timestamp": "2026-12-26T17:48:59Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24975609577"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:15"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/15",
+      "subject": "test: cover observable synchronize acquisition and orchestration behavior",
+      "type": "pr_opened",
+      "resource": {
+        "number": 15
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:df9f3f300cafd8a9e53d34c2cfbc7832605028e2",
+      "timestamp": "2026-12-26T17:48:55Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:df9f3f300cafd8a9e53d34c2cfbc7832605028e2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/df9f3f300cafd8a9e53d34c2cfbc7832605028e2",
+      "subject": "chore: remove completed synchronize behavior coverage execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "df9f3f300cafd8a9e53d34c2cfbc7832605028e2"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:7ee5927d8ea734d2478a647f7459eae1858b736f",
+      "timestamp": "2026-12-26T17:45:59Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:7ee5927d8ea734d2478a647f7459eae1858b736f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/7ee5927d8ea734d2478a647f7459eae1858b736f",
+      "subject": "test: simplify synchronize test harness and align plan notes",
+      "type": "commit",
+      "resource": {
+        "sha": "7ee5927d8ea734d2478a647f7459eae1858b736f"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:a96676b65ec4381bf9251b51e972fb5c6417c323",
+      "timestamp": "2026-12-26T17:39:39Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:a96676b65ec4381bf9251b51e972fb5c6417c323"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/a96676b65ec4381bf9251b51e972fb5c6417c323",
+      "subject": "docs: remove the warm test compiler ExecPlan",
+      "type": "commit",
+      "resource": {
+        "sha": "a96676b65ec4381bf9251b51e972fb5c6417c323"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:de52f48d8b938367d458ec2833251b595933caaa",
+      "timestamp": "2026-12-26T17:39:05Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:de52f48d8b938367d458ec2833251b595933caaa"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/de52f48d8b938367d458ec2833251b595933caaa",
+      "subject": "perf: enable the warm test compiler in mutation runs",
+      "type": "commit",
+      "resource": {
+        "sha": "de52f48d8b938367d458ec2833251b595933caaa"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:06c6538c821d63a93c941a10471ca15f633b4fee",
+      "timestamp": "2026-12-26T17:29:16Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:06c6538c821d63a93c941a10471ca15f633b4fee"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/06c6538c821d63a93c941a10471ca15f633b4fee",
+      "subject": "test: cover observable synchronize acquisition and orchestration behavior",
+      "type": "commit",
+      "resource": {
+        "sha": "06c6538c821d63a93c941a10471ca15f633b4fee"
+      }
+    },
+    {
+      "id": "repo:1422266036:commit:33ba8b594227ae6c55dcbb4bda81b6f6673c30c7",
+      "timestamp": "2026-12-26T17:26:11Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:33ba8b594227ae6c55dcbb4bda81b6f6673c30c7"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/commit/33ba8b594227ae6c55dcbb4bda81b6f6673c30c7",
+      "subject": "Merge pull request #20 from renanfranca/fix/warm-test-compiler-heap-limit",
+      "type": "commit",
+      "resource": {
+        "sha": "33ba8b594227ae6c55dcbb4bda81b6f6673c30c7"
+      }
+    },
+    {
+      "id": "repo:1422266036:pr_opened:20",
+      "timestamp": "2026-12-26T17:25:57Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24973860898"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:20"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/pull/20",
+      "subject": "fix: cap the warm test compiler heap and document its limits",
+      "type": "pr_opened",
+      "resource": {
+        "number": 20
+      }
+    },
+    {
+      "id": "repo:1422266036:commit:c9754f9d886a7ecffddeae5162ae5c3fb5667f5b",
+      "timestamp": "2026-12-26T17:22:02Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c9754f9d886a7ecffddeae5162ae5c3fb5667f5b"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/commit/c9754f9d886a7ecffddeae5162ae5c3fb5667f5b",
+      "subject": "fix: cap the warm test compiler heap and document its limits",
+      "type": "commit",
+      "resource": {
+        "sha": "c9754f9d886a7ecffddeae5162ae5c3fb5667f5b"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:b8d15e25ebf1be44c31009cafc8f4158a35f6976",
+      "timestamp": "2026-12-26T17:13:56Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b8d15e25ebf1be44c31009cafc8f4158a35f6976"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/b8d15e25ebf1be44c31009cafc8f4158a35f6976",
+      "subject": "fix: omit period kind from deferred manual sync coverage",
+      "type": "commit",
+      "resource": {
+        "sha": "b8d15e25ebf1be44c31009cafc8f4158a35f6976"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:1284002ddeb58d235f45ae6379552886d7b9017c",
+      "timestamp": "2026-12-26T15:36:58Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:1284002ddeb58d235f45ae6379552886d7b9017c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/1284002ddeb58d235f45ae6379552886d7b9017c",
+      "subject": "Merge pull request #14 from renanfranca/refactor/retire-legacy-recovery",
+      "type": "commit",
+      "resource": {
+        "sha": "1284002ddeb58d235f45ae6379552886d7b9017c"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:14",
+      "timestamp": "2026-12-26T15:32:52Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24965314688"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:14"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/14",
+      "subject": "Retire legacy recovery and offline storage migrations",
+      "type": "pr_opened",
+      "resource": {
+        "number": 14
+      }
+    },
+    {
+      "id": "event:31407789717",
+      "timestamp": "2026-12-26T15:32:51Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31407789717"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/refactor/retire-legacy-recovery",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/refactor/retire-legacy-recovery",
+        "before": "65ed7ff73590a3543d216cf98e7919dce64014d3",
+        "head": "e70c6aa799230fbd05ee391de9eddaad4b7f1d2f"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:e70c6aa799230fbd05ee391de9eddaad4b7f1d2f",
+      "timestamp": "2026-12-26T15:32:49Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:e70c6aa799230fbd05ee391de9eddaad4b7f1d2f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/e70c6aa799230fbd05ee391de9eddaad4b7f1d2f",
+      "subject": "chore: remove completed legacy retirement execplans",
+      "type": "commit",
+      "resource": {
+        "sha": "e70c6aa799230fbd05ee391de9eddaad4b7f1d2f"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:166ac4c93a05526d6f36ecf5b15c3804d8319bdf",
+      "timestamp": "2026-12-26T15:30:55Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:166ac4c93a05526d6f36ecf5b15c3804d8319bdf"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/166ac4c93a05526d6f36ecf5b15c3804d8319bdf",
+      "subject": "docs: record final validation results in review-fixes execplan",
+      "type": "commit",
+      "resource": {
+        "sha": "166ac4c93a05526d6f36ecf5b15c3804d8319bdf"
+      }
+    },
+    {
+      "id": "repo:1261351211:issue_opened:1421",
+      "timestamp": "2026-12-26T13:11:15Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1261351211,
+        "name": "Rede-ENois/enois-backend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "24955050986"
+        },
+        {
+          "source": "rest-search",
+          "id": "issue_opened:1421"
+        }
+      ],
+      "url": "https://github.com/Rede-ENois/enois-backend/issues/1421",
+      "subject": "feat(blog): KofScript interativo nos posts de blog, como já funciona na Página",
+      "type": "issue_opened",
+      "resource": {
+        "number": 1421
+      }
+    },
+    {
+      "id": "event:31385595603",
+      "timestamp": "2026-12-26T12:20:02Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31385595603"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/refactor/retire-legacy-recovery",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/refactor/retire-legacy-recovery",
+        "before": "bc82eb62a0183687f8656aa59f1c289a8623fe7f",
+        "head": "65ed7ff73590a3543d216cf98e7919dce64014d3"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:65ed7ff73590a3543d216cf98e7919dce64014d3",
+      "timestamp": "2026-12-26T12:19:59Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:65ed7ff73590a3543d216cf98e7919dce64014d3"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/65ed7ff73590a3543d216cf98e7919dce64014d3",
+      "subject": "test: harden migrate CLI assertion and reconcile legacy spec wording",
+      "type": "commit",
+      "resource": {
+        "sha": "65ed7ff73590a3543d216cf98e7919dce64014d3"
+      }
+    },
+    {
+      "id": "repo:1482057181:commit:9e5310fbdd7cd7a6b298eda95f1b045ae285b056",
+      "timestamp": "2026-12-26T12:18:10Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1482057181,
+        "name": "renanfranca/skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:9e5310fbdd7cd7a6b298eda95f1b045ae285b056"
+        }
+      ],
+      "url": "https://github.com/renanfranca/skills/commit/9e5310fbdd7cd7a6b298eda95f1b045ae285b056",
+      "subject": "Desacopla as skills plan-handoff e review-handoff do Claude Code",
+      "type": "commit",
+      "resource": {
+        "sha": "9e5310fbdd7cd7a6b298eda95f1b045ae285b056"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:ce15c8846332de68bf684d942c36fe5f6104f29c",
+      "timestamp": "2026-12-26T12:17:40Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ce15c8846332de68bf684d942c36fe5f6104f29c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/ce15c8846332de68bf684d942c36fe5f6104f29c",
+      "subject": "Merge remote-tracking branch 'origin/main' into refactor/retire-legacy-recovery",
+      "type": "commit",
+      "resource": {
+        "sha": "ce15c8846332de68bf684d942c36fe5f6104f29c"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:ba044621c35b7796b83df31858c344af726bcc6a",
+      "timestamp": "2026-12-26T12:15:22Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ba044621c35b7796b83df31858c344af726bcc6a"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/ba044621c35b7796b83df31858c344af726bcc6a",
+      "subject": "test: scope real projection filter locators to filters form",
+      "type": "commit",
+      "resource": {
+        "sha": "ba044621c35b7796b83df31858c344af726bcc6a"
+      }
+    },
+    {
+      "id": "event:31415133696",
+      "timestamp": "2026-12-26T11:38:44Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31415133696"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refactor/retire-legacy-recovery",
+      "type": "ref_created",
+      "resource": {
+        "kind": "branch",
+        "ref": "refactor/retire-legacy-recovery"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:bc82eb62a0183687f8656aa59f1c289a8623fe7f",
+      "timestamp": "2026-12-26T11:38:40Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:bc82eb62a0183687f8656aa59f1c289a8623fe7f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/bc82eb62a0183687f8656aa59f1c289a8623fe7f",
+      "subject": "refactor: retire legacy recovery and offline storage migrations",
+      "type": "commit",
+      "resource": {
+        "sha": "bc82eb62a0183687f8656aa59f1c289a8623fe7f"
+      }
+    },
+    {
+      "id": "event:31411434148",
+      "timestamp": "2026-12-26T11:06:21Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31411434148"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/main",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/main",
+        "before": "6f1ec13b5c132f52e12bba8295c859463764f952",
+        "head": "ecbafda7d501c73bf435db07c235f8c1fd970b6d"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:ecbafda7d501c73bf435db07c235f8c1fd970b6d",
+      "timestamp": "2026-12-26T11:06:16Z",
+      "localDate": "2026-12-26",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ecbafda7d501c73bf435db07c235f8c1fd970b6d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/ecbafda7d501c73bf435db07c235f8c1fd970b6d",
+      "subject": "chore: complete legacy timeline data recovery",
+      "type": "commit",
+      "resource": {
+        "sha": "ecbafda7d501c73bf435db07c235f8c1fd970b6d"
+      }
+    },
+    {
       "id": "repo:1503935792:commit:8f16cbe4135e131146b86f301ed71b0f12888ffb",
       "timestamp": "2026-12-26T00:08:29Z",
       "localDate": "2026-12-25",
