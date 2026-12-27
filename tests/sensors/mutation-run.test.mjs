@@ -1,8 +1,15 @@
+import { readFileSync } from 'node:fs'
+
 import { describe, expect, it } from 'vitest'
 
 import { provenance } from '../../scripts/behavior-report.mjs'
+import { parseCli } from '../../scripts/behavior-sensor.mjs'
 import { unavailable } from '../../scripts/behavior-verdict.mjs'
-import { runMutation } from '../../scripts/mutation-run.mjs'
+import {
+  COMMIT_MUTATION_BUDGET,
+  MUTATION_BUDGET,
+  runMutation,
+} from '../../scripts/mutation-run.mjs'
 import { mutationUnavailable } from '../../scripts/stage-findings.mjs'
 
 const crashed = () => ({ output: 'ConfigError: something went wrong', status: 1 })
@@ -59,5 +66,60 @@ describe('what the report says about itself', () => {
 
   it('admits when it has no record of its own run', () => {
     expect(provenance(null)[0]).toContain('no record')
+  })
+})
+
+describe('separate mutation budgets for Stop and commit gate', () => {
+  it('uses the 90s Stop budget by default and reports that budget on timeout', () => {
+    let seenBudget
+    const timedOut = (_args, _env, budget) => {
+      seenBudget = budget
+      return { output: '', status: null, timedOut: true }
+    }
+
+    const outcome = runMutation(['src/timeline/whatever.ts'], timedOut)
+
+    expect(seenBudget).toBe(MUTATION_BUDGET)
+    expect(MUTATION_BUDGET).toBe(90_000)
+    expect(outcome).toEqual({ tooSlow: 90 })
+  })
+
+  it('uses the commit-gate budget when passed and reports that budget on timeout', () => {
+    let seenBudget
+    const timedOut = (_args, _env, budget) => {
+      seenBudget = budget
+      return { output: '', status: null, timedOut: true }
+    }
+
+    const outcome = runMutation(
+      ['src/timeline/whatever.ts'],
+      timedOut,
+      COMMIT_MUTATION_BUDGET,
+    )
+
+    expect(seenBudget).toBe(COMMIT_MUTATION_BUDGET)
+    expect(COMMIT_MUTATION_BUDGET).toBe(600_000)
+    expect(outcome).toEqual({ tooSlow: 600 })
+  })
+
+  it('selects the commit-gate budget only when --commit-gate is passed', () => {
+    expect(parseCli(['src/timeline/calendar.ts'])).toEqual({
+      files: ['src/timeline/calendar.ts'],
+      budget: MUTATION_BUDGET,
+    })
+    expect(parseCli(['--commit-gate', 'src/timeline/calendar.ts'])).toEqual({
+      files: ['src/timeline/calendar.ts'],
+      budget: COMMIT_MUTATION_BUDGET,
+    })
+  })
+
+  it('passes --commit-gate in check, check:behavioral, and verify scripts', () => {
+    const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts
+
+    expect(scripts.check).toContain('npm run behavior:sensor -- --commit-gate')
+    expect(scripts['check:behavioral']).toContain(
+      'npm run behavior:sensor -- --commit-gate',
+    )
+    expect(scripts.verify).toContain('npm run behavior:sensor -- --commit-gate')
   })
 })
