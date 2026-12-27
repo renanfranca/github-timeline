@@ -3,7 +3,7 @@ export const types = {
     'any switches the checker off for this value and everything it touches, and the failure surfaces somewhere else entirely.',
     'If you know the shape, declare the interface — the fields you access are the fields it has. That is the fix nine times out of ten.',
     'If the value arrives from outside — parsed JSON, a file, a network reply — take unknown instead, then narrow with a type guard before it travels inward.',
-    'Inside the domain, model it. If this is a room id, a verb or a score, Replace Primitive with Object and give it a type that cannot hold a wrong value.',
+    'Inside the domain, model it. If this is a repository slug, an event type or a civil date, Replace Primitive with Object and give it a type that cannot hold a wrong value.',
     'Not this: renaming any to unknown and casting straight back. Same hole, longer path to it.',
   ],
   'unsafe-value': [
@@ -14,7 +14,7 @@ export const types = {
   ],
   'mixed-returns': [
     'Decide what this function answers, and answer it on every path.',
-    'The branch that returns nothing is a case you have not modelled. Give it a real value — an unrecognised-command message, an empty result, an Introduce Special Case object — not silence. If the function is trying to be both a query and a command, Separate Query from Modifier.',
+    'The branch that returns nothing is a case you have not modelled. Give it a real value — a structured error, an empty result, an Introduce Special Case object — not silence. If the function is trying to be both a query and a command, Separate Query from Modifier.',
     'Not this: a bare return on the quiet path. The rule passes and every caller still has to guess what happened.',
   ],
   'missing-return-type': [
@@ -30,4 +30,4 @@ export const types = {
     'An unawaited promise runs outside the flow you can see: its rejection misses your try/catch and its ordering is whatever the event loop decides.',
     'Await it, return it to a caller who will, or attach a rejection handler that says what to do with the failure. Voiding it is right only when you have genuinely decided that neither the result nor the failure matters, and then it deserves a line saying so.',
   ],
-};
+}

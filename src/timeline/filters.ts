@@ -1,19 +1,40 @@
 import { parsePeriod, periodParams, type Period } from './calendar'
-import { compareEvents, eventTypeSchema, type EventType, type TimelineEvent } from './events'
+import {
+  compareEvents,
+  eventTypeSchema,
+  type EventType,
+  type TimelineEvent,
+} from './events'
+
+function reviewOutcomeMatches(event: TimelineEvent, outcome: string): boolean {
+  switch (event.type) {
+    case 'review':
+      return event.resource.outcome === outcome
+  }
+  return false
+}
 
 const subtypeMatchers = {
-  pr_merged_by_me: event => event.type === 'pr_merged' && event.relationship === 'actor',
-  pr_accepted: event => event.type === 'pr_merged' && event.relationship === 'accepted_pr',
-  repository_created: event => event.type === 'ref_created' && event.resource.kind === 'repository',
-  repository_deleted: event => event.type === 'ref_deleted' && event.resource.kind === 'repository',
-  branch_created: event => event.type === 'ref_created' && event.resource.kind === 'branch',
-  branch_deleted: event => event.type === 'ref_deleted' && event.resource.kind === 'branch',
-  tag_created: event => event.type === 'ref_created' && event.resource.kind === 'tag',
-  tag_deleted: event => event.type === 'ref_deleted' && event.resource.kind === 'tag',
-  review_approved: event => event.type === 'review' && event.resource.outcome === 'APPROVED',
-  review_changes_requested: event => event.type === 'review' && event.resource.outcome === 'CHANGES_REQUESTED',
-  review_commented: event => event.type === 'review' && event.resource.outcome === 'COMMENTED',
-  review_dismissed: event => event.type === 'review' && event.resource.outcome === 'DISMISSED',
+  pr_merged_by_me: (event): boolean =>
+    event.type === 'pr_merged' && event.relationship === 'actor',
+  pr_accepted: (event): boolean => event.relationship === 'accepted_pr',
+  repository_created: (event): boolean =>
+    event.type === 'ref_created' && event.resource.kind === 'repository',
+  repository_deleted: (event): boolean =>
+    event.type === 'ref_deleted' && event.resource.kind === 'repository',
+  branch_created: (event): boolean =>
+    event.type === 'ref_created' && event.resource.kind === 'branch',
+  branch_deleted: (event): boolean =>
+    event.type === 'ref_deleted' && event.resource.kind === 'branch',
+  tag_created: (event): boolean =>
+    event.type === 'ref_created' && event.resource.kind === 'tag',
+  tag_deleted: (event): boolean =>
+    event.type === 'ref_deleted' && event.resource.kind === 'tag',
+  review_approved: (event): boolean => reviewOutcomeMatches(event, 'APPROVED'),
+  review_changes_requested: (event): boolean =>
+    reviewOutcomeMatches(event, 'CHANGES_REQUESTED'),
+  review_commented: (event): boolean => reviewOutcomeMatches(event, 'COMMENTED'),
+  review_dismissed: (event): boolean => reviewOutcomeMatches(event, 'DISMISSED'),
 } satisfies Record<string, (event: TimelineEvent) => boolean>
 
 type ActivitySubtype = keyof typeof subtypeMatchers
@@ -37,10 +58,19 @@ export function parseSelection(params: URLSearchParams): Selection {
   const type = params.get('type')
   const repo = params.get('repo') || undefined
   const q = params.get('q') || undefined
-  if ((repo?.length ?? 0) > 250 || (q?.length ?? 0) > 1000) throw new Error('Filter too long')
+  if ((repo?.length ?? 0) > 250 || (q?.length ?? 0) > 1000) {
+    throw new Error('Filter too long')
+  }
   return {
-    period: ['date', 'month', 'year', 'from', 'to'].some(key => params.has(key)) ? parsePeriod(params, '') : undefined,
-    type: type === null ? undefined : type === 'all' || isSubtype(type) ? type : eventTypeSchema.parse(type),
+    period: ['date', 'month', 'year', 'from', 'to'].some((key) => params.has(key))
+      ? parsePeriod(params)
+      : undefined,
+    type:
+      type === null
+        ? undefined
+        : type === 'all' || isSubtype(type)
+          ? type
+          : eventTypeSchema.parse(type),
     repo,
     q,
   }
@@ -54,13 +84,21 @@ export function selectionParams(selection: Selection): URLSearchParams {
   return params
 }
 
-export function filterEvents(events: TimelineEvent[], selection: Selection): TimelineEvent[] {
+export function filterEvents(
+  events: TimelineEvent[],
+  selection: Selection,
+): TimelineEvent[] {
   const { period, type, repo, q } = selection
-  return events.filter(event =>
-    (!period || (event.localDate >= period.from && event.localDate <= period.to)) &&
-    (!type ? event.type !== 'fork' && event.type !== 'star'
-      : type === 'all' || (isSubtype(type) ? subtypeMatchers[type](event) : event.type === type)) &&
-    (!repo || event.repository.name.toLowerCase() === repo.toLowerCase()) &&
-    (!q || event.subject.toLowerCase().includes(q.toLowerCase()))
-  ).sort(compareEvents)
+  return events
+    .filter(
+      (event) =>
+        (!period || (event.localDate >= period.from && event.localDate <= period.to)) &&
+        (!type
+          ? event.type !== 'fork' && event.type !== 'star'
+          : type === 'all' ||
+            (isSubtype(type) ? subtypeMatchers[type](event) : event.type === type)) &&
+        (!repo || event.repository.name.toLowerCase() === repo.toLowerCase()) &&
+        (!q || event.subject.toLowerCase().includes(q.toLowerCase())),
+    )
+    .sort(compareEvents)
 }

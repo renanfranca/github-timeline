@@ -1,3 +1,5 @@
+import { defineConfig } from 'eslint/config'
+import importPlugin from 'eslint-plugin-import'
 import tseslint from 'typescript-eslint'
 import vue from 'eslint-plugin-vue'
 
@@ -31,7 +33,18 @@ const commentRules = {
   ],
 }
 
-export default [
+const typeSafetyRules = {
+  '@typescript-eslint/no-explicit-any': 'error',
+  '@typescript-eslint/prefer-as-const': 'error',
+  '@typescript-eslint/explicit-function-return-type': 'error',
+  '@typescript-eslint/no-unsafe-assignment': 'error',
+  '@typescript-eslint/no-unsafe-return': 'error',
+  '@typescript-eslint/no-unsafe-call': 'error',
+  '@typescript-eslint/no-unsafe-member-access': 'error',
+  '@typescript-eslint/no-unused-vars': unusedVars,
+}
+
+export default defineConfig([
   {
     ignores: [
       'node_modules/**',
@@ -70,6 +83,35 @@ export default [
   },
   {
     files: ['src/timeline/**/*.ts'],
+    extends: [tseslint.configs.recommendedTypeChecked],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    plugins: { import: importPlugin },
+    rules: {
+      ...typeSafetyRules,
+      'consistent-return': 'error',
+      'no-unused-expressions': [
+        'error',
+        { allowShortCircuit: false, allowTernary: false },
+      ],
+      'no-void': 'error',
+      'import/order': [
+        'error',
+        {
+          groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
+          'newlines-between': 'always',
+        },
+      ],
+      'import/no-default-export': 'error',
+      'no-unused-vars': 'off',
+    },
+  },
+  {
+    files: ['src/timeline/**/*.ts'],
     rules: {
       'no-restricted-imports': ['error', boundaryImports],
       'no-restricted-globals': ['error', ...impureGlobals],
@@ -88,4 +130,4 @@ export default [
   { files: ['src/timeline/markdown.ts'], rules: { 'max-params': 'off' } },
   // TimelineEvent renders HTML only from renderMarkdown, which strips raw HTML, images, and unsafe links.
   { files: ['docs/components/TimelineEvent.vue'], rules: { 'vue/no-v-html': 'off' } },
-]
+])

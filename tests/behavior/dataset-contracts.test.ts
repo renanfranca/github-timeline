@@ -13,6 +13,13 @@ import {
   windowSchema,
   type Detail,
 } from '../../src/timeline/dataset'
+import {
+  eventSchema,
+  monthSchema,
+  repositorySchema,
+  subjectId,
+  subjectLogin,
+} from '../../src/timeline/events'
 import { opening } from '../fixtures/activity'
 
 const digest = 'a'.repeat(64)
@@ -125,4 +132,74 @@ it('rejects a repository entry whose link does not match its full name', () => {
 
   expect(result.success).toBe(false)
   expect(JSON.stringify(result.error?.issues)).toContain('Invalid repository link')
+})
+
+it('exposes the timeline subject login and rejects unanchored event primitives', () => {
+  expect(subjectLogin).toBe('renanfranca')
+  expect(repositorySchema.safeParse({ name: 'bad!owner/repo' }).success).toBe(false)
+  expect(monthSchema.safeParse('x2026-01').success).toBe(false)
+  expect(
+    eventSchema.safeParse(
+      opening({ type: 'commit', resource: { sha: 'z' + 'a'.repeat(40) } }),
+    ).success,
+  ).toBe(false)
+})
+
+it('rejects URL repository-prefix spoofing with the event validation message', () => {
+  const spoofed = eventSchema.safeParse(
+    opening({ url: 'https://github.com/example/project-evil/pull/7' }),
+  )
+
+  expect(spoofed.success).toBe(false)
+  expect(spoofed.error?.issues[0]).toMatchObject({
+    code: 'custom',
+    message: 'Invalid event date, public link, or identity',
+  })
+})
+
+it('rejects invalid author and accepted_pr relationship combinations', () => {
+  const renan = { id: subjectId, login: subjectLogin }
+  const maintainer = { id: 9, login: 'maintainer' }
+
+  for (const invalid of [
+    opening({ relationship: 'author', author: renan }),
+    opening({
+      type: 'commit',
+      relationship: 'author',
+      resource: { sha: 'a'.repeat(40) },
+      author: undefined,
+    }),
+    opening({
+      type: 'commit',
+      relationship: 'author',
+      resource: { sha: 'a'.repeat(40) },
+      author: maintainer,
+    }),
+    opening({ relationship: 'accepted_pr', actor: maintainer, author: renan }),
+    opening({
+      type: 'pr_merged',
+      relationship: 'accepted_pr',
+      actor: renan,
+      author: renan,
+    }),
+    opening({
+      type: 'pr_merged',
+      relationship: 'accepted_pr',
+      actor: maintainer,
+      author: undefined,
+    }),
+    opening({
+      type: 'pr_merged',
+      relationship: 'accepted_pr',
+      actor: maintainer,
+      author: maintainer,
+    }),
+  ]) {
+    const parsed = eventSchema.safeParse(invalid)
+    expect(parsed.success).toBe(false)
+    expect(parsed.error?.issues[0]).toMatchObject({
+      code: 'custom',
+      message: 'Invalid event date, public link, or identity',
+    })
+  }
 })

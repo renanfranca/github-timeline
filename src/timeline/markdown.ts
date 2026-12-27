@@ -7,52 +7,76 @@ export const contentRel = 'nofollow ugc noopener noreferrer'
 export function safeLink(value: string): boolean {
   if (!/^https:\/\/[^/\s?#@\\]+(?:[/?#]|$)/i.test(value)) return false
   try {
-    const url = new URL(value)
-    return url.protocol === 'https:' && url.hostname.length > 0 && !url.username && !url.password
-  } catch { return false }
+    new URL(value)
+    return true
+  } catch {
+    return false
+  }
 }
 
-function create(locale: keyof typeof imageLabels): MarkdownIt {
-  const md = new MarkdownIt('default', { html: false, linkify: false, typographer: false, breaks: true })
-  md.validateLink = safeLink
+function configureLinkAndImageRules(
+  md: MarkdownIt,
+  locale: keyof typeof imageLabels,
+): void {
   const escape = md.utils.escapeHtml
-  md.renderer.rules.link_open = (tokens, index, options, _env, self) => {
+  md.renderer.rules.link_open = (tokens, index, options, _env, self): string => {
     tokens[index].attrSet('rel', contentRel)
     return self.renderToken(tokens, index, options)
   }
-  md.renderer.rules.image = (tokens, index, _options, env, self) => {
+  md.renderer.rules.image = (tokens, index, _options, env, self): string => {
     const token = tokens[index]
-    const alt = self.renderInlineAsText(token.children ?? [], md.options, env).trim()
-    const src = token.attrGet('src') ?? ''
+    const alt = self.renderInlineAsText(token.children!, md.options, env).trim()
+    const src = token.attrGet('src')!
     const label = escape(alt || imageLabels[locale])
-    return safeLink(src) ? `<a href="${escape(src)}" rel="${contentRel}">${label}</a>` : label
+    return safeLink(src)
+      ? `<a href="${escape(src)}" rel="${contentRel}">${label}</a>`
+      : label
   }
+}
+
+function configureBlockRules(md: MarkdownIt): void {
   const fence = md.renderer.rules.fence!
   const codeBlock = md.renderer.rules.code_block!
-  md.renderer.rules.fence = (...args) => '<div class="md-scroll">' + fence(...args) + '</div>'
-  md.renderer.rules.code_block = (...args) => '<div class="md-scroll">' + codeBlock(...args) + '</div>'
-  md.renderer.rules.table_open = () => '<div class="md-scroll"><table>'
-  md.renderer.rules.table_close = () => '</table></div>'
-  md.renderer.rules.task_checkbox = (tokens, index) =>
-    `<input type="checkbox" disabled${tokens[index].meta.checked ? ' checked' : ''}> `
-  md.core.ruler.push('task_lists', state => {
-    state.tokens.forEach((token, index) => {
-      if (token.type !== 'inline' || state.tokens[index - 2]?.type !== 'list_item_open') return
-      const first = token.children?.[0]
-      const match = first?.type === 'text' ? /^\[([ xX])\]\s+/.exec(first.content) : null
-      if (!first || !match) return
-      first.content = first.content.slice(match[0].length)
-      const box = new state.Token('task_checkbox', '', 0)
-      box.meta = { checked: match[1] !== ' ' }
-      token.children!.unshift(box)
-    })
+  md.renderer.rules.fence = (...args): string =>
+    '<div class="md-scroll">' + fence(...args) + '</div>'
+  md.renderer.rules.code_block = (...args): string =>
+    '<div class="md-scroll">' + codeBlock(...args) + '</div>'
+  md.renderer.rules.table_open = (): string => '<div class="md-scroll"><table>'
+  md.renderer.rules.table_close = (): string => '</table></div>'
+}
+
+function configureTaskLists(md: MarkdownIt): void {
+  md.renderer.rules.list_item_open = (tokens, index, options, _env, self): string => {
+    const open = self.renderToken(tokens, index, options)
+    const inline = tokens[index + 2]
+    if (inline.type !== 'inline') return open
+    const first = inline.children![0]
+    const match = first.type === 'text' ? /^\[([ xX])\]\s+/.exec(first.content) : null
+    if (!match) return open
+    first.content = first.content.slice(match[0].length)
+    return `${open}<input type="checkbox" disabled${match[1] !== ' ' ? ' checked' : ''}> `
+  }
+}
+
+function create(locale: keyof typeof imageLabels): MarkdownIt {
+  const md = new MarkdownIt('default', {
+    html: false,
+    linkify: false,
+    typographer: false,
+    breaks: true,
   })
+  md.validateLink = safeLink
+  configureLinkAndImageRules(md, locale)
+  configureBlockRules(md)
+  configureTaskLists(md)
   return md
 }
 
-const renderers = new Map<keyof typeof imageLabels, MarkdownIt>()
+const renderers: Record<keyof typeof imageLabels, MarkdownIt> = {
+  en: create('en'),
+  pt: create('pt'),
+}
+
 export function renderMarkdown(text: string, locale: keyof typeof imageLabels): string {
-  let md = renderers.get(locale)
-  if (!md) renderers.set(locale, md = create(locale))
-  return md.render(text)
+  return renderers[locale].render(text)
 }
