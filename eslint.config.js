@@ -25,7 +25,6 @@ export default [
   {
     files: [
       'scripts/timeline/context.ts',
-      'scripts/timeline/adapters/snapshot-store.ts',
       'scripts/timeline/normalize.ts',
     ],
     rules: structuralRulesOff,
