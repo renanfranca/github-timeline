@@ -3,6 +3,7 @@ import { existsSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { STOP_BUDGET, tooTightToReport } from './hook-budgets.mjs'
 import { deadHooks, registeredHooks } from './registered-hooks.mjs'
 import { lastSeen } from './sensor-liveness.mjs'
 
@@ -13,7 +14,7 @@ const runtimes = [
     key: 'claude',
     name: 'Claude Code',
     manifest: '.claude/settings.json',
-    adapters: ['.claude/hooks/post-edit-sensor.mjs'],
+    adapters: ['.claude/hooks/post-edit-sensor.mjs', 'scripts/stop-sensor.mjs'],
   },
   {
     key: 'antigravity',
@@ -22,6 +23,7 @@ const runtimes = [
     adapters: [
       '.agents/hooks/post-edit-sensor.mjs',
       '.agents/hooks/pre-invocation-sensor.mjs',
+      '.agents/hooks/stop-sensor.mjs',
     ],
   },
 ]
@@ -50,9 +52,7 @@ function examine(runtime, hooks) {
 }
 
 function when(at) {
-  return at === null
-    ? 'never'
-    : new Date(at).toISOString().replace('T', ' ').slice(0, 16)
+  return at === null ? 'never' : new Date(at).toISOString().replace('T', ' ').slice(0, 16)
 }
 
 function mark(ok) {
@@ -115,6 +115,11 @@ export function agentTierRan(states, files, now = Date.now()) {
   return { ok: true, reason: `last fired ${Math.round((now - latest) / 1000)}s ago` }
 }
 
+// SENSORS=git hands the sensors to a hook that may not be installed.
+function commitGate(installed) {
+  return `  Commit gate\n    .husky/pre-commit  ${mark(installed)}`
+}
+
 // A hook whose script is missing fails silently: no events, no ledger, no error.
 function registrations(dead) {
   const lines = dead.map((hook) => `    ${hook.manifest} names ${hook.script}  MISSING`)
@@ -124,12 +129,31 @@ function registrations(dead) {
   )
 }
 
+// A Stop hook killed mid-run reports nothing, and nothing records that it was killed.
+function patience(tight) {
+  const lines = tight.map((t) => `    ${t.manifest} allows ${t.seconds}s  TOO TIGHT`)
+
+  return [
+    `  Stop tier (needs over ${STOP_BUDGET / 1000}s)`,
+    ...(lines.length ? lines : ['    both runtimes outlast it  ok']),
+    `    last completed  ${when(lastSeen('stop'))}`,
+  ].join('\n')
+}
+
 function reportOn(states, dead) {
+  const gateInstalled = existsSync(path.join(projectRoot, '.husky', 'pre-commit'))
+  const tight = tooTightToReport()
   const broken = states.filter((state) => !state.wired || !state.installed)
-  const body = [...states.map(describe), registrations(dead)].join('\n\n')
+  const body = [
+    ...states.map(describe),
+    commitGate(gateInstalled),
+    registrations(dead),
+    patience(tight),
+  ].join('\n\n')
 
   process.stdout.write(`SENSORS DOCTOR\n\n${body}\n\n`)
-  process.exitCode = broken.length + dead.length === 0 ? 0 : 1
+  process.exitCode =
+    broken.length + dead.length + tight.length + (gateInstalled ? 0 : 1) === 0 ? 0 : 1
 }
 
 const REFUSAL = [

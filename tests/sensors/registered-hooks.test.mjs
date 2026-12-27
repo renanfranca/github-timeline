@@ -36,10 +36,14 @@ describe('the hooks this project registers', () => {
   })
 
   it('finds hooks in both Claude Code and Antigravity manifests', () => {
-    const manifests = new Set(registeredHooks().map((hook) => hook.manifest))
+    const hooks = registeredHooks()
+    const manifests = new Set(hooks.map((hook) => hook.manifest))
+    const scripts = new Set(hooks.map((hook) => hook.script))
 
     expect(manifests.has('.claude/settings.json')).toBe(true)
     expect(manifests.has('.agents/hooks.json')).toBe(true)
+    expect(scripts.has('scripts/stop-sensor.mjs')).toBe(true)
+    expect(scripts.has('.agents/hooks/stop-sensor.mjs')).toBe(true)
   })
 
   it('calls a hook dead when the script it names is not there', () => {

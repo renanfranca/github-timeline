@@ -86,6 +86,8 @@ describe('the sensors doctor report', () => {
     expect(result.status).toBe(0)
     expect(result.stdout).toContain('Claude Code')
     expect(result.stdout).toContain('Antigravity')
+    expect(result.stdout).toContain('.husky/pre-commit  ok')
     expect(result.stdout).toContain('all resolve  ok')
+    expect(result.stdout).toContain('both runtimes outlast it  ok')
   })
 })
