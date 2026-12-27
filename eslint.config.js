@@ -1,6 +1,11 @@
 import tseslint from 'typescript-eslint'
 import vue from 'eslint-plugin-vue'
 
+import {
+  boundaryImports,
+  impureGlobals,
+  nondeterminism,
+} from './scripts/eslint-rules/design-sensors.mjs'
 import { sensorRules } from './scripts/eslint-rules/index.mjs'
 import { unusedVars } from './scripts/eslint-rules/unused-vars.mjs'
 
@@ -37,6 +42,8 @@ export default [
       'playwright-report/**',
       'imports/**',
       '.timeline-state/**',
+      '.stryker-tmp/**',
+      'reports/**',
       '!.claude/**',
       '!.agents/**',
     ],
@@ -59,6 +66,14 @@ export default [
       ...structuralRules,
       ...commentRules,
       '@typescript-eslint/no-unused-vars': unusedVars,
+    },
+  },
+  {
+    files: ['src/timeline/**/*.ts'],
+    rules: {
+      'no-restricted-imports': ['error', boundaryImports],
+      'no-restricted-globals': ['error', ...impureGlobals],
+      'no-restricted-syntax': ['error', ...nondeterminism],
     },
   },
   {

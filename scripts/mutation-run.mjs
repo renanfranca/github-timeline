@@ -25,6 +25,7 @@ const mutationRoot = path.join(projectRoot, 'reports', 'mutation')
 const strykerRoot = path.join(projectRoot, '.stryker-tmp')
 
 export const MUTATION_BUDGET = 90_000
+export const COMMIT_MUTATION_BUDGET = 600_000
 const runRoot = path.join(mutationRoot, String(process.pid))
 
 export const viewablePath = path.join(mutationRoot, 'mutation.html')
@@ -116,19 +117,15 @@ export function markReportStale(startedAt) {
   writeStamp({ ...stamp, current: false })
 }
 
-export function runMutation(files, run = node) {
+export function runMutation(files, run = node, budget = MUTATION_BUDGET) {
   sweepStaleRuns()
-  const { output, timedOut } = run(
-    [strykerBin, 'run', writeRunConfig(files)],
-    {},
-    MUTATION_BUDGET,
-  )
+  const { output, timedOut } = run([strykerBin, 'run', writeRunConfig(files)], {}, budget)
   const produced = path.join(runRoot, 'mutation.json')
 
   if (timedOut) {
     rmSync(runRoot, { recursive: true, force: true })
 
-    return { tooSlow: MUTATION_BUDGET / 1000 }
+    return { tooSlow: budget / 1000 }
   }
 
   if (!existsSync(produced)) {

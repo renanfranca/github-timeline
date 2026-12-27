@@ -5,7 +5,7 @@ import { behaviorFindings, untestedSource } from './behavior-findings.mjs'
 import { scopeOf } from './behavior-scope.mjs'
 import { failing, passing, skipped, unavailable } from './behavior-verdict.mjs'
 import { dirtyPaths } from './git-changes.mjs'
-import { runMutation } from './mutation-run.mjs'
+import { COMMIT_MUTATION_BUDGET, MUTATION_BUDGET, runMutation } from './mutation-run.mjs'
 import { node } from './node-runner.mjs'
 import { changedThisSession } from './session-ledger.mjs'
 import {
@@ -133,7 +133,7 @@ function afterMutation(outcome, startedAt, aside) {
     : failing(findings, outcome.report, startedAt, aside)
 }
 
-export function examine(changed) {
+export function examine(changed, budget = MUTATION_BUDGET) {
   const startedAt = new Date().toISOString()
   const scope = scopeOf(changed)
   const refused = refusals(scope, startedAt)
@@ -147,7 +147,20 @@ export function examine(changed) {
     return passing(null, nothingMutated(scope), unknownNote(scope))
   }
 
-  return afterMutation(runMutation(scope.mutated), startedAt, unknownNote(scope))
+  return afterMutation(
+    runMutation(scope.mutated, node, budget),
+    startedAt,
+    unknownNote(scope),
+  )
+}
+
+export function parseCli(argv) {
+  const commitGate = argv.includes('--commit-gate')
+
+  return {
+    files: argv.filter((arg) => arg !== '--commit-gate'),
+    budget: commitGate ? COMMIT_MUTATION_BUDGET : MUTATION_BUDGET,
+  }
 }
 
 // The ledger is append-only, so it outlives the change.
@@ -164,9 +177,8 @@ export function requestedScope(argv, session) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const answer = examine(
-    requestedScope(process.argv.slice(2), process.env.SENSOR_SESSION),
-  )
+  const { files, budget } = parseCli(process.argv.slice(2))
+  const answer = examine(requestedScope(files, process.env.SENSOR_SESSION), budget)
 
   process.stdout.write(answer.report)
   process.exitCode = answer.passed ? 0 : 1
