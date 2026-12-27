@@ -76,4 +76,5 @@ export function forgetSession(session) {
   rmSync(`reports/ledger/${session}.worktree.json`, { force: true })
   rmSync(`reports/ledger/${session}.pending-sensor.txt`, { force: true })
   rmSync(`reports/ledger/${session}.behavior.json`, { force: true })
+  rmSync(`reports/ledger/${session}.design.json`, { force: true })
 }
