@@ -157,7 +157,7 @@ class Synchronizer {
         .filter(event => this.consultedDays.some(range => event.localDate >= range.from && event.localDate <= range.to) ||
           pendingRepositories.has(repositoryHash(event.repository)))
         .map(event => [repositoryKey(event.repository), event.repository])).values()]
-      const captured = await captureContext(this.store, this.snapshot, this.client, { events, repositories, recordPending: true }, this.now)
+      const captured = await captureContext(this.store, this.snapshot, this.client, { events, repositories, recordPending: true, now: this.now })
       this.snapshot = captured.snapshot
       return captured.summary
     } catch {
