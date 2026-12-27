@@ -6,7 +6,7 @@ import { ledgerFile, ledgerRoot } from './ledger-path.mjs';
 
 const projectRoot = path.resolve(import.meta.dirname, '..');
 
-const HARNESS_FIXTURE = /^test\/scratch\/|__sensor-fixture__/;
+const HARNESS_FIXTURE = /^tests\/scratch\/|__sensor-fixture__/;
 
 function suiteIsWatching() {
   return Boolean(process.env.VITEST);
