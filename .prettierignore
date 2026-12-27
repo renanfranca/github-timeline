@@ -9,4 +9,5 @@ imports/
 test-results/
 playwright-report/
 reports/
+.stryker-tmp/
 package-lock.json

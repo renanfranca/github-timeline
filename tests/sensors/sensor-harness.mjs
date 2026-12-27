@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -49,8 +49,31 @@ export function fireHook(hook, payload, environment = {}) {
   return { out: result.stdout, err: result.stderr, status: result.status }
 }
 
+export function runSensorsAtOnce(runs) {
+  return Promise.all(
+    runs.map(
+      ([script, target]) =>
+        new Promise((resolve) => {
+          const child = spawn(process.execPath, [script, target], {
+            cwd: path.resolve(),
+          })
+          let output = ''
+
+          child.stdout.on('data', (chunk) => {
+            output += chunk
+          })
+          child.stderr.on('data', (chunk) => {
+            output += chunk
+          })
+          child.on('close', (status) => resolve({ output, status }))
+        }),
+    ),
+  )
+}
+
 export function forgetSession(session) {
   rmSync(`reports/ledger/${session}.txt`, { force: true })
   rmSync(`reports/ledger/${session}.worktree.json`, { force: true })
   rmSync(`reports/ledger/${session}.pending-sensor.txt`, { force: true })
+  rmSync(`reports/ledger/${session}.behavior.json`, { force: true })
 }
