@@ -49,6 +49,6 @@ export async function identifyRepository(
   context: NormalizeContext,
   searched: Repository,
 ): Promise<Repository> {
-  if (searched.id || context.known.repository(searched.name)) return searched
+  if (searched.id) return searched
   return officialRepository(context.evidence, searched.name).catch(() => searched)
 }
