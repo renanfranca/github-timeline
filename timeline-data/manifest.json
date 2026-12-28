@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-27T14:20:46.493Z",
+  "lastUpdated": "2026-12-28T15:08:30.027Z",
   "window": {
     "from": "2026-01-01",
-    "through": "2026-12-26"
+    "through": "2026-12-27"
   },
   "recentThrough": "2026-12-26",
   "months": [
     {
       "month": "2026-12",
       "filename": "2026/2026-12.json",
-      "digest": "2d786eb40db899d81559255629c026193f34f9538d2b3e8027a7d19bb1e59d97",
-      "count": 550,
+      "digest": "5e14094b77afb5c980262748f65d0605a273fd02a38d99ce25d7f295a1741f87",
+      "count": 652,
       "coverage": [
         {
           "source": "rest-events",
@@ -48,9 +48,20 @@
           ]
         },
         {
+          "source": "rest-events",
+          "from": "2026-12-27",
+          "to": "2026-12-27",
+          "status": "partial",
+          "reasons": [
+            "events-retention-limit",
+            "identity-conflict",
+            "unsupported-action"
+          ]
+        },
+        {
           "source": "rest-search",
           "from": "2026-12-01",
-          "to": "2026-12-26",
+          "to": "2026-12-27",
           "status": "consulted",
           "reasons": [
             "search-index-and-default-branch-limits"
@@ -400,14 +411,16 @@
       ]
     }
   ],
-  "gaps": [],
+  "gaps": [
+    "Unresolved event identity conflict"
+  ],
   "collector": {
     "recentFrom": "2026-12-20",
     "settled": {
       "rest-search": [
         {
           "from": "2026-01-01",
-          "to": "2026-12-26"
+          "to": "2026-12-27"
         }
       ],
       "rest-events": [
@@ -435,7 +448,7 @@
     "2026-09": "86b9365cb28ddae2876fc83d136145e6b1fb94455f2e6b6d6a5de3f079eecab6",
     "2026-10": "c1a7ad52e4200a95e5b9f76126cdb6d0bbc1380ff27428e72d3ed5a6dd0b4e01",
     "2026-11": "cf144a5c1a6737e536290235378e5d0c59fe9c45e3cceb99c7f3bc352d4164c6",
-    "2026-12": "d649f5fbcab3fccd467f6ab8090b115b8b65a3b17f00bc060d1a427b1541981f"
+    "2026-12": "41310c31f92fe8f592a9aba8cd1a192baae4bd2c6eb4bc7c57f92b4a839d7555"
   },
   "analysisExclusions": [],
   "context": {
