@@ -2,7 +2,7 @@ import { compareText, type TimelineEvent } from '../../../src/timeline/events'
 import { repositoryHash } from '../context'
 import { logicalHash } from '../known-events'
 
-import type { ContextUpdate, Snapshot, StorageManifest, Update } from './snapshot-storage'
+import type { ContextUpdate, Snapshot, StorageManifest, Update } from './snapshot-schema'
 import type { Capture } from './source-store'
 
 export type ContextTransition = {

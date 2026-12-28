@@ -9,16 +9,6 @@ import { storageSchema, type Snapshot, type StorageManifest } from './snapshot-s
 import { isSourceObject, type SourceStore } from './source-store'
 import { digest } from './stored-files'
 
-export {
-  emptyCollector,
-  storageSchema,
-  type ContextUpdate,
-  type Snapshot,
-  type StorageManifest,
-  type Update,
-} from './snapshot-schema'
-export { atomicWrite, digest } from './stored-files'
-
 type MonthEntry = StorageManifest['months'][number]
 
 function readManifest(path: string): StorageManifest {
@@ -65,19 +55,20 @@ function checkObjects(objectsPath: string, entries: MonthEntry[]): void {
   }
 }
 
-export function readSnapshot(
-  root: string,
-  sourceStore: SourceStore,
-  requireClean: boolean,
-): Snapshot {
+export function readSnapshot(root: string, sourceStore: SourceStore): Snapshot {
   const manifest = readManifest(join(root, 'manifest.json'))
-  const objectsPath = join(root, 'objects')
   const { months, collector, sourceIndexes } = manifest
-  const events = months.flatMap((entry) => readMonth(objectsPath, entry))
+  const events = months.flatMap((entry) => readMonth(join(root, 'objects'), entry))
   checkEvents(events, new Set(collector.exclusions))
   checkMonthOrder(months)
-  if (requireClean) checkObjects(objectsPath, months)
-  const sources = sourceStore.read(sourceIndexes)
-  if (requireClean) sourceStore.check(sourceIndexes, sources, false)
-  return { manifest, events, sources }
+  return { manifest, events, sources: sourceStore.read(sourceIndexes) }
+}
+
+export function checkUnreferenced(
+  root: string,
+  sourceStore: SourceStore,
+  { manifest, sources }: Snapshot,
+): void {
+  checkObjects(join(root, 'objects'), manifest.months)
+  sourceStore.check(manifest.sourceIndexes, sources, false)
 }

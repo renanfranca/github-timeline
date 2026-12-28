@@ -3,7 +3,7 @@ import { coverageSchema, serialize, type Coverage } from '../../../src/timeline/
 import { compareText, type Source } from '../../../src/timeline/events'
 import { clipRange, earlierDay, laterDay, type DayRange } from '../day-progress'
 
-import type { Snapshot, Update } from './snapshot-storage'
+import type { Snapshot, Update } from './snapshot-schema'
 
 const archiveDisqualifiers = [
   'archive-invalid-record',

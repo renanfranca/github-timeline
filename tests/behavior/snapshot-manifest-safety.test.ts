@@ -11,8 +11,7 @@ import { join } from 'node:path'
 
 import { expect, it } from 'vitest'
 
-import { atomicWrite } from '../../scripts/timeline/adapters/snapshot-storage'
-import { digest } from '../../scripts/timeline/adapters/snapshot-store'
+import { atomicWrite, digest } from '../../scripts/timeline/adapters/stored-files'
 import { opening } from '../fixtures/activity'
 import { initializedStore, patchManifest } from '../fixtures/stored-evidence'
 import { temporaryRoots } from '../fixtures/temporary-roots'

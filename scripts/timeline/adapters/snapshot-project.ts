@@ -21,7 +21,8 @@ import { compareText, type TimelineEvent } from '../../../src/timeline/events'
 import { ContextIndex } from '../context'
 import { clipRange } from '../day-progress'
 
-import { digest, type Snapshot, type StorageManifest } from './snapshot-storage'
+import type { Snapshot, StorageManifest } from './snapshot-schema'
+import { digest } from './stored-files'
 
 type StoredMonth = StorageManifest['months'][number]
 type PublicMonth = Manifest['months'][number]
