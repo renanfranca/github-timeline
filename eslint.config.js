@@ -45,6 +45,12 @@ const typeSafetyRules = {
 }
 
 const typedCollectorFiles = [
+  'scripts/timeline/adapters/gharchive.ts',
+  'scripts/timeline/adapters/github-lane.ts',
+  'scripts/timeline/adapters/github-response.ts',
+  'scripts/timeline/adapters/github-rest.ts',
+  'scripts/timeline/adapters/github-scope.ts',
+  'scripts/timeline/adapters/json-values.ts',
   'scripts/timeline/day-progress.ts',
   'scripts/timeline/evidence.ts',
   'scripts/timeline/normalize-primitives.ts',
