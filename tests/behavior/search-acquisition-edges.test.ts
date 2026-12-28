@@ -127,7 +127,6 @@ it('records dateUnknown and actionRange on unresolved Search hits and clears the
   const capA = rUnresolved.captures.find((c) => c.kind === 'original')
   expect(capA?.dateUnknown).toBe(true)
   expect(capA?.actionRange).toEqual({
-    kind: 'interval',
     from: '2026-12-18',
     to: '2026-12-19',
   })

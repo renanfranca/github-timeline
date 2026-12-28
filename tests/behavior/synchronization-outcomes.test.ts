@@ -7,6 +7,7 @@ import {
   commitHit,
   day,
   pushEvent,
+  searchBody,
   syncRouteClient,
   syncStore,
   watchEvent,
@@ -154,4 +155,37 @@ it('waits for the moment the feed allowed before asking it again', async () => {
 
   expect(calls.some((call) => call.path.endsWith('/events/public'))).toBe(false)
   expect([result.failed, result.state.poll]).toEqual([true, poll])
+})
+
+it('keeps an undated hit pending until its detail can be read', async () => {
+  const store = syncStore(tempRoot())
+  const hit = {
+    number: 8,
+    user: renan,
+    title: 'Issue',
+    repository_url: 'https://api.github.com/repos/example/project',
+  }
+  const respondingWith = (detail: () => Response): Parameters<typeof synchronize>[1] =>
+    syncRouteClient((url, call) => {
+      if (url.pathname === '/repos/example/project/issues/8') return detail()
+      return call.query.includes('is:issue') ? json(searchBody([hit])) : undefined
+    }).client
+  const unreadable = respondingWith(() => new Response(null, { status: 404 }))
+  const readable = respondingWith(() => json({ ...hit, created_at: instant }))
+
+  const pending = await synchronize(store, unreadable, day('2026-12-19'), { now })
+  const resolved = await synchronize(store, readable, day('2026-12-19'), { now })
+
+  expect([pending.failed, pending.snapshot.events]).toEqual([true, []])
+  expect(pending.snapshot.sources).toContainEqual(
+    expect.objectContaining({
+      dateUnknown: true,
+      actionRange: { from: '2026-12-19', to: '2026-12-19' },
+    }),
+  )
+  expect(pending.snapshot.manifest.collector.settled['rest-search']).toBeUndefined()
+  expect(resolved.failed).toBe(false)
+  expect(resolved.snapshot.events.map((event) => event.id)).toEqual([
+    'repo:42:issue_opened:8',
+  ])
 })
