@@ -19,7 +19,7 @@ import {
 } from '../../../src/timeline/dataset'
 import { compareText, type TimelineEvent } from '../../../src/timeline/events'
 import { ContextIndex } from '../context'
-import { earlierDay, laterDay, type DayRange } from '../day-progress'
+import { clipRange } from '../day-progress'
 
 import { digest, type Snapshot, type StorageManifest } from './snapshot-storage'
 
@@ -28,10 +28,6 @@ type PublicMonth = Manifest['months'][number]
 type Selection = { events: TimelineEvent[]; coverage: Coverage[] }
 
 const conflictGap = 'Unresolved event identity conflict'
-
-function clip({ from, to }: DayRange, limits: DayRange): DayRange {
-  return { from: laterDay(from, limits.from), to: earlierDay(to, limits.to) }
-}
 
 class SnapshotProjection {
   readonly files = new Map<string, string>()
@@ -75,9 +71,9 @@ class SnapshotProjection {
     const period = parsePeriod(new URLSearchParams({ month: entry.month }))
     const { from, through } = window
     const limits = { from: from ?? period.from, to: through ?? period.to }
-    const visible = clip(period, limits)
+    const visible = clipRange(period, limits)
     const coverage = entry.coverage
-      .map((record) => ({ ...record, ...clip(record, visible) }))
+      .map((record) => ({ ...record, ...clipRange(record, visible) }))
       .filter((record) => record.from <= record.to)
     const events = this.readMonth(entry).filter(
       ({ localDate }) => localDate >= visible.from && localDate <= visible.to,

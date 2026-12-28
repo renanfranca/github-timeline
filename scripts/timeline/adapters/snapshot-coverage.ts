@@ -1,9 +1,11 @@
-import { civilDate, parsePeriod, periodMonths } from '../../../src/timeline/calendar'
+import { parsePeriod, periodMonths, shiftDay } from '../../../src/timeline/calendar'
 import { coverageSchema, serialize, type Coverage } from '../../../src/timeline/dataset'
 import { compareText, type Source } from '../../../src/timeline/events'
+import { clipRange, earlierDay, laterDay, type DayRange } from '../day-progress'
+
 import type { Snapshot, Update } from './snapshot-storage'
 
-const ARCHIVE_DISQUALIFIERS = [
+const archiveDisqualifiers = [
   'archive-invalid-record',
   'archive-invalid-or-failed-record',
   'identity-conflict',
@@ -11,104 +13,119 @@ const ARCHIVE_DISQUALIFIERS = [
   'unverified-pr-transition',
   'unverified-commit-comparison',
 ]
+const expiredFeedReasons = ['events-missed-window', 'events-retention-limit']
 
-function subtractCoverage(record: Coverage, interval: Coverage): Coverage[] {
-  if (record.source !== interval.source || record.to < interval.from || record.from > interval.to) return [record]
-  const remaining: Coverage[] = []
-  if (record.from < interval.from) remaining.push({ ...record, to: civilDate(interval.from).subtract({ days: 1 }).toString() })
-  if (record.to > interval.to) remaining.push({ ...record, from: civilDate(interval.to).add({ days: 1 }).toString() })
-  return remaining
+function isFullArchiveImport({ source, status, reasons }: Coverage): boolean {
+  return (
+    source === 'gharchive' &&
+    status !== 'deferred' &&
+    reasons.includes('archive-declared-full') &&
+    !reasons.some((reason) => archiveDisqualifiers.includes(reason))
+  )
 }
 
-function fullArchiveConsultation(record: Coverage): boolean {
-  return record.source === 'gharchive' && record.status !== 'deferred' &&
-    record.reasons.includes('archive-declared-full') &&
-    !record.reasons.some(reason => ARCHIVE_DISQUALIFIERS.includes(reason))
+// Only another conclusive record replaces the days of a conclusive one.
+function isConclusive(record: Coverage): boolean {
+  return record.status === 'consulted' || isFullArchiveImport(record)
 }
 
-function isExpiredEventsFeed(record: Coverage): boolean {
-  return record.source === 'rest-events' && record.status === 'partial' &&
-    record.reasons.includes('events-missed-window') &&
-    record.reasons.every(reason => reason === 'events-missed-window' || reason === 'events-retention-limit')
+function isExpiredFeed({ source, status, reasons }: Coverage): boolean {
+  return (
+    source === 'rest-events' &&
+    status === 'partial' &&
+    reasons.includes('events-missed-window') &&
+    reasons.every((reason) => expiredFeedReasons.includes(reason))
+  )
 }
 
-function isArchiveDiagnostic(record: Coverage): boolean {
-  return record.source === 'gharchive' &&
-    record.reasons.some(reason => reason.includes('invalid') || reason.includes('failed') || reason === 'identity-conflict')
+function isArchiveDiagnostic({ source, reasons }: Coverage): boolean {
+  return (
+    source === 'gharchive' &&
+    reasons.some(
+      (reason) => reason === 'identity-conflict' || /invalid|failed/.test(reason),
+    )
+  )
 }
 
-function archiveDiagnosticOverlap(incoming: Coverage, consulted: Coverage): Coverage | undefined {
-  if (!isArchiveDiagnostic(incoming) || consulted.source !== 'gharchive') return undefined
-  if (incoming.from > consulted.to || incoming.to < consulted.from) return undefined
-  return {
-    ...incoming,
-    from: incoming.from > consulted.from ? incoming.from : consulted.from,
-    to: incoming.to < consulted.to ? incoming.to : consulted.to,
-  }
+function clipCoverage(record: Coverage, limits: DayRange): Coverage[] {
+  const clipped = { ...record, ...clipRange(record, limits) }
+  return clipped.from <= clipped.to ? [clipped] : []
 }
 
-function canCoalesce(previous: Coverage, current: Coverage): boolean {
-  return previous.source === current.source &&
-    previous.status === current.status &&
-    serialize(previous.reasons) === serialize(current.reasons) &&
-    civilDate(previous.to).add({ days: 1 }).toString() === current.from
+function without(records: Coverage[], { source, from, to }: Coverage): Coverage[] {
+  return records.flatMap((record) => {
+    if (record.source !== source) return [record]
+    const before = { ...record, to: earlierDay(record.to, shiftDay(from, -1)) }
+    const after = { ...record, from: laterDay(record.from, shiftDay(to, 1)) }
+    return [before, after].filter((piece) => piece.from <= piece.to)
+  })
 }
 
-function coalesceCoverage(ordered: Coverage[]): Coverage[] {
+function continues(previous: Coverage, current: Coverage): boolean {
+  const { from, to } = previous
+  const extended = { ...current, from, to }
+  return serialize(previous) === serialize(extended) && shiftDay(to, 1) === current.from
+}
+
+function coalesce(records: Coverage[]): Coverage[] {
+  const placeOf = ({ source, from, to }: Coverage): string => source + from + to
   const merged: Coverage[] = []
-  for (const record of ordered) {
+  for (const record of [...records].sort((a, b) => compareText(placeOf(a), placeOf(b)))) {
     const previous = merged.at(-1)
-    if (previous && canCoalesce(previous, record)) {
-      merged[merged.length - 1] = { ...previous, to: record.to }
-    } else {
-      merged.push(record)
-    }
+    if (previous && continues(previous, record)) previous.to = record.to
+    else merged.push({ ...record })
   }
   return merged
 }
 
-export function mergeCoverage(records: Coverage[], incoming: Coverage): Coverage[] {
-  let additions = [incoming]
-  const expiredFeed = isExpiredEventsFeed(incoming)
-  const preserved = records.filter(record => record.status === 'consulted' || fullArchiveConsultation(record) ||
-    expiredFeed && record.source === 'rest-events')
-  let separate: Coverage[] = []
-  if (incoming.status !== 'consulted' && !fullArchiveConsultation(incoming)) {
-    for (const consulted of preserved) {
-      const overlap = archiveDiagnosticOverlap(incoming, consulted)
-      if (overlap) separate.push(overlap)
-      additions = additions.flatMap(record => subtractCoverage(record, consulted))
-    }
-  }
-  let remaining = records
-  for (const addition of additions) remaining = remaining.flatMap(record => subtractCoverage(record, addition))
+function mergeCoverage(records: Coverage[], incoming: Coverage): Coverage[] {
+  const conclusive = isConclusive(incoming)
+  const expiredFeed = isExpiredFeed(incoming)
+  const kept = records.filter(
+    (record) => !conclusive && (expiredFeed || isConclusive(record)),
+  )
+  const additions = kept.reduce(without, [incoming])
+  const remaining = additions.reduce(without, records)
   // Repeated failed samples retain the original full consultation and one copy of the diagnostic.
-  separate = separate.filter(record => !remaining.some(existing => serialize(existing) === serialize(record)))
-  const ordered = [...remaining, ...additions, ...separate].sort((a, b) => compareText(a.source + a.from + a.to, b.source + b.from + b.to))
-  return coalesceCoverage(ordered)
+  const stored = new Set(remaining.map(serialize))
+  const diagnostics = isArchiveDiagnostic(incoming)
+    ? kept
+        .filter((record) => record.source === incoming.source)
+        .flatMap((record) => clipCoverage(incoming, record))
+        .filter((record) => !stored.has(serialize(record)))
+    : []
+  return coalesce([...remaining, ...additions, ...diagnostics])
 }
 
-function clipCoverage(coverage: Coverage, month: string): Coverage {
-  const period = parsePeriod(new URLSearchParams({ month }), '')
-  return {
-    ...coverage,
-    from: coverage.from > period.from ? coverage.from : period.from,
-    to: coverage.to < period.to ? coverage.to : period.to,
-  }
+function withConflict(coverage: Coverage): Coverage {
+  const reasons = [...new Set([...coverage.reasons, 'identity-conflict'])].sort()
+  return { ...coverage, status: 'partial', reasons }
 }
 
-export function mergeMonthCoverages(previous: Snapshot, update: Update, conflictSources: Set<Source>): Map<string, Coverage[]> {
-  const coverages = new Map<string, Coverage[]>()
-  for (const entry of previous.manifest.months) {
-    const touchesRemoved = update.removeId && previous.events.some(event => event.id === update.removeId && event.localDate.startsWith(entry.month))
-    if (entry.coverage.length || entry.count === 0 || touchesRemoved) coverages.set(entry.month, entry.coverage)
-  }
+function storedCoverages(previous: Snapshot, update: Update): Map<string, Coverage[]> {
+  const removed = previous.events.find((event) => event.id === update.removeId)
+  const kept = previous.manifest.months.filter(
+    ({ month, count, coverage }) =>
+      coverage.length || count === 0 || removed?.localDate.startsWith(month),
+  )
+  return new Map(kept.map(({ month, coverage }) => [month, coverage]))
+}
+
+export function mergeMonthCoverages(
+  previous: Snapshot,
+  update: Update,
+  conflictSources: Set<Source>,
+): Map<string, Coverage[]> {
+  const coverages = storedCoverages(previous, update)
   for (const item of update.coverage ?? []) {
-    const coverage = coverageSchema.parse(conflictSources.has(item.source) ? {
-      ...item, status: 'partial', reasons: [...new Set([...item.reasons, 'identity-conflict'])].sort(),
-    } : item)
-    for (const month of periodMonths(parsePeriod(new URLSearchParams({ from: coverage.from, to: coverage.to }), ''))) {
-      coverages.set(month, mergeCoverage(coverages.get(month) ?? [], clipCoverage(coverage, month)))
+    const contested = conflictSources.has(item.source)
+    const coverage = coverageSchema.parse(contested ? withConflict(item) : item)
+    const { from, to } = coverage
+    const period = parsePeriod(new URLSearchParams({ from, to }))
+    for (const month of periodMonths(period)) {
+      const limits = parsePeriod(new URLSearchParams({ month }))
+      const [incoming] = clipCoverage(coverage, limits)
+      coverages.set(month, mergeCoverage(coverages.get(month) ?? [], incoming))
     }
   }
   return coverages

@@ -57,6 +57,7 @@ const typedCollectorFiles = [
   'scripts/timeline/adapters/github-scope.ts',
   'scripts/timeline/adapters/json-values.ts',
   'scripts/timeline/adapters/snapshot-context.ts',
+  'scripts/timeline/adapters/snapshot-coverage.ts',
   'scripts/timeline/adapters/snapshot-project.ts',
   'scripts/timeline/adapters/snapshot-schema.ts',
   'scripts/timeline/adapters/snapshot-storage.ts',

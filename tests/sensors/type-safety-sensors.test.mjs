@@ -143,6 +143,7 @@ describe('strict type safety and import rules guard the converted collector modu
     'adapters/github-rest',
     'adapters/github-scope',
     'adapters/snapshot-context',
+    'adapters/snapshot-coverage',
     'adapters/snapshot-project',
     'adapters/snapshot-schema',
     'adapters/snapshot-storage',
