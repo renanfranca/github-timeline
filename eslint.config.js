@@ -69,6 +69,7 @@ export default defineConfig([
     rules: {
       'vue/comment-directive': 'off',
       'vue/no-v-html': 'error',
+      'no-void': 'error',
     },
   },
   {
@@ -128,8 +129,11 @@ export default defineConfig([
   },
   // markdown-it fixes the RenderRule signature (tokens, idx, options, env, self); this code does not choose it.
   { files: ['src/timeline/markdown.ts'], rules: { 'max-params': 'off' } },
-  // TimelineEvent renders HTML only from renderMarkdown, which strips raw HTML, images, and unsafe links.
-  { files: ['docs/components/TimelineEvent.vue'], rules: { 'vue/no-v-html': 'off' } },
+  // TimelineEventDetail renders HTML only from renderMarkdown, which strips raw HTML, images, and unsafe links.
+  {
+    files: ['docs/components/TimelineEventDetail.vue'],
+    rules: { 'vue/no-v-html': 'off' },
+  },
   // VitePress requires default exports for its site config and theme entrypoint.
   {
     files: ['docs/.vitepress/config.ts', 'docs/.vitepress/theme/index.ts'],

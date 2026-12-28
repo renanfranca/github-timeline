@@ -1,0 +1,53 @@
+.repository-card {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  font-size: 14px;
+  min-width: 0;
+}
+.repository-card p {
+  margin: 4px 0;
+  line-height: 1.5;
+}
+.card-name {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+.card-facts {
+  margin: 4px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.card-facts div {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.card-facts dt {
+  color: var(--vp-c-text-2);
+}
+.card-facts dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.topic {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.subtle {
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+}
