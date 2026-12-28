@@ -109,7 +109,8 @@ export class SearchHits {
       retryable,
       gaps: gapsOf(sighting, evidence),
     })
-    const undated = { actionRange: periodOf(selected), dateUnknown: true as const }
+    const { from, to } = periodOf(selected)
+    const undated = { actionRange: { from, to }, dateUnknown: true as const }
     this.captures.push(
       ...records.map((record) => (timestamp ? record : { ...record, ...undated })),
     )
