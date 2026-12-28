@@ -9,7 +9,7 @@ import {
 } from './adapters/github-rest'
 import { commitFromDetail, commitFromRecord } from './commit-record'
 import { Evidence } from './evidence'
-import { KnownEvents } from './known-events'
+import { KnownEvents, type Candidate } from './known-events'
 import {
   authored,
   identity,
@@ -27,7 +27,6 @@ export type NormalizeSearchOptions = { known?: KnownEvents; evidence?: Evidence 
 
 type Repository = TimelineEvent['repository']
 type WorkItemAction = Exclude<SearchAction, 'commit'>
-type Candidate = Parameters<KnownEvents['find']>[0]
 type Resolution = { settled: boolean; event?: TimelineEvent }
 
 function pullRequestOf(hit: JsonObject): JsonObject {

@@ -22,7 +22,7 @@ export {
 } from './action-hashes'
 
 type SourceRef = TimelineEvent['sourceRefs'][number]
-type Candidate = {
+export type Candidate = {
   repository: TimelineEvent['repository']
   type: EventType
   resourceKey?: string
