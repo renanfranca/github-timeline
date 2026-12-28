@@ -7,9 +7,9 @@ import {
   object,
   text,
 } from './adapters/github-rest'
+import { commitFromDetail, commitFromRecord } from './commit-record'
 import { Evidence } from './evidence'
 import { KnownEvents } from './known-events'
-import { commitFromDetail, commitFromRecord } from './normalize-commits'
 import {
   authored,
   identity,

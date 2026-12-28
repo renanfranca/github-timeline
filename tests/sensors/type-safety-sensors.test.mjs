@@ -133,13 +133,18 @@ describe('strict type safety and import rules guard docs/**/*.ts', () => {
 
 describe('strict type safety and import rules guard the converted collector modules', () => {
   it.each([
+    'action-hashes',
     'adapters/gharchive',
     'adapters/github-response',
     'adapters/github-rest',
     'adapters/github-scope',
+    'commit-record',
     'day-progress',
     'evidence',
+    'known-events',
+    'normalize-commits',
     'normalize-search',
+    'push-comparison',
     'visibility',
   ])('enforces the strict rules on scripts/timeline/%s.ts', async (name) => {
     const eslint = new ESLint()

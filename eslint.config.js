@@ -45,16 +45,21 @@ const typeSafetyRules = {
 }
 
 const typedCollectorFiles = [
+  'scripts/timeline/action-hashes.ts',
   'scripts/timeline/adapters/gharchive.ts',
   'scripts/timeline/adapters/github-lane.ts',
   'scripts/timeline/adapters/github-response.ts',
   'scripts/timeline/adapters/github-rest.ts',
   'scripts/timeline/adapters/github-scope.ts',
   'scripts/timeline/adapters/json-values.ts',
+  'scripts/timeline/commit-record.ts',
   'scripts/timeline/day-progress.ts',
   'scripts/timeline/evidence.ts',
+  'scripts/timeline/known-events.ts',
+  'scripts/timeline/normalize-commits.ts',
   'scripts/timeline/normalize-primitives.ts',
   'scripts/timeline/normalize-search.ts',
+  'scripts/timeline/push-comparison.ts',
   'scripts/timeline/search-repository.ts',
   'scripts/timeline/visibility.ts',
 ]
