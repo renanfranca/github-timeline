@@ -131,6 +131,34 @@ describe('strict type safety and import rules guard docs/**/*.ts', () => {
   })
 })
 
+describe('vue template and script guards', () => {
+  it('refuses void expressions inside vue script blocks', async () => {
+    const fixture = path.resolve('docs/components/__vue-sensor-no-void__.vue')
+    createdFixtures.push(fixture)
+    writeFileSync(
+      fixture,
+      '<script setup lang="ts">\nconst task = Promise.resolve()\nvoid task\n</script>\n<template><div /></template>\n',
+    )
+    const eslint = new ESLint()
+    const [result] = await eslint.lintFiles([fixture])
+
+    expect(result.messages.map((message) => message.ruleId)).toContain('no-void')
+  })
+
+  it('narrows the vue/no-v-html exception to TimelineEventDetail.vue', async () => {
+    const eslint = new ESLint()
+    const eventConfig = await eslint.calculateConfigForFile(
+      path.resolve('docs/components/TimelineEvent.vue'),
+    )
+    const detailConfig = await eslint.calculateConfigForFile(
+      path.resolve('docs/components/TimelineEventDetail.vue'),
+    )
+
+    expect(eventConfig.rules['vue/no-v-html']?.[0]).toBe(2)
+    expect(detailConfig.rules['vue/no-v-html']?.[0]).toBe(0)
+  })
+})
+
 describe('type safety findings are coached for this repository', () => {
   it('maps type safety and import rules to their guides', () => {
     expect(guideForRule('@typescript-eslint/no-explicit-any').name).toBe('untyped-value')

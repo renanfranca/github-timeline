@@ -1,0 +1,89 @@
+.filters {
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  padding: 8px;
+  border-radius: 8px;
+}
+.search-field {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 4px;
+}
+.filters:has(.activity-picker[open]) .search-field {
+  position: sticky;
+  /* VitePress's mobile return-to-top bar is 48px tall. */
+  top: calc(48px + var(--vp-layout-top-height, 0px));
+  z-index: 1;
+  padding-block: 5px;
+  background: var(--vp-c-bg-soft);
+}
+@media (min-width: 960px) {
+  .filters:has(.activity-picker[open]) .search-field {
+    top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px));
+  }
+}
+.search-field label {
+  flex: 1;
+  font-size: 15px;
+  color: var(--vp-c-text-1);
+  font-weight: 500;
+}
+.search-field input {
+  font-size: 16px;
+  padding: 8px 10px;
+}
+.search-field .search-submit {
+  min-height: 42px;
+  padding-inline: 16px;
+}
+.filter-fields {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  min-width: 0;
+}
+input,
+select {
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 5px;
+  padding: 6px;
+  min-width: 0;
+  width: 100%;
+}
+.filters:has(.activity-picker[open])
+  :deep(input:is([type='date'], [type='month']):focus-within) {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+}
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.filters:has(.activity-picker[open]) .filter-actions button:focus-visible {
+  outline-offset: 2px;
+}
+.filter-toggle {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.filter-toggle #timeline-filter-summary {
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  margin-inline-start: 4px;
+}
+.filter-actions > button:last-child {
+  flex-shrink: 0;
+}
