@@ -3,6 +3,3111 @@
   "month": "2026-12",
   "events": [
     {
+      "id": "repo:1378454064:commit:08b129ea44f08f4227c634451a4ac49e4b61753c",
+      "timestamp": "2026-12-28T02:35:33Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:08b129ea44f08f4227c634451a4ac49e4b61753c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/08b129ea44f08f4227c634451a4ac49e4b61753c",
+      "subject": "Merge pull request #76 from renanfranca/feat/drag-controls",
+      "type": "commit",
+      "resource": {
+        "sha": "08b129ea44f08f4227c634451a4ac49e4b61753c"
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_merged:76",
+      "timestamp": "2026-12-28T02:35:33Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:76"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/76",
+      "subject": "feat: move the ship by dragging and double the game area",
+      "type": "pr_merged",
+      "resource": {
+        "number": 76
+      }
+    },
+    {
+      "id": "repo:1503935792:issue_comment:8136729206",
+      "timestamp": "2026-12-28T02:28:00Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25110580936"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8136729206",
+      "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+      "type": "issue_comment",
+      "resource": {
+        "number": 21,
+        "id": 8136729206
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_merged:32",
+      "timestamp": "2026-12-28T02:19:12Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:32"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/32",
+      "subject": "refactor: split timeline vue components and narrow v-html rule",
+      "type": "pr_merged",
+      "resource": {
+        "number": 32
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:d1024cfb56378ebdffedecaee0a14ac82a9e407d",
+      "timestamp": "2026-12-28T02:19:11Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:d1024cfb56378ebdffedecaee0a14ac82a9e407d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/d1024cfb56378ebdffedecaee0a14ac82a9e407d",
+      "subject": "Merge pull request #32 from renanfranca/refactor/21-docs-vue-components",
+      "type": "commit",
+      "resource": {
+        "sha": "d1024cfb56378ebdffedecaee0a14ac82a9e407d"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:32",
+      "timestamp": "2026-12-28T02:12:09Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25109377946"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:32"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/32",
+      "subject": "refactor: split timeline vue components and narrow v-html rule",
+      "type": "pr_opened",
+      "resource": {
+        "number": 32
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:c12003d8ba0f4af0d2058ac45993004f553551eb",
+      "timestamp": "2026-12-28T02:11:16Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c12003d8ba0f4af0d2058ac45993004f553551eb"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/c12003d8ba0f4af0d2058ac45993004f553551eb",
+      "subject": "refactor: split timeline vue components and narrow v-html rule",
+      "type": "commit",
+      "resource": {
+        "sha": "c12003d8ba0f4af0d2058ac45993004f553551eb"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:31547abdf91dab18192e03db5c580822ea715e4e",
+      "timestamp": "2026-12-28T02:09:23Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:31547abdf91dab18192e03db5c580822ea715e4e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/31547abdf91dab18192e03db5c580822ea715e4e",
+      "subject": "test: keep fixture buttons above the match drag backdrop",
+      "type": "commit",
+      "resource": {
+        "sha": "31547abdf91dab18192e03db5c580822ea715e4e"
+      }
+    },
+    {
+      "id": "repo:1510737093:commit:dd9a2992262b300f5c3676b0e8632e3a10d3ab54",
+      "timestamp": "2026-12-28T02:01:50Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1510737093,
+        "name": "renanfranca/enois-blog"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:dd9a2992262b300f5c3676b0e8632e3a10d3ab54"
+        }
+      ],
+      "url": "https://github.com/renanfranca/enois-blog/commit/dd9a2992262b300f5c3676b0e8632e3a10d3ab54",
+      "subject": "feat: add KofScript guide and interaction tests",
+      "type": "commit",
+      "resource": {
+        "sha": "dd9a2992262b300f5c3676b0e8632e3a10d3ab54"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:385cb17ff8e924029748a8ed787da2c17c2a8945",
+      "timestamp": "2026-12-28T01:58:45Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:385cb17ff8e924029748a8ed787da2c17c2a8945"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/385cb17ff8e924029748a8ed787da2c17c2a8945",
+      "subject": "fix: remove the match scroll and ask to turn a sideways phone",
+      "type": "commit",
+      "resource": {
+        "sha": "385cb17ff8e924029748a8ed787da2c17c2a8945"
+      }
+    },
+    {
+      "id": "repo:1503935792:issue_comment:8135575261",
+      "timestamp": "2026-12-28T01:29:56Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25106290320"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8135575261",
+      "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+      "type": "issue_comment",
+      "resource": {
+        "number": 21,
+        "id": 8135575261
+      }
+    },
+    {
+      "id": "event:31584918279",
+      "timestamp": "2026-12-28T01:21:18Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31584918279"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refactor/21-docs-use-feed",
+      "type": "ref_deleted",
+      "resource": {
+        "kind": "branch",
+        "ref": "refactor/21-docs-use-feed"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_merged:31",
+      "timestamp": "2026-12-28T01:21:15Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:31"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/31",
+      "subject": "refactor: split timeline feed loader and enforce strict docs typing",
+      "type": "pr_merged",
+      "resource": {
+        "number": 31
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:6a662cc07c5066a2942b48e7818c7a3bd6a519da",
+      "timestamp": "2026-12-28T01:21:14Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:6a662cc07c5066a2942b48e7818c7a3bd6a519da"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/6a662cc07c5066a2942b48e7818c7a3bd6a519da",
+      "subject": "Merge pull request #31 from renanfranca/refactor/21-docs-use-feed",
+      "type": "commit",
+      "resource": {
+        "sha": "6a662cc07c5066a2942b48e7818c7a3bd6a519da"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:31",
+      "timestamp": "2026-12-28T01:12:54Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25105026457"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:31"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/31",
+      "subject": "refactor: split timeline feed loader and enforce strict docs typing",
+      "type": "pr_opened",
+      "resource": {
+        "number": 31
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:ed935f82f6a246cce1a8ca6371e4d85a58012eda",
+      "timestamp": "2026-12-28T01:09:56Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ed935f82f6a246cce1a8ca6371e4d85a58012eda"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/ed935f82f6a246cce1a8ca6371e4d85a58012eda",
+      "subject": "refactor: split timeline feed loader and enforce strict docs typing",
+      "type": "commit",
+      "resource": {
+        "sha": "ed935f82f6a246cce1a8ca6371e4d85a58012eda"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:7a1969f289ba32e79924df391468e5c8d5c01215",
+      "timestamp": "2026-12-28T00:55:03Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:7a1969f289ba32e79924df391468e5c8d5c01215"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/7a1969f289ba32e79924df391468e5c8d5c01215",
+      "subject": "fix: drag the ship by fractional positions and hint over the game",
+      "type": "commit",
+      "resource": {
+        "sha": "7a1969f289ba32e79924df391468e5c8d5c01215"
+      }
+    },
+    {
+      "id": "repo:1503935792:issue_comment:8133959630",
+      "timestamp": "2026-12-28T00:09:51Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25100308377"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8133959630",
+      "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+      "type": "issue_comment",
+      "resource": {
+        "number": 21,
+        "id": 8133959630
+      }
+    },
+    {
+      "id": "event:31575040575",
+      "timestamp": "2026-12-28T00:02:37Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31575040575"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/main",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/main",
+        "before": "de54a6802eddb92eb6910e741254b003dbf6c5a2",
+        "head": "be2f49bdc612c1f5e19aca1e52a25ccf1fc9e9ef"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_merged:30",
+      "timestamp": "2026-12-28T00:02:36Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:30"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/30",
+      "subject": "refactor: split docs timeline copy and cover data modules",
+      "type": "pr_merged",
+      "resource": {
+        "number": 30
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:be2f49bdc612c1f5e19aca1e52a25ccf1fc9e9ef",
+      "timestamp": "2026-12-28T00:02:35Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:be2f49bdc612c1f5e19aca1e52a25ccf1fc9e9ef"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:be2f49bdc612c1f5e19aca1e52a25ccf1fc9e9ef"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/be2f49bdc612c1f5e19aca1e52a25ccf1fc9e9ef",
+      "subject": "Merge pull request #30 from renanfranca/refactor/21-docs-timeline-modules",
+      "type": "commit",
+      "resource": {
+        "sha": "be2f49bdc612c1f5e19aca1e52a25ccf1fc9e9ef"
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_opened:76",
+      "timestamp": "2026-12-28T00:01:14Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25099675482"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:76"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/76",
+      "subject": "feat: move the ship by dragging and double the game area",
+      "type": "pr_opened",
+      "resource": {
+        "number": 76
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:30",
+      "timestamp": "2026-12-27T23:53:45Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25099177354"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:30"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/30",
+      "subject": "refactor: split docs timeline copy and cover data modules",
+      "type": "pr_opened",
+      "resource": {
+        "number": 30
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:99b77dc0086ff2d694d620c88ecd7d93c9fca7a9",
+      "timestamp": "2026-12-27T23:51:24Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:99b77dc0086ff2d694d620c88ecd7d93c9fca7a9"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:99b77dc0086ff2d694d620c88ecd7d93c9fca7a9"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/99b77dc0086ff2d694d620c88ecd7d93c9fca7a9",
+      "subject": "refactor: split docs timeline copy and cover data modules",
+      "type": "commit",
+      "resource": {
+        "sha": "99b77dc0086ff2d694d620c88ecd7d93c9fca7a9"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:3e7a145aa844895b8ff2a5444520c5cc185bf839",
+      "timestamp": "2026-12-27T23:40:28Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:3e7a145aa844895b8ff2a5444520c5cc185bf839"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/3e7a145aa844895b8ff2a5444520c5cc185bf839",
+      "subject": "feat: move the ship by dragging and double the game area",
+      "type": "commit",
+      "resource": {
+        "sha": "3e7a145aa844895b8ff2a5444520c5cc185bf839"
+      }
+    },
+    {
+      "id": "repo:1503935792:issue_comment:8132836638",
+      "timestamp": "2026-12-27T23:10:04Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25096203377"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8132836638",
+      "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+      "type": "issue_comment",
+      "resource": {
+        "number": 21,
+        "id": 8132836638
+      }
+    },
+    {
+      "id": "event:31567577203",
+      "timestamp": "2026-12-27T23:01:31Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31567577203"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/main",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/main",
+        "before": "8fc76031b623629cdad4bcce67320abac444b0aa",
+        "head": "de54a6802eddb92eb6910e741254b003dbf6c5a2"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_merged:29",
+      "timestamp": "2026-12-27T23:01:30Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:29"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/29",
+      "subject": "refactor: split timeline reconciliation ledger",
+      "type": "pr_merged",
+      "resource": {
+        "number": 29
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:de54a6802eddb92eb6910e741254b003dbf6c5a2",
+      "timestamp": "2026-12-27T23:01:29Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:de54a6802eddb92eb6910e741254b003dbf6c5a2"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:de54a6802eddb92eb6910e741254b003dbf6c5a2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/de54a6802eddb92eb6910e741254b003dbf6c5a2",
+      "subject": "Merge pull request #29 from renanfranca/refactor/21-reconcile-module",
+      "type": "commit",
+      "resource": {
+        "sha": "de54a6802eddb92eb6910e741254b003dbf6c5a2"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:29",
+      "timestamp": "2026-12-27T22:55:15Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25095162854"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:29"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/29",
+      "subject": "refactor: split timeline reconciliation ledger",
+      "type": "pr_opened",
+      "resource": {
+        "number": 29
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:d84d4bcd81efd15e0c7fe501f57e8ec9adee3628",
+      "timestamp": "2026-12-27T22:51:52Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:d84d4bcd81efd15e0c7fe501f57e8ec9adee3628"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:d84d4bcd81efd15e0c7fe501f57e8ec9adee3628"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/d84d4bcd81efd15e0c7fe501f57e8ec9adee3628",
+      "subject": "refactor: split timeline reconciliation ledger",
+      "type": "commit",
+      "resource": {
+        "sha": "d84d4bcd81efd15e0c7fe501f57e8ec9adee3628"
+      }
+    },
+    {
+      "id": "repo:1503935792:issue_comment:8131724844",
+      "timestamp": "2026-12-27T22:11:22Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25092085591"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8131724844",
+      "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+      "type": "issue_comment",
+      "resource": {
+        "number": 21,
+        "id": 8131724844
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:8fc76031b623629cdad4bcce67320abac444b0aa",
+      "timestamp": "2026-12-27T22:04:42Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:8fc76031b623629cdad4bcce67320abac444b0aa"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/8fc76031b623629cdad4bcce67320abac444b0aa",
+      "subject": "Merge pull request #28 from renanfranca/chore/21-strict-timeline-typing",
+      "type": "commit",
+      "resource": {
+        "sha": "8fc76031b623629cdad4bcce67320abac444b0aa"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_merged:28",
+      "timestamp": "2026-12-27T22:04:42Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:28"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/28",
+      "subject": "chore: enforce strict typing and import rules in timeline",
+      "type": "pr_merged",
+      "resource": {
+        "number": 28
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_merged:75",
+      "timestamp": "2026-12-27T21:57:46Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:75"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/75",
+      "subject": "feat: run the agent sensors in Claude Code sessions",
+      "type": "pr_merged",
+      "resource": {
+        "number": 75
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:6842b07e2241f655df3ea28996dc59d816c7add2",
+      "timestamp": "2026-12-27T21:57:45Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:6842b07e2241f655df3ea28996dc59d816c7add2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/6842b07e2241f655df3ea28996dc59d816c7add2",
+      "subject": "Merge pull request #75 from renanfranca/feat/claude-code-hooks",
+      "type": "commit",
+      "resource": {
+        "sha": "6842b07e2241f655df3ea28996dc59d816c7add2"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:28",
+      "timestamp": "2026-12-27T21:57:06Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25091055417"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:28"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/28",
+      "subject": "chore: enforce strict typing and import rules in timeline",
+      "type": "pr_opened",
+      "resource": {
+        "number": 28
+      }
+    },
+    {
+      "id": "event:31559391662",
+      "timestamp": "2026-12-27T21:57:05Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31559391662"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "chore/21-strict-timeline-typing",
+      "type": "ref_created",
+      "resource": {
+        "kind": "branch",
+        "ref": "chore/21-strict-timeline-typing"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:c550a1656d2d83df89d5d3443aba33eaac6693e2",
+      "timestamp": "2026-12-27T21:51:14Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c550a1656d2d83df89d5d3443aba33eaac6693e2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/c550a1656d2d83df89d5d3443aba33eaac6693e2",
+      "subject": "chore: enforce strict typing and import rules in timeline",
+      "type": "commit",
+      "resource": {
+        "sha": "c550a1656d2d83df89d5d3443aba33eaac6693e2"
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_opened:75",
+      "timestamp": "2026-12-27T21:02:18Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25087106470"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:75"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/75",
+      "subject": "feat: run the agent sensors in Claude Code sessions",
+      "type": "pr_opened",
+      "resource": {
+        "number": 75
+      }
+    },
+    {
+      "id": "event:31552397015",
+      "timestamp": "2026-12-27T21:02:17Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31552397015"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture",
+      "subject": "feat/claude-code-hooks",
+      "type": "ref_created",
+      "resource": {
+        "kind": "branch",
+        "ref": "feat/claude-code-hooks"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:ef45efc44f82b6be457bd22414dfa243583fa26c",
+      "timestamp": "2026-12-27T20:55:36Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ef45efc44f82b6be457bd22414dfa243583fa26c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/ef45efc44f82b6be457bd22414dfa243583fa26c",
+      "subject": "docs: remove the Claude Code hooks ExecPlan",
+      "type": "commit",
+      "resource": {
+        "sha": "ef45efc44f82b6be457bd22414dfa243583fa26c"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:5cc56ae77abccd91b8f0cd474617450d8055460c",
+      "timestamp": "2026-12-27T20:54:33Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:5cc56ae77abccd91b8f0cd474617450d8055460c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/5cc56ae77abccd91b8f0cd474617450d8055460c",
+      "subject": "feat: run the agent sensors in Claude Code sessions",
+      "type": "commit",
+      "resource": {
+        "sha": "5cc56ae77abccd91b8f0cd474617450d8055460c"
+      }
+    },
+    {
+      "id": "repo:1503935792:issue_comment:8128316047",
+      "timestamp": "2026-12-27T19:14:03Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25079320778"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8128316047",
+      "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+      "type": "issue_comment",
+      "resource": {
+        "number": 21,
+        "id": 8128316047
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_merged:27",
+      "timestamp": "2026-12-27T19:07:54Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:27"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/27",
+      "subject": "chore: enforce pure domain boundaries in timeline",
+      "type": "pr_merged",
+      "resource": {
+        "number": 27
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:198375a1a39a899e8311630d0281452a0ca46fea",
+      "timestamp": "2026-12-27T19:07:53Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:198375a1a39a899e8311630d0281452a0ca46fea"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/198375a1a39a899e8311630d0281452a0ca46fea",
+      "subject": "Merge pull request #27 from renanfranca/chore/21-pure-domain-boundaries",
+      "type": "commit",
+      "resource": {
+        "sha": "198375a1a39a899e8311630d0281452a0ca46fea"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:27",
+      "timestamp": "2026-12-27T19:00:49Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25078327240"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:27"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/27",
+      "subject": "chore: enforce pure domain boundaries in timeline",
+      "type": "pr_opened",
+      "resource": {
+        "number": 27
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:43cb1ee596cd3a75c8995c293143c050571a62e2",
+      "timestamp": "2026-12-27T18:57:00Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:43cb1ee596cd3a75c8995c293143c050571a62e2"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/43cb1ee596cd3a75c8995c293143c050571a62e2",
+      "subject": "chore: enforce pure domain boundaries in timeline",
+      "type": "commit",
+      "resource": {
+        "sha": "43cb1ee596cd3a75c8995c293143c050571a62e2"
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_merged:74",
+      "timestamp": "2026-12-27T18:48:16Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:74"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/74",
+      "subject": "feat: show the files KofMut leaves out of mutant schemata",
+      "type": "pr_merged",
+      "resource": {
+        "number": 74
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:5d0e744d676db69855c84ae582de41d55be83168",
+      "timestamp": "2026-12-27T18:48:15Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:5d0e744d676db69855c84ae582de41d55be83168"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/5d0e744d676db69855c84ae582de41d55be83168",
+      "subject": "Merge pull request #74 from renanfranca/feat/partial-schemata-notice",
+      "type": "commit",
+      "resource": {
+        "sha": "5d0e744d676db69855c84ae582de41d55be83168"
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_opened:74",
+      "timestamp": "2026-12-27T18:44:50Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25077153271"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:74"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/74",
+      "subject": "feat: show the files KofMut leaves out of mutant schemata",
+      "type": "pr_opened",
+      "resource": {
+        "number": 74
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:37d2060fba53b3b68085e66e5ca44b1c4e2c3589",
+      "timestamp": "2026-12-27T18:39:42Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:37d2060fba53b3b68085e66e5ca44b1c4e2c3589"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/37d2060fba53b3b68085e66e5ca44b1c4e2c3589",
+      "subject": "feat: show the files KofMut leaves out of mutant schemata",
+      "type": "commit",
+      "resource": {
+        "sha": "37d2060fba53b3b68085e66e5ca44b1c4e2c3589"
+      }
+    },
+    {
+      "id": "repo:1422266036:pr_merged:22",
+      "timestamp": "2026-12-27T18:31:43Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:22"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/pull/22",
+      "subject": "Fix mutant schemata parens, file isolation and partial group checks (0.5.1)",
+      "type": "pr_merged",
+      "resource": {
+        "number": 22
+      }
+    },
+    {
+      "id": "repo:1422266036:commit:4a9ac5ad97aff7d9fac0fcd8a891a02dfab97ea6",
+      "timestamp": "2026-12-27T18:31:42Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:4a9ac5ad97aff7d9fac0fcd8a891a02dfab97ea6"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/commit/4a9ac5ad97aff7d9fac0fcd8a891a02dfab97ea6",
+      "subject": "Merge pull request #22 from renanfranca/fix/schemata-parens-and-group-check",
+      "type": "commit",
+      "resource": {
+        "sha": "4a9ac5ad97aff7d9fac0fcd8a891a02dfab97ea6"
+      }
+    },
+    {
+      "id": "repo:1422266036:pr_opened:22",
+      "timestamp": "2026-12-27T18:31:31Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25076166074"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:22"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/pull/22",
+      "subject": "Fix mutant schemata parens, file isolation and partial group checks (0.5.1)",
+      "type": "pr_opened",
+      "resource": {
+        "number": 22
+      }
+    },
+    {
+      "id": "repo:1422266036:commit:737feb0bec1317c088a231e935da0d7e54690a10",
+      "timestamp": "2026-12-27T18:31:20Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:737feb0bec1317c088a231e935da0d7e54690a10"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/commit/737feb0bec1317c088a231e935da0d7e54690a10",
+      "subject": "docs: document mutant schemata updates in version 0.5.1",
+      "type": "commit",
+      "resource": {
+        "sha": "737feb0bec1317c088a231e935da0d7e54690a10"
+      }
+    },
+    {
+      "id": "repo:1422266036:commit:ac653a3a6499a2ff90b2ee676a57a78d6cccb798",
+      "timestamp": "2026-12-27T18:31:20Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ac653a3a6499a2ff90b2ee676a57a78d6cccb798"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/commit/ac653a3a6499a2ff90b2ee676a57a78d6cccb798",
+      "subject": "fix: harden schemata parens, file isolation and partial test checks",
+      "type": "commit",
+      "resource": {
+        "sha": "ac653a3a6499a2ff90b2ee676a57a78d6cccb798"
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_merged:73",
+      "timestamp": "2026-12-27T16:58:30Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:73"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/73",
+      "subject": "feat: accept ranking names of up to 12 characters",
+      "type": "pr_merged",
+      "resource": {
+        "number": 73
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:f58a025e8b8254e3b8817131cb4fe5b8be594919",
+      "timestamp": "2026-12-27T16:58:29Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:f58a025e8b8254e3b8817131cb4fe5b8be594919"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/f58a025e8b8254e3b8817131cb4fe5b8be594919",
+      "subject": "Merge pull request #73 from renanfranca/feat/ranking-name-length",
+      "type": "commit",
+      "resource": {
+        "sha": "f58a025e8b8254e3b8817131cb4fe5b8be594919"
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_opened:73",
+      "timestamp": "2026-12-27T16:55:22Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25068900902"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:73"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/73",
+      "subject": "feat: accept ranking names of up to 12 characters",
+      "type": "pr_opened",
+      "resource": {
+        "number": 73
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:c4f446fb262cda2e000334781f8c240730340372",
+      "timestamp": "2026-12-27T16:38:58Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c4f446fb262cda2e000334781f8c240730340372"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/c4f446fb262cda2e000334781f8c240730340372",
+      "subject": "feat: accept ranking names of up to 12 characters",
+      "type": "commit",
+      "resource": {
+        "sha": "c4f446fb262cda2e000334781f8c240730340372"
+      }
+    },
+    {
+      "id": "repo:1261351211:issue_comment:8124665873",
+      "timestamp": "2026-12-27T16:11:06Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1261351211,
+        "name": "Rede-ENois/enois-backend"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25065511968"
+        }
+      ],
+      "url": "https://github.com/Rede-ENois/enois-backend/issues/1421#issuecomment-8124665873",
+      "subject": "feat(blog): KofScript interativo nos posts de blog, como já funciona na Página",
+      "type": "issue_comment",
+      "resource": {
+        "number": 1421,
+        "id": 8124665873
+      }
+    },
+    {
+      "id": "repo:1503935792:issue_comment:8124528932",
+      "timestamp": "2026-12-27T16:04:21Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25064992665"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8124528932",
+      "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+      "type": "issue_comment",
+      "resource": {
+        "number": 21,
+        "id": 8124528932
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:2d33ea0b4780178a4358ce7e434c02eefdc4f204",
+      "timestamp": "2026-12-27T15:57:12Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:2d33ea0b4780178a4358ce7e434c02eefdc4f204"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/2d33ea0b4780178a4358ce7e434c02eefdc4f204",
+      "subject": "Merge pull request #26 from renanfranca/chore/21-rung4b-design-sensor",
+      "type": "commit",
+      "resource": {
+        "sha": "2d33ea0b4780178a4358ce7e434c02eefdc4f204"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_merged:26",
+      "timestamp": "2026-12-27T15:57:12Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:26"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/26",
+      "subject": "chore: add rung 4b inferential design sensor",
+      "type": "pr_merged",
+      "resource": {
+        "number": 26
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:26",
+      "timestamp": "2026-12-27T15:50:34Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25063935542"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:26"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/26",
+      "subject": "chore: add rung 4b inferential design sensor",
+      "type": "pr_opened",
+      "resource": {
+        "number": 26
+      }
+    },
+    {
+      "id": "event:31544348221",
+      "timestamp": "2026-12-27T15:50:26Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31544348221"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "chore/21-rung4b-design-sensor",
+      "type": "ref_created",
+      "resource": {
+        "kind": "branch",
+        "ref": "chore/21-rung4b-design-sensor"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:ab48c532445313b015d9e8789ee15b7ea585da2e",
+      "timestamp": "2026-12-27T15:49:52Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:ab48c532445313b015d9e8789ee15b7ea585da2e"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/ab48c532445313b015d9e8789ee15b7ea585da2e",
+      "subject": "chore: add rung 4b inferential design sensor",
+      "type": "commit",
+      "resource": {
+        "sha": "ab48c532445313b015d9e8789ee15b7ea585da2e"
+      }
+    },
+    {
+      "id": "repo:1503935792:issue_comment:8122512392",
+      "timestamp": "2026-12-27T14:22:44Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25057294368"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8122512392",
+      "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+      "type": "issue_comment",
+      "resource": {
+        "number": 21,
+        "id": 8122512392
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:c1b314633aa48920a53b219018d30ae78463f65f",
+      "timestamp": "2026-12-27T14:19:48Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:c1b314633aa48920a53b219018d30ae78463f65f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/c1b314633aa48920a53b219018d30ae78463f65f",
+      "subject": "Merge pull request #25 from renanfranca/fix/21-publish-gitleaks-pre-commit",
+      "type": "commit",
+      "resource": {
+        "sha": "c1b314633aa48920a53b219018d30ae78463f65f"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_merged:25",
+      "timestamp": "2026-12-27T14:19:48Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:25"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/25",
+      "subject": "ci: install gitleaks in publish workflow for pre-commit",
+      "type": "pr_merged",
+      "resource": {
+        "number": 25
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_merged:72",
+      "timestamp": "2026-12-27T14:15:27Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:72"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/72",
+      "subject": "perf: enable mutant schemata in mutation runs",
+      "type": "pr_merged",
+      "resource": {
+        "number": 72
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:2f98fad040838bde2e38d72642a672635015c7be",
+      "timestamp": "2026-12-27T14:15:26Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:2f98fad040838bde2e38d72642a672635015c7be"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/2f98fad040838bde2e38d72642a672635015c7be",
+      "subject": "Merge pull request #72 from renanfranca/perf/mutant-schemata",
+      "type": "commit",
+      "resource": {
+        "sha": "2f98fad040838bde2e38d72642a672635015c7be"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:25",
+      "timestamp": "2026-12-27T14:13:40Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25056620346"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:25"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/25",
+      "subject": "ci: install gitleaks in publish workflow for pre-commit",
+      "type": "pr_opened",
+      "resource": {
+        "number": 25
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:1a8ba346c1534c436ad6ff30e45080a2b8abe039",
+      "timestamp": "2026-12-27T14:13:07Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:1a8ba346c1534c436ad6ff30e45080a2b8abe039"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/1a8ba346c1534c436ad6ff30e45080a2b8abe039",
+      "subject": "ci: install gitleaks in publish workflow for pre-commit",
+      "type": "commit",
+      "resource": {
+        "sha": "1a8ba346c1534c436ad6ff30e45080a2b8abe039"
+      }
+    },
+    {
+      "id": "repo:1378454064:pr_opened:72",
+      "timestamp": "2026-12-27T14:11:37Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25056468364"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:72"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/pull/72",
+      "subject": "perf: enable mutant schemata in mutation runs",
+      "type": "pr_opened",
+      "resource": {
+        "number": 72
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:bedab7b1e9255e1eee72fff79af10953b6e4ac2f",
+      "timestamp": "2026-12-27T14:09:34Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:bedab7b1e9255e1eee72fff79af10953b6e4ac2f"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/bedab7b1e9255e1eee72fff79af10953b6e4ac2f",
+      "subject": "docs: remove the mutant schemata ExecPlan",
+      "type": "commit",
+      "resource": {
+        "sha": "bedab7b1e9255e1eee72fff79af10953b6e4ac2f"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:12eed3b7cca675a922e9702199e4083c6e9dd95c",
+      "timestamp": "2026-12-27T14:08:20Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:12eed3b7cca675a922e9702199e4083c6e9dd95c"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/12eed3b7cca675a922e9702199e4083c6e9dd95c",
+      "subject": "docs: wrap the schemata notice paragraph",
+      "type": "commit",
+      "resource": {
+        "sha": "12eed3b7cca675a922e9702199e4083c6e9dd95c"
+      }
+    },
+    {
+      "id": "event:31495671917",
+      "timestamp": "2026-12-27T13:56:44Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31495671917"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture",
+      "subject": "perf/mutant-schemata",
+      "type": "ref_created",
+      "resource": {
+        "kind": "branch",
+        "ref": "perf/mutant-schemata"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:b423032a3cb78dd3e195cf3f5b262aa9dfd96262",
+      "timestamp": "2026-12-27T13:55:55Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b423032a3cb78dd3e195cf3f5b262aa9dfd96262"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/b423032a3cb78dd3e195cf3f5b262aa9dfd96262",
+      "subject": "perf: enable mutant schemata in mutation runs",
+      "type": "commit",
+      "resource": {
+        "sha": "b423032a3cb78dd3e195cf3f5b262aa9dfd96262"
+      }
+    },
+    {
+      "id": "event:31559404179",
+      "timestamp": "2026-12-27T13:52:05Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31559404179"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/main",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/main",
+        "before": "c4eaa8728ad007c457e8f12ecaecdc52aa003b94",
+        "head": "9b1c3f20654f46dc300f1483eff587d6c697407b"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:9b1c3f20654f46dc300f1483eff587d6c697407b",
+      "timestamp": "2026-12-27T13:52:04Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:9b1c3f20654f46dc300f1483eff587d6c697407b"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:9b1c3f20654f46dc300f1483eff587d6c697407b"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/9b1c3f20654f46dc300f1483eff587d6c697407b",
+      "subject": "Merge pull request #24 from renanfranca/chore/21-rung4a-mutation-stop-husky",
+      "type": "commit",
+      "resource": {
+        "sha": "9b1c3f20654f46dc300f1483eff587d6c697407b"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_merged:24",
+      "timestamp": "2026-12-27T13:52:04Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:24"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/24",
+      "subject": "chore: add stryker behavior sensor, stop hooks, and husky pre-commit",
+      "type": "pr_merged",
+      "resource": {
+        "number": 24
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:24",
+      "timestamp": "2026-12-27T13:46:12Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25054609290"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:24"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/24",
+      "subject": "chore: add stryker behavior sensor, stop hooks, and husky pre-commit",
+      "type": "pr_opened",
+      "resource": {
+        "number": 24
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:dc20e653f1c3027b5637faa561e3e1edf0803f29",
+      "timestamp": "2026-12-27T13:45:29Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:dc20e653f1c3027b5637faa561e3e1edf0803f29"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:dc20e653f1c3027b5637faa561e3e1edf0803f29"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/dc20e653f1c3027b5637faa561e3e1edf0803f29",
+      "subject": "chore: add stryker behavior sensor, stop hooks, and husky pre-commit",
+      "type": "commit",
+      "resource": {
+        "sha": "dc20e653f1c3027b5637faa561e3e1edf0803f29"
+      }
+    },
+    {
+      "id": "repo:1378454064:commit:b688dcc7236a53a28f7b66306974cde18e74ab3d",
+      "timestamp": "2026-12-27T13:43:22Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b688dcc7236a53a28f7b66306974cde18e74ab3d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture/commit/b688dcc7236a53a28f7b66306974cde18e74ab3d",
+      "subject": "feat: show when KofMut turns mutant schemata off",
+      "type": "commit",
+      "resource": {
+        "sha": "b688dcc7236a53a28f7b66306974cde18e74ab3d"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:fd5ebaa88e2709d25554af714c307c6390c0b395",
+      "timestamp": "2026-12-27T12:44:53Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:fd5ebaa88e2709d25554af714c307c6390c0b395"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/fd5ebaa88e2709d25554af714c307c6390c0b395",
+      "subject": "Merge pull request #23 from renanfranca/chore/21-rung2-shielding-base-rules",
+      "type": "commit",
+      "resource": {
+        "sha": "fd5ebaa88e2709d25554af714c307c6390c0b395"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_merged:23",
+      "timestamp": "2026-12-27T12:44:53Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:23"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/23",
+      "subject": "chore: add rung 2 shielding and base custom eslint rules",
+      "type": "pr_merged",
+      "resource": {
+        "number": 23
+      }
+    },
+    {
+      "id": "event:25049985880",
+      "timestamp": "2026-12-27T12:41:34Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1482057181,
+        "name": "renanfranca/skills"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25049985880"
+        }
+      ],
+      "url": "https://github.com/renanfranca/skills",
+      "subject": "renanfranca/skills",
+      "type": "star",
+      "resource": {}
+    },
+    {
+      "id": "repo:1503935792:pr_opened:23",
+      "timestamp": "2026-12-27T12:38:28Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25049768069"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:23"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/23",
+      "subject": "chore: add rung 2 shielding and base custom eslint rules",
+      "type": "pr_opened",
+      "resource": {
+        "number": 23
+      }
+    },
+    {
+      "id": "event:31516591543",
+      "timestamp": "2026-12-27T12:38:27Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31516591543"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "chore/21-rung2-shielding-base-rules",
+      "type": "ref_created",
+      "resource": {
+        "kind": "branch",
+        "ref": "chore/21-rung2-shielding-base-rules"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:b874ce7aafd2babecd36f51019cb8c328a9e4c6d",
+      "timestamp": "2026-12-27T12:38:24Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:b874ce7aafd2babecd36f51019cb8c328a9e4c6d"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/b874ce7aafd2babecd36f51019cb8c328a9e4c6d",
+      "subject": "chore: add rung 2 shielding and base custom eslint rules",
+      "type": "commit",
+      "resource": {
+        "sha": "b874ce7aafd2babecd36f51019cb8c328a9e4c6d"
+      }
+    },
+    {
+      "id": "repo:1422266036:commit:1950af95e18816ca12070c50c624b671da05db22",
+      "timestamp": "2026-12-27T11:52:51Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:1950af95e18816ca12070c50c624b671da05db22"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/commit/1950af95e18816ca12070c50c624b671da05db22",
+      "subject": "Merge pull request #21 from renanfranca/feat/mutant-schemata",
+      "type": "commit",
+      "resource": {
+        "sha": "1950af95e18816ca12070c50c624b671da05db22"
+      }
+    },
+    {
+      "id": "repo:1422266036:pr_merged:21",
+      "timestamp": "2026-12-27T11:52:51Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:21"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/pull/21",
+      "subject": "feat: kill mutants through mutant schemata",
+      "type": "pr_merged",
+      "resource": {
+        "number": 21
+      }
+    },
+    {
+      "id": "repo:1422266036:pr_opened:21",
+      "timestamp": "2026-12-27T11:50:53Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25046465458"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:21"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/pull/21",
+      "subject": "feat: kill mutants through mutant schemata",
+      "type": "pr_opened",
+      "resource": {
+        "number": 21
+      }
+    },
+    {
+      "id": "repo:1422266036:commit:1cfb86a6c96bea6e7d717a4caf091fd58264a891",
+      "timestamp": "2026-12-27T11:50:40Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:1cfb86a6c96bea6e7d717a4caf091fd58264a891"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/commit/1cfb86a6c96bea6e7d717a4caf091fd58264a891",
+      "subject": "docs: document mutant schemata in version 0.5.0",
+      "type": "commit",
+      "resource": {
+        "sha": "1cfb86a6c96bea6e7d717a4caf091fd58264a891"
+      }
+    },
+    {
+      "id": "repo:1422266036:commit:d055fd71253fa5a934182b6c670f7717212c1145",
+      "timestamp": "2026-12-27T11:50:40Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1422266036,
+        "name": "renanfranca/kof-mut"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "commit:d055fd71253fa5a934182b6c670f7717212c1145"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-mut/commit/d055fd71253fa5a934182b6c670f7717212c1145",
+      "subject": "feat: kill mutants through mutant schemata",
+      "type": "commit",
+      "resource": {
+        "sha": "d055fd71253fa5a934182b6c670f7717212c1145"
+      }
+    },
+    {
+      "id": "event:31449188237",
+      "timestamp": "2026-12-27T03:26:10Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31449188237"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline",
+      "subject": "refs/heads/main",
+      "type": "push",
+      "resource": {
+        "ref": "refs/heads/main",
+        "before": "c04fb938889ce157ce835c694a24950fb01864bf",
+        "head": "0712594de5a4f7bd54173a6a9c102f469ae96ba8"
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:0712594de5a4f7bd54173a6a9c102f469ae96ba8",
+      "timestamp": "2026-12-27T03:26:09Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:0712594de5a4f7bd54173a6a9c102f469ae96ba8"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:0712594de5a4f7bd54173a6a9c102f469ae96ba8"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/0712594de5a4f7bd54173a6a9c102f469ae96ba8",
+      "subject": "Merge pull request #22 from renanfranca/chore/21-sensors-operational-foundation",
+      "type": "commit",
+      "resource": {
+        "sha": "0712594de5a4f7bd54173a6a9c102f469ae96ba8"
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_merged:22",
+      "timestamp": "2026-12-27T03:26:09Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-search",
+          "id": "pr_merged:22"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/22",
+      "subject": "chore: add operational sensors, prettier hooks, and sensor tests",
+      "type": "pr_merged",
+      "resource": {
+        "number": 22
+      }
+    },
+    {
+      "id": "repo:1503935792:pr_opened:22",
+      "timestamp": "2026-12-27T03:21:45Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "25014884987"
+        },
+        {
+          "source": "rest-search",
+          "id": "pr_opened:22"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/pull/22",
+      "subject": "chore: add operational sensors, prettier hooks, and sensor tests",
+      "type": "pr_opened",
+      "resource": {
+        "number": 22
+      }
+    },
+    {
+      "id": "repo:1503935792:commit:6010d06da0215ab5091a78385744c2f7865fb504",
+      "timestamp": "2026-12-27T03:21:36Z",
+      "localDate": "2026-12-27",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "author": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "author",
+      "repository": {
+        "id": 1503935792,
+        "name": "renanfranca/github-timeline"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:6010d06da0215ab5091a78385744c2f7865fb504"
+        },
+        {
+          "source": "rest-search",
+          "id": "commit:6010d06da0215ab5091a78385744c2f7865fb504"
+        }
+      ],
+      "url": "https://github.com/renanfranca/github-timeline/commit/6010d06da0215ab5091a78385744c2f7865fb504",
+      "subject": "chore: add operational sensors, prettier hooks, and sensor tests",
+      "type": "commit",
+      "resource": {
+        "sha": "6010d06da0215ab5091a78385744c2f7865fb504"
+      }
+    },
+    {
       "id": "repo:1503935792:issue_opened:21",
       "timestamp": "2026-12-27T02:16:02Z",
       "localDate": "2026-12-26",
