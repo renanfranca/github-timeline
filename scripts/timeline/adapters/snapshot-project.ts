@@ -1,77 +1,135 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+
 import { parsePeriod } from '../../../src/timeline/calendar'
 import {
-  detailFileSchema, detailFilename, manifestSchema, monthlySchema, publicMonthlySchema,
-  publicVersion, repositoriesFilename, repositoryFileSchema, serialize,
-  type Manifest, type PublicEvent,
+  detailFileSchema,
+  detailFilename,
+  manifestSchema,
+  monthlySchema,
+  publicMonthlySchema,
+  publicVersion,
+  repositoriesFilename,
+  repositoryFileSchema,
+  serialize,
+  type Coverage,
+  type Detail,
+  type Manifest,
+  type PublicEvent,
 } from '../../../src/timeline/dataset'
 import { compareText, type TimelineEvent } from '../../../src/timeline/events'
 import { ContextIndex } from '../context'
+import { earlierDay, laterDay, type DayRange } from '../day-progress'
+
 import { digest, type Snapshot, type StorageManifest } from './snapshot-storage'
 
-type ProjectedMonth = {
-  files: Array<[string, string]>
-  monthEntry: Manifest['months'][number]
-  events: TimelineEvent[]
+type StoredMonth = StorageManifest['months'][number]
+type PublicMonth = Manifest['months'][number]
+type Selection = { events: TimelineEvent[]; coverage: Coverage[] }
+
+const conflictGap = 'Unresolved event identity conflict'
+
+function clip({ from, to }: DayRange, limits: DayRange): DayRange {
+  return { from: laterDay(from, limits.from), to: earlierDay(to, limits.to) }
 }
 
-function projectMonth(
-  entry: StorageManifest['months'][number],
-  window: StorageManifest['window'],
+class SnapshotProjection {
+  readonly files = new Map<string, string>()
+  private readonly events: TimelineEvent[] = []
+  private readonly context: ContextIndex
+
+  constructor(
+    private readonly snapshot: Snapshot,
+    private readonly objectsPath: string,
+  ) {
+    this.context = new ContextIndex(snapshot.sources, snapshot.manifest.context)
+  }
+
+  project(): void {
+    const { lastUpdated, window, recentThrough, months: stored } = this.snapshot.manifest
+    const months = stored.flatMap((entry) => this.projectMonth(entry) ?? [])
+    const reasons = months.flatMap(({ coverage }) =>
+      coverage.flatMap((record) => record.reasons),
+    )
+    const manifest = manifestSchema.parse({
+      version: publicVersion,
+      lastUpdated,
+      window,
+      recentThrough,
+      months,
+      gaps: reasons.includes('identity-conflict') ? [conflictGap] : [],
+      repositories: this.projectRepositories(),
+    })
+    this.files.set('manifest.json', serialize(manifest))
+  }
+
+  private add(filename: string, contents: unknown): { filename: string; digest: string } {
+    const bytes = serialize(contents)
+    this.files.set(filename, bytes)
+    return { filename, digest: digest(bytes) }
+  }
+
+  // A month that the window cuts is published only when something is left in it.
+  private select(entry: StoredMonth): Selection | undefined {
+    const { window } = this.snapshot.manifest
+    const period = parsePeriod(new URLSearchParams({ month: entry.month }))
+    const { from, through } = window
+    const limits = { from: from ?? period.from, to: through ?? period.to }
+    const visible = clip(period, limits)
+    const coverage = entry.coverage
+      .map((record) => ({ ...record, ...clip(record, visible) }))
+      .filter((record) => record.from <= record.to)
+    const events = this.readMonth(entry).filter(
+      ({ localDate }) => localDate >= visible.from && localDate <= visible.to,
+    )
+    const whole = visible.from === period.from && visible.to === period.to
+    return whole || events.length || coverage.length ? { events, coverage } : undefined
+  }
+
+  private readMonth(entry: StoredMonth): TimelineEvent[] {
+    const bytes = readFileSync(join(this.objectsPath, entry.digest + '.json'))
+    return monthlySchema.parse(JSON.parse(bytes.toString())).events
+  }
+
+  private projectMonth(entry: StoredMonth): PublicMonth | undefined {
+    const selection = this.select(entry)
+    if (!selection) return undefined
+    const { month, filename } = entry
+    const { events, coverage } = selection
+    this.events.push(...events)
+    const details = events
+      .flatMap((event) => this.context.detail(event) ?? [])
+      .sort((a, b) => compareText(a.id, b.id))
+    const detailed = new Set(details.map((detail) => detail.id))
+    const rows: PublicEvent[] = events.map((event) =>
+      detailed.has(event.id) ? { ...event, details: true } : event,
+    )
+    const contents = { version: publicVersion, month, events: rows }
+    const file = this.add(filename, publicMonthlySchema.parse(contents))
+    const published = { ...entry, count: events.length, coverage, digest: file.digest }
+    return details.length
+      ? { ...published, details: this.projectDetails(month, details) }
+      : published
+  }
+
+  private projectDetails(month: string, details: Detail[]): PublicMonth['details'] {
+    const contents = detailFileSchema.parse({ version: publicVersion, month, details })
+    return { ...this.add(detailFilename(month), contents), count: details.length }
+  }
+
+  private projectRepositories(): Manifest['repositories'] {
+    if (!this.events.length) return null
+    const repositories = this.context.repositories(this.events)
+    const contents = { version: publicVersion, repositories }
+    return this.add(repositoriesFilename, repositoryFileSchema.parse(contents))
+  }
+}
+
+export function projectSnapshot(
+  snapshot: Snapshot,
   objectsPath: string,
-  context: ContextIndex,
-): ProjectedMonth | undefined {
-  const period = parsePeriod(new URLSearchParams({ month: entry.month }), '')
-  const from = window.from && window.from > period.from ? window.from : period.from
-  const to = window.through && window.through < period.to ? window.through : period.to
-  if (from > to) return undefined
-  const coverage = entry.coverage.filter(record => record.from <= to && record.to >= from).map(record => ({
-    ...record,
-    from: record.from < from ? from : record.from,
-    to: record.to > to ? to : record.to,
-  }))
-  const canonical = monthlySchema.parse(JSON.parse(readFileSync(join(objectsPath, entry.digest + '.json'), 'utf8')))
-  const events = canonical.events.filter(event => event.localDate >= from && event.localDate <= to)
-  if ((from !== period.from || to !== period.to) && !events.length && !coverage.length) return undefined
-  const details = events.flatMap(event => context.detail(event) ?? []).sort((a, b) => compareText(a.id, b.id))
-  const flagged = new Set(details.map(detail => detail.id))
-  const rows: PublicEvent[] = events.map(event => flagged.has(event.id) ? { ...event, details: true } : event)
-  const bytes = serialize(publicMonthlySchema.parse({ version: publicVersion, month: entry.month, events: rows }))
-  const files: Array<[string, string]> = [[entry.filename, bytes]]
-  let detailEntry: Manifest['months'][number]['details']
-  if (details.length) {
-    const filename = detailFilename(entry.month)
-    const detailBytes = serialize(detailFileSchema.parse({ version: publicVersion, month: entry.month, details }))
-    files.push([filename, detailBytes])
-    detailEntry = { filename, digest: digest(detailBytes), count: details.length }
-  }
-  const monthEntry = { ...entry, count: events.length, coverage, digest: digest(bytes), ...(detailEntry ? { details: detailEntry } : {}) }
-  return { files, monthEntry, events }
-}
-
-export function projectSnapshot(snapshot: Snapshot, objectsPath: string): Map<string, string> {
-  const { lastUpdated, window, recentThrough } = snapshot.manifest
-  const files = new Map<string, string>()
-  const months: Manifest['months'] = []
-  const context = new ContextIndex(snapshot.sources, snapshot.manifest.context)
-  const projected: TimelineEvent[] = []
-  for (const entry of snapshot.manifest.months) {
-    const result = projectMonth(entry, window, objectsPath, context)
-    if (!result) continue
-    for (const [name, bytes] of result.files) files.set(name, bytes)
-    projected.push(...result.events)
-    months.push(result.monthEntry)
-  }
-  let repositories: Manifest['repositories'] = null
-  if (projected.length) {
-    const bytes = serialize(repositoryFileSchema.parse({ version: publicVersion, repositories: context.repositories(projected) }))
-    files.set(repositoriesFilename, bytes)
-    repositories = { filename: repositoriesFilename, digest: digest(bytes) }
-  }
-  const gaps = months.some(month => month.coverage.some(record => record.reasons.includes('identity-conflict')))
-    ? ['Unresolved event identity conflict'] : []
-  const manifest = manifestSchema.parse({ version: publicVersion, lastUpdated, window, recentThrough, months, gaps, repositories })
-  files.set('manifest.json', serialize(manifest))
-  return files
+): Map<string, string> {
+  const projection = new SnapshotProjection(snapshot, objectsPath)
+  projection.project()
+  return projection.files
 }
