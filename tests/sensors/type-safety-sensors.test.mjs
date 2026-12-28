@@ -14,8 +14,8 @@ afterAll(() => {
   }
 })
 
-async function rulesFiredOn(name, code) {
-  const fixture = path.resolve(`src/timeline/__type-sensor-${name}__.ts`)
+async function rulesFiredOn(name, code, dir = 'src/timeline') {
+  const fixture = path.resolve(`${dir}/__type-sensor-${name}__.ts`)
   createdFixtures.push(fixture)
   writeFileSync(fixture, code)
   const eslint = new ESLint()
@@ -101,6 +101,30 @@ describe('strict type safety and import rules guard src/timeline', () => {
     const fired = await rulesFiredOn(
       'clean',
       "import { z } from 'zod'\n\nimport { compareText } from './event-primitives'\n\nexport const nameSchema = z.string()\n\nexport function order(a: string, b: string): number {\n  return compareText(a, b)\n}\n",
+    )
+
+    expect(fired).toEqual([])
+  })
+})
+
+describe('strict type safety and import rules guard docs/**/*.ts', () => {
+  it('refuses explicit any, void, and default exports in docs/components/timeline', async () => {
+    const fired = await rulesFiredOn(
+      'docs-strict',
+      'export default function helper(value: any): undefined {\n  void value\n  return undefined\n}\n',
+      'docs/components/timeline',
+    )
+
+    expect(fired).toContain('@typescript-eslint/no-explicit-any')
+    expect(fired).toContain('no-void')
+    expect(fired).toContain('import/no-default-export')
+  })
+
+  it('allows strictly typed docs helper code without default exports', async () => {
+    const fired = await rulesFiredOn(
+      'docs-clean',
+      "import { ref, type Ref } from 'vue'\n\nexport function counter(initial: number): Ref<number> {\n  return ref(initial)\n}\n",
+      'docs/components/timeline',
     )
 
     expect(fired).toEqual([])

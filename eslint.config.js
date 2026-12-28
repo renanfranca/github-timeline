@@ -82,7 +82,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/timeline/**/*.ts'],
+    files: ['src/timeline/**/*.ts', 'docs/**/*.ts'],
     extends: [tseslint.configs.recommendedTypeChecked],
     languageOptions: {
       parserOptions: {
@@ -130,4 +130,9 @@ export default defineConfig([
   { files: ['src/timeline/markdown.ts'], rules: { 'max-params': 'off' } },
   // TimelineEvent renders HTML only from renderMarkdown, which strips raw HTML, images, and unsafe links.
   { files: ['docs/components/TimelineEvent.vue'], rules: { 'vue/no-v-html': 'off' } },
+  // VitePress requires default exports for its site config and theme entrypoint.
+  {
+    files: ['docs/.vitepress/config.ts', 'docs/.vitepress/theme/index.ts'],
+    rules: { 'import/no-default-export': 'off' },
+  },
 ])

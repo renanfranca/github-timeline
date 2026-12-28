@@ -54,6 +54,7 @@ function monthFromFile(filename: string): string | undefined {
 export class FakePublishedFetch {
   private readonly originalFetch = globalThis.fetch
   private readonly queues = new Map<string, MonthQueue>()
+  private readonly manifestQueue: MonthQueue = []
   private files = new Map<string, string>()
   readonly requestedMonths: string[] = []
   manifestRequests = 0
@@ -74,6 +75,34 @@ export class FakePublishedFetch {
 
   failMonthOnce(month: string): void {
     this.enqueue(month, async () => new Response('Unavailable', { status: 500 }))
+  }
+
+  failManifestOnce(): void {
+    this.manifestQueue.push(async () => new Response('Unavailable', { status: 500 }))
+  }
+
+  deferManifestOnce(status = 200): () => void {
+    let release!: () => void
+    const gate = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    this.manifestQueue.push(async () => {
+      await gate
+
+      return status === 200
+        ? this.storedResponse('manifest.json')
+        : new Response('Unavailable', { status })
+    })
+
+    return release
+  }
+
+  tamperManifestCount(month: string, wrongCount: number): void {
+    const manifest = JSON.parse(this.files.get('manifest.json') ?? '{}') as Manifest
+    manifest.months = manifest.months.map((entry) =>
+      entry.month === month ? { ...entry, count: wrongCount } : entry,
+    )
+    this.files.set('manifest.json', JSON.stringify(manifest))
   }
 
   deferMonthOnce(month: string): () => void {
@@ -112,6 +141,8 @@ export class FakePublishedFetch {
     const filename = url.split('/data/')[1] ?? ''
     if (filename === 'manifest.json') {
       this.manifestRequests += 1
+      const next = this.manifestQueue.shift()
+      if (next) return next()
 
       return this.storedResponse(filename)
     }

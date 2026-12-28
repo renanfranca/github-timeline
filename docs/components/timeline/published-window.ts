@@ -143,29 +143,21 @@ export function usePublishedWindow(
   manifest: Ref<Manifest | undefined>,
   selection: Ref<Selection | undefined>,
 ): PublishedWindowState {
-  const selectedVisiblePeriod = computed(() =>
-    visiblePeriod(manifest.value, selection.value),
-  )
-  const coverageState = computed(() =>
-    visibleCoverage(selectedVisiblePeriod.value, manifest.value),
-  )
-  const available = computed(() =>
-    coverageState.value.flatMap((i) => (i.entry ? [i.entry] : [])),
-  )
-  const incomplete = computed(
-    () =>
-      coverageState.value.some((i) => i.status !== 'consulted') ||
-      Boolean(manifest.value?.gaps.length),
-  )
+  const period = computed(() => visiblePeriod(manifest.value, selection.value))
+  const coverage = computed(() => visibleCoverage(period.value, manifest.value))
   const notices = computed(() => noticeFlags(manifest.value, selection.value))
   return {
-    selectedVisiblePeriod,
+    selectedVisiblePeriod: period,
     hiddenEarlier: computed(() => notices.value.hiddenEarlier),
     notYetEligible: computed(() => notices.value.notYetEligible),
     awaitingCollection: computed(() => notices.value.awaitingCollection),
-    available,
-    coverageState,
-    incomplete,
+    available: computed(() => coverage.value.flatMap((i) => (i.entry ? [i.entry] : []))),
+    coverageState: coverage,
+    incomplete: computed(
+      () =>
+        coverage.value.some((i) => i.status !== 'consulted') ||
+        Boolean(manifest.value?.gaps.length),
+    ),
     stale: computed(() => stale(manifest.value, selection.value)),
   }
 }
