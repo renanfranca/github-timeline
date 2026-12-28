@@ -44,6 +44,15 @@ const typeSafetyRules = {
   '@typescript-eslint/no-unused-vars': unusedVars,
 }
 
+const typedCollectorFiles = [
+  'scripts/timeline/day-progress.ts',
+  'scripts/timeline/evidence.ts',
+  'scripts/timeline/normalize-primitives.ts',
+  'scripts/timeline/normalize-search.ts',
+  'scripts/timeline/search-repository.ts',
+  'scripts/timeline/visibility.ts',
+]
+
 export default defineConfig([
   {
     ignores: [
@@ -83,7 +92,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/timeline/**/*.ts', 'docs/**/*.ts'],
+    files: ['src/timeline/**/*.ts', 'docs/**/*.ts', ...typedCollectorFiles],
     extends: [tseslint.configs.recommendedTypeChecked],
     languageOptions: {
       parserOptions: {
