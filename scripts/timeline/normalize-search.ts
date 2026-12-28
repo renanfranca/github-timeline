@@ -33,7 +33,7 @@ function pullRequestOf(hit: JsonObject): JsonObject {
   return object(hit.pull_request ?? {})
 }
 
-function actionTimeOf(hit: JsonObject, action: SearchAction): unknown {
+export function actionTimeOf(hit: JsonObject, action: SearchAction): unknown {
   if (action === 'commit') return object(object(hit.commit ?? {}).author ?? {}).date
   return action === 'pr_merged' ? pullRequestOf(hit).merged_at : hit.created_at
 }

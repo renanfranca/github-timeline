@@ -45,6 +45,10 @@ const typeSafetyRules = {
 }
 
 const typedCollectorFiles = [
+  'scripts/timeline/acquire-events.ts',
+  'scripts/timeline/acquire-search.ts',
+  'scripts/timeline/acquisition-lane.ts',
+  'scripts/timeline/acquisition.ts',
   'scripts/timeline/action-hashes.ts',
   'scripts/timeline/adapters/gharchive.ts',
   'scripts/timeline/adapters/github-lane.ts',
@@ -53,11 +57,15 @@ const typedCollectorFiles = [
   'scripts/timeline/adapters/github-scope.ts',
   'scripts/timeline/adapters/json-values.ts',
   'scripts/timeline/commit-record.ts',
+  'scripts/timeline/day-outcomes.ts',
   'scripts/timeline/day-progress.ts',
   'scripts/timeline/event-candidate.ts',
   'scripts/timeline/event-detail.ts',
   'scripts/timeline/evidence.ts',
+  'scripts/timeline/feed-items.ts',
+  'scripts/timeline/inline-context.ts',
   'scripts/timeline/known-events.ts',
+  'scripts/timeline/lane-runner.ts',
   'scripts/timeline/normalize-event-handlers.ts',
   'scripts/timeline/normalize-feedback.ts',
   'scripts/timeline/normalize-primitives.ts',
@@ -66,7 +74,11 @@ const typedCollectorFiles = [
   'scripts/timeline/normalize-work-items.ts',
   'scripts/timeline/normalize.ts',
   'scripts/timeline/push-comparison.ts',
+  'scripts/timeline/search-hits.ts',
+  'scripts/timeline/search-query.ts',
   'scripts/timeline/search-repository.ts',
+  'scripts/timeline/subject-account.ts',
+  'scripts/timeline/synchronize.ts',
   'scripts/timeline/visibility.ts',
 ]
 

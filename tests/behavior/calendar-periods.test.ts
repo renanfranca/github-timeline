@@ -183,3 +183,16 @@ it('reports exact errors for repeated filters and enforces exact repo and query 
   )
   expect(() => parseSelection(new URLSearchParams('to=2026-11-30'))).toThrow()
 })
+
+it.each([
+  ['year=2025&year=2026', 'Repeated period parameter'],
+  ['from=2026-12-01&from=2026-12-02&to=2026-12-19', 'Repeated period parameter'],
+  ['from=2026-12-01&to=2026-12-18&to=2026-12-19', 'Repeated period parameter'],
+  ['date=2026-12-19&from=2026-12-01&to=2026-12-19', 'Conflicting periods'],
+  ['date=2026-12-19T10:00', 'Invalid calendar date'],
+  ['date=%2B002026-12-19', 'Invalid calendar date'],
+  ['month=2026-12-01', 'Invalid calendar month'],
+  ['month=%2B002026-12', 'Invalid calendar month'],
+])('explains why the period %s is refused', (query, reason) => {
+  expect(() => parsePeriod(new URLSearchParams(query))).toThrow(reason)
+})

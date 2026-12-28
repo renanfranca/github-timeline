@@ -26,6 +26,7 @@ import {
 } from './normalize-primitives'
 import { normalizePush } from './normalize-push'
 import { normalizeSearch, type NormalizeSearchOptions } from './normalize-search'
+import { subjectSince } from './subject-account'
 import { explicitlyPrivate, WithheldResource } from './visibility'
 
 export { authored, identity, normalized, normalizeSearch, safeSubject, sourceTimestamp }
@@ -47,8 +48,6 @@ type Resolution = {
   suppressed: boolean
   accepted?: TimelineEvent
 }
-
-const subjectSince = '2013-11-22T16:03:44Z'
 
 async function eventActor(
   client: GitHubRest,
