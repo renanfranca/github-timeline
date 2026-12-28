@@ -1,32 +1,61 @@
 import { provide, type Ref } from 'vue'
-import type { Detail, Manifest, RepositoryEntry } from '../../../src/timeline/dataset'
+
+import type {
+  Detail,
+  Manifest,
+  PublicEvent,
+  RepositoryEntry,
+} from '../../../src/timeline/dataset'
 import { selectionParams, type Selection } from '../../../src/timeline/filters'
+
 import { getDetails, getRepositories } from './data-access'
 import { inlineContextKey, onceWhileSuccessful } from './inline-context'
 
-export function provideInlineContext(manifest: Ref<Manifest | undefined>, selection: Ref<Selection | undefined>, navigate: (next: Selection) => void): void {
+function findRepositoryEntry(
+  entries: RepositoryEntry[],
+  event: PublicEvent,
+): RepositoryEntry | undefined {
+  const name = event.repository.name.toLowerCase()
+  const byId = entries.find(
+    (entry) => event.repository.id !== undefined && entry.id === event.repository.id,
+  )
+  return (
+    byId ??
+    entries.find((entry) => entry.names.some((item) => item.toLowerCase() === name))
+  )
+}
+
+export function provideInlineContext(
+  manifest: Ref<Manifest | undefined>,
+  selection: Ref<Selection | undefined>,
+  navigate: (next: Selection) => void,
+): void {
   const detailFiles = onceWhileSuccessful<Map<string, Detail>>()
   const repositoryFile = onceWhileSuccessful<RepositoryEntry[]>()
   provide(inlineContextKey, {
-    async details(event) {
-      const entry = manifest.value?.months.find(item => item.month === event.localDate.slice(0, 7))
+    async details(event): Promise<Detail | undefined> {
+      const month = event.localDate.slice(0, 7)
+      const entry = manifest.value?.months.find((item) => item.month === month)
       if (!entry?.details) throw new Error('No published details')
-      const details = entry.details
-      return (await detailFiles(details.filename + ':' + details.digest, () => getDetails(entry))).get(event.id)
+      const loaded = await detailFiles(entry.details.digest, () => getDetails(entry))
+      return loaded.get(event.id)
     },
-    async repository(event) {
+    async repository(event): Promise<RepositoryEntry | undefined> {
       const current = manifest.value
       if (!current) throw new Error('No manifest')
-      const entries = await repositoryFile(current.repositories?.digest ?? 'none', () => getRepositories(current))
-      const name = event.repository.name.toLowerCase()
-      return entries.find(entry => event.repository.id !== undefined && entry.id === event.repository.id) ??
-        entries.find(entry => entry.names.some(item => item.toLowerCase() === name))
+      if (!current.repositories) return undefined
+      const entries = await repositoryFile(current.repositories.digest, () =>
+        getRepositories(current),
+      )
+      return findRepositoryEntry(entries, event)
     },
-    repositoryHref(repo) {
-      const query = selection.value ? selectionParams({ ...selection.value, repo }).toString() : new URLSearchParams({ repo }).toString()
-      return window.location.pathname + '?' + query
+    repositoryHref(repo): string {
+      const params = selection.value
+        ? selectionParams({ ...selection.value, repo })
+        : new URLSearchParams({ repo })
+      return window.location.pathname + '?' + params.toString()
     },
-    showRepository(repo) {
+    showRepository(repo): void {
       if (selection.value) navigate({ ...selection.value, repo })
     },
   })

@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+
 import { distributionNotices } from './notices'
 
 const profile = 'https://github.com/renanfranca'
@@ -14,7 +15,10 @@ export default defineConfig({
       label: 'English',
       lang: 'en',
       themeConfig: {
-        nav: [{ text: 'GitHub', link: profile }, { text: 'Project', link: repository }],
+        nav: [
+          { text: 'GitHub', link: profile },
+          { text: 'Project', link: repository },
+        ],
       },
     },
     pt: {
@@ -23,7 +27,10 @@ export default defineConfig({
       title: 'Atividade no GitHub',
       description: 'Uma linha do tempo da minha atividade pública no GitHub.',
       themeConfig: {
-        nav: [{ text: 'GitHub', link: profile }, { text: 'Projeto', link: repository }],
+        nav: [
+          { text: 'GitHub', link: profile },
+          { text: 'Projeto', link: repository },
+        ],
         langMenuLabel: 'Alterar idioma',
         returnToTopLabel: 'Voltar ao topo',
         darkModeSwitchLabel: 'Aparência',
