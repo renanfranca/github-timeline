@@ -7,9 +7,9 @@ import {
   object,
   text,
 } from './adapters/github-rest'
+import { commitFromDetail, commitFromRecord } from './commit-record'
 import { Evidence } from './evidence'
-import { KnownEvents } from './known-events'
-import { commitFromDetail, commitFromRecord } from './normalize-commits'
+import { KnownEvents, type Candidate } from './known-events'
 import {
   authored,
   identity,
@@ -27,14 +27,13 @@ export type NormalizeSearchOptions = { known?: KnownEvents; evidence?: Evidence 
 
 type Repository = TimelineEvent['repository']
 type WorkItemAction = Exclude<SearchAction, 'commit'>
-type Candidate = Parameters<KnownEvents['find']>[0]
 type Resolution = { settled: boolean; event?: TimelineEvent }
 
 function pullRequestOf(hit: JsonObject): JsonObject {
   return object(hit.pull_request ?? {})
 }
 
-function actionTimeOf(hit: JsonObject, action: SearchAction): unknown {
+export function actionTimeOf(hit: JsonObject, action: SearchAction): unknown {
   if (action === 'commit') return object(object(hit.commit ?? {}).author ?? {}).date
   return action === 'pr_merged' ? pullRequestOf(hit).merged_at : hit.created_at
 }

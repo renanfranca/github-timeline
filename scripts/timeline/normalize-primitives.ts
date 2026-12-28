@@ -10,7 +10,13 @@ import {
   type TimelineEvent,
 } from '../../src/timeline/events'
 
-import { type GitHubRest, number, object, text } from './adapters/github-rest'
+import {
+  type GitHubRest,
+  type JsonObject,
+  number,
+  object,
+  text,
+} from './adapters/github-rest'
 import type { Evidence } from './evidence'
 import type { KnownEvents } from './known-events'
 import { verifiedLink, WithheldResource } from './visibility'
@@ -24,6 +30,11 @@ export type NormalizeContext = {
   known: KnownEvents
   evidence: Evidence
 }
+export type EventHandler = (
+  context: NormalizeContext,
+  base: EventBase,
+  payload: JsonObject,
+) => Promise<NormalizedEvent>
 export type EventBase = {
   id: string
   timestamp: string

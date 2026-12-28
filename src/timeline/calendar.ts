@@ -80,7 +80,10 @@ export function parsePeriod(params: URLSearchParams, defaultMonth?: string): Per
   return parseSinglePeriod(mode, params.get(mode)!)
 }
 
-export function utcBounds(period: Period): { start: string; end: string } {
+export function utcBounds(period: Pick<Period, 'from' | 'to'>): {
+  start: string
+  end: string
+} {
   return {
     start: civilDate(period.from).toZonedDateTime(timeZone).toInstant().toString(),
     end: civilDate(period.to)
