@@ -88,6 +88,10 @@ it('updates the time of the last change only when something was captured', async
   expect(store.read().manifest.context?.repositories).not.toEqual({})
 })
 
+// The repository first and then the days of its issue.
+const placeOf = ({ identity, day }: { identity: string; day: string }): string =>
+  identity + ' ' + day
+
 it('stores each day with its own actions, under the source that told them', async () => {
   const opened = dated(issue, '2026-11-28', 'rest-events')
   const closed = dated(action('issue_closed', { number: 3 }), '2026-11-29', 'gharchive')
@@ -116,11 +120,7 @@ it('stores each day with its own actions, under the source that told them', asyn
   )
 
   const [event, ...details] = [...snapshot.sources].sort((a, b) =>
-    a.identity === b.identity
-      ? a.day < b.day
-        ? -1
-        : 1
-      : a.identity.length - b.identity.length,
+    placeOf(a).localeCompare(placeOf(b)),
   )
   expect([event.source, event.events]).toEqual(['rest-events', []])
   expect(

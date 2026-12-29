@@ -1,28 +1,15 @@
 // @vitest-environment jsdom
 import { flushPromises } from '@vue/test-utils'
 import { watch } from 'vue'
-import { afterEach, beforeEach, expect, it } from 'vitest'
+import { expect, it } from 'vitest'
 
 import type { Manifest } from '../../src/timeline/dataset'
-import {
-  createFeedHarness,
-  prepareRetryState,
-  rowFor,
-  type FeedHarness,
-} from '../fakes/feed-harness'
-import { monthRows } from '../fakes/published-fetch'
+import { feedHarnesses, prepareRetryState, rowFor } from '../fakes/feed-harness'
 
-let harness: FeedHarness
-
-beforeEach(() => {
-  harness = createFeedHarness()
-})
-
-afterEach(() => {
-  harness.cleanup()
-})
+const newHarness = feedHarnesses()
 
 it('guards retry before read, when healthy, and during active retry', async () => {
+  const harness = newHarness()
   let focused = 0
   const focus = (): void => {
     focused += 1
@@ -39,6 +26,7 @@ it('guards retry before read, when healthy, and during active retry', async () =
 })
 
 it('passes previousIds to focusContinuation only after retry succeeds', async () => {
+  const harness = newHarness()
   const { feed, dec } = await prepareRetryState(harness)
   feed.loadMore()
   expect(feed.failure.value).toBe(true)
@@ -54,32 +42,42 @@ it('passes previousIds to focusContinuation only after retry succeeds', async ()
   expect(feed.failure.value).toBe(false)
 })
 
-it('does not call focusContinuation when retry fails again or is aborted', async () => {
+it('does not call focusContinuation when retry fails again', async () => {
+  const harness = newHarness()
   const { feed } = await prepareRetryState(harness)
   harness.server.failMonthOnce('2026-11')
-
   let focused = 0
+
   await feed.retry(() => {
     focused += 1
   })
+
   expect(focused).toBe(0)
   expect(feed.failure.value).toBe(true)
   expect(feed.retrying.value).toBe(false)
+})
 
+it('does not call focusContinuation when a new read replaces the retry', async () => {
+  const harness = newHarness()
+  const { feed } = await prepareRetryState(harness)
   const release = harness.server.deferManifestOnce()
+  let focused = 0
   const retrying = feed.retry(() => {
     focused += 1
   })
   await flushPromises()
   expect(feed.retrying.value).toBe(true)
+
   const freshRead = feed.read('')
   release()
   await Promise.all([retrying, freshRead])
+
   expect(focused).toBe(0)
   expect(feed.unsupported.value).toBe(false)
 })
 
 it('invalidates cached month when manifest count changes with same digest', async () => {
+  const harness = newHarness()
   const { feed } = await prepareRetryState(harness)
   harness.server.tamperManifestCount('2026-12', 99)
   await feed.retry(() => {})
@@ -89,6 +87,7 @@ it('invalidates cached month when manifest count changes with same digest', asyn
 })
 
 it('invalidates cached month when manifest digest changes on retry', async () => {
+  const harness = newHarness()
   const { feed, dec, nov } = await prepareRetryState(harness)
   harness.server.publish({
     '2026-12': [...dec.slice(0, 29), rowFor('2026-12-replaced', '2026-12')],
@@ -106,6 +105,7 @@ it('invalidates cached month when manifest digest changes on retry', async () =>
 })
 
 it('clears failure flag when starting a subsequent invalid read', async () => {
+  const harness = newHarness()
   const { feed } = await prepareRetryState(harness)
   expect(feed.failure.value).toBe(true)
 
@@ -115,14 +115,8 @@ it('clears failure flag when starting a subsequent invalid read', async () => {
 })
 
 it('resumes automatic loading after retry succeeds near the viewport', async () => {
-  const dec = monthRows('2026-12', 30, rowFor)
-  const nov = monthRows('2026-11', 45, rowFor)
-  harness.server.publish({ '2026-12': dec, '2026-11': nov })
-  harness.server.failMonthOnce('2026-11')
-  const feed = harness.mountFeed()
-  await feed.read('')
-  feed.loadMore()
-  await flushPromises()
+  const harness = newHarness()
+  const { feed } = await prepareRetryState(harness, 45)
 
   harness.observer.setViewport(800, 900, 910)
   await feed.retry(() => {})
@@ -133,6 +127,7 @@ it('resumes automatic loading after retry succeeds near the viewport', async () 
 })
 
 it('reports exhausted false when manifest is unsupported', async () => {
+  const harness = newHarness()
   harness.server.publish({}, { version: 99 as unknown as Manifest['version'] })
   const feed = harness.mountFeed()
   await feed.read('')

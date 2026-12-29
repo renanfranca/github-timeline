@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { acquireSearch } from '../../scripts/timeline/synchronize'
-import { json, pr, renan } from '../fixtures/public-activity'
+import { reply, type RecordedCall } from '../fixtures/github-routes'
+import { pr, renan } from '../fixtures/public-activity'
 import {
   commitHit,
   day,
@@ -19,9 +20,7 @@ it.each([
     { total_count: 0, incomplete_results: 'false', items: [] },
   ],
 ])('marks Search partial and failed on malformed %s', async (_, body) => {
-  const { client } = syncRouteClient((url) => {
-    if (url.pathname === '/search/issues') return json(body)
-  })
+  const { client } = syncRouteClient({ '/search/issues': body })
 
   const result = await acquireSearch(client, day('2026-12-19'))
 
@@ -35,19 +34,18 @@ it.each([
 })
 
 it('follows multi-page Search pagination and settles when all commits are collected', async () => {
-  const { client } = syncRouteClient((url, call) => {
-    if (url.pathname !== '/search/commits') return undefined
-    if (call.page === '1') {
-      return pagedJson(
+  const { client } = syncRouteClient({
+    '/search/commits page=1': ({ url }: RecordedCall) =>
+      pagedJson(
         searchBody([commitHit('1'.repeat(40), '2026-12-19T10:00:00Z')], {
           total_count: 2,
         }),
         nextSearchPage(url, 2),
-      )
-    }
-    return json(
-      searchBody([commitHit('2'.repeat(40), '2026-12-19T11:00:00Z')], { total_count: 2 }),
-    )
+      ),
+    '/search/commits page=2': searchBody(
+      [commitHit('2'.repeat(40), '2026-12-19T11:00:00Z')],
+      { total_count: 2 },
+    ),
   })
 
   const result = await acquireSearch(client, day('2026-12-19'))
@@ -61,12 +59,9 @@ it('follows multi-page Search pagination and settles when all commits are collec
 })
 
 it('isolates a failing PR detail lookup to its own day inside a two-day Search window', async () => {
-  const { client } = syncRouteClient((url, call) => {
-    if (url.pathname === '/search/issues' && call.query.includes('is:merged')) {
-      return json(searchBody([mergedPrHit('2026-12-18T12:00:00Z')]))
-    }
-    if (url.pathname === '/repos/example/project/pulls/7')
-      return new Response(null, { status: 503 })
+  const { client } = syncRouteClient({
+    '/search/issues is:merged': searchBody([mergedPrHit('2026-12-18T12:00:00Z')]),
+    '/repos/example/project/pulls/7': reply(503),
   })
 
   const result = await acquireSearch(client, interval('2026-12-18', '2026-12-19'))
@@ -81,21 +76,16 @@ it('isolates a failing PR detail lookup to its own day inside a two-day Search w
 })
 
 it('keeps Search settled with fallback subject when optional issue detail is unavailable', async () => {
-  const { client } = syncRouteClient((url, call) => {
-    if (url.pathname === '/search/issues' && call.query.includes('is:issue')) {
-      return json(
-        searchBody([
-          {
-            number: 8,
-            user: renan,
-            created_at: '2026-12-19T12:00:00Z',
-            repository_url: 'https://api.github.com/repos/example/project',
-          },
-        ]),
-      )
-    }
-    if (url.pathname === '/repos/example/project/issues/8')
-      return new Response(null, { status: 503 })
+  const { client } = syncRouteClient({
+    '/search/issues is:issue': searchBody([
+      {
+        number: 8,
+        user: renan,
+        created_at: '2026-12-19T12:00:00Z',
+        repository_url: 'https://api.github.com/repos/example/project',
+      },
+    ]),
+    '/repos/example/project/issues/8': reply(503),
   })
 
   const result = await acquireSearch(client, day('2026-12-19'))
@@ -111,42 +101,31 @@ it('keeps Search settled with fallback subject when optional issue detail is una
   expect(original?.retryable).not.toBe(true)
 })
 
-it('records dateUnknown and actionRange on unresolved Search hits and clears them once detail provides merged_at', async () => {
-  const unresolved = syncRouteClient((url, call) => {
-    if (url.pathname === '/search/issues' && call.query.includes('is:merged')) {
-      return json(searchBody([mergedPrHit('not-a-date')]))
-    }
-    if (url.pathname === '/repos/example/project/pulls/7')
-      return new Response(null, { status: 503 })
+it('records dateUnknown and actionRange on unresolved Search hits', async () => {
+  const { client } = syncRouteClient({
+    '/search/issues is:merged': searchBody([mergedPrHit('not-a-date')]),
+    '/repos/example/project/pulls/7': reply(503),
   })
-  const rUnresolved = await acquireSearch(
-    unresolved.client,
-    interval('2026-12-18', '2026-12-19'),
-  )
-  expect(rUnresolved.failed).toBe(true)
-  const capA = rUnresolved.captures.find((c) => c.kind === 'original')
-  expect(capA?.dateUnknown).toBe(true)
-  expect(capA?.actionRange).toEqual({
+  const result = await acquireSearch(client, interval('2026-12-18', '2026-12-19'))
+  expect(result.failed).toBe(true)
+  const original = result.captures.find((c) => c.kind === 'original')
+  expect(original?.dateUnknown).toBe(true)
+  expect(original?.actionRange).toEqual({
     from: '2026-12-18',
     to: '2026-12-19',
   })
-  expect(capA?.retryable).toBe(true)
-  expect(capA?.gaps).toEqual(['unverified-resource'])
+  expect(original?.retryable).toBe(true)
+  expect(original?.gaps).toEqual(['unverified-resource'])
+})
 
-  const resolved = syncRouteClient((url, call) => {
-    if (url.pathname === '/search/issues' && call.query.includes('is:merged')) {
-      return json(searchBody([mergedPrHit()]))
-    }
-    if (url.pathname === '/repos/example/project/pulls/7') {
-      return json({ ...pr, merged_at: '2026-12-19T12:28:52Z' })
-    }
+it('dates a Search hit by the day its detail gives', async () => {
+  const { client } = syncRouteClient({
+    '/search/issues is:merged': searchBody([mergedPrHit()]),
+    '/repos/example/project/pulls/7': { ...pr, merged_at: '2026-12-19T12:28:52Z' },
   })
-  const rResolved = await acquireSearch(
-    resolved.client,
-    interval('2026-12-18', '2026-12-19'),
-  )
-  expect(rResolved.failed).toBe(false)
-  const capB = rResolved.captures.find((c) => c.kind === 'original')
-  expect(capB?.dateUnknown).toBeUndefined()
-  expect(capB?.day).toBe('2026-12-19')
+  const result = await acquireSearch(client, interval('2026-12-18', '2026-12-19'))
+  expect(result.failed).toBe(false)
+  const original = result.captures.find((c) => c.kind === 'original')
+  expect(original?.dateUnknown).toBeUndefined()
+  expect(original?.day).toBe('2026-12-19')
 })

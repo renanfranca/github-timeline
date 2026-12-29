@@ -45,23 +45,21 @@ it.each([
   expect(() => store.read()).toThrow()
 })
 
-it('refuses the actions of one month stored as another month', () => {
+// November points to a month file that says December.
+function storeWithMisplacedMonth() {
   const root = temporaryRoot()
   const store = initializedStore(root)
   const [entry] = store.update({ events: [opening()] }).manifest.months
-  const file = join(root, 'objects', entry.digest + '.json')
-  const { events } = JSON.parse(readFileSync(file, 'utf8')) as { events: object[] }
-  const moved = events.map((event) => ({
-    ...event,
-    timestamp: '2026-12-01T12:00:00Z',
-    localDate: '2026-12-01',
-  }))
-  const bytes = JSON.stringify({ version: 1, month: '2026-12', events: moved })
+  const event = opening({ timestamp: '2026-12-01T12:00:00Z', localDate: '2026-12-01' })
+  const bytes = JSON.stringify({ version: 1, month: '2026-12', events: [event] })
   writeFileSync(join(root, 'objects', digest(bytes) + '.json'), bytes)
-  patchManifest(root, (manifest) => ({
-    ...manifest,
-    months: [{ ...entry, digest: digest(bytes) }],
-  }))
+  const months = [{ ...entry, digest: digest(bytes) }]
+  patchManifest(root, (manifest) => ({ ...manifest, months }))
+  return store
+}
+
+it('refuses the actions of one month stored as another month', () => {
+  const store = storeWithMisplacedMonth()
 
   expect(() => store.read()).toThrow('Monthly manifest mismatch: 2026-11')
 })
@@ -90,12 +88,12 @@ it('saves the contents before giving them their name, and then saves the name', 
   writeFileSync(target, 'old')
   const descriptors: number[] = []
   const moments: { names: string[]; contents: string }[] = []
+  const temporary = () => readdirSync(root).filter((name) => name !== 'manifest.json')
 
   atomicWrite(target, 'new', (descriptor) => {
     fsyncSync(descriptor)
     descriptors.push(descriptor)
-    const names = readdirSync(root).filter((name) => name !== 'manifest.json')
-    moments.push({ names, contents: readFileSync(target, 'utf8') })
+    moments.push({ names: temporary(), contents: readFileSync(target, 'utf8') })
   })
 
   expect(moments).toEqual([

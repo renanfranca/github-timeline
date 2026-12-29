@@ -17,10 +17,20 @@ export function contextStores() {
   }
 }
 
-export function capture(events: TimelineEvent[], record: Record<string, unknown>, overrides: Partial<Capture> = {}): Capture {
+export function capture(
+  events: TimelineEvent[],
+  record: Record<string, unknown>,
+  overrides: Partial<Capture> = {},
+): Capture {
   return {
-    source: 'rest-search', identity: 'capture:' + events.map(event => event.id).join(','), day: events[0]?.localDate ?? '2026-11-30',
-    capturedAt: '2026-11-30T13:00:00Z', kind: 'original', events, record, ...overrides,
+    source: 'rest-search',
+    identity: 'capture:' + events.map((event) => event.id).join(','),
+    day: events[0]?.localDate ?? '2026-11-30',
+    capturedAt: '2026-11-30T13:00:00Z',
+    kind: 'original',
+    events,
+    record,
+    ...overrides,
   }
 }
 
@@ -29,5 +39,6 @@ export function read(target: string, file: string) {
 }
 
 export function details(target: string, month = '2026-11') {
-  return read(target, 'details/' + month.slice(0, 4) + '/' + month + '.json').details as Record<string, unknown>[]
+  return read(target, 'details/' + month.slice(0, 4) + '/' + month + '.json')
+    .details as Record<string, unknown>[]
 }

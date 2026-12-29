@@ -1,32 +1,13 @@
 // @vitest-environment jsdom
-import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
-import { afterEach, beforeEach, expect, it } from 'vitest'
+import { expect, it } from 'vitest'
 
-import Timeline from '../../docs/components/Timeline.vue'
 import type { Manifest } from '../../src/timeline/dataset'
 import type { TimelineEvent } from '../../src/timeline/events'
-import {
-  FakePublishedFetch,
-  installTimelineDomStubs,
-  monthRows,
-} from '../fakes/published-fetch'
+import { monthRows } from '../fakes/published-fetch'
+import { click, settle, subjects, timelinePages, waitUntil } from '../fakes/timeline-page'
 import { opening } from '../fixtures/activity'
 
-let wrapper: VueWrapper | undefined
-let server: FakePublishedFetch
-let restoreDom: () => void
-
-beforeEach(() => {
-  server = new FakePublishedFetch()
-  restoreDom = installTimelineDomStubs()
-})
-
-afterEach(() => {
-  wrapper?.unmount()
-  wrapper = undefined
-  server.restore()
-  restoreDom()
-})
+const newPage = timelinePages()
 
 const monthRow = (id: string, month: string): TimelineEvent =>
   opening({
@@ -39,39 +20,8 @@ const monthRow = (id: string, month: string): TimelineEvent =>
 const rowsFor = (month: string, count: number): TimelineEvent[] =>
   monthRows(month, count, monthRow)
 
-async function waitUntil(check: () => boolean): Promise<void> {
-  for (let attempt = 0; attempt < 200; attempt += 1) {
-    await flushPromises()
-    if (check()) return
-    await new Promise((resolve) => setTimeout(resolve, 10))
-  }
-}
-
-async function settle(view: VueWrapper): Promise<void> {
-  await waitUntil(() => !view.text().includes('Loading activity…'))
-}
-
-async function open(query = '', wait = true): Promise<VueWrapper> {
-  window.history.replaceState({}, '', `/${query}`)
-  wrapper = mount(Timeline, { props: { locale: 'en' }, attachTo: document.body })
-  if (wait) await settle(wrapper)
-  else await flushPromises()
-
-  return wrapper
-}
-
-function subjects(view: VueWrapper): string[] {
-  return view.findAll('.event-row a').map((link) => link.text())
-}
-
-async function click(view: VueWrapper, name: string): Promise<void> {
-  const button = view.findAll('button').find((item) => item.text() === name)
-  expect(button).toBeDefined()
-  await button!.trigger('click')
-  await settle(view)
-}
-
 it('fetches each admitted month once before announcing an exhausted search', async () => {
+  const { server, start } = newPage()
   const months = ['2026-12', '2026-11', '2026-10', '2026-09']
   const rows = months.map((month) => rowsFor(month, 300))
   server.publish({
@@ -82,7 +32,7 @@ it('fetches each admitted month once before announcing an exhausted search', asy
   })
   const release = server.deferMonthOnce(months[3])
 
-  const view = await open('?q=nonexistent', false)
+  const view = await start('?q=nonexistent')
   await waitUntil(() => server.requestedMonths.length === months.length)
   expect(server.requestedMonths).toEqual(months)
   expect(view.text()).toContain('Loading activity…')
@@ -96,6 +46,7 @@ it('fetches each admitted month once before announcing an exhausted search', asy
 })
 
 it('consumes unused matching rows without re-fetching the month', async () => {
+  const { server, open } = newPage()
   const december = rowsFor('2026-12', 65)
   const excluded = [
     opening({
@@ -130,6 +81,7 @@ it('consumes unused matching rows without re-fetching the month', async () => {
 })
 
 it('retries the missing month without re-fetching the verified prefix', async () => {
+  const { server, open } = newPage()
   const december = rowsFor('2026-12', 30)
   const november = rowsFor('2026-11', 8)
   server.publish({ '2026-12': december, '2026-11': november })
@@ -147,6 +99,7 @@ it('retries the missing month without re-fetching the verified prefix', async ()
 })
 
 it('rebuilds the matching prefix when the published window changes during recovery', async () => {
+  const { server, open } = newPage()
   const december = rowsFor('2026-12', 30)
   const november = rowsFor('2026-11', 8)
   const months = { '2026-12': december, '2026-11': november }
@@ -163,34 +116,25 @@ it('rebuilds the matching prefix when the published window changes during recove
   expect(server.requestedMonths).toEqual(['2026-12', '2026-11', '2026-11'])
 })
 
+const dated = (id: string, subject: string, localDate: string): TimelineEvent =>
+  opening({ id, subject, localDate, timestamp: `${localDate}T12:00:00Z` })
+
 it('intersects search, type, repository and clipped interval without duplicates', async () => {
-  const december = rowsFor('2026-12', 4).map((item) => ({
-    ...item,
-    subject: `Needle ${item.id}`,
-  }))
-  december[1].repository = { id: 50, name: 'different/project' }
-  december[1].url = 'https://github.com/different/project/pull/7'
-  december[2].type = 'pr_closed'
-  december[3].subject = 'Unrelated'
+  const { server, open } = newPage()
+  const elsewhere = {
+    repository: { id: 50, name: 'different/project' },
+    url: 'https://github.com/different/project/pull/7',
+  }
+  const december = [
+    dated('both', 'Needle newest', '2026-12-15'),
+    { ...dated('closed', 'Needle closed', '2026-12-15'), type: 'pr_closed' },
+    { ...dated('elsewhere', 'Needle elsewhere', '2026-12-15'), ...elsewhere },
+    dated('unrelated', 'Unrelated', '2026-12-15'),
+  ] as TimelineEvent[]
   const november = [
-    opening({
-      id: december[0].id,
-      subject: 'Needle duplicate',
-      localDate: '2026-11-30',
-      timestamp: '2026-11-30T12:00:00Z',
-    }),
-    opening({
-      id: 'older',
-      subject: 'Needle older',
-      localDate: '2026-11-15',
-      timestamp: '2026-11-15T12:00:00Z',
-    }),
-    opening({
-      id: 'hidden',
-      subject: 'Needle outside',
-      localDate: '2026-11-01',
-      timestamp: '2026-11-01T12:00:00Z',
-    }),
+    dated('both', 'Needle duplicate', '2026-11-30'),
+    dated('older', 'Needle older', '2026-11-15'),
+    dated('hidden', 'Needle outside', '2026-11-01'),
   ]
   server.publish(
     { '2026-12': december, '2026-11': november },
@@ -200,11 +144,13 @@ it('intersects search, type, repository and clipped interval without duplicates'
   const view = await open(
     '?from=2026-11-01&to=2026-12-15&type=pr_opened&repo=EXAMPLE%2FPROJECT&q=nEeDlE',
   )
-  expect(subjects(view)).toEqual(['Needle 2026-12-000', 'Needle older'])
+
+  expect(subjects(view)).toEqual(['Needle newest', 'Needle older'])
   expect(server.requestedMonths).toEqual(['2026-12', '2026-11'])
 })
 
 it('asks for a later reload when the published data version is unsupported', async () => {
+  const { server, open } = newPage()
   server.publish({}, { version: 99 as unknown as Manifest['version'] })
 
   const view = await open()

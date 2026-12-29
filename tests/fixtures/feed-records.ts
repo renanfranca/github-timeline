@@ -1,11 +1,17 @@
+import { normalizeEvent, NormalizedEvent } from '../../scripts/timeline/normalize'
+
 import { renan } from './public-activity'
+import { routedClient } from './routed-client'
 import { pushEvent, watchEvent } from './sync-harness'
 
 type Payload = Record<string, unknown>
+
 export type FeedRecord = Payload & { payload: Payload }
 
 export const recordedAt = '2026-12-20T12:00:00Z'
+
 export const actedAt = '2026-12-20T09:30:00Z'
+
 export const fork = { id: 43, full_name: 'example/fork' }
 
 export const feedRecord = (
@@ -15,20 +21,23 @@ export const feedRecord = (
 ): FeedRecord => watchEvent('800', recordedAt, { type, payload, ...overrides })
 
 const pull = { number: 7, title: 'Pull title', user: renan }
+
 const issue = { number: 8, title: 'Issue title', user: renan }
+
 const pullAddress = 'https://github.com/example/project/pull/7'
 
-const pullRecord = (action: string, details: Payload): FeedRecord =>
+const completePull = (action: string, details: Payload): FeedRecord =>
   feedRecord('PullRequestEvent', { action, pull_request: { ...pull, ...details } })
+
 const issueRecord = (action: string): FeedRecord =>
   feedRecord('IssuesEvent', { action, issue: { ...issue, created_at: actedAt } })
 
 // One complete record per published action: none of them needs a detail.
 const records = {
-  pr_opened: pullRecord('opened', { created_at: actedAt }),
-  pr_merged: pullRecord('closed', { merged: true, merged_at: actedAt }),
-  pr_closed: pullRecord('closed', { merged: false }),
-  pr_reopened: pullRecord('reopened', {}),
+  pr_opened: completePull('opened', { created_at: actedAt }),
+  pr_merged: completePull('closed', { merged: true, merged_at: actedAt }),
+  pr_closed: completePull('closed', { merged: false }),
+  pr_reopened: completePull('reopened', {}),
   issue_opened: issueRecord('opened'),
   issue_closed: issueRecord('closed'),
   issue_reopened: issueRecord('reopened'),
@@ -75,5 +84,21 @@ const records = {
 }
 
 export type PublishedType = keyof typeof records
+
 export const completeRecords: Record<PublishedType, FeedRecord> = records
+
 export const publishedTypes = Object.keys(records) as PublishedType[]
+
+export const address = 'https://github.com/example/project'
+
+export async function normalizedWith(
+  record: unknown,
+  routes: Record<string, unknown> = {},
+  source: 'rest-events' | 'gharchive' = 'rest-events',
+): Promise<NormalizedEvent & { paths: string[] }> {
+  const { client, paths } = routedClient(routes)
+  return { ...(await normalizeEvent(client, record, source)), paths }
+}
+
+export const pullRecord = (action: string, pull: unknown, number?: number): FeedRecord =>
+  feedRecord('PullRequestEvent', { action, number, pull_request: pull })

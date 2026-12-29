@@ -1,185 +1,129 @@
 import { expect, it } from 'vitest'
-import { synchronize } from '../../scripts/timeline/synchronize'
-import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
-import { parsePeriod } from '../../src/timeline/calendar'
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { GitHubRest } from '../../scripts/timeline/adapters/github-rest'
-import { normalizeEvent } from '../../scripts/timeline/normalize'
-import { opening } from '../fixtures/activity'
 
-const json = (value: unknown) => new Response(JSON.stringify(value))
-const repo = (name: string, id: number, isPrivate = false) => ({
-  full_name: name,
-  id,
-  private: isPrivate,
-  visibility: isPrivate ? 'private' : 'public',
-  html_url: 'https://github.com/' + name,
-})
+import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
+import { normalizeEvent } from '../../scripts/timeline/normalize'
+import { synchronize } from '../../scripts/timeline/synchronize'
+import type { TimelineEvent } from '../../src/timeline/events'
+import { opening } from '../fixtures/activity'
+import { publicRepo } from '../fixtures/context-github-fakes'
+import { githubClient, reply } from '../fixtures/github-routes'
+import { pr, profile, renan } from '../fixtures/public-activity'
+import {
+  interval,
+  searchBody,
+  syncRouteClient,
+  syncStore,
+  watchEvent,
+} from '../fixtures/sync-harness'
+import { temporaryRoots } from '../fixtures/temporary-roots'
+
+const temporaryRoot = temporaryRoots('timeline-publication-')
+const november = interval('2026-11-01', '2026-11-30')
+const now = Date.parse('2026-12-01T10:00:00Z')
+const hidden = { private: true, visibility: 'private' }
+
 it('withholds initially private resources even with authenticated transport', async () => {
-  const client = new GitHubRest({
-    sleep: async () => {},
-    transport: async (input) => {
-      const path = new URL(String(input)).pathname
-      if (path === '/repos/example/private')
-        return json(repo('example/private', 43, true))
-      if (path === '/repos/example/project') return json(repo('example/project', 42))
-      if (path === '/repos/example/deferred') return new Response(null, { status: 503 })
-      return new Response(null, { status: 404 })
-    },
+  const { client } = githubClient({
+    '/repos/example/private': publicRepo(43, 'example/private', hidden),
   })
-  await expect(
-    normalizeEvent(
-      client,
-      {
-        type: 'WatchEvent',
-        id: '1',
-        public: false,
-        actor: { id: 6011616, login: 'renanfranca' },
-        repo: { id: 43, name: 'example/private' },
-        created_at: '2026-11-30T00:00:00Z',
-        payload: { action: 'started' },
-      },
-      'gharchive',
-    ),
-  ).rejects.toThrow('Public resource')
+  const star = watchEvent('1', '2026-11-30T00:00:00Z', {
+    public: false,
+    repo: { id: 43, name: 'example/private' },
+  })
+
+  await expect(normalizeEvent(client, star, 'gharchive')).rejects.toThrow(
+    'Public resource',
+  )
 })
 
 it('retains confirmed history when unrelated acquisition fails', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'timeline-privacy-'))
-  try {
-    const store = new SnapshotStore(root)
-    store.initialize()
-    store.update({ events: [opening()] })
-    const requests: string[] = []
-    const client = new GitHubRest({
-      sleep: async () => {},
-      transport: async (input) => {
-        const path = new URL(String(input)).pathname
-        requests.push(path)
-        if (path === '/users/renanfranca')
-          return json({
-            login: 'renanfranca',
-            id: 6011616,
-            created_at: '2013-11-22T16:03:44Z',
-          })
-        if (path === '/repos/example/project')
-          return json(repo('example/project', 42, true))
-        return new Response(null, { status: 503 })
-      },
-    })
-    const result = await synchronize(
-      store,
-      client,
-      parsePeriod(new URLSearchParams('month=2026-11'), ''),
-      { now: Date.parse('2026-12-01T10:00:00Z') },
-    )
-    expect(result.failed).toBe(true)
-    expect(requests).not.toContain('/repos/example/project')
-    expect(store.validate().events).toEqual([opening()])
-    expect(
-      store
-        .validate()
-        .manifest.months[0].coverage.some((coverage) => coverage.status === 'partial'),
-    ).toBe(true)
-  } finally {
-    rmSync(root, { recursive: true, force: true })
-  }
+  const store = syncStore(temporaryRoot())
+  store.update({ events: [opening()] })
+  const { client, calls } = githubClient({
+    '/users/renanfranca': profile,
+    '/repos/example/project': publicRepo(42, 'example/project', hidden),
+    '*': reply(503),
+  })
+
+  const result = await synchronize(store, client, november, { now })
+
+  expect(result.failed).toBe(true)
+  expect(calls.map(({ path }) => path)).not.toContain('/repos/example/project')
+  const { events, manifest } = store.validate()
+  expect(events).toEqual([opening()])
+  expect(manifest.months[0].coverage.map(({ status }) => status)).toContain('partial')
 })
 
-it('reuses known Search and Events identities without details while verifying a distinct merge', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'timeline-retention-'))
-  try {
-    const store = new SnapshotStore(root)
-    store.initialize()
-    const previous = opening({ sourceRefs: [{ source: 'rest-events', id: '900' }] })
-    store.update({ events: [previous] })
-    const actor = previous.actor
-    const hit = {
-      number: 7,
-      user: actor,
-      created_at: previous.timestamp,
-      pull_request: { merged_at: '2026-11-30T12:28:52Z' },
-      repository_url: 'https://api.github.com/repos/example/project',
-    }
-    const requests: string[] = []
-    const client = () =>
-      new GitHubRest({
-        transport: async (input) => {
-          const url = new URL(String(input))
-          requests.push(url.pathname)
-          if (url.pathname === '/users/renanfranca')
-            return json({ ...actor, created_at: '2013-11-22T16:03:44Z' })
-          if (url.pathname.endsWith('/events/public'))
-            return json([
-              {
-                id: '900',
-                type: 'PullRequestEvent',
-                actor,
-                repo: previous.repository,
-                created_at: previous.timestamp,
-                payload: { action: 'opened', number: 7, pull_request: { number: 7 } },
-              },
-            ])
-          if (url.pathname.startsWith('/search/')) {
-            const items = url.searchParams.get('q')?.includes('is:pr') ? [hit] : []
-            return json({ total_count: items.length, incomplete_results: false, items })
-          }
-          if (url.pathname === '/repos/example/project')
-            return json(repo('example/project', 42))
-          if (url.pathname === '/repos/example/project/pulls/7')
-            return json({
-              number: 7,
-              user: actor,
-              created_at: previous.timestamp,
-              merged_at: hit.pull_request.merged_at,
-              merged_by: { id: 99, login: 'maintainer' },
-              title: 'Changed title',
-              html_url: previous.url,
-            })
-          return new Response(null, { status: 404 })
-        },
-      })
-    const period = parsePeriod(new URLSearchParams('month=2026-11'), '')
-    const result = await synchronize(store, client(), period, {
-      now: Date.parse('2026-12-01T10:00:00Z'),
-    })
-    expect(result.failed).toBe(false)
-    expect(result.snapshot.events.find((event) => event.type === 'pr_opened')).toEqual({
-      ...previous,
-      sourceRefs: [
-        { source: 'rest-events', id: '900' },
-        { source: 'rest-search', id: 'pr_opened:7' },
-      ],
-    })
-    expect(
-      result.snapshot.events.find((event) => event.type === 'pr_merged'),
-    ).toMatchObject({ actor: { id: 99 }, relationship: 'accepted_pr' })
-    // Acquisition identifies the repository once and verifies only the distinct merge; inline
-    // context then requests the PR record, whose fixture lacks a description field.
-    expect(requests.filter((path) => path.startsWith('/repos/'))).toEqual([
-      '/repos/example/project',
-      '/repos/example/project/pulls/7',
-      '/repos/example/project/pulls/7',
-    ])
+const previous = opening({ sourceRefs: [{ source: 'rest-events', id: '900' }] })
 
-    store.remove(previous.id)
-    requests.length = 0
-    const replay = await synchronize(new SnapshotStore(root), client(), period, {
-      now: Date.parse('2026-12-01T10:00:00Z'),
-    })
-    expect(replay.failed).toBe(false)
-    expect(replay.snapshot.events.map((event) => event.type)).toEqual(['pr_merged'])
-    expect(requests.filter((path) => path.startsWith('/repos/'))).toEqual([
-      '/repos/example/project',
-    ])
-    expect(replay.context).toMatchObject({
-      captured: 0,
-      pending: 0,
-      repositories: { refreshed: 1 },
-    })
-  } finally {
-    rmSync(root, { recursive: true, force: true })
-  }
+// Search and the feed repeat a known opening, whose pull request was merged later.
+const knownOpening = () =>
+  syncRouteClient({
+    '*/events/public': [
+      watchEvent('900', previous.timestamp, {
+        type: 'PullRequestEvent',
+        payload: { action: 'opened', number: 7, pull_request: { number: 7 } },
+      }),
+    ],
+    '/search/issues is:pr': searchBody([
+      {
+        number: 7,
+        user: renan,
+        created_at: previous.timestamp,
+        pull_request: { merged_at: pr.merged_at },
+        repository_url: 'https://api.github.com/repos/example/project',
+      },
+    ]),
+    '/repos/example/project/pulls/7': { ...pr, title: 'Changed title' },
+  })
+
+const repositoryPaths = (calls: { path: string }[]) =>
+  calls.map(({ path }) => path).filter((path) => path.startsWith('/repos/'))
+
+const ofType = (events: TimelineEvent[], type: string) =>
+  events.filter((event) => event.type === type)
+
+it('reuses known Search and Events identities without details while verifying a distinct merge', async () => {
+  const store = syncStore(temporaryRoot())
+  store.update({ events: [previous] })
+  const { client, calls } = knownOpening()
+
+  const { failed, snapshot } = await synchronize(store, client, november, { now })
+
+  expect(failed).toBe(false)
+  const sourceRefs = [
+    { source: 'rest-events', id: '900' },
+    { source: 'rest-search', id: 'pr_opened:7' },
+  ]
+  expect(ofType(snapshot.events, 'pr_opened')).toEqual([{ ...previous, sourceRefs }])
+  expect(ofType(snapshot.events, 'pr_merged')).toMatchObject([
+    { actor: { id: 99 }, relationship: 'accepted_pr' },
+  ])
+  // Acquisition identifies the repository once and verifies only the distinct merge, whose
+  // detail the inline context asks for again because this fixture has no description field.
+  expect(repositoryPaths(calls)).toEqual([
+    '/repos/example/project',
+    '/repos/example/project/pulls/7',
+    '/repos/example/project/pulls/7',
+  ])
+})
+
+it('keeps a removed known opening out of the next synchronization', async () => {
+  const root = temporaryRoot()
+  const store = syncStore(root)
+  store.update({ events: [previous] })
+  await synchronize(store, knownOpening().client, november, { now })
+  store.remove(previous.id)
+  const { client, calls } = knownOpening()
+
+  const replay = await synchronize(new SnapshotStore(root), client, november, { now })
+
+  expect(replay.failed).toBe(false)
+  expect(replay.snapshot.events.map((event) => event.type)).toEqual(['pr_merged'])
+  expect(repositoryPaths(calls)).toEqual(['/repos/example/project'])
+  expect(replay.context).toMatchObject({
+    captured: 0,
+    pending: 0,
+    repositories: { refreshed: 1 },
+  })
 })

@@ -6,29 +6,9 @@ import { repositoryHash } from '../../scripts/timeline/repository-identity'
 import { action, observation, project } from '../fixtures/context-activity'
 import { publicRepo } from '../fixtures/context-github-fakes'
 import { contextStores, read } from '../fixtures/context-store'
+import { cards, observed, type Cards } from '../fixtures/repository-cards'
 
 const temporaryStore = contextStores()
-type Fixture = ReturnType<typeof temporaryStore>
-type Update = Parameters<Fixture['store']['update']>[0]
-type Cards = Record<string, unknown>[]
-type Repository = typeof project
-
-function cards(repositories: Repository[], update: Update = {}): Cards {
-  const { store, target } = temporaryStore()
-  const events = repositories.map((repository, index) => {
-    const time = new Date(Date.parse('2026-11-30T18:00:00Z') - index * 60_000)
-    const event = action('issue_opened', { number: index + 1 }, repository)
-    return { ...event, timestamp: time.toISOString() }
-  })
-  store.update({ events, ...update })
-  store.prepare(target)
-  return (read(target, 'repositories.json') as { repositories: Cards }).repositories
-}
-
-function observed(record: Record<string, unknown>): Cards[number] {
-  return cards([project], { captures: [observation(record)] })[0]
-}
-
 it.each<[string, Record<string, unknown>]>([
   ['another number', { id: 43 }],
   ['a number that is text', { id: '42' }],
@@ -117,7 +97,7 @@ it('uses the latest record, and its content when two have the same time', () => 
   const { sources } = store.update({ events, captures: [...captures, old] })
   const last = sources
     .filter((source) => source.record.description !== 'old')
-    .sort((a, b) => (a.digest < b.digest ? 1 : -1))[0]
+    .sort((a, b) => b.digest.localeCompare(a.digest))[0]
 
   store.prepare(target)
 

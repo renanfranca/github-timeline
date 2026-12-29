@@ -37,7 +37,7 @@ it('formats counts using locale separators', () => {
   expect(formatCount(1234, 'pt')).toBe('1.234')
 })
 
-it('exposes labels for every grouped activity filter in both locales', () => {
+it('groups the activity filters in a stable order', () => {
   const groups = activityGroups.flat()
   expect(activityGroups).toHaveLength(2)
   expect(groups.map((group) => group.id)).toEqual([
@@ -49,13 +49,14 @@ it('exposes labels for every grouped activity filter in both locales', () => {
     'refs',
     'social',
   ])
+})
 
-  for (const locale of ['en', 'pt'] as const) {
-    for (const group of groups) {
-      expect(messages[locale].groups[group.id]).toBeTruthy()
-      for (const value of group.values) {
-        expect(messages[locale].activity[value]).toBeTruthy()
-      }
-    }
-  }
+it.each(['en', 'pt'] as const)('names every group and activity in %s', (locale) => {
+  const { groups, activity } = messages[locale]
+  const names = activityGroups
+    .flat()
+    .flatMap(({ id, values }) => [groups[id], ...values.map((value) => activity[value])])
+
+  expect(names.length).toBeGreaterThan(activityGroups.flat().length)
+  expect(names.filter((name) => !name)).toEqual([])
 })

@@ -28,37 +28,37 @@ it('exports the actions of the period, with its first and last days', () => {
   expect({ from: exported.from, to: exported.to }).toEqual(period)
 })
 
-it.each<[string, Partial<Capture>, boolean]>([
-  ['the day before the period', { day: '2026-11-09' }, false],
-  ['its first day', { day: '2026-11-10' }, true],
-  ['its last day', { day: '2026-11-20' }, true],
-  ['the day after it', { day: '2026-11-21' }, false],
-  ['an unknown day', { day: '2026-11-15', dateUnknown: true }, false],
+it.each<[string, Partial<Capture>, number]>([
+  ['the day before the period', { day: '2026-11-09' }, 0],
+  ['its first day', { day: '2026-11-10' }, 1],
+  ['its last day', { day: '2026-11-20' }, 1],
+  ['the day after it', { day: '2026-11-21' }, 0],
+  ['an unknown day', { day: '2026-11-15', dateUnknown: true }, 0],
   [
     'a range that ends before it',
     { actionRange: { from: '2026-11-01', to: '2026-11-09' } },
-    false,
+    0,
   ],
   [
     'a range that ends on its first day',
     { actionRange: { from: '2026-11-01', to: '2026-11-10' } },
-    true,
+    1,
   ],
   [
     'a range that starts on its last day',
     { actionRange: { from: '2026-11-20', to: '2026-11-30' } },
-    true,
+    1,
   ],
   [
     'a range that starts after it',
     { day: '2026-11-15', actionRange: { from: '2026-11-21', to: '2026-11-30' } },
-    false,
+    0,
   ],
 ])('selects a record by its own date: %s', (_, overrides, exported) => {
   const store = initializedStore(temporaryRoot())
   store.update({ captures: [evidence(overrides)] })
 
-  expect(store.export(period).records).toHaveLength(exported ? 1 : 0)
+  expect(store.export(period).records).toHaveLength(exported)
 })
 
 it('selects a record by any action that it describes', () => {
@@ -75,7 +75,8 @@ it('selects a record by any action that it describes', () => {
   expect(described(['2026-11-20', '2026-11-21'])).toBe(1)
 })
 
-it('exports equal contents once, with where each one came from', () => {
+// Two captures of the same content, whose index also names an action that was never accepted.
+function storeWithRepeatedContent() {
   const root = temporaryRoot()
   const store = initializedStore(root)
   const event = on('2026-11-15')
@@ -88,14 +89,19 @@ it('exports equal contents once, with where each one came from', () => {
     entries.map((entry) => ({ ...entry, events: [event, unaccepted] })),
   )
   store.recover()
+  return { store, event, capture: captures[0], digest: stored.sources[0].digest }
+}
+
+it('exports equal contents once, with where each one came from', () => {
+  const { store, event, capture, digest } = storeWithRepeatedContent()
 
   const { records } = store.export(period)
 
-  const { capturedAt, day, kind, source } = captures[0]
+  const { capturedAt, day, kind, source } = capture
   const origin = { capturedAt, day, kind, source, logicalIds: [event.id] }
   expect(records).toEqual([
     {
-      digest: stored.sources[0].digest,
+      digest,
       record: { id: '900' },
       provenance: [
         { ...origin, identity: '1' },

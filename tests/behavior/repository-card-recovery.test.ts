@@ -1,135 +1,68 @@
-import { readFileSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
-
 import { expect, it } from 'vitest'
 
 import { repositoryHash } from '../../scripts/timeline/repository-identity'
-import type { TimelineEvent } from '../../src/timeline/events'
-import { opening } from '../fixtures/activity'
+import { observation, project } from '../fixtures/context-activity'
 import { publicRepo } from '../fixtures/context-github-fakes'
-import { capture, contextStores, read } from '../fixtures/context-store'
+import { cards } from '../fixtures/repository-cards'
 
-const temporaryStore = contextStores()
+const known = [
+  observation(publicRepo(42, 'example/project')),
+  observation(publicRepo(55, 'example/solo'), { identity: '/repos/example/solo' }),
+]
 
-it('groups provisional repositories by unique id match, keeps solo provisional entries, and splits ambiguous names', () => {
-  const { store, target } = temporaryStore()
-  const pr = (id: string, name: string, number: number, repoId?: number) =>
-    opening({
-      id,
-      repository: repoId !== undefined ? { id: repoId, name } : { name },
-      resource: { number },
-      url: `https://github.com/${name}/pull/${number}`,
-    })
-  const events: TimelineEvent[] = [
-    pr('repo:42:pr_opened:1', 'example/project', 1, 42),
-    pr('repo:example/project:pr_opened:2', 'example/Project', 2),
-    pr('repo:example/solo:pr_opened:1', 'example/Solo', 1),
-    pr('repo:60:pr_opened:1', 'example/shared', 1, 60),
-    pr('repo:61:pr_opened:1', 'example/shared', 1, 61),
-    pr('repo:example/shared:pr_opened:2', 'example/shared', 2),
-  ]
-  store.update({
-    events,
-    captures: [
-      capture([], publicRepo(42, 'example/project'), {
-        identity: '/repos/example/project',
-        kind: 'detail',
-      }),
-      capture([], publicRepo(55, 'example/solo'), {
-        identity: '/repos/example/solo',
-        kind: 'detail',
-      }),
-    ],
-  })
+it('joins a name without a number to its only numbered repository', () => {
+  const repositories = [project, { name: 'example/Project' }]
 
-  store.prepare(target)
-
-  const repos = read(target, 'repositories.json').repositories as Array<{
-    id?: number
-    names: string[]
-    fullName?: string
-    unavailable?: true
-  }>
-  expect(repos).toEqual([
-    expect.objectContaining({
+  expect(cards(repositories, { captures: known })).toMatchObject([
+    {
       id: 42,
       names: ['example/Project', 'example/project'],
       fullName: 'example/project',
-    }),
-    { names: ['example/shared'], unavailable: true },
-    { id: 60, names: ['example/shared'], unavailable: true },
-    { id: 61, names: ['example/shared'], unavailable: true },
-    expect.objectContaining({ names: ['example/Solo'], fullName: 'example/solo' }),
+    },
   ])
-  expect(repos.find((entry) => entry.names[0] === 'example/Solo')).not.toHaveProperty(
-    'id',
-  )
 })
 
-it('recovers a repository from unavailable when a newer valid observation exists, rejects invalid records, and sanitizes metadata', () => {
-  const { store, target } = temporaryStore()
-  const event = opening()
-  const overlongDescription = 'd'.repeat(5100)
-  store.update({
-    events: [event],
-    captures: [
-      capture([], publicRepo(42, 'example/project', { description: 'Too old' }), {
-        identity: '/repos/example/project',
-        kind: 'detail',
-        capturedAt: '2026-11-30T09:00:00Z',
-      }),
-      capture(
-        [],
-        publicRepo(42, 'example/project', {
-          description: overlongDescription,
-          language: '   ',
-          topics: ['valid', '', 'x'.repeat(201), 123],
-          stargazers_count: -5,
-        }),
-        {
-          identity: '/repos/example/project',
-          kind: 'detail',
-          capturedAt: '2026-12-01T12:00:00Z',
-          day: '2026-12-01',
-        },
-      ),
-      capture([], publicRepo(42, 'example/project', { visibility: 'internal' }), {
-        identity: '/repos/example/project',
-        kind: 'detail',
-        capturedAt: '2026-12-02T00:00:00Z',
-        day: '2026-12-02',
-      }),
-      capture(
-        [],
-        publicRepo(42, 'example/project', { html_url: 'https://evil.example/project' }),
-        {
-          identity: '/repos/example/project',
-          kind: 'detail',
-          capturedAt: '2026-12-02T01:00:00Z',
-          day: '2026-12-02',
-        },
-      ),
-    ],
-  })
-  const manifestPath = join(store.root, 'manifest.json')
-  const raw = JSON.parse(readFileSync(manifestPath, 'utf8'))
-  raw.context = {
-    pending: [],
-    unavailable: {},
-    repositories: {
-      [repositoryHash({ id: 42, name: 'example/project' })]: '2026-11-30T10:00:00Z',
-    },
-  }
-  writeFileSync(manifestPath, JSON.stringify(raw, null, 2) + '\n')
+it('describes a repository known only by name without giving it a number', () => {
+  const [numbered, solo] = cards([project, { name: 'example/Solo' }], { captures: known })
 
-  store.prepare(target)
+  expect(numbered).toMatchObject({ id: 42, names: ['example/project'] })
+  expect(solo).toMatchObject({ names: ['example/Solo'], fullName: 'example/solo' })
+  expect(solo).not.toHaveProperty('id')
+})
 
-  expect(read(target, 'repositories.json').repositories).toEqual([
+it('keeps a name apart when it belonged to two numbered repositories', () => {
+  const name = 'example/shared'
+
+  expect(cards([{ id: 60, name }, { id: 61, name }, { name }])).toEqual([
+    { names: [name], unavailable: true },
+    { id: 60, names: [name], unavailable: true },
+    { id: 61, names: [name], unavailable: true },
+  ])
+})
+
+it('describes a repository again when a valid record is newer than its absence', () => {
+  const description = 'd'.repeat(5100)
+  const seen = (capturedAt: string, record: Record<string, unknown>) =>
+    observation(record, { capturedAt })
+  const captures = [
+    seen('2026-11-30T09:00:00Z', { description: 'Too old' }),
+    seen('2026-12-01T12:00:00Z', {
+      description,
+      language: '   ',
+      topics: ['valid', '', 'x'.repeat(201), 123],
+      stargazers_count: -5,
+    }),
+    seen('2026-12-02T00:00:00Z', { visibility: 'internal' }),
+    seen('2026-12-02T01:00:00Z', { html_url: 'https://evil.example/project' }),
+  ]
+  const repositories = { [repositoryHash(project)]: '2026-11-30T10:00:00Z' }
+
+  expect(cards([project], { captures, context: { repositories } })).toEqual([
     {
       id: 42,
       names: ['example/project'],
       fullName: 'example/project',
-      description: overlongDescription.slice(0, 5000),
+      description: description.slice(0, 5000),
       language: null,
       topics: ['valid'],
       stars: 0,

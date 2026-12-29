@@ -44,6 +44,18 @@ const typeSafetyRules = {
   '@typescript-eslint/no-unused-vars': unusedVars,
 }
 
+const testDesignRules = {
+  'max-lines': ['error', { max: 150, skipBlankLines: true, skipComments: false }],
+  complexity: ['error', 5],
+  'max-depth': ['error', 2],
+  'sensors/no-assertion-free-test': 'error',
+  'sensors/no-mystery-guest': 'error',
+  'sensors/no-branching-test': 'error',
+  'sensors/no-looping-test': 'error',
+  'sensors/named-arrange': 'error',
+  'sensors/no-interaction-assertion': 'error',
+}
+
 export default defineConfig([
   {
     ignores: [
@@ -125,6 +137,7 @@ export default defineConfig([
       'max-lines-per-function': 'off',
       'max-statements': 'off',
       'sensors/no-mocking-library': 'error',
+      ...testDesignRules,
     },
   },
   // markdown-it fixes the RenderRule signature (tokens, idx, options, env, self); this code does not choose it.

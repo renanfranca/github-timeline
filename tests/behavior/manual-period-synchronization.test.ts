@@ -1,6 +1,5 @@
 import { expect, it } from 'vitest'
 import { synchronize } from '../../scripts/timeline/synchronize'
-import { json } from '../fixtures/public-activity'
 import { temporaryRoots } from '../fixtures/temporary-roots'
 import {
   day,
@@ -31,13 +30,11 @@ it.each([
 it('clamps ongoing manual days to now, leaves recentThrough unchanged, and disables manual archiving', async () => {
   const store = syncStore(tempRoot())
   store.update({ recentFrom: '2026-12-19' })
-  const { client, calls } = syncRouteClient((url) => {
-    if (url.pathname.endsWith('/events/public')) {
-      return json([
-        watchEvent('1', '2026-12-20T14:00:00Z'),
-        watchEvent('2', '2026-12-20T15:00:00Z'),
-      ])
-    }
+  const { client, calls } = syncRouteClient({
+    '*/events/public': [
+      watchEvent('1', '2026-12-20T14:00:00Z'),
+      watchEvent('2', '2026-12-20T15:00:00Z'),
+    ],
   })
 
   const result = await synchronize(store, client, interval('2026-12-19', '2026-12-20'), {
@@ -57,15 +54,16 @@ it('clamps ongoing manual days to now, leaves recentThrough unchanged, and disab
     'rest-events': [{ from: '2026-12-19', to: '2026-12-19' }],
     'rest-search': [{ from: '2026-12-19', to: '2026-12-19' }],
   })
-  const coverage =
-    result.snapshot.manifest.months.find((m) => m.month === '2026-12')?.coverage ?? []
-  for (const source of ['rest-events', 'rest-search'] as const) {
-    expect(
-      coverage.find((c) => c.source === source && c.from === '2026-12-19')?.status,
-    ).toBe('consulted')
-    const partial = coverage.find((c) => c.source === source && c.from === '2026-12-20')
-    expect(partial?.status).toBe('partial')
-    expect(partial?.reasons).toContain('partial-day')
+  const december = result.snapshot.manifest.months.find((m) => m.month === '2026-12')
+  const limitationsOf = (source: string, from: string) =>
+    december?.coverage.find((c) => c.source === source && c.from === from)
+  expect(limitationsOf('rest-events', '2026-12-19')?.status).toBe('consulted')
+  expect(limitationsOf('rest-search', '2026-12-19')?.status).toBe('consulted')
+  const unfinished = {
+    status: 'partial',
+    reasons: expect.arrayContaining(['partial-day']),
   }
+  expect(limitationsOf('rest-events', '2026-12-20')).toMatchObject(unfinished)
+  expect(limitationsOf('rest-search', '2026-12-20')).toMatchObject(unfinished)
   expect(result.snapshot.manifest.recentThrough).toBeNull()
 })
