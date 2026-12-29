@@ -1,22 +1,12 @@
-import { createHash } from 'node:crypto'
-
 import { expect, it } from 'vitest'
 
 import { exclusionHashes, removalHashes } from '../../scripts/timeline/known-events'
 import type { TimelineEvent } from '../../src/timeline/events'
 import { opening } from '../fixtures/activity'
 import { renan } from '../fixtures/public-activity'
-
-const instant = '2026-11-30T12:09:08Z'
+import { digest, digestOf, feedRef, instant } from '../fixtures/removal-digests'
 
 const sha = 'ab'.repeat(20)
-
-const feedRef = { source: 'rest-events' as const, id: '800' }
-
-// Removals are stored as digests, so these texts are a published format.
-const digest = (value: string): string => createHash('sha256').update(value).digest('hex')
-
-const digestOf = (parts: unknown[]): string => digest(JSON.stringify(parts))
 
 const unnumbered = (overrides: Partial<TimelineEvent> = {}): TimelineEvent =>
   opening({
@@ -32,6 +22,12 @@ const star = opening({
   resource: {},
   sourceRefs: [feedRef],
 })
+
+const provisional = [
+  digestOf(['example/project', 'pr_opened', 'official', '800']),
+  digestOf(['provisional', 'official', 'pr_opened', '800', '7']),
+  digestOf(['provisional', 'example/project', 'pr_opened', '7', instant, renan.id]),
+]
 
 it('stores a removed action of a numbered repository under these digests', () => {
   const hashes = removalHashes(opening())
@@ -50,9 +46,7 @@ it('stores a removed action of an unnumbered repository under these digests', ()
   expect(hashes).toEqual([
     digest('removed:repo:example/project:pr_opened:7'),
     digest('logical:repo:example/project:pr_opened:7'),
-    digestOf(['example/project', 'pr_opened', 'official', '800']),
-    digestOf(['provisional', 'official', 'pr_opened', '800', '7']),
-    digestOf(['provisional', 'example/project', 'pr_opened', '7', instant, renan.id]),
+    ...provisional,
   ])
 })
 
@@ -61,9 +55,7 @@ it('recognizes an unnumbered action by both kinds of bridge', () => {
 
   expect(hashes).toEqual([
     digest('logical:repo:example/project:pr_opened:7'),
-    digestOf(['example/project', 'pr_opened', 'official', '800']),
-    digestOf(['provisional', 'official', 'pr_opened', '800', '7']),
-    digestOf(['provisional', 'example/project', 'pr_opened', '7', instant, renan.id]),
+    ...provisional,
     digestOf(['missing', 'official', 'pr_opened', '800', '7']),
     digestOf(['missing', 'example/project', 'pr_opened', '7', instant, renan.id]),
   ])

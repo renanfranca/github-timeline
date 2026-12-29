@@ -33,6 +33,8 @@ it.each([
   ).toBe(true)
 })
 
+const settledDay = { from: '2026-12-19', to: '2026-12-19' }
+
 it('follows multi-page Search pagination and settles when all commits are collected', async () => {
   const { client } = syncRouteClient({
     '/search/commits page=1': ({ url }: RecordedCall) =>
@@ -50,8 +52,7 @@ it('follows multi-page Search pagination and settles when all commits are collec
 
   const result = await acquireSearch(client, day('2026-12-19'))
 
-  expect(result.failed).toBe(false)
-  expect(result.settled).toEqual([{ from: '2026-12-19', to: '2026-12-19' }])
+  expect(result).toMatchObject({ failed: false, settled: [settledDay] })
   expect(result.events.map((e) => e.id).sort()).toEqual([
     'repo:42:commit:' + '1'.repeat(40),
     'repo:42:commit:' + '2'.repeat(40),
@@ -90,8 +91,7 @@ it('keeps Search settled with fallback subject when optional issue detail is una
 
   const result = await acquireSearch(client, day('2026-12-19'))
 
-  expect(result.failed).toBe(false)
-  expect(result.settled).toEqual([{ from: '2026-12-19', to: '2026-12-19' }])
+  expect(result).toMatchObject({ failed: false, settled: [settledDay] })
   expect(result.events).toHaveLength(1)
   expect(result.events[0].subject).toBe('Issue #8')
   expect(result.coverage[0].status).toBe('partial')

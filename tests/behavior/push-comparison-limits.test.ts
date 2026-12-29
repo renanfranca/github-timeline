@@ -2,21 +2,22 @@ import { expect, it } from 'vitest'
 
 import type { GitHubRest } from '../../scripts/timeline/adapters/github-rest'
 import { KnownEvents, removalHashes } from '../../scripts/timeline/known-events'
-import { normalizeEvent, normalizeSearch } from '../../scripts/timeline/normalize'
+import { normalizeEvent } from '../../scripts/timeline/normalize'
 import type { NormalizedEvent } from '../../scripts/timeline/normalize'
-import type { TimelineEvent } from '../../src/timeline/events'
 import { json, maintainer } from '../fixtures/public-activity'
+import {
+  instant,
+  otherSha,
+  publishedCommit,
+  subjects,
+} from '../fixtures/normalized-commits'
 import { routedClient } from '../fixtures/routed-client'
 import { scriptedGitHub } from '../fixtures/scripted-github'
 import { commitHit, pagedJson, pushEvent } from '../fixtures/sync-harness'
 
-const instant = '2026-12-19T12:00:00Z'
-
 const before = '1'.repeat(40)
 
 const head = '2'.repeat(40)
-
-const otherSha = 'ab'.repeat(20)
 
 const comparePath = `/repos/example/project/compare/${before}...${head}`
 
@@ -41,18 +42,6 @@ const compared = (client: GitHubRest, known?: KnownEvents): Promise<NormalizedEv
 
 const comparedBody = (body: unknown, known?: KnownEvents): Promise<NormalizedEvent> =>
   compared(routedClient({ [comparePath]: body }).client, known)
-
-const subjects = (result: NormalizedEvent): string[] =>
-  result.events.map((event) => event.subject)
-
-async function publishedCommit(sha: string): Promise<TimelineEvent> {
-  const event = await normalizeSearch(
-    routedClient().client,
-    commitHit(sha, instant),
-    'commit',
-  )
-  return event!
-}
 
 it('asks for one hundred commits per page without the token', async () => {
   const { client, calls } = scriptedGitHub([() => json(comparison([], 0))], {

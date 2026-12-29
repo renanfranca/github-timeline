@@ -14,6 +14,7 @@ import {
   subjectId,
   timestampSchema,
 } from './event-primitives'
+import { isPublicLinkOf } from './github-link'
 
 const base = {
   id: identifier,
@@ -93,22 +94,16 @@ const eventUnionSchema = z.discriminatedUnion('type', [
 type RawTimelineEvent = z.infer<typeof eventUnionSchema>
 
 function isValidEventUrl(event: RawTimelineEvent): boolean {
-  const url = new URL(event.url)
-  const path = url.pathname.toLowerCase()
-  const repoPath = '/' + event.repository.name.toLowerCase()
-  const forkPath =
-    event.type === 'fork' ? '/' + event.resource.fork.name.toLowerCase() : repoPath
-  const validRepo = [repoPath, forkPath].some(
-    (prefix) => path === prefix || path.startsWith(prefix + '/'),
-  )
+  const names = [event.repository.name]
+  if (event.type === 'fork') names.push(event.resource.fork.name)
+  return isPublicLinkOf(new URL(event.url), names)
+}
+
+function isAcceptedPr(event: RawTimelineEvent): boolean {
   return (
-    url.protocol === 'https:' &&
-    url.hostname === 'github.com' &&
-    !url.username &&
-    !url.password &&
-    !url.port &&
-    !url.search &&
-    validRepo
+    event.type === 'pr_merged' &&
+    event.actor.id !== subjectId &&
+    event.author?.id === subjectId
   )
 }
 
@@ -117,11 +112,7 @@ function isValidEventRelationship(event: RawTimelineEvent): boolean {
   if (event.relationship === 'author') {
     return event.type === 'commit' && event.author?.id === subjectId
   }
-  return (
-    event.type === 'pr_merged' &&
-    event.actor.id !== subjectId &&
-    event.author?.id === subjectId
-  )
+  return isAcceptedPr(event)
 }
 
 export const eventSchema = eventUnionSchema.superRefine((event, ctx): void => {

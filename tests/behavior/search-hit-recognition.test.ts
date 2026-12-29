@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import { KnownEvents, removalHashes } from '../../scripts/timeline/known-events'
 import { normalizeSearch } from '../../scripts/timeline/normalize'
 import { opening } from '../fixtures/activity'
-import { renan, repo } from '../fixtures/public-activity'
+import { maintainer, renan, repo } from '../fixtures/public-activity'
 import { routedClient } from '../fixtures/routed-client'
 
 const repositoryAddress = 'https://api.github.com/repos/example/project'
@@ -61,6 +61,29 @@ it('reuses a known action without a request when its name had two repositories',
   const event = await normalizeSearch(client, hit, 'pr_opened', { known })
 
   expect(event).toMatchObject({ type: 'pr_opened', subject: accepted.subject })
+  expect(paths).toEqual([])
+})
+
+it('reuses a known merge by someone else without a request', async () => {
+  const merge = opening({
+    id: 'repo:42:pr_merged:7',
+    type: 'pr_merged',
+    actor: maintainer,
+    author: renan,
+    relationship: 'accepted_pr',
+    subject: 'Published merge',
+  })
+  const { client, paths } = routedClient({ [repositoryPath]: repo })
+  const hit = {
+    ...openedHit,
+    pull_request: { merged_at: merge.timestamp, merged_by: maintainer },
+  }
+
+  const event = await normalizeSearch(client, hit, 'pr_merged', {
+    known: new KnownEvents([merge]),
+  })
+
+  expect(event).toMatchObject({ type: 'pr_merged', subject: 'Published merge' })
   expect(paths).toEqual([])
 })
 

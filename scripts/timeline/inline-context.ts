@@ -33,8 +33,7 @@ function contextScope(
   }
 }
 
-// Context capture never changes the synchronization outcome or blocks publication:
-// what fails here stays pending for a later synchronization or the backfill command.
+// A failure here never blocks the publication: what is missing stays pending for a later run.
 export async function captureInlineContext(
   store: SnapshotStore,
   snapshot: Snapshot,

@@ -22,10 +22,10 @@ The explicit interval is inclusive in America/Sao_Paulo. Routine `--recent` proc
 
 In repository **Settings → Secrets and variables → Actions → Variables**, set these repository variables:
 
-| Variable | Value |
-| --- | --- |
-| `TIMELINE_HISTORY_ENABLED` | `true` to enable backward Search; `false` or absent to pause it |
-| `TIMELINE_HISTORY_FROM` | Inclusive local date between `2013-11-22` and the latest eligible day; required when enabled |
+| Variable                   | Value                                                                                        |
+| -------------------------- | -------------------------------------------------------------------------------------------- |
+| `TIMELINE_HISTORY_ENABLED` | `true` to enable backward Search; `false` or absent to pause it                              |
+| `TIMELINE_HISTORY_FROM`    | Inclusive local date between `2013-11-22` and the latest eligible day; required when enabled |
 
 With history enabled, after forward work is settled and quota permits, each run consults one newest missing historical Search slice within a calendar month. Disabled history preserves progress and the daily collection continues. The date is also the public display floor even while disabled. Raising it hides older rows and monthly assets from the public view while retaining canonical Git objects. Lowering it makes retained visible rows available again, and clearing it while disabled restores all otherwise eligible dates. Dispatch the workflow on main after changing variables or wait for the morning schedule. Example local equivalent:
 
@@ -112,8 +112,6 @@ The backfill selects accepted events of detail types that have no captured recor
 ## GH Archive and manual BigQuery Sandbox
 
 Automatic archive collection is currently unavailable. The bounded hourly probes did not corroborate known public occurrences for PR #468 or the second tested date, and historic Timeline API records lacked modern official event identity and demonstrated different timestamp representations. The public ClickHouse mirror lacks the required original identifiers and payload. No authorized no-billing BigQuery project or runner credentials were available to verify actual schema, quota and bounded API execution. Automatic historical Search continues while archive enrichment uses the manual procedure below. The [GH Archive documentation](https://www.gharchive.org/) describes hourly and BigQuery sources; [BigQuery Sandbox](https://docs.cloud.google.com/bigquery/docs/sandbox) describes the no-billing option. No worldwide month download or paid service is required.
-
-
 
 ```sh
 npm run timeline:query -- --month 2026-11

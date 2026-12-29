@@ -2,32 +2,11 @@ import {
   actionIdentity,
   eventSchema,
   logicalId,
-  numericConflict,
   sameAction,
-  sameNamedResource,
-  sameOfficial,
-  type ActionIdentity,
-  type EventType,
   type TimelineEvent,
 } from './events'
 import { identityKeys, ReconciliationLedger, type Reconciled } from './reconcile-ledger'
-
-const resourceConflictKeys = ['number', 'id', 'sha', 'ref', 'kind', 'before', 'head']
-
-export function resourceConflicts(
-  first: TimelineEvent,
-  second: { type: EventType; resource?: Record<string, unknown> },
-): boolean {
-  if (first.type !== second.type) return true
-  const firstResource = first.resource as Record<string, unknown>
-  const secondResource = second.resource ?? {}
-  return resourceConflictKeys.some(
-    (key) =>
-      firstResource[key] !== undefined &&
-      secondResource[key] !== undefined &&
-      firstResource[key] !== secondResource[key],
-  )
-}
+import { conflicting, matchingCandidates, resourceConflicts } from './reconcile-matches'
 
 function addEvidence(index: Map<string, TimelineEvent[]>, event: TimelineEvent): void {
   for (const key of identityKeys(event)) {
@@ -62,53 +41,6 @@ function ambiguityCheck(
   }
 }
 
-function matchingCandidates(
-  related: TimelineEvent[],
-  event: TimelineEvent,
-  unassigned: boolean,
-): TimelineEvent[] {
-  const key = logicalId(event)
-  const identity = actionIdentity(event)
-  return related.filter(
-    (old) =>
-      (!unassigned || old.repository.id === undefined) &&
-      (old.id === key ||
-        sameOfficial(actionIdentity(old), identity) ||
-        sameAction(actionIdentity(old), identity)),
-  )
-}
-
-function hasEventConflict(
-  old: TimelineEvent,
-  event: TimelineEvent,
-  identity: ActionIdentity,
-): boolean {
-  const oneSided = old.repository.id === undefined || event.repository.id === undefined
-  return (
-    resourceConflicts(old, event) ||
-    numericConflict(actionIdentity(old), identity) ||
-    (oneSided && !sameAction(actionIdentity(old), identity))
-  )
-}
-
-function conflicting(
-  related: TimelineEvent[],
-  existing: TimelineEvent[],
-  event: TimelineEvent,
-  unassigned: boolean,
-): boolean {
-  const identity = actionIdentity(event)
-  const unresolved =
-    !unassigned &&
-    existing.length === 0 &&
-    related.some((old) => sameNamedResource(actionIdentity(old), identity))
-  return (
-    unresolved ||
-    existing.length > 1 ||
-    existing.some((old) => hasEventConflict(old, event, identity))
-  )
-}
-
 type ReconcileContext = {
   ambiguous: (event: TimelineEvent) => boolean
   previousItems: Set<TimelineEvent>
@@ -116,31 +48,44 @@ type ReconcileContext = {
   preserveExisting: boolean
 }
 
-function reconcileItem(item: TimelineEvent, context: ReconcileContext): void {
-  const { ambiguous, previousItems, ledger, preserveExisting } = context
-  const event = eventSchema.parse(item)
-  const key = logicalId(event)
-  const identity = actionIdentity(event)
+function relatedEvents(
+  event: TimelineEvent,
+  { ambiguous, ledger }: ReconcileContext,
+): TimelineEvent[] {
   const candidates = ledger.candidates(event)
-  const collidesWithAmbiguous =
-    event.repository.id !== undefined &&
-    candidates.some((old) => ambiguous(old) && sameAction(actionIdentity(old), identity))
-  if (collidesWithAmbiguous) ledger.flag(event)
-  const related = candidates.filter(
-    (old) => event.repository.id === undefined || !ambiguous(old),
+  if (event.repository.id === undefined) return candidates
+  const identity = actionIdentity(event)
+  const collidesWithAmbiguous = candidates.some(
+    (old) => ambiguous(old) && sameAction(actionIdentity(old), identity),
   )
-  const unassigned = ambiguous(event)
-  if (unassigned) {
-    ledger.conflict(key, event)
-    if (!previousItems.has(item)) return
+  if (collidesWithAmbiguous) ledger.flag(event)
+  return candidates.filter((old) => !ambiguous(old))
+}
+
+function recordConflict(
+  event: TimelineEvent,
+  isPrevious: boolean,
+  { ledger, preserveExisting }: ReconcileContext,
+): void {
+  const key = logicalId(event)
+  ledger.conflict(key, event)
+  if (isPrevious && !ledger.events.has(key)) {
+    ledger.record(undefined, event, preserveExisting)
   }
+}
+
+function reconcileItem(item: TimelineEvent, context: ReconcileContext): void {
+  const { ledger, preserveExisting } = context
+  const event = eventSchema.parse(item)
+  const isPrevious = context.previousItems.has(item)
+  const related = relatedEvents(event, context)
+  const unassigned = context.ambiguous(event)
+  if (unassigned) ledger.conflict(logicalId(event), event)
+  if (unassigned && !isPrevious) return
   const existing = matchingCandidates(related, event, unassigned)
-  const conflict = conflicting(related, existing, event, unassigned)
-  if (conflict) {
-    ledger.conflict(key, event)
-    if (!previousItems.has(item) || ledger.events.has(key)) return
-  }
-  ledger.record(conflict ? undefined : existing[0], event, preserveExisting)
+  if (conflicting(related, existing, event, unassigned)) {
+    recordConflict(event, isPrevious, context)
+  } else ledger.record(existing[0], event, preserveExisting)
 }
 
 export function reconcile(

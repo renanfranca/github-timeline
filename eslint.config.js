@@ -14,19 +14,20 @@ import { unusedVars } from './scripts/eslint-rules/unused-vars.mjs'
 const structuralRules = {
   'max-lines-per-function': [
     'error',
-    { max: 40, skipBlankLines: true, skipComments: true },
+    { max: 25, skipBlankLines: true, skipComments: true },
   ],
-  'max-lines': ['error', { max: 200, skipBlankLines: true, skipComments: false }],
-  complexity: ['error', 20],
+  'max-lines': ['error', { max: 150, skipBlankLines: true, skipComments: false }],
+  complexity: ['error', 5],
   'max-params': ['error', 4],
-  'max-depth': ['error', 4],
-  'max-statements': ['error', 25],
+  'max-depth': ['error', 2],
+  'max-statements': ['error', 15],
 }
 
 const commentRules = {
   'sensors/no-commented-out-code': 'error',
   'sensors/no-stale-reference': 'error',
   'sensors/no-sensor-suppression': 'error',
+  'sensors/one-line-comment': 'error',
   'no-warning-comments': [
     'error',
     { terms: ['todo', 'fixme', 'xxx', 'hack'], location: 'anywhere' },
@@ -45,9 +46,6 @@ const typeSafetyRules = {
 }
 
 const testDesignRules = {
-  'max-lines': ['error', { max: 150, skipBlankLines: true, skipComments: false }],
-  complexity: ['error', 5],
-  'max-depth': ['error', 2],
   'sensors/no-assertion-free-test': 'error',
   'sensors/no-mystery-guest': 'error',
   'sensors/no-branching-test': 'error',

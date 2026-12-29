@@ -20,6 +20,14 @@ describe('the comment sensors are wired into the real config', () => {
     expect(fired).toContain('sensors/no-commented-out-code')
   })
 
+  it('reports a comment longer than one line', async () => {
+    const fired = await rulesFiredOn(
+      '// the vault door sticks because\n// the room table is 1-indexed\nexport const a = 1\n',
+    )
+
+    expect(fired).toContain('sensors/one-line-comment')
+  })
+
   it('reports deferred work', async () => {
     const fired = await rulesFiredOn(
       '// TODO: handle the locked door\nexport const a = 1\n',

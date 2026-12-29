@@ -44,6 +44,14 @@ it('names the stored record of a resolved hit by its action, repository and hash
   ])
 })
 
+it('names the stored record of a resolved hit by its repository, not by its address', async () => {
+  const hit = { number: 8, user: renan, title: 'Issue', created_at: instant }
+
+  const { captures } = await issueSearch({ ...hit, repository_url: repositoryAddress })
+
+  expect(captures[0]).toMatchObject({ identity: 'issue_opened:example/project:8' })
+})
+
 it.each([
   [{ id: 900, repository_url: repositoryAddress }, repositoryAddress + ':900'],
   [{ repository_url: repositoryAddress }, repositoryAddress + ':8'],

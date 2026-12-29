@@ -21,8 +21,7 @@ type ArchiveRun = {
   details?: Record<string, unknown>
 }
 
-// A new store and the archive files that it imports. Its client knows only the account and
-// one public repository, besides the given details.
+// The client knows only the account, one public repository and the given details.
 export function archiveProject(
   root: string,
   { account = profile, details = {} }: Omit<ArchiveRun, 'month'> = {},

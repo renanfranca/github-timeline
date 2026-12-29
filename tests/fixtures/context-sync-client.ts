@@ -1,3 +1,8 @@
+import { afterEach, beforeEach, vi } from 'vitest'
+
+import type { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
+import { synchronize, type Synchronization } from '../../scripts/timeline/synchronize'
+
 import { exhausted, publicRepo, type Call } from './context-github-fakes'
 import { githubClient, reply, type Routes } from './github-routes'
 import { profile, renan } from './public-activity'
@@ -33,6 +38,22 @@ export function syncClient(state: SyncState, calls: Call[]) {
   }
   return githubClient(routes, {}, calls).client
 }
+// The store and the client read the same clock, which only a synchronization moves.
+export function fakeDates(): void {
+  beforeEach(() => vi.useFakeTimers({ toFake: ['Date'] }))
+  afterEach(() => vi.useRealTimers())
+}
+
+export function synchronizeAt(
+  instant: string,
+  store: SnapshotStore,
+  state: SyncState,
+  calls: Call[] = [],
+): Promise<Synchronization> {
+  vi.setSystemTime(new Date(instant))
+  return synchronize(store, syncClient(state, calls), 'recent', { now: Date.now() })
+}
+
 export const pullRequest = {
   number: 7,
   title: 'Seed improvement',

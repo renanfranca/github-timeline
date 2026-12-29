@@ -3,21 +3,21 @@ import { Temporal } from '@js-temporal/polyfill'
 import { timestampSchema, type EventType } from './event-primitives'
 import type { TimelineEvent } from './event-schema'
 
+const resourceKeyFields: Partial<Record<EventType, 'number' | 'id' | 'sha'>> = {
+  pr_opened: 'number',
+  pr_merged: 'number',
+  issue_opened: 'number',
+  review: 'id',
+  review_comment: 'id',
+  issue_comment: 'id',
+  commit: 'sha',
+}
+
 export function resourceKey(event: TimelineEvent): string | undefined {
-  switch (event.type) {
-    case 'pr_opened':
-    case 'pr_merged':
-    case 'issue_opened':
-      return String(event.resource.number)
-    case 'review':
-    case 'review_comment':
-    case 'issue_comment':
-      return String(event.resource.id)
-    case 'commit':
-      return event.resource.sha.toLowerCase()
-    default:
-      return undefined
-  }
+  const field = resourceKeyFields[event.type]
+  if (field === undefined) return undefined
+  const resource: Partial<Record<string, unknown>> = event.resource
+  return String(resource[field]).toLowerCase()
 }
 
 export function logicalId(event: TimelineEvent): string {
@@ -60,12 +60,13 @@ export function sameOfficial(first: ActionIdentity, second: ActionIdentity): boo
   return officialIds(first).some((id) => officialIds(second).includes(id))
 }
 
+// Two values disagree only when both are known.
+function disagree<T>(first: T | undefined, second: T | undefined): boolean {
+  return first !== undefined && second !== undefined && first !== second
+}
+
 export function numericConflict(first: ActionIdentity, second: ActionIdentity): boolean {
-  return (
-    first.repository.id !== undefined &&
-    second.repository.id !== undefined &&
-    first.repository.id !== second.repository.id
-  )
+  return disagree(first.repository.id, second.repository.id)
 }
 
 export function sameNamedResource(
@@ -86,20 +87,7 @@ export function participantsAgree(
   second: ActionIdentity,
 ): boolean {
   return (
-    (first.actorId === undefined ||
-      second.actorId === undefined ||
-      first.actorId === second.actorId) &&
-    (first.authorId === undefined ||
-      second.authorId === undefined ||
-      first.authorId === second.authorId)
-  )
-}
-
-function conflictingResource(first: ActionIdentity, second: ActionIdentity): boolean {
-  return (
-    first.resourceKey !== undefined &&
-    second.resourceKey !== undefined &&
-    first.resourceKey !== second.resourceKey
+    !disagree(first.actorId, second.actorId) && !disagree(first.authorId, second.authorId)
   )
 }
 
@@ -129,15 +117,15 @@ function corroboratedByName(first: ActionIdentity, second: ActionIdentity): bool
   )
 }
 
-export function sameAction(first: ActionIdentity, second: ActionIdentity): boolean {
-  if (
+function contradict(first: ActionIdentity, second: ActionIdentity): boolean {
+  return (
     first.type !== second.type ||
     numericConflict(first, second) ||
-    conflictingResource(first, second)
-  ) {
-    return false
-  }
-  if (sameOfficial(first, second)) return true
+    disagree(first.resourceKey, second.resourceKey)
+  )
+}
+
+function sameKnownResource(first: ActionIdentity, second: ActionIdentity): boolean {
   if (first.resourceKey === undefined || first.resourceKey !== second.resourceKey) {
     return false
   }
@@ -145,6 +133,11 @@ export function sameAction(first: ActionIdentity, second: ActionIdentity): boole
     return true
   }
   return corroboratedByName(first, second)
+}
+
+export function sameAction(first: ActionIdentity, second: ActionIdentity): boolean {
+  if (contradict(first, second)) return false
+  return sameOfficial(first, second) || sameKnownResource(first, second)
 }
 
 export function withRepositoryId(

@@ -1,4 +1,4 @@
-import { repositorySchema } from '../../src/timeline/events'
+import { repositorySchema, type TimelineEvent } from '../../src/timeline/events'
 
 import { number, object, text, type JsonObject } from './adapters/github-rest'
 import { enrichDetail } from './event-detail'
@@ -35,24 +35,31 @@ async function normalizeRelease(
     sufficient: Boolean(release.name || release.tag_name),
   })
   if (detail.draft === true) throw new WithheldResource()
-  const tag = detail.tag_name ? safeSubject(detail.tag_name) : undefined
-  const event = normalized({
+  return { events: [releaseEvent(base, id, detail)], gaps }
+}
+
+function releaseEvent(base: EventBase, id: number, detail: JsonObject): TimelineEvent {
+  const { name, tag_name: tag, html_url: link } = detail
+  return normalized({
     ...base,
     type: 'release',
-    resource: { id, tag },
-    subject: safeSubject(detail.name || detail.tag_name, `Release #${id}`),
-    url: sourceLink(detail.html_url, base.repository),
+    resource: { id, tag: tag ? safeSubject(tag) : undefined },
+    subject: safeSubject(name || tag, `Release #${id}`),
+    url: sourceLink(link, base.repository),
   })
-  return { events: [event], gaps }
+}
+
+type RefKind = 'repository' | 'branch' | 'tag'
+
+function isRefKind(value: unknown): value is RefKind {
+  return value === 'repository' || value === 'branch' || value === 'tag'
 }
 
 const normalizeRef =
   (type: 'ref_created' | 'ref_deleted'): SimpleHandler =>
   (_, base, payload) => {
     const kind = payload.ref_type
-    if (kind !== 'repository' && kind !== 'branch' && kind !== 'tag') {
-      return { events: [], gaps: ['unsupported-action'] }
-    }
+    if (!isRefKind(kind)) return { events: [], gaps: ['unsupported-action'] }
     const ref = kind === 'repository' ? undefined : safeSubject(payload.ref)
     const subject = ref ?? base.repository.name
     const event = normalized({ ...base, type, resource: { kind, ref }, subject })

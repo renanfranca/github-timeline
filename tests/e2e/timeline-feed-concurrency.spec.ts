@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { createHash } from 'node:crypto'
 import { fixtureData, monthlyRequests } from '../fixtures/browser-data'
-import { monthRows } from './support/feed-rows'
+import { expectWholeFeed, monthRows } from './support/feed-rows'
 import { failMonth, holdMonth, recoverMonth, scrollToEnd } from './support/page-state'
 
 test('retry reconciles changed manifest data before appending and reuses the verified prefix', async ({
@@ -91,9 +91,5 @@ test('near-end and keyboard demand cannot repeat an outstanding monthly request'
   older.release()
   await expect(page.locator('.event-row')).toHaveCount(60)
   await scrollToEnd(page)
-  await expect(page.locator('.event-row a')).toHaveText(
-    [...december, ...november].map((row) => row.subject),
-  )
-  await expect(page.getByText('End of available results.')).toBeVisible()
-  expect(requests).toEqual(['2026/2026-12.json', '2026/2026-11.json'])
+  await expectWholeFeed(page, requests, [...december, ...november])
 })

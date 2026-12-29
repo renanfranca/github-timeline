@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { githubClient, reply } from '../fixtures/github-routes'
 import { json } from '../fixtures/public-activity'
-import { scriptedGitHub } from '../fixtures/scripted-github'
+import { outcomeOf, thirdAttempt } from '../fixtures/scripted-github'
 
 it('follows a redirect inside the public scope and refuses one that leaves it or names no location', async () => {
   const { client, calls } = githubClient({
@@ -28,15 +28,10 @@ it('retries a failed transport with growing pauses and reports a transport failu
   const reset = (): never => {
     throw new Error('connection reset')
   }
-  const recovering = scriptedGitHub([reset, reset, () => json({ ok: true })])
-  const broken = scriptedGitHub([reset])
+  const recovered = await outcomeOf([reset, reset, () => json({ ok: true })])
+  const broken = await outcomeOf([reset])
 
-  const recovered = await recovering.client.request('/repos/example/project')
-
-  expect(recovered.body).toEqual({ ok: true })
-  expect(recovering.pauses).toEqual([250, 500])
-  await expect(broken.client.request('/repos/example/project')).rejects.toThrow(
-    'GitHub transport failed',
-  )
-  expect(broken.pauses).toEqual([250, 500])
+  expect(recovered).toEqual({ ...thirdAttempt, body: { ok: true } })
+  expect(broken).toMatchObject(thirdAttempt)
+  expect(broken.failure).toContain('GitHub transport failed')
 })

@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
 import { synchronize } from '../../scripts/timeline/synchronize'
 import { reply } from '../fixtures/github-routes'
-import { renan } from '../fixtures/public-activity'
+import { openedIssue, renan } from '../fixtures/public-activity'
 import { day, syncRouteClient, syncStore } from '../fixtures/sync-harness'
 import { temporaryRoots } from '../fixtures/temporary-roots'
 
@@ -12,14 +12,7 @@ const temporaryRoot = temporaryRoots('timeline-public-evidence-capture-')
 it('settles a public action with a factual fallback after anonymous optional detail fails', async () => {
   const root = temporaryRoot()
   const store = syncStore(root)
-  const raw = {
-    id: '990',
-    type: 'IssuesEvent',
-    actor: renan,
-    repo: { id: 42, name: 'example/project' },
-    created_at: '2026-12-19T12:00:00Z',
-    payload: { action: 'opened', issue: { number: 8 } },
-  }
+  const raw = openedIssue({ number: 8 })
   const unavailable = () =>
     syncRouteClient(
       { '*/events/public': [raw], '/repos/*': reply(429, { 'retry-after': '3600' }) },

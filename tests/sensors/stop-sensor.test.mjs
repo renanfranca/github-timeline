@@ -131,9 +131,10 @@ describe('the Antigravity Stop hook against a real turn', () => {
 
     const answer = probe.stopAntigravity()
 
-    expect(Object.keys(answer).sort()).toEqual(['decision', 'reason'])
-    expect(answer.decision).toBe('continue')
-    expect(answer.reason).toContain('mutant-survived')
+    expect(answer).toEqual({
+      decision: 'continue',
+      reason: expect.stringContaining('mutant-survived'),
+    })
   }, 120_000)
 
   it('allows stopping without extra keys when continuationActive is true', () => {

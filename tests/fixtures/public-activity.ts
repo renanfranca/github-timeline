@@ -17,5 +17,13 @@ export const pr = {
   merged_by: maintainer,
   html_url: 'https://github.com/example/project/pull/7',
 }
+export const openedIssue = (issue: Record<string, unknown>) => ({
+  id: '990',
+  type: 'IssuesEvent',
+  actor: renan,
+  repo: { id: 42, name: 'example/project' },
+  created_at: '2026-12-19T12:00:00Z',
+  payload: { action: 'opened', issue },
+})
 export const json = (value: unknown) =>
   new Response(JSON.stringify(value), { headers: { 'content-type': 'application/json' } })

@@ -16,4 +16,4 @@ export const mechanical = {
     'Fix the cause the message names, in this file, now.',
     'Do not disable the rule, add a suppression comment, or weaken the config to clear it. The sensor is the contract, and changing the contract to pass it needs explicit approval.',
   ],
-};
+}

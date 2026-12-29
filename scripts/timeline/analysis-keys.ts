@@ -64,8 +64,7 @@ function consultedName({ record, identity }: StoredCapture): string | undefined 
   return repositoryPath.exec(typeof url === 'string' ? url : identity)?.[1]
 }
 
-// What a record tells about the actions that it may describe, with the same keys
-// that a removal leaves behind.
+// These are the same keys that a removal leaves behind.
 export function associationsOf(capture: StoredCapture): Associations {
   const { record, events } = capture
   const places = [

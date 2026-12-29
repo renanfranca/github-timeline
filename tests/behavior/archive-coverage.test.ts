@@ -1,10 +1,8 @@
 import { expect, it } from 'vitest'
 
-import { mergedRows, type Row } from '../fixtures/coverage-rows'
-import { temporaryRoots } from '../fixtures/temporary-roots'
+import { rowMerger, type Row } from '../fixtures/coverage-rows'
 
-const temporaryRoot = temporaryRoots('timeline-coverage-')
-const merged = (...steps: Row[]): Row[] => mergedRows(temporaryRoot(), ...steps)
+const merged = rowMerger()
 const declared = 'archive-declared-full'
 
 it.each([

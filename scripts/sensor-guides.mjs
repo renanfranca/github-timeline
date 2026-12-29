@@ -1,12 +1,12 @@
-import { behavioral } from './guides/behavioral.mjs';
-import { comments } from './guides/comments.mjs';
-import { design } from './guides/design.mjs';
-import { docs } from './guides/docs.mjs';
-import { mechanical } from './guides/mechanical.mjs';
-import { secrets } from './guides/secrets.mjs';
-import { structural } from './guides/structural.mjs';
-import { tests } from './guides/tests.mjs';
-import { types } from './guides/types.mjs';
+import { behavioral } from './guides/behavioral.mjs'
+import { comments } from './guides/comments.mjs'
+import { design } from './guides/design.mjs'
+import { docs } from './guides/docs.mjs'
+import { mechanical } from './guides/mechanical.mjs'
+import { secrets } from './guides/secrets.mjs'
+import { structural } from './guides/structural.mjs'
+import { tests } from './guides/tests.mjs'
+import { types } from './guides/types.mjs'
 
 export const guides = Object.fromEntries(
   Object.entries({
@@ -20,7 +20,7 @@ export const guides = Object.fromEntries(
     ...mechanical,
     ...tests,
   }).map(([name, lines]) => [name, lines.join('\n')]),
-);
+)
 
 export const kernels = {
   'long-function': 'extract one function per job',
@@ -68,7 +68,7 @@ export const kernels = {
   'default-export': 'export it by name',
   'import-order': 'run the fixer',
   'sensor-contract': 'fix the cause, never the rule',
-};
+}
 
 const guideByRule = {
   'max-lines-per-function': 'long-function',
@@ -109,10 +109,10 @@ const guideByRule = {
   '@typescript-eslint/ban-ts-comment': 'suppressed-finding',
   '@typescript-eslint/no-floating-promises': 'floating-promise',
   '@typescript-eslint/no-misused-promises': 'floating-promise',
-};
+}
 
 export function guideForRule(ruleId) {
-  const name = guideByRule[ruleId] ?? 'sensor-contract';
+  const name = guideByRule[ruleId] ?? 'sensor-contract'
 
-  return { name, text: guides[name], kernel: kernels[name] };
+  return { name, text: guides[name], kernel: kernels[name] }
 }

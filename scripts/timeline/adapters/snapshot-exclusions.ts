@@ -27,8 +27,7 @@ export class ExclusionLedger {
   readonly eligible = (event: TimelineEvent): boolean =>
     !exclusionHashes(event).some((hash) => this.actions.has(hash))
 
-  // Older v4 removals can have source-linked projections but only exact
-  // exclusion hashes. Recover their scoped evidence once, when available.
+  // Older v4 removals may hold only exact hashes, so recover their scoped evidence once.
   completeOldRemovals(sources: Snapshot['sources']): void {
     for (const event of sources.flatMap((capture) => capture.events)) {
       const { actions } = this
@@ -50,8 +49,7 @@ export class ExclusionLedger {
     analysisHashes(event).forEach((hash) => this.analysis.add(hash))
   }
 
-  // An action removed before its repository number was known stays removed in
-  // the only numbered repository that brings it.
+  // A nameless removal stays removed in the only numbered repository that brings it.
   bindToRepositories(incoming: TimelineEvent[]): void {
     for (const [hash, candidates] of this.unboundRemovals(incoming)) {
       const repositories = new Set(candidates.map((event) => event.repository.id))

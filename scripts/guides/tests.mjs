@@ -31,4 +31,4 @@ export const tests = {
     'Assert the outcome instead: what the function returned, what the Fake ended up holding, what the next read of the port produces. A Fake that records enough to be asked a real question is worth more than a spy that counts calls.',
     'Not this: keeping the call assertion "as well, to be safe". It is the one that will fail during a refactoring you were right to make.',
   ],
-};
+}

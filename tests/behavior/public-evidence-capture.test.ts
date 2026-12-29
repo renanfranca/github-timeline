@@ -5,7 +5,7 @@ import { expect, it } from 'vitest'
 
 import { synchronize } from '../../scripts/timeline/synchronize'
 import { reply } from '../fixtures/github-routes'
-import { renan } from '../fixtures/public-activity'
+import { openedIssue, renan } from '../fixtures/public-activity'
 import { syncRouteClient, syncStore } from '../fixtures/sync-harness'
 import { temporaryRoots } from '../fixtures/temporary-roots'
 
@@ -14,24 +14,14 @@ const temporaryRoot = temporaryRoots('timeline-public-evidence-capture-')
 it('captures a historically public action with its complete original record without current repository access', async () => {
   const root = temporaryRoot()
   const store = syncStore(root)
-  const raw = {
-    id: '990',
-    type: 'IssuesEvent',
-    actor: renan,
-    repo: { id: 42, name: 'example/project' },
-    created_at: '2026-12-19T12:00:00Z',
-    public: true,
-    payload: {
-      action: 'opened',
-      issue: {
-        number: 8,
-        user: renan,
-        title: 'Contact public@example.test',
-        body: 'Original description',
-        labels: [{ name: 'help' }],
-      },
-    },
+  const issue = {
+    number: 8,
+    user: renan,
+    title: 'Contact public@example.test',
+    body: 'Original description',
+    labels: [{ name: 'help' }],
   }
+  const raw = { ...openedIssue(issue), public: true }
   const { client, calls } = syncRouteClient({
     '*/events/public': [raw],
     '/repos/*': reply(503),

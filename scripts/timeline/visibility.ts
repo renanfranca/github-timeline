@@ -1,4 +1,5 @@
 import type { TimelineEvent } from '../../src/timeline/events'
+import { isPublicLinkOf } from '../../src/timeline/github-link'
 
 import { GitHubError, text } from './adapters/github-rest'
 import { isSourceObject } from './adapters/source-store'
@@ -32,17 +33,6 @@ export function verifiedLink(
   repository: TimelineEvent['repository'],
 ): string {
   const link = new URL(text(value))
-  const path = link.pathname.toLowerCase()
-  const repositoryPath = '/' + repository.name.toLowerCase()
-  const belongs = path === repositoryPath || path.startsWith(repositoryPath + '/')
-  if (
-    link.origin !== 'https://github.com' ||
-    link.username ||
-    link.password ||
-    link.search ||
-    !belongs
-  ) {
-    throw new WithheldResource()
-  }
+  if (!isPublicLinkOf(link, [repository.name])) throw new WithheldResource()
   return link.href
 }

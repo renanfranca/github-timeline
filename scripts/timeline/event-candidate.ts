@@ -61,14 +61,19 @@ function resourceKeyOf(type: EventType, payload: JsonObject): string | undefined
   return read && String(number(read(payload)))
 }
 
+const resourceFields = new Map<EventType, string>([
+  ['review', 'review'],
+  ['review_comment', 'comment'],
+  ['issue_comment', 'comment'],
+])
+
 function resourceOf(
   type: EventType,
   payload: JsonObject,
   parent: JsonObject,
 ): JsonObject {
-  if (type === 'review') return object(payload.review)
-  if (type === 'review_comment' || type === 'issue_comment')
-    return object(payload.comment)
+  const field = resourceFields.get(type)
+  if (field) return object(payload[field])
   return type === 'release' ? object(payload.release ?? {}) : parent
 }
 
@@ -105,6 +110,10 @@ function describedResource(
   }
 }
 
+function parentOf({ pull_request: pull, issue }: JsonObject): JsonObject {
+  return object(pull ?? issue ?? {})
+}
+
 export function eventCandidate(
   rawType: unknown,
   payload: JsonObject,
@@ -113,7 +122,7 @@ export function eventCandidate(
   const type = eventType(rawType, payload)
   if (!type) return undefined
   const resourceKey = resourceKeyOf(type, payload)
-  const parent = object(payload.pull_request ?? payload.issue ?? {})
+  const parent = parentOf(payload)
   const resource = resourceOf(type, payload, parent)
   const actionTime = optionalText(actionTimeOf(type, resourceKey, resource))
   const releaseId = type === 'release' ? resource.id : undefined

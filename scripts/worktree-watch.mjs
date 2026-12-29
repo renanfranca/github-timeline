@@ -1,25 +1,25 @@
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
 
-import { dirtyPaths } from './git-changes.mjs';
-import { ledgerFile, ledgerRoot } from './ledger-path.mjs';
+import { dirtyPaths } from './git-changes.mjs'
+import { ledgerFile, ledgerRoot } from './ledger-path.mjs'
 
-const projectRoot = path.resolve(import.meta.dirname, '..');
+const projectRoot = path.resolve(import.meta.dirname, '..')
 
-const HARNESS_FIXTURE = /^tests\/scratch\/|__sensor-fixture__/;
+const HARNESS_FIXTURE = /^tests\/scratch\/|__sensor-fixture__/
 
 function suiteIsWatching() {
-  return Boolean(process.env.VITEST);
+  return Boolean(process.env.VITEST)
 }
 
 function theAgentsOwnWork(file) {
-  return suiteIsWatching() || !HARNESS_FIXTURE.test(file);
+  return suiteIsWatching() || !HARNESS_FIXTURE.test(file)
 }
 
 function stampOf(file) {
-  const full = path.join(projectRoot, file);
+  const full = path.join(projectRoot, file)
 
-  return existsSync(full) ? statSync(full).mtimeMs : 0;
+  return existsSync(full) ? statSync(full).mtimeMs : 0
 }
 
 export function snapshot() {
@@ -27,36 +27,36 @@ export function snapshot() {
     dirtyPaths()
       .filter(theAgentsOwnWork)
       .map((file) => [file, stampOf(file)]),
-  );
+  )
 }
 
 export function movedFiles(before, after) {
-  return Object.keys(after).filter((file) => before[file] !== after[file]);
+  return Object.keys(after).filter((file) => before[file] !== after[file])
 }
 
 function snapshotPath(session) {
-  return ledgerFile(session, '.worktree.json');
+  return ledgerFile(session, '.worktree.json')
 }
 
 function remember(session, taken) {
   try {
-    mkdirSync(ledgerRoot, { recursive: true });
-    writeFileSync(snapshotPath(session), JSON.stringify(taken));
+    mkdirSync(ledgerRoot, { recursive: true })
+    writeFileSync(snapshotPath(session), JSON.stringify(taken))
   } catch {
     // A snapshot that cannot be written must not take the agent's turn down.
   }
 }
 
 export function baseline(session) {
-  remember(session, snapshot());
+  remember(session, snapshot())
 }
 
 export function changedSinceLastLook(session) {
-  const stored = snapshotPath(session);
-  const before = existsSync(stored) ? JSON.parse(readFileSync(stored, 'utf8')) : null;
-  const after = snapshot();
+  const stored = snapshotPath(session)
+  const before = existsSync(stored) ? JSON.parse(readFileSync(stored, 'utf8')) : null
+  const after = snapshot()
 
-  remember(session, after);
+  remember(session, after)
 
-  return before === null ? [] : movedFiles(before, after);
+  return before === null ? [] : movedFiles(before, after)
 }

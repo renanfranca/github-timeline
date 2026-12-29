@@ -1,20 +1,14 @@
-import { Temporal } from '@js-temporal/polyfill'
 import { computed, type ComputedRef, type Ref } from 'vue'
 
-import {
-  eligibleDay,
-  parsePeriod,
-  periodMonths,
-  shiftDay,
-  utcBounds,
-  type Period,
-} from '../../../src/timeline/calendar'
+import { parsePeriod, periodMonths, type Period } from '../../../src/timeline/calendar'
 import {
   coverageForMonth,
   type Manifest,
   type MonthEntry,
 } from '../../../src/timeline/dataset'
 import type { Selection } from '../../../src/timeline/filters'
+
+import { isStale, noticeFlags } from './publication-notices'
 
 export type CoverageItem = {
   month: string
@@ -42,10 +36,23 @@ function monthBound(months: string[], isFirst: boolean): string {
   return isFirst ? month + '-01' : parsePeriod(new URLSearchParams({ month })).to
 }
 
+const noWindow: Partial<NonNullable<Manifest['window']>> = {}
+
 function clipToWindow(period: Period, window: Manifest['window']): Period | undefined {
-  const from = window?.from ? laterDay(period.from, window.from) : period.from
-  const to = window?.through ? earlierDay(period.to, window.through) : period.to
+  const { from: first, through: last } = window ?? noWindow
+  const from = first ? laterDay(period.from, first) : period.from
+  const to = last ? earlierDay(period.to, last) : period.to
   return from <= to ? { ...period, from, to } : undefined
+}
+
+function publishedPeriod({ months, window }: Manifest): Period {
+  const { from, through } = window ?? noWindow
+  const names = months.map((entry) => entry.month).sort()
+  return {
+    kind: 'interval',
+    from: from ?? monthBound(names, true),
+    to: through ?? monthBound(names, false),
+  }
 }
 
 function visiblePeriod(
@@ -53,66 +60,9 @@ function visiblePeriod(
   selection: Selection | undefined,
 ): Period | undefined {
   if (!selection || !manifest) return undefined
-  const months = manifest.months.map((entry) => entry.month).sort()
-  const from = selection.period?.from ?? manifest.window?.from ?? monthBound(months, true)
-  const to = selection.period?.to ?? manifest.window?.through ?? monthBound(months, false)
-  if (!from || !to) return undefined
-  return clipToWindow(
-    { kind: selection.period?.kind ?? 'interval', from, to },
-    manifest.window,
-  )
-}
-
-function recentlyStale(
-  manifest: Manifest,
-  period: Period | undefined,
-  now: number,
-): boolean {
-  const day = eligibleDay(new Date(now).toISOString())
-  return (
-    (!period || (period.from <= day && period.to >= shiftDay(day, -1))) &&
-    (!manifest.recentThrough || manifest.recentThrough < day)
-  )
-}
-
-function stale(
-  manifest: Manifest | undefined,
-  selection: Selection | undefined,
-): boolean {
-  if (!selection || !manifest) return false
-  const now = Date.now()
-  if (manifest.recentThrough !== undefined) {
-    return recentlyStale(manifest, selection.period, now)
-  }
-  if (!manifest.lastUpdated) return false
-  const updated = Temporal.Instant.from(manifest.lastUpdated).epochMilliseconds
-  if (now - updated <= 86400000) return false
-  if (!selection.period) return true
-  const bounds = utcBounds(selection.period)
-  return Date.parse(bounds.start) < now && Date.parse(bounds.end) > now - 2 * 86400000
-}
-
-function noticeFlags(
-  manifest: Manifest | undefined,
-  selection: Selection | undefined,
-): { hiddenEarlier: boolean; notYetEligible: boolean; awaitingCollection: boolean } {
-  const from = manifest?.window?.from
-  const through = manifest?.window?.through
-  const eligible = eligibleDay(new Date().toISOString())
-  return {
-    hiddenEarlier: Boolean(
-      from && selection && (!selection.period || selection.period.from < from),
-    ),
-    notYetEligible: Boolean(
-      manifest?.window && selection?.period && selection.period.to > eligible,
-    ),
-    awaitingCollection: Boolean(
-      through &&
-      selection &&
-      (!selection.period || selection.period.to > through) &&
-      through < eligible,
-    ),
-  }
+  const period = selection.period ?? publishedPeriod(manifest)
+  const isBounded = [period.from, period.to].every(Boolean)
+  return isBounded ? clipToWindow(period, manifest.window) : undefined
 }
 
 function monthCoverageItem(
@@ -158,6 +108,6 @@ export function usePublishedWindow(
         coverage.value.some((i) => i.status !== 'consulted') ||
         Boolean(manifest.value?.gaps.length),
     ),
-    stale: computed(() => stale(manifest.value, selection.value)),
+    stale: computed(() => isStale(manifest.value, selection.value)),
   }
 }

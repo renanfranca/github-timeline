@@ -6,4 +6,4 @@ export const secrets = {
     'If it reached a commit, the working tree is no longer where it lives. Rewriting history or revoking at the repository level is the follow-up — and that is a conversation to have out loud, not a quiet fix.',
     'Not this: a `gitleaks:allow` comment, a `.gitleaksignore` entry, or a narrower scan path. Each one leaves the credential live and removes the only thing that was going to tell you about it.',
   ],
-};
+}

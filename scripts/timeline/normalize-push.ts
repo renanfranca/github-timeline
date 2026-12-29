@@ -16,7 +16,7 @@ import { confirmedUnavailable } from './visibility'
 type PushState = {
   id: string
   source: EventSource
-  comparePush: boolean
+  comparePush?: boolean
   accepted?: TimelineEvent
   suppressed: boolean
 }
@@ -34,6 +34,10 @@ async function inlineCommit(
     : commitFromDetail(context, repository, text(raw.sha), source)
 }
 
+function listOf(values: unknown): unknown[] {
+  return Array.isArray(values) ? values : []
+}
+
 async function inlineCommits(
   context: NormalizeContext,
   values: unknown,
@@ -41,7 +45,7 @@ async function inlineCommits(
 ): Promise<NormalizedEvent> {
   const events: TimelineEvent[] = []
   const gaps: string[] = []
-  for (const value of Array.isArray(values) ? (values as unknown[]) : []) {
+  for (const value of listOf(values)) {
     try {
       const commit = await inlineCommit(context, value, origin)
       events.push(...(commit ? [commit] : []))

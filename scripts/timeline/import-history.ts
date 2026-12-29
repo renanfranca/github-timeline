@@ -2,7 +2,7 @@ import { parsePeriod } from '../../src/timeline/calendar'
 
 import { readArchive } from './adapters/gharchive'
 import type { GitHubRest } from './adapters/github-rest'
-import type { Snapshot, SnapshotStore } from './adapters/snapshot-store'
+import type { Snapshot, SnapshotStore, Update } from './adapters/snapshot-store'
 import { ArchiveImport, firstArchiveDay } from './archive-import'
 import type { DayRange } from './day-progress'
 import { KnownEvents } from './known-events'
@@ -29,6 +29,18 @@ async function verifyAccount(client: GitHubRest): Promise<void> {
   throw new Error('GitHub account identity mismatch')
 }
 
+function importUpdate(archive: ArchiveImport, declared: DayRange | undefined): Update {
+  const { events, captures, failed } = archive
+  return {
+    events,
+    captures,
+    coverage: archive.coverage(),
+    preserveExisting: true,
+    successful: !failed || events.length > 0,
+    settled: declared && !failed ? { gharchive: [declared] } : undefined,
+  }
+}
+
 export async function importHistory(
   store: SnapshotStore,
   client: GitHubRest,
@@ -42,15 +54,8 @@ export async function importHistory(
   await verifyAccount(client)
   const archive = new ArchiveImport(client, known, declared, invalid)
   for (const record of records) await archive.process(record)
-  const { events, captures, failed, excluded } = archive
-  const snapshot = store.update({
-    events,
-    captures,
-    coverage: archive.coverage(),
-    preserveExisting: true,
-    successful: !failed || events.length > 0,
-    settled: declared && !failed ? { gharchive: [declared] } : undefined,
-  })
+  const { events, failed, excluded } = archive
+  const snapshot = store.update(importUpdate(archive, declared))
   const conflicting = snapshot.conflicts.length > 0
   return { snapshot, failed: failed || conflicting, excluded, accepted: events.length }
 }

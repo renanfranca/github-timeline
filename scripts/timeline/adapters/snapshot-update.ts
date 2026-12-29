@@ -35,14 +35,13 @@ const conflictGap = 'Unresolved event identity conflict'
 
 function nextSettled(
   { manifest }: Snapshot,
-  update: Update,
+  { settled: added = {} }: Update,
   conflicting: Set<Source>,
 ): Settled {
   const settled = { ...manifest.collector.settled }
   for (const source of sources.filter((item) => !conflicting.has(item))) {
-    const added = update.settled?.[source]
-    if (added?.length)
-      settled[source] = unionRanges([...(settled[source] ?? []), ...added])
+    const ranges = [settled[source], added[source]].flatMap((known) => known ?? [])
+    if (added[source]?.length) settled[source] = unionRanges(ranges)
   }
   return settled
 }
@@ -52,24 +51,45 @@ function incomingEvents(previous: Snapshot, update: Update): TimelineEvent[] {
   return previous.sources.flatMap((capture) => capture.events)
 }
 
+function changesNothing(
+  { manifest }: Snapshot,
+  { removeId }: Update,
+  incoming: TimelineEvent[],
+  { actions }: ExclusionLedger,
+): boolean {
+  const excluding = actions.size !== manifest.collector.exclusions.length
+  return !incoming.length && !removeId && !excluding
+}
+
 function reconcileUpdate(
   { previous, update }: Transition,
   incoming: TimelineEvent[],
-  { actions, contested, eligible }: ExclusionLedger,
+  excluded: ExclusionLedger,
 ): Reconciled {
-  const { events, manifest } = previous
-  const { removeId, rebuild, preserveExisting } = update
-  const excluding = actions.size !== manifest.collector.exclusions.length
-  if (!incoming.length && !removeId && !excluding) {
+  const { events } = previous
+  if (changesNothing(previous, update, incoming, excluded)) {
     return { events, conflicts: [], conflictSources: new Set() }
   }
+  const { contested, eligible } = excluded
   const kept = events.filter(eligible)
   const added = incoming.filter(eligible)
-  const result = reconcile(kept, added, rebuild || preserveExisting)
+  const result = reconcile(kept, added, update.rebuild || update.preserveExisting)
   const conflictSources = new Set([...result.conflictSources, ...contested])
   const ambiguous = contested.size ? ['Ambiguous excluded repository identity'] : []
   const conflicts = [...result.conflicts, ...ambiguous]
   return { events: result.events, conflicts, conflictSources }
+}
+
+function nextRecent(
+  { collector, recentThrough }: StorageManifest,
+  update: Update,
+  settled: Settled,
+): { recentFrom: string | null; recentThrough: StorageManifest['recentThrough'] } {
+  const recentFrom = collector.recentFrom ?? update.recentFrom ?? null
+  const { recentEligible } = update
+  if (!recentFrom || !recentEligible) return { recentFrom, recentThrough }
+  const through = consultationThrough(recentFrom, recentEligible, settled)
+  return { recentFrom, recentThrough: through }
 }
 
 function nextCollection(
@@ -78,20 +98,15 @@ function nextCollection(
   exclusions: Set<string>,
 ): Pick<StorageManifest, 'collector' | 'months' | 'gaps' | 'recentThrough'> {
   const { previous, update } = transition
-  const { collector, gaps, recentThrough } = previous.manifest
   const settled = nextSettled(previous, update, conflictSources)
-  const recentFrom = collector.recentFrom ?? update.recentFrom ?? null
-  const { recentEligible } = update
+  const { recentFrom, recentThrough } = nextRecent(previous.manifest, update, settled)
   const coverages = mergeMonthCoverages(previous, update, conflictSources)
   const found = conflicts.map(() => conflictGap)
   return {
     collector: { recentFrom, settled, exclusions: [...exclusions].sort() },
     months: stageMonths(transition, events, coverages),
-    gaps: [...new Set([...(update.gaps ?? gaps), ...found])].sort(),
-    recentThrough:
-      recentFrom && recentEligible
-        ? consultationThrough(recentFrom, recentEligible, settled)
-        : recentThrough,
+    gaps: [...new Set([...(update.gaps ?? previous.manifest.gaps), ...found])].sort(),
+    recentThrough,
   }
 }
 

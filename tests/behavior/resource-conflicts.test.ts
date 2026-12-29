@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest'
 
 import type { TimelineEvent } from '../../src/timeline/events'
-import { reconcile, resourceConflicts } from '../../src/timeline/reconcile'
+import { reconcile } from '../../src/timeline/reconcile'
+import { resourceConflicts } from '../../src/timeline/reconcile-matches'
 import { opening } from '../fixtures/activity'
 
 it('merges numeric non-keyed actions sharing a logical id without official numeric ids', () => {

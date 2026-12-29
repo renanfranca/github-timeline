@@ -5,8 +5,7 @@ import { ContextIndex } from './context-index'
 import type { DayRange } from './day-progress'
 import { repositoryKey } from './repository-identity'
 
-// Fills the context that earlier synchronizations did not capture. The exit code
-// tells whether another run is needed.
+// The exit code tells whether another run is needed.
 export async function backfillContext(
   store: SnapshotStore,
   client: GitHubRest,

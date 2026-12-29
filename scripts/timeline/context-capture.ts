@@ -2,7 +2,6 @@ import { localDate } from '../../src/timeline/calendar'
 import type { Source, TimelineEvent } from '../../src/timeline/events'
 
 import type { GitHubRest } from './adapters/github-rest'
-import type { JsonObject } from './adapters/json-values'
 import type { Snapshot, SnapshotStore, Update } from './adapters/snapshot-store'
 import {
   planCapture,
@@ -13,10 +12,9 @@ import { resourcePath, resourceRecord, writtenBySubject } from './context-record
 import { ContextOutcomes, type ContextSummary } from './context-outcomes'
 import { logicalHash } from './known-events'
 import {
-  isPublicRepository,
+  isExpected,
   repositoryHash,
   repositoryKey,
-  type PublicRepository,
   type Repository,
 } from './repository-identity'
 import { confirmedUnavailable, explicitlyPrivate, WithheldResource } from './visibility'
@@ -97,8 +95,7 @@ class ContextCapturer {
     return sourceOf(events.find((event) => repositoryKey(event.repository) === key)!)
   }
 
-  // Only a repository already recorded as pending needs clearing, so manifests
-  // without one keep their bytes.
+  // Clears only a repository recorded as pending, so other manifests keep their bytes.
   private settlement(repository: Repository): Update['context'] {
     const hash = repositoryHash(repository)
     const pending = this.snapshot.manifest.context?.pendingRepositories
@@ -127,36 +124,33 @@ class ContextCapturer {
     events: TimelineEvent[],
   ): Promise<void> {
     try {
-      const identity = '/repos/' + fullName + resourcePath(events[0])
-      const { record, capturedAt } = await this.client.observeDetail(identity)
-      const found = resourceRecord(events[0], record)
-      if (!found || explicitlyPrivate(record)) throw new WithheldResource()
-      const details = { identity, capturedAt, kind: 'detail' as const, record }
-      const days = [...new Set(events.map((event) => event.localDate))]
-      const captures = days.map((day) => {
-        const group = events.filter((event) => event.localDate === day)
-        return { source: sourceOf(group[0]), day, events: group, ...details }
-      })
-      this.persist({ captures })
-      const outcome = writtenBySubject(events[0], found) ? 'captured' : 'not-authored'
+      const outcome = await this.captureDetail(fullName, events)
       this.outcomes.settle(events, outcome)
     } catch (error) {
       if (confirmedUnavailable(error)) this.withhold(events)
     }
   }
+
+  private async captureDetail(
+    fullName: string,
+    events: TimelineEvent[],
+  ): Promise<'captured' | 'not-authored'> {
+    const identity = '/repos/' + fullName + resourcePath(events[0])
+    const { record, capturedAt } = await this.client.observeDetail(identity)
+    const found = resourceRecord(events[0], record)
+    if (!found || explicitlyPrivate(record)) throw new WithheldResource()
+    const details = { identity, capturedAt, kind: 'detail' as const, record }
+    const days = [...new Set(events.map((event) => event.localDate))]
+    const captures = days.map((day) => {
+      const group = events.filter((event) => event.localDate === day)
+      return { source: sourceOf(group[0]), day, events: group, ...details }
+    })
+    this.persist({ captures })
+    return writtenBySubject(events[0], found) ? 'captured' : 'not-authored'
+  }
 }
 
-function isExpected(
-  repository: Repository,
-  record: JsonObject,
-): record is PublicRepository {
-  const sameNumber = [undefined, record.id].includes(repository.id)
-  return sameNumber && isPublicRepository(record) && !explicitlyPrivate(record)
-}
-
-// Captures missing event detail and repository metadata. Repositories are always
-// checked anonymously first; event detail is requested with the configured
-// credentials only inside a repository confirmed public in this run.
+// The credentials are used only inside a repository that an anonymous request confirmed public.
 export function captureContext(
   store: SnapshotStore,
   snapshot: Snapshot,

@@ -73,11 +73,11 @@ Take `{owner}/{repo}` from `repository.name` and `{sha}` from `resource.sha`. Fo
 
 Suppose `npm run --silent timeline:export -- --date YYYY-MM-DD` returns, among others, these events in one repository:
 
-| `type` | `subject` | `url` |
-| --- | --- | --- |
-| `pr_opened`, `pr_merged` | `<PR title>` | `https://github.com/<owner>/<repo>/pull/<n>` |
-| `commit` | `<first line of the message>` | `https://github.com/<owner>/<repo>/commit/<sha>` |
-| `ref_deleted` | `<branch name>` | `https://github.com/<owner>/<repo>` |
+| `type`                   | `subject`                     | `url`                                            |
+| ------------------------ | ----------------------------- | ------------------------------------------------ |
+| `pr_opened`, `pr_merged` | `<PR title>`                  | `https://github.com/<owner>/<repo>/pull/<n>`     |
+| `commit`                 | `<first line of the message>` | `https://github.com/<owner>/<repo>/commit/<sha>` |
+| `ref_deleted`            | `<branch name>`               | `https://github.com/<owner>/<repo>`              |
 
 Turn them into grounded facts:
 

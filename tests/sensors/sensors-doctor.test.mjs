@@ -3,7 +3,7 @@ import { mkdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
 
 import { describe, expect, it } from 'vitest'
 
-import { agentTierRan } from '../../scripts/sensors-doctor.mjs'
+import { agentTierRan } from '../../scripts/staged-evidence.mjs'
 
 const HOUR = 3_600_000
 // Anchored to a real mtime, because the code reads real mtimes.

@@ -2,6 +2,17 @@ import type { InjectionKey } from 'vue'
 
 import type { Detail, PublicEvent, RepositoryEntry } from '../../../src/timeline/dataset'
 
+import type { Locale } from './messages'
+
+export type InlinePanel = {
+  event: PublicEvent
+  locale: Locale
+  open: boolean
+  panelId: string
+}
+
+export type Load<T> = { state: 'idle' | 'loading' | 'error' | 'ready'; value?: T }
+
 export type InlineContext = {
   details(event: PublicEvent): Promise<Detail | undefined>
   repository(event: PublicEvent): Promise<RepositoryEntry | undefined>
@@ -11,8 +22,7 @@ export type InlineContext = {
 
 export const inlineContextKey: InjectionKey<InlineContext> = Symbol('inline-context')
 
-// One shared request per file while it is pending or after it succeeded; a failure
-// is forgotten so Retry requests the file again.
+// A failed request is forgotten, so Retry asks for the file again.
 export function onceWhileSuccessful<T>(): (
   key: string,
   load: () => Promise<T>,

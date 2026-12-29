@@ -30,18 +30,11 @@ function commitCount(value: unknown): number {
   return count
 }
 
-function addCommit(
+function addAuthored(
   detail: JsonObject,
-  comparison: Comparison,
+  { repository, events, gaps }: Comparison,
   context: NormalizeContext,
 ): void {
-  const { repository, events, gaps, seen } = comparison
-  const sha = text(detail.sha).toLowerCase()
-  if (!usableSha(sha) || seen.has(sha)) {
-    gaps.add('push-compare-invalid-commit')
-    return
-  }
-  seen.add(sha)
   if (!detail.author) {
     gaps.add('push-compare-unattributed')
     return
@@ -49,6 +42,21 @@ function addCommit(
   if (identity(detail.author).id !== subjectId) return
   const event = commitFromRecord(detail, repository, 'rest-events', context.known)
   if (event) events.push(event)
+}
+
+function addCommit(
+  detail: JsonObject,
+  comparison: Comparison,
+  context: NormalizeContext,
+): void {
+  const { gaps, seen } = comparison
+  const sha = text(detail.sha).toLowerCase()
+  if (!usableSha(sha) || seen.has(sha)) {
+    gaps.add('push-compare-invalid-commit')
+    return
+  }
+  seen.add(sha)
+  addAuthored(detail, comparison, context)
 }
 
 function readCommit(
@@ -78,16 +86,21 @@ async function readPage(
   return nextPage(response.headers, url)
 }
 
+function holdsAll({ seen, expected }: Comparison, head: string): boolean {
+  const headFound = expected === 0 || seen.has(head.toLowerCase())
+  return headFound && seen.size === expected
+}
+
 function shortfall(
-  { seen, expected }: Comparison,
+  comparison: Comparison,
   head: string,
   next: string | undefined,
 ): string[] {
+  const { seen, expected } = comparison
   if (expected > mostCommits && seen.size >= mostCommits) {
     return ['push-compare-capacity-limit']
   }
-  const headMissing = expected > 0 && !seen.has(head.toLowerCase())
-  const complete = !next && seen.size === expected && !headMissing
+  const complete = !next && holdsAll(comparison, head)
   return complete ? [] : ['unverified-commit-comparison']
 }
 
@@ -103,6 +116,22 @@ async function readPages(
   return next
 }
 
+async function compare(
+  context: NormalizeContext,
+  first: string,
+  head: string,
+  comparison: Comparison,
+): Promise<string[]> {
+  try {
+    const next = await readPages(context, first, comparison)
+    return shortfall(comparison, head, next)
+  } catch (error) {
+    return confirmedUnavailable(error)
+      ? ['push-compare-unavailable']
+      : ['unverified-commit-comparison']
+  }
+}
+
 export async function comparePushCommits(
   context: NormalizeContext,
   repository: TimelineEvent['repository'],
@@ -115,15 +144,6 @@ export async function comparePushCommits(
   const gaps = new Set<string>()
   const comparison = { repository, events, gaps, seen: new Set<string>(), expected: 0 }
   const path = `/repos/${repository.name}/compare/${before}...${head}?per_page=100`
-  try {
-    const next = await readPages(context, path, comparison)
-    shortfall(comparison, head, next).forEach((gap) => gaps.add(gap))
-  } catch (error) {
-    gaps.add(
-      confirmedUnavailable(error)
-        ? 'push-compare-unavailable'
-        : 'unverified-commit-comparison',
-    )
-  }
-  return { events, gaps: [...gaps] }
+  const last = await compare(context, path, head, comparison)
+  return { events, gaps: [...new Set([...gaps, ...last])] }
 }

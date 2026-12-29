@@ -17,6 +17,13 @@ import {
 
 const tempRoot = temporaryRoots('timeline-sync-identity-')
 
+const nothingFound = {
+  failed: false,
+  events: [],
+  captures: [],
+  settled: [{ from: '2026-12-19', to: '2026-12-19' }],
+}
+
 it.each([
   ['login', { ...profile, login: 'otheruser' }],
   ['id', { ...profile, id: 9999999 }],
@@ -87,10 +94,7 @@ it('ignores explicitly private and non-subject Search hits without recording wit
 
   const result = await acquireSearch(client, day('2026-12-19'))
 
-  expect(result.failed).toBe(false)
-  expect(result.events).toEqual([])
-  expect(result.captures).toEqual([])
-  expect(result.settled).toEqual([{ from: '2026-12-19', to: '2026-12-19' }])
+  expect(result).toMatchObject(nothingFound)
   expect(calls.every((c) => c.path.startsWith('/search/'))).toBe(true)
 })
 
@@ -109,10 +113,7 @@ it('ignores explicitly private and non-subject Events items without requesting r
     Date.parse('2026-12-20T12:00:00Z'),
   )
 
-  expect(result.failed).toBe(false)
-  expect(result.events).toEqual([])
-  expect(result.captures).toEqual([])
-  expect(result.settled).toEqual([{ from: '2026-12-19', to: '2026-12-19' }])
+  expect(result).toMatchObject(nothingFound)
   expect(calls.some((c) => c.path.startsWith('/repos/'))).toBe(false)
 })
 

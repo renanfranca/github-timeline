@@ -1,22 +1,24 @@
 export async function readHookPayload(stream = process.stdin) {
-  let input = '';
+  let input = ''
 
-  for await (const chunk of stream) input += chunk;
+  for await (const chunk of stream) input += chunk
 
   try {
-    return JSON.parse(input);
+    return JSON.parse(input)
   } catch {
-    return {};
+    return {}
   }
 }
 
 export function sessionId(payload) {
-  return payload.session_id ?? payload.conversationId;
+  return payload.session_id ?? payload.conversationId
 }
 
 export function editedPaths(payload) {
-  const input = payload.tool_input ?? {};
-  const args = payload.toolCall?.args ?? {};
+  const input = payload.tool_input ?? {}
+  const args = payload.toolCall?.args ?? {}
 
-  return [input.file_path, input.notebook_path, args.Path, args.TargetFile].filter(Boolean);
+  return [input.file_path, input.notebook_path, args.Path, args.TargetFile].filter(
+    Boolean,
+  )
 }

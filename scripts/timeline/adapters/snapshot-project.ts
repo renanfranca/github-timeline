@@ -19,7 +19,7 @@ import {
 } from '../../../src/timeline/dataset'
 import { compareText, type TimelineEvent } from '../../../src/timeline/events'
 import { ContextIndex } from '../context-index'
-import { clipRange } from '../day-progress'
+import { clipRange, type DayRange } from '../day-progress'
 
 import type { Snapshot, StorageManifest } from './snapshot-schema'
 import { digest } from './stored-files'
@@ -66,13 +66,15 @@ class SnapshotProjection {
     return { filename, digest: digest(bytes) }
   }
 
+  private visibleRange(period: DayRange): DayRange {
+    const { from, through } = this.snapshot.manifest.window
+    return clipRange(period, { from: from ?? period.from, to: through ?? period.to })
+  }
+
   // A month that the window cuts is published only when something is left in it.
   private select(entry: StoredMonth): Selection | undefined {
-    const { window } = this.snapshot.manifest
     const period = parsePeriod(new URLSearchParams({ month: entry.month }))
-    const { from, through } = window
-    const limits = { from: from ?? period.from, to: through ?? period.to }
-    const visible = clipRange(period, limits)
+    const visible = this.visibleRange(period)
     const coverage = entry.coverage
       .map((record) => ({ ...record, ...clipRange(record, visible) }))
       .filter((record) => record.from <= record.to)

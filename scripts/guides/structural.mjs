@@ -41,4 +41,4 @@ export const structural = {
     'Identical: Extract Function and call it from both sites. Differ by a value: Parameterize Function — two names for one function is the common case. Differ by a step: pass the step in. Same idea in two places: Move Function so it has one home.',
     'Not this: reordering or rewording a copy to slip under the detector. That is the same duplication, now harder to find. And do not unify two things that merely look alike — if they have different reasons to change, make them read differently.',
   ],
-};
+}

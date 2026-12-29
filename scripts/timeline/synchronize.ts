@@ -5,12 +5,7 @@ import {
   type Period,
 } from '../../src/timeline/calendar'
 
-import {
-  periodOf,
-  retentionMs,
-  type CollectorState,
-  type RestSource,
-} from './acquisition'
+import { periodOf, type CollectorState, type RestSource } from './acquisition'
 import type { GitHubRest } from './adapters/github-rest'
 import type { Snapshot, SnapshotStore } from './adapters/snapshot-store'
 import type { ContextSummary } from './context-outcomes'
@@ -61,20 +56,32 @@ class Synchronizer {
   ): Promise<Synchronization> {
     if (period === 'recent') await this.runAutomatic(config)
     else await this.runManual(period)
-    const { lanes, client, now, initialIds, configError } = this
-    const { snapshot, failed, consulted, poll } = lanes
+    const { failed } = this.lanes
+    return {
+      ...(await this.consultContext(store)),
+      failed,
+      configError: this.configError,
+      archiveManual: this.history?.enabled ?? false,
+      state: this.nextState(),
+    }
+  }
+
+  private async consultContext(
+    store: SnapshotStore,
+  ): Promise<Pick<Synchronization, 'snapshot' | 'context'>> {
+    const { lanes, client, now, initialIds } = this
+    const { snapshot, consulted } = lanes
     const consultation = { now, initialIds, consulted }
     const captured = await captureInlineContext(store, snapshot, client, consultation)
+    if (!captured) return { snapshot, context: undefined }
+    return { snapshot: captured.snapshot, context: captured.summary }
+  }
+
+  private nextState(): CollectorState {
+    const { lanes, client } = this
     const retryAt = client.retryAt || undefined
     const publicRetryAt = client.publicRetryAt || undefined
-    return {
-      snapshot: captured?.snapshot ?? snapshot,
-      failed,
-      configError,
-      context: captured?.summary,
-      archiveManual: this.history?.enabled ?? false,
-      state: { poll, retryAt, publicRetryAt },
-    }
+    return { poll: lanes.poll, retryAt, publicRetryAt }
   }
 
   private readHistory({ enabled, from }: HistorySettings): void {
@@ -112,6 +119,10 @@ class Synchronizer {
     await lanes.run('rest-search', lanes.pending('rest-search', earlier, false), scope)
   }
 
+  private historyFrom(): string | null | undefined {
+    return this.history?.enabled ? this.history.from : undefined
+  }
+
   private readyForHistory(anchor: string): boolean {
     const { lanes, client, now } = this
     const forward = { from: anchor, to: this.through }
@@ -120,22 +131,12 @@ class Synchronizer {
   }
 
   private async runHistoricalBackfill(anchor: string): Promise<void> {
-    const from = this.history?.enabled ? this.history.from : null
+    const from = this.historyFrom()
     if (!from || !this.readyForHistory(anchor)) return
     const history = { from, to: shiftDay(anchor, -1) }
     const ranges = this.lanes.pending('rest-search', history, true)
-    for (const range of ranges) this.settleExpiredFeed(range)
+    ranges.forEach((range) => this.lanes.settleExpiredFeed(range))
     await this.lanes.run('rest-search', ranges)
-  }
-
-  private settleExpiredFeed(range: DayRange): void {
-    if (Date.parse(utcBounds(range).end) > this.now - retentionMs) return
-    const reasons = ['events-missed-window', 'events-retention-limit']
-    this.lanes.record({
-      coverage: [{ source: 'rest-events', ...range, status: 'partial', reasons }],
-      settled: { 'rest-events': [range] },
-      successful: false,
-    })
   }
 
   private async runManual(period: Period): Promise<void> {
