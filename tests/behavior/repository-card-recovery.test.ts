@@ -23,10 +23,11 @@ it('joins a name without a number to its only numbered repository', () => {
 })
 
 it('describes a repository known only by name without giving it a number', () => {
-  const [card] = cards([{ name: 'example/Solo' }], { captures: known })
+  const [numbered, solo] = cards([project, { name: 'example/Solo' }], { captures: known })
 
-  expect(card).toMatchObject({ names: ['example/Solo'], fullName: 'example/solo' })
-  expect(card).not.toHaveProperty('id')
+  expect(numbered).toMatchObject({ id: 42, names: ['example/project'] })
+  expect(solo).toMatchObject({ names: ['example/Solo'], fullName: 'example/solo' })
+  expect(solo).not.toHaveProperty('id')
 })
 
 it('keeps a name apart when it belonged to two numbered repositories', () => {
