@@ -7,12 +7,7 @@ import { afterAll, describe, expect, it } from 'vitest'
 import { guideForRule } from '../../scripts/sensor-guides.mjs'
 
 const createdFixtures = []
-const pendingCollectorNames = [
-  'analysis-export.ts',
-  'cli.ts',
-  'collector-state.ts',
-  'import-history.ts',
-]
+const pendingCollectorNames = ['cli.ts', 'collector-state.ts', 'import-history.ts']
 const typedCollectorNames = readdirSync('scripts/timeline', { recursive: true }).filter(
   (name) => name.endsWith('.ts') && !pendingCollectorNames.includes(name),
 )

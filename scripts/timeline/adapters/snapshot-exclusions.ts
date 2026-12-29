@@ -3,7 +3,7 @@ import {
   type Source,
   type TimelineEvent,
 } from '../../../src/timeline/events'
-import { analysisHashes } from '../analysis-export'
+import { analysisHashes } from '../analysis-keys'
 import {
   bridgeHashes,
   exclusionHashes,

@@ -35,6 +35,17 @@ export function parseSourceJson(text: string): unknown {
   })
 }
 
+// Gives nothing for text that is not JSON.
+export function parsedSourceJson(text: string): unknown {
+  let value: unknown
+  try {
+    value = parseSourceJson(text)
+  } catch {
+    // A broken payload holds no record.
+  }
+  return value
+}
+
 function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical)
   if (isSourceObject(value)) {

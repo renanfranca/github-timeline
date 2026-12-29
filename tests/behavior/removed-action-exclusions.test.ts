@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 
 import type { Snapshot } from '../../scripts/timeline/adapters/snapshot-store'
-import { analysisHashes } from '../../scripts/timeline/analysis-export'
+import { analysisHashes } from '../../scripts/timeline/analysis-keys'
 import {
   logicalHash,
   removalHashes,

@@ -4,7 +4,8 @@ import type { Detail } from '../../src/timeline/dataset'
 import { subjectId, type EventType, type TimelineEvent } from '../../src/timeline/events'
 
 import type { JsonObject } from './adapters/json-values'
-import { isSourceObject, parseSourceJson } from './adapters/source-store'
+import { parsedSourceJson } from './adapters/source-json'
+import { isSourceObject } from './adapters/source-store'
 import { caseless, repositoryKey } from './repository-identity'
 
 export type Found = {
@@ -42,18 +43,8 @@ export function resourceGroup(event: TimelineEvent): string | undefined {
   return path && repositoryKey(event.repository) + caseless(path)
 }
 
-function parsed(text: string): unknown {
-  let value: unknown
-  try {
-    value = parseSourceJson(text)
-  } catch {
-    // A broken payload holds no record.
-  }
-  return value
-}
-
 function payloadOf({ payload }: JsonObject): JsonObject {
-  const value = typeof payload === 'string' ? parsed(payload) : payload
+  const value = typeof payload === 'string' ? parsedSourceJson(payload) : payload
   return isSourceObject(value) ? value : {}
 }
 
