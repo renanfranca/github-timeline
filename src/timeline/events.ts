@@ -18,6 +18,7 @@ export { compareEvents, eventSchema, type TimelineEvent } from './event-schema'
 
 export {
   actionIdentity,
+  disagree,
   logicalId,
   numericConflict,
   officialIds,
