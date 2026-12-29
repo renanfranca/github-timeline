@@ -105,3 +105,10 @@ it('awaits no collection once the window reaches the latest eligible day', () =>
       .awaitingCollection.value,
   ).toBe(false)
 })
+
+it('hides and awaits nothing when the published window has no limits', () => {
+  const window = published(manifest({ window: { from: null, through: null } }))
+
+  expect(window.hiddenEarlier.value).toBe(false)
+  expect(window.awaitingCollection.value).toBe(false)
+})

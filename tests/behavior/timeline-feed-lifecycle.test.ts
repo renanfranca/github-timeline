@@ -43,6 +43,7 @@ it('starts in a safe loading state', () => {
     unsupported: { value: false },
     exhausted: { value: false },
     hadEvents: { value: false },
+    loaded: { value: [] },
     visible: { value: [] },
   })
 })
@@ -76,6 +77,17 @@ it('replaces the previous rows and counts on a subsequent read', async () => {
   expect(feed.hadEvents.value).toBe(true)
   expect(feed.displayedCount.value).toBe(0)
   expect(harness.server.requestedMonths).toEqual(['2026-12', '2026-12'])
+})
+
+it('shows the same action again on a subsequent read', async () => {
+  const harness = newHarness()
+  harness.server.publish({ '2026-12': [rowFor('a', '2026-12')] })
+  const feed = harness.mountFeed()
+  await feed.read('')
+
+  await feed.read('?type=all')
+
+  expect(feed.visible.value.map((row) => row.id)).toEqual(['a'])
 })
 
 it('forgets the previous actions when the published months become empty', async () => {

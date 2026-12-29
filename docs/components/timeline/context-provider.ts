@@ -9,7 +9,11 @@ import type {
 import { selectionParams, type Selection } from '../../../src/timeline/filters'
 
 import { getDetails, getRepositories } from './data-access'
-import { inlineContextKey, onceWhileSuccessful } from './inline-context'
+import {
+  inlineContextKey,
+  onceWhileSuccessful,
+  type InlineContext,
+} from './inline-context'
 
 function findRepositoryEntry(
   entries: RepositoryEntry[],
@@ -25,14 +29,12 @@ function findRepositoryEntry(
   )
 }
 
-export function provideInlineContext(
+function publishedFiles(
   manifest: Ref<Manifest | undefined>,
-  selection: Ref<Selection | undefined>,
-  navigate: (next: Selection) => void,
-): void {
+): Pick<InlineContext, 'details' | 'repository'> {
   const detailFiles = onceWhileSuccessful<Map<string, Detail>>()
   const repositoryFile = onceWhileSuccessful<RepositoryEntry[]>()
-  provide(inlineContextKey, {
+  return {
     async details(event): Promise<Detail | undefined> {
       const month = event.localDate.slice(0, 7)
       const entry = manifest.value?.months.find((item) => item.month === month)
@@ -49,6 +51,16 @@ export function provideInlineContext(
       )
       return findRepositoryEntry(entries, event)
     },
+  }
+}
+
+export function provideInlineContext(
+  manifest: Ref<Manifest | undefined>,
+  selection: Ref<Selection | undefined>,
+  navigate: (next: Selection) => void,
+): void {
+  provide(inlineContextKey, {
+    ...publishedFiles(manifest),
     repositoryHref(repo): string {
       const params = selection.value
         ? selectionParams({ ...selection.value, repo })

@@ -64,13 +64,7 @@ class FeedLoader {
   }
 
   async retry(focusContinuation: (previousIds: Set<string>) => void): Promise<void> {
-    if (
-      !this.controller ||
-      !this.failure.value ||
-      this.loading.value ||
-      this.retrying.value
-    )
-      return
+    if (!this.controller || !this.canRetry()) return
     const active = this.controller
     const previousIds = new Set(this.visible.value.map((row) => row.id))
     this.retrying.value = true
@@ -89,6 +83,10 @@ class FeedLoader {
   unmount(): void {
     this.controller?.abort()
     this.watcher.unmount()
+  }
+
+  private canRetry(): boolean {
+    return this.failure.value && !this.loading.value && !this.retrying.value
   }
 
   private flags(): FeedFlags {
@@ -117,26 +115,34 @@ class FeedLoader {
     this.loading.value = true
     this.failure.value = false
     try {
-      if (refresh || !this.scope.manifest.value) await this.refreshManifest(active)
-      if (active.signal.aborted) return
-      await this.buffer.fillTo(
-        this.target,
-        this.published,
-        active.signal,
-        this.scope.selection.value,
-      )
+      await this.fill(active, refresh)
     } catch (error) {
-      if (active.signal.aborted) return
-      if (error instanceof UnsupportedVersionError) this.unsupported.value = true
-      else this.failure.value = true
-    } finally {
-      if (!active.signal.aborted) {
-        this.buffer.reveal(this.target)
-        this.loading.value = false
-        await nextTick()
-        this.resumeAutomaticLoading(active)
-      }
+      if (!active.signal.aborted) this.fail(error)
     }
+    if (!active.signal.aborted) await this.settle(active)
+  }
+
+  private async fill(active: AbortController, refresh: boolean): Promise<void> {
+    if (refresh || !this.scope.manifest.value) await this.refreshManifest(active)
+    if (active.signal.aborted) return
+    await this.buffer.fillTo(
+      this.target,
+      this.published,
+      active.signal,
+      this.scope.selection.value,
+    )
+  }
+
+  private fail(error: unknown): void {
+    if (error instanceof UnsupportedVersionError) this.unsupported.value = true
+    else this.failure.value = true
+  }
+
+  private async settle(active: AbortController): Promise<void> {
+    this.buffer.reveal(this.target)
+    this.loading.value = false
+    await nextTick()
+    this.resumeAutomaticLoading(active)
   }
 
   private async refreshManifest(active: AbortController): Promise<void> {

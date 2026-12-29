@@ -34,14 +34,8 @@ export function canContinueLoading(flags: FeedFlags): boolean {
 }
 
 export function isFeedExhausted(hasManifest: boolean, flags: FeedFlags): boolean {
-  return (
-    hasManifest &&
-    !flags.loading &&
-    !flags.failure &&
-    !flags.invalid &&
-    !flags.unsupported &&
-    !flags.hasMore
-  )
+  const { loading, failure, invalid, unsupported, hasMore } = flags
+  return hasManifest && ![loading, failure, invalid, unsupported, hasMore].includes(true)
 }
 
 export function groupByDay(events: PublicEvent[]): [string, PublicEvent[]][] {

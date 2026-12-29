@@ -16,30 +16,21 @@ function packageDirFromModule(filename: string): string | undefined {
 }
 
 function distributedPackageDirectories(bundle: Record<string, BundleOutput>): string[] {
-  const packages = new Set<string>()
-  for (const output of Object.values(bundle)) {
-    if (output.type !== 'chunk' || !output.modules) continue
-    for (const filename of Object.keys(output.modules)) {
-      const directory = packageDirFromModule(filename)
-      if (directory) packages.add(directory)
-    }
-  }
-  return [...packages].sort()
+  const directories = Object.values(bundle)
+    .filter((output) => output.type === 'chunk')
+    .flatMap((output) => Object.keys(output.modules ?? {}))
+    .map(packageDirFromModule)
+    .filter((directory) => directory !== undefined)
+  return [...new Set(directories)].sort()
 }
 
 function readPackageMetadata(directory: string): PackageMetadata {
   const raw: unknown = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8'))
-  if (
-    raw === null ||
-    typeof raw !== 'object' ||
-    !('name' in raw) ||
-    !('version' in raw) ||
-    typeof raw.name !== 'string' ||
-    typeof raw.version !== 'string'
-  ) {
+  const { name, version } = (raw ?? {}) as Partial<Record<string, unknown>>
+  if (typeof name !== 'string' || typeof version !== 'string') {
     throw new Error('Invalid package metadata: ' + directory)
   }
-  return { name: raw.name, version: raw.version }
+  return { name, version }
 }
 
 function packageNoticeEntries(directory: string): string[] {
