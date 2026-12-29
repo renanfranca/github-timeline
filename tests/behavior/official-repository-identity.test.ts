@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 
 import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
 import { synchronize } from '../../scripts/timeline/synchronize'
-import { json, renan, repo } from '../fixtures/public-activity'
+import { renan, repo } from '../fixtures/public-activity'
 import {
   day,
   searchBody,
@@ -34,11 +34,10 @@ const openedRecord = {
 const earlierStar = watchEvent('600', '2026-12-18T12:00:00Z')
 
 function sourcesClient(feed: unknown[], hits: unknown[], repository: unknown = repo) {
-  return syncRouteClient((url, call) => {
-    if (url.pathname.endsWith('/events/public')) return json(feed)
-    if (url.pathname === '/repos/example/project') return json(repository)
-    const openings = call.query.includes('is:pr ') && call.query.includes('created:')
-    return openings ? json(searchBody(hits)) : undefined
+  return syncRouteClient({
+    '*/events/public': feed,
+    '/repos/example/project': repository,
+    '/search/issues is:pr created:': searchBody(hits),
   }).client
 }
 

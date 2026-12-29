@@ -5,7 +5,7 @@ import { expect, it } from 'vitest'
 import { KnownEvents, removalHashes } from '../../scripts/timeline/known-events'
 import { normalizeSearch } from '../../scripts/timeline/normalize'
 import { acquireEvents, acquireSearch } from '../../scripts/timeline/synchronize'
-import { json, renan, repo } from '../fixtures/public-activity'
+import { renan, repo } from '../fixtures/public-activity'
 import { routedClient } from '../fixtures/routed-client'
 import {
   commitHit,
@@ -26,13 +26,7 @@ const commitPath = '/repos/example/project/commits/'
 const comparePath = `/repos/example/project/compare/${'1'.repeat(40)}...${'2'.repeat(40)}`
 
 const feedClient = (records: unknown[], routes: Record<string, unknown> = {}) =>
-  syncRouteClient(
-    (url) => {
-      if (url.pathname.endsWith('/events/public')) return json(records)
-      return url.pathname in routes ? json(routes[url.pathname]) : undefined
-    },
-    { now: () => now },
-  ).client
+  syncRouteClient({ '*/events/public': records, ...routes }, { now: () => now }).client
 
 it('links each commit detail only to the commit it describes', async () => {
   const push = pushEvent('500', instant, {
@@ -88,13 +82,12 @@ it.each([
   ['2x', '?page=unknown'],
 ])('identifies comparison pages 1 and %s without their address', async (page, suffix) => {
   const next = `https://api.github.com${comparePath}?per_page=100&page=${page}`
+  const comparison = { status: 'ahead', total_commits: 0, commits: [] }
   const { client } = syncRouteClient(
-    (url, call) => {
-      if (url.pathname.endsWith('/events/public'))
-        return json([pushEvent('500', instant)])
-      if (url.pathname !== comparePath) return undefined
-      const body = { status: 'ahead', total_commits: 0, commits: [] }
-      return pagedJson(body, call.page === '1' ? next : undefined)
+    {
+      '*/events/public': [pushEvent('500', instant)],
+      [comparePath + ' page=1']: pagedJson(comparison, next),
+      [comparePath]: comparison,
     },
     { now: () => now },
   )
@@ -126,9 +119,7 @@ it('marks only the record of a removed action as suppressed', async () => {
   const kept = commitHit(secondSha, instant)
   const commit = await normalizeSearch(routedClient().client, removed, 'commit')
   const known = new KnownEvents([], removalHashes(commit!))
-  const { client } = syncRouteClient((url) =>
-    url.pathname === '/search/commits' ? json(searchBody([removed, kept])) : undefined,
-  )
+  const { client } = syncRouteClient({ '/search/commits': searchBody([removed, kept]) })
 
   const { captures } = await acquireSearch(client, day(date), known)
 
@@ -150,11 +141,9 @@ it('orders the limitations recorded with an event', async () => {
 })
 
 it('records no limitation for a commit that needed no detail', async () => {
-  const { client } = syncRouteClient((url) =>
-    url.pathname === '/search/commits'
-      ? json(searchBody([commitHit(firstSha, instant)]))
-      : undefined,
-  )
+  const { client } = syncRouteClient({
+    '/search/commits': searchBody([commitHit(firstSha, instant)]),
+  })
 
   const { captures, coverage } = await acquireSearch(client, day(date))
 
