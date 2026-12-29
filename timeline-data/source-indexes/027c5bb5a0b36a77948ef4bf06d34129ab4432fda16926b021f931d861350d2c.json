@@ -2367,6 +2367,282 @@
   },
   {
     "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/compare/3882dd2f8dde33af131bb6ad52f050d80a810863...1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f?page=1",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:44.151Z",
+    "kind": "comparison",
+    "events": [
+      {
+        "id": "event:31694253849",
+        "timestamp": "2026-12-29T01:15:31Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31694253849"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline",
+        "subject": "refs/heads/main",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/main",
+          "before": "3882dd2f8dde33af131bb6ad52f050d80a810863",
+          "head": "1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:b5da97879ef91f21e176dfd147d0d33a4b14e3d5",
+        "timestamp": "2026-12-28T23:15:57Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:b5da97879ef91f21e176dfd147d0d33a4b14e3d5"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:b5da97879ef91f21e176dfd147d0d33a4b14e3d5"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/b5da97879ef91f21e176dfd147d0d33a4b14e3d5",
+        "subject": "refactor: split evidence and snapshot storage with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "b5da97879ef91f21e176dfd147d0d33a4b14e3d5"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:db40fd10a4982b79d1f55780559e76cae74dbe1d",
+        "timestamp": "2026-12-28T23:34:56Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:db40fd10a4982b79d1f55780559e76cae74dbe1d"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:db40fd10a4982b79d1f55780559e76cae74dbe1d"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/db40fd10a4982b79d1f55780559e76cae74dbe1d",
+        "subject": "refactor: simplify coverage merging with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "db40fd10a4982b79d1f55780559e76cae74dbe1d"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3",
+        "timestamp": "2026-12-28T23:53:37Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3",
+        "subject": "refactor: split snapshot updates and store with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:7a1fd845fe333433f6edea622625c9cd94a722e6",
+        "timestamp": "2026-12-29T00:22:32Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:7a1fd845fe333433f6edea622625c9cd94a722e6"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:7a1fd845fe333433f6edea622625c9cd94a722e6"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/7a1fd845fe333433f6edea622625c9cd94a722e6",
+        "subject": "refactor: split context capture and index with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "7a1fd845fe333433f6edea622625c9cd94a722e6"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:f73c93a7ef903af2da98adf5b4f17c9a281fbb34",
+        "timestamp": "2026-12-29T00:37:25Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:f73c93a7ef903af2da98adf5b4f17c9a281fbb34"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:f73c93a7ef903af2da98adf5b4f17c9a281fbb34"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/f73c93a7ef903af2da98adf5b4f17c9a281fbb34",
+        "subject": "refactor: split analysis export and its keys with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "f73c93a7ef903af2da98adf5b4f17c9a281fbb34"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:85c5dc36ab9072f61d89fdfb952c6178a1221e95",
+        "timestamp": "2026-12-29T00:51:46Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:85c5dc36ab9072f61d89fdfb952c6178a1221e95"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:85c5dc36ab9072f61d89fdfb952c6178a1221e95"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/85c5dc36ab9072f61d89fdfb952c6178a1221e95",
+        "subject": "refactor: split archive import and commands with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "85c5dc36ab9072f61d89fdfb952c6178a1221e95"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f",
+        "timestamp": "2026-12-29T01:15:29Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f",
+        "subject": "Merge pull request #38 from renanfranca/refactor/21-storage-context-and-commands",
+        "type": "commit",
+        "resource": {
+          "sha": "1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f"
+        }
+      }
+    ],
+    "digest": "19f6372a82b33f4d30ac88133c6eb543e98368a358a23b0e273e337e37b2d87d"
+  },
+  {
+    "source": "rest-events",
     "identity": "/repos/renanfranca/github-timeline/compare/4506a4c95118b246edb4aba1c0b56985a92e9c71...f98b3c5c901ae9df741fc123bfea8bbf62785ad1?page=1",
     "day": "2026-12-24",
     "capturedAt": "2026-12-25T12:45:57.189Z",
@@ -3461,6 +3737,112 @@
   },
   {
     "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/compare/d1024cfb56378ebdffedecaee0a14ac82a9e407d...2990fb8d92752fb1dfd26b78ceb9234ac3b7275f?page=1",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:47.291Z",
+    "kind": "comparison",
+    "events": [
+      {
+        "id": "event:31591421405",
+        "timestamp": "2026-12-28T15:07:19Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31591421405"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline",
+        "subject": "refs/heads/main",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/main",
+          "before": "d1024cfb56378ebdffedecaee0a14ac82a9e407d",
+          "head": "2990fb8d92752fb1dfd26b78ceb9234ac3b7275f"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:e25391f2f26780a3dca25e55943fe63f4bd27889",
+        "timestamp": "2026-12-28T14:51:22Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:e25391f2f26780a3dca25e55943fe63f4bd27889"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:e25391f2f26780a3dca25e55943fe63f4bd27889"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/e25391f2f26780a3dca25e55943fe63f4bd27889",
+        "subject": "refactor: split search normalization and enforce strict collector foundation typing",
+        "type": "commit",
+        "resource": {
+          "sha": "e25391f2f26780a3dca25e55943fe63f4bd27889"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:2990fb8d92752fb1dfd26b78ceb9234ac3b7275f",
+        "timestamp": "2026-12-28T15:07:17Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:2990fb8d92752fb1dfd26b78ceb9234ac3b7275f"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:2990fb8d92752fb1dfd26b78ceb9234ac3b7275f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/2990fb8d92752fb1dfd26b78ceb9234ac3b7275f",
+        "subject": "Merge pull request #33 from renanfranca/refactor/21-collector-foundation",
+        "type": "commit",
+        "resource": {
+          "sha": "2990fb8d92752fb1dfd26b78ceb9234ac3b7275f"
+        }
+      }
+    ],
+    "digest": "be3904d5ee85499c9052f078c470a21fefa3fd825b1f073b278d50c6cf28793d"
+  },
+  {
+    "source": "rest-events",
     "identity": "/repos/renanfranca/github-timeline/compare/d33ab6631c08f3224cd927c3396504bbe75ab81b...6981379929b51bad10059c22be6f67d04e87268f?page=1",
     "day": "2026-12-24",
     "capturedAt": "2026-12-25T12:45:56.898Z",
@@ -3598,6 +3980,180 @@
       }
     ],
     "digest": "e40144c35a8f3e7a405396f598f22f882e777d7d75c9141fa43ec2201b10f52c"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/compare/dd2afc651837d15e0bd9a3221c1f46c5e2ba5e6c...80bee4843368de324c5c87a2c8547d65ecb3f557?page=1",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:44.643Z",
+    "kind": "comparison",
+    "events": [
+      {
+        "id": "event:31635414311",
+        "timestamp": "2026-12-28T22:34:38Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31635414311"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline",
+        "subject": "refs/heads/main",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/main",
+          "before": "dd2afc651837d15e0bd9a3221c1f46c5e2ba5e6c",
+          "head": "80bee4843368de324c5c87a2c8547d65ecb3f557"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:96f98e181c37c8eeb88afc54d556156c38ec3bf5",
+        "timestamp": "2026-12-28T18:27:30Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:96f98e181c37c8eeb88afc54d556156c38ec3bf5"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:96f98e181c37c8eeb88afc54d556156c38ec3bf5"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/96f98e181c37c8eeb88afc54d556156c38ec3bf5",
+        "subject": "refactor: split known events and push normalization with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "96f98e181c37c8eeb88afc54d556156c38ec3bf5"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:f48b884dbd4b1977c19203e156e19cba555934e0",
+        "timestamp": "2026-12-28T18:39:35Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:f48b884dbd4b1977c19203e156e19cba555934e0"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:f48b884dbd4b1977c19203e156e19cba555934e0"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/f48b884dbd4b1977c19203e156e19cba555934e0",
+        "subject": "refactor: split feed event normalization with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "f48b884dbd4b1977c19203e156e19cba555934e0"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:03f1e273ddc2c5337f733fe3cde66fc110483924",
+        "timestamp": "2026-12-28T19:15:51Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:03f1e273ddc2c5337f733fe3cde66fc110483924"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:03f1e273ddc2c5337f733fe3cde66fc110483924"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/03f1e273ddc2c5337f733fe3cde66fc110483924",
+        "subject": "refactor: split acquisition and synchronization with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "03f1e273ddc2c5337f733fe3cde66fc110483924"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:80bee4843368de324c5c87a2c8547d65ecb3f557",
+        "timestamp": "2026-12-28T22:34:36Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:80bee4843368de324c5c87a2c8547d65ecb3f557"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:80bee4843368de324c5c87a2c8547d65ecb3f557"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/80bee4843368de324c5c87a2c8547d65ecb3f557",
+        "subject": "Merge pull request #36 from renanfranca/refactor/21-collection-and-normalization",
+        "type": "commit",
+        "resource": {
+          "sha": "80bee4843368de324c5c87a2c8547d65ecb3f557"
+        }
+      }
+    ],
+    "digest": "fc64d3b51070eaedfd4f282879f8631ae72a5e6a01c9ae94f190bae71f3d75b5"
   },
   {
     "source": "rest-events",
@@ -4004,6 +4560,78 @@
       "unsupported-action"
     ],
     "digest": "276691181e152fdbae3fef4ce5e9be51f8253727cae8aeba2d8886085f259e35"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/pulls/33",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:39.716Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "43fe7fb43f25e448638740d0357bb118d0973b5bb06128ea30802f7fc97521b9"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/pulls/34",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:37.995Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "d2a147515cdefe546b229388011d8b144f73258b7884d0e4b04a03daeecb6160"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/pulls/35",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:37.636Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "f4a3740bbab01abef03ee1f4b63ac9f55ef64750f8f9256a1f243825aeffb25c"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/pulls/36",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:37.454Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "91adc186b11cb58aab82cbb010feafc6b0114ad81bd472a686afd714942f57d8"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/pulls/37",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:37.291Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "9bfc86140cd074f118b0932e42c2200ff5703f902ce0e035e5d63a816c7d687f"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/pulls/38",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:37.099Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "973edeeb7595b9173ba8679d2037732965076b382e70d1462d76874a204aea2d"
   },
   {
     "source": "rest-events",
@@ -5968,6 +6596,15 @@
   },
   {
     "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-sifuture",
+    "day": "2026-12-29",
+    "capturedAt": "2026-12-29T16:18:36.434Z",
+    "kind": "detail",
+    "events": [],
+    "digest": "0a6b7b761c24f486e76e7e39eeb266222985c760c381cd8ebcd601e06b202330"
+  },
+  {
+    "source": "rest-events",
     "identity": "/repos/renanfranca/kof-sifuture/compare/00cfa6840b3f650fbf7ab6c5586dde7045498c7c...be62897c3efc09fd2471f0d7763edca9e2a51272?page=1",
     "day": "2026-12-07",
     "capturedAt": "2026-12-26T02:26:30.263Z",
@@ -7759,6 +8396,78 @@
       }
     ],
     "digest": "e4135239eb8e4b0462593685a919cce42ff8d768964a27edf07a45e28868f1a4"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-sifuture/compare/95398d372284ab8ee87e7d4e39eb68f8ec643e29...823ab2f4f1f962b406e46bb93fd964f9a4be5bff?page=1",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:46.892Z",
+    "kind": "comparison",
+    "events": [
+      {
+        "id": "event:31606682476",
+        "timestamp": "2026-12-28T15:35:47Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31606682476"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture",
+        "subject": "refs/heads/feat/ranking-enois-profile",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/feat/ranking-enois-profile",
+          "before": "95398d372284ab8ee87e7d4e39eb68f8ec643e29",
+          "head": "823ab2f4f1f962b406e46bb93fd964f9a4be5bff"
+        }
+      },
+      {
+        "id": "repo:1378454064:commit:823ab2f4f1f962b406e46bb93fd964f9a4be5bff",
+        "timestamp": "2026-12-28T15:34:10Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:823ab2f4f1f962b406e46bb93fd964f9a4be5bff"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:823ab2f4f1f962b406e46bb93fd964f9a4be5bff"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/823ab2f4f1f962b406e46bb93fd964f9a4be5bff",
+        "subject": "feat: accept one ranking field that is a name or an Énóis profile",
+        "type": "commit",
+        "resource": {
+          "sha": "823ab2f4f1f962b406e46bb93fd964f9a4be5bff"
+        }
+      }
+    ],
+    "digest": "3c80f5ffc87d3125792d9bdcc3b6ca65fb75fe92a9c855314016562c0be9e2bf"
   },
   {
     "source": "rest-events",
@@ -10370,6 +11079,30 @@
       "unsupported-action"
     ],
     "digest": "3968da4de9a253f4edadb46da6d203fbea7120828b592bf6aad6735124e071a0"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-sifuture/pulls/77",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:39.558Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "d837fdac0af3f6f991c228050e94ccab0a708213f8bdab358a9201fade21c8e0"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-sifuture/pulls/78",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:37.809Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "17094a87ba4b464f74217e410bc84139ed6e6da9576679ff6fd4263e4ec64456"
   },
   {
     "source": "rest-events",
@@ -18558,6 +19291,602 @@
       "unsupported-action"
     ],
     "digest": "fba39eacda50dde98e6c1b27d4e147a7f58fbe9eda5119f8a0d93520e8040932"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25179745043",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:33",
+        "timestamp": "2026-12-28T14:55:49Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25179745043"
+          },
+          {
+            "source": "rest-search",
+            "id": "pr_opened:33"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/33",
+        "subject": "Type and cover the collector foundation modules",
+        "type": "pr_opened",
+        "resource": {
+          "number": 33
+        }
+      }
+    ],
+    "digest": "ce54d819d3b12e0b39d74ff4ec71dcb665a7175b96182ad4cd0b489c9dae9d71"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25179784024",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:pr_opened:77",
+        "timestamp": "2026-12-28T14:56:10Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25179784024"
+          },
+          {
+            "source": "rest-search",
+            "id": "pr_opened:77"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/77",
+        "subject": "feat: accept a name or an Énóis profile link of up to 80 characters in the ranking",
+        "type": "pr_opened",
+        "resource": {
+          "number": 77
+        }
+      }
+    ],
+    "digest": "68a70ad6ff2e98d16ffd6b199a1127442d900606d0067226deff19d2f2037857"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25181062163",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "d9b5f4eef0376d13d5cb8c9df58be52fce2a731c4044a47193299599d0024d6f"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25182566398",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:issue_comment:8154954667",
+        "timestamp": "2026-12-28T15:20:15Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25182566398"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8154954667",
+        "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+        "type": "issue_comment",
+        "resource": {
+          "number": 21,
+          "id": 8154954667
+        }
+      }
+    ],
+    "digest": "9f3db36b4dffa03be1c12be178b07811ea732bf74a84e492ec87aaa15ee011d8"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25186014121",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "887bfcee10323c7f2d3d5b88955f4524b8169cf4b571d78daa8e71e1e5348587"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25188038826",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:34",
+        "timestamp": "2026-12-28T16:08:32Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25188038826"
+          },
+          {
+            "source": "rest-search",
+            "id": "pr_opened:34"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/34",
+        "subject": "Identify search repositories by their official ID",
+        "type": "pr_opened",
+        "resource": {
+          "number": 34
+        }
+      }
+    ],
+    "digest": "65dcf82f9b6c23840fae39a31e79f184763b6fef813c2eb58f999795d88a0c37"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25189004277",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "4c6bd021eff93e2b86d3147b42c6698c25db67170550f73a1b6f203b400a190f"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25190150313",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:issue_comment:8156840239",
+        "timestamp": "2026-12-28T16:26:59Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25190150313"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8156840239",
+        "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+        "type": "issue_comment",
+        "resource": {
+          "number": 21,
+          "id": 8156840239
+        }
+      }
+    ],
+    "digest": "8bda277bd70e080c87331c3d29953accd4bc982cd9e3a553eca39393eb97470d"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25191479997",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:issue_comment:8157167692",
+        "timestamp": "2026-12-28T16:38:48Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25191479997"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8157167692",
+        "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+        "type": "issue_comment",
+        "resource": {
+          "number": 21,
+          "id": 8157167692
+        }
+      }
+    ],
+    "digest": "55900e88297602a7cd3344d50c6a2e88b85c842575e94b0e0654c996b58441de"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25193341746",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:pr_opened:78",
+        "timestamp": "2026-12-28T16:55:35Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25193341746"
+          },
+          {
+            "source": "rest-search",
+            "id": "pr_opened:78"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/78",
+        "subject": "feat: publish the ranking online",
+        "type": "pr_opened",
+        "resource": {
+          "number": 78
+        }
+      }
+    ],
+    "digest": "fdee6bbd35189a001137be14748d28de5f7d213a8514d415f6c7731946157063"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25195420227",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "96cccfbef92dd702721fc38450f69aadc4b08761b4327e2ed5548bcffb3ceb34"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25198510730",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:35",
+        "timestamp": "2026-12-28T17:41:42Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25198510730"
+          },
+          {
+            "source": "rest-search",
+            "id": "pr_opened:35"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/35",
+        "subject": "Type and cover the GitHub client and archive reader",
+        "type": "pr_opened",
+        "resource": {
+          "number": 35
+        }
+      }
+    ],
+    "digest": "c6a0a165757a5593ea249b53dd31f8b9a19f33c53b0213d8f0c28f30bf5248dd"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25199424342",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "c8fcec35a85e30a33c092a8387e56bce4d8ab420391d0d9895c1225d3b77560a"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25200262833",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:issue_comment:8159328436",
+        "timestamp": "2026-12-28T17:57:39Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25200262833"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8159328436",
+        "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+        "type": "issue_comment",
+        "resource": {
+          "number": 21,
+          "id": 8159328436
+        }
+      }
+    ],
+    "digest": "9e46849814d7356d8a3a2b721146ff2b78155a5a93cb25ccdccbacad888124fa"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25210149842",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:36",
+        "timestamp": "2026-12-28T19:28:39Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25210149842"
+          },
+          {
+            "source": "rest-search",
+            "id": "pr_opened:36"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/36",
+        "subject": "Type and cover event normalization and acquisition",
+        "type": "pr_opened",
+        "resource": {
+          "number": 36
+        }
+      }
+    ],
+    "digest": "546afdaae04450d1d781b0f151fae2792df413bb49430ff2992e1d21a45a79e7"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25229138216",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "809a7d3a74c262c05927ffc1a1f6b9c50c47a6bc67fec5f94a9c4260acb2dff5"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25229826922",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:37",
+        "timestamp": "2026-12-28T22:42:07Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25229826922"
+          },
+          {
+            "source": "rest-search",
+            "id": "pr_opened:37"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/37",
+        "subject": "Keep undated search hits pending instead of stopping synchronization",
+        "type": "pr_opened",
+        "resource": {
+          "number": 37
+        }
+      }
+    ],
+    "digest": "6e343454a8119f780a0472af306bd193ca03219b8068e6dd4d78c4cd390a4e5f"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25230777905",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "000f7bc8d8d7607744691e05b3f3f838c0edcfb64be7630336c1226ec8b9ee2c"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25241529900",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:38",
+        "timestamp": "2026-12-29T00:58:17Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25241529900"
+          },
+          {
+            "source": "rest-search",
+            "id": "pr_opened:38"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/38",
+        "subject": "Type and cover storage, context and commands",
+        "type": "pr_opened",
+        "resource": {
+          "number": 38
+        }
+      }
+    ],
+    "digest": "cff58c162503065988e02c51ba89cf586a74b5d3490d3384eb1c4c77b0066805"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25242929016",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "c5ca903456f2087f3bf5c77ea6bffcd6fb9282ecdf5e62350d9059171430d4f3"
   },
   {
     "source": "rest-events",
@@ -29616,6 +30945,935 @@
     "digest": "cf4d3054f7d111e7ba6f415eec91ab3fd011b350a87cf8c376bc075ddc2d593f"
   },
   {
+    "source": "rest-events",
+    "identity": "31591421405",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31591421405",
+        "timestamp": "2026-12-28T15:07:19Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31591421405"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline",
+        "subject": "refs/heads/main",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/main",
+          "before": "d1024cfb56378ebdffedecaee0a14ac82a9e407d",
+          "head": "2990fb8d92752fb1dfd26b78ceb9234ac3b7275f"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:e25391f2f26780a3dca25e55943fe63f4bd27889",
+        "timestamp": "2026-12-28T14:51:22Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:e25391f2f26780a3dca25e55943fe63f4bd27889"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:e25391f2f26780a3dca25e55943fe63f4bd27889"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/e25391f2f26780a3dca25e55943fe63f4bd27889",
+        "subject": "refactor: split search normalization and enforce strict collector foundation typing",
+        "type": "commit",
+        "resource": {
+          "sha": "e25391f2f26780a3dca25e55943fe63f4bd27889"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:2990fb8d92752fb1dfd26b78ceb9234ac3b7275f",
+        "timestamp": "2026-12-28T15:07:17Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:2990fb8d92752fb1dfd26b78ceb9234ac3b7275f"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:2990fb8d92752fb1dfd26b78ceb9234ac3b7275f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/2990fb8d92752fb1dfd26b78ceb9234ac3b7275f",
+        "subject": "Merge pull request #33 from renanfranca/refactor/21-collector-foundation",
+        "type": "commit",
+        "resource": {
+          "sha": "2990fb8d92752fb1dfd26b78ceb9234ac3b7275f"
+        }
+      }
+    ],
+    "digest": "6fe16da9c470d1da3cab15b726a0d0aa36124667957818a87067dcda154ef484"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31601735218",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31601735218",
+        "timestamp": "2026-12-28T15:07:21Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31601735218"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline",
+        "subject": "refactor/21-collector-foundation",
+        "type": "ref_deleted",
+        "resource": {
+          "kind": "branch",
+          "ref": "refactor/21-collector-foundation"
+        }
+      }
+    ],
+    "digest": "42ef07157892d22910dba4bba9f53853f9b6964e92bdce98a65713008be7da7f"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31602910575",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31602910575",
+        "timestamp": "2026-12-28T16:17:00Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31602910575"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline",
+        "subject": "fix/21-search-repository-identity",
+        "type": "ref_deleted",
+        "resource": {
+          "kind": "branch",
+          "ref": "fix/21-search-repository-identity"
+        }
+      }
+    ],
+    "digest": "fab9dceab79717408da7101670f7624963fd09524775fed501232ffa1a74cad8"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31604816692",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31604816692",
+        "timestamp": "2026-12-28T16:55:33Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31604816692"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture",
+        "subject": "feat/publish-ranking",
+        "type": "ref_created",
+        "resource": {
+          "kind": "branch",
+          "ref": "feat/publish-ranking"
+        }
+      }
+    ],
+    "digest": "3f9e0f58a0d2a174767185ea9e5d1f1a34c2e82f853d79bb01a74218b444aa84"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31606682476",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31606682476",
+        "timestamp": "2026-12-28T15:35:47Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31606682476"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture",
+        "subject": "refs/heads/feat/ranking-enois-profile",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/feat/ranking-enois-profile",
+          "before": "95398d372284ab8ee87e7d4e39eb68f8ec643e29",
+          "head": "823ab2f4f1f962b406e46bb93fd964f9a4be5bff"
+        }
+      },
+      {
+        "id": "repo:1378454064:commit:823ab2f4f1f962b406e46bb93fd964f9a4be5bff",
+        "timestamp": "2026-12-28T15:34:10Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:823ab2f4f1f962b406e46bb93fd964f9a4be5bff"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:823ab2f4f1f962b406e46bb93fd964f9a4be5bff"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/823ab2f4f1f962b406e46bb93fd964f9a4be5bff",
+        "subject": "feat: accept one ranking field that is a name or an Énóis profile",
+        "type": "commit",
+        "resource": {
+          "sha": "823ab2f4f1f962b406e46bb93fd964f9a4be5bff"
+        }
+      }
+    ],
+    "digest": "358777cbe281c72c7c1fb0da7188ab3b9f80801dda04342abc0297090ea2431f"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31608935744",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31608935744",
+        "timestamp": "2026-12-28T19:28:38Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31608935744"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline",
+        "subject": "refactor/21-collection-and-normalization",
+        "type": "ref_created",
+        "resource": {
+          "kind": "branch",
+          "ref": "refactor/21-collection-and-normalization"
+        }
+      }
+    ],
+    "digest": "414595180ee55db6691f2694eda0c60fea0b02bf175e1d190773f628bbb54984"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31612119270",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31612119270",
+        "timestamp": "2026-12-28T16:08:31Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31612119270"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline",
+        "subject": "fix/21-search-repository-identity",
+        "type": "ref_created",
+        "resource": {
+          "kind": "branch",
+          "ref": "fix/21-search-repository-identity"
+        }
+      }
+    ],
+    "digest": "352417be3861333b568d217b84bb6ef1679970cf4211a491008e2427162379a0"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31612303767",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31612303767",
+        "timestamp": "2026-12-28T17:13:52Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31612303767"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture",
+        "subject": "refs/heads/main",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/main",
+          "before": "a0a3f99e125bafa0145b5b5782672b6c37b926b6",
+          "head": "3be428d21a03df5bcf162764143905be9bee5191"
+        }
+      }
+    ],
+    "retryable": true,
+    "gaps": [
+      "unverified-commit-comparison"
+    ],
+    "digest": "1423a19391fa11a50f197667e1bb4aa252af2e70404981736cef1f9f89a0981b"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31626124525",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31626124525",
+        "timestamp": "2026-12-28T17:18:50Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31626124525"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture",
+        "subject": "feat/publish-ranking",
+        "type": "ref_deleted",
+        "resource": {
+          "kind": "branch",
+          "ref": "feat/publish-ranking"
+        }
+      }
+    ],
+    "digest": "2b52d60d2a09031e5186f96c6700c42d686d7ed9f79519a5358b1a6cc1c9e62f"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31635414311",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31635414311",
+        "timestamp": "2026-12-28T22:34:38Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31635414311"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline",
+        "subject": "refs/heads/main",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/main",
+          "before": "dd2afc651837d15e0bd9a3221c1f46c5e2ba5e6c",
+          "head": "80bee4843368de324c5c87a2c8547d65ecb3f557"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:96f98e181c37c8eeb88afc54d556156c38ec3bf5",
+        "timestamp": "2026-12-28T18:27:30Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:96f98e181c37c8eeb88afc54d556156c38ec3bf5"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:96f98e181c37c8eeb88afc54d556156c38ec3bf5"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/96f98e181c37c8eeb88afc54d556156c38ec3bf5",
+        "subject": "refactor: split known events and push normalization with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "96f98e181c37c8eeb88afc54d556156c38ec3bf5"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:f48b884dbd4b1977c19203e156e19cba555934e0",
+        "timestamp": "2026-12-28T18:39:35Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:f48b884dbd4b1977c19203e156e19cba555934e0"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:f48b884dbd4b1977c19203e156e19cba555934e0"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/f48b884dbd4b1977c19203e156e19cba555934e0",
+        "subject": "refactor: split feed event normalization with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "f48b884dbd4b1977c19203e156e19cba555934e0"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:03f1e273ddc2c5337f733fe3cde66fc110483924",
+        "timestamp": "2026-12-28T19:15:51Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:03f1e273ddc2c5337f733fe3cde66fc110483924"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:03f1e273ddc2c5337f733fe3cde66fc110483924"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/03f1e273ddc2c5337f733fe3cde66fc110483924",
+        "subject": "refactor: split acquisition and synchronization with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "03f1e273ddc2c5337f733fe3cde66fc110483924"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:80bee4843368de324c5c87a2c8547d65ecb3f557",
+        "timestamp": "2026-12-28T22:34:36Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:80bee4843368de324c5c87a2c8547d65ecb3f557"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:80bee4843368de324c5c87a2c8547d65ecb3f557"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/80bee4843368de324c5c87a2c8547d65ecb3f557",
+        "subject": "Merge pull request #36 from renanfranca/refactor/21-collection-and-normalization",
+        "type": "commit",
+        "resource": {
+          "sha": "80bee4843368de324c5c87a2c8547d65ecb3f557"
+        }
+      }
+    ],
+    "digest": "292f137b71d5d7604a82487a102a79d71fddeffce1ab5145ca18aa4fcb3fd510"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31673762174",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31673762174",
+        "timestamp": "2026-12-28T22:42:04Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31673762174"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline",
+        "subject": "fix/undated-search-hit",
+        "type": "ref_created",
+        "resource": {
+          "kind": "branch",
+          "ref": "fix/undated-search-hit"
+        }
+      }
+    ],
+    "digest": "65806f77cbcefdae4ce2557c82c5d687e270e0a45e3757590ad37e2541efdae6"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31694253849",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:43.822Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31694253849",
+        "timestamp": "2026-12-29T01:15:31Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31694253849"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline",
+        "subject": "refs/heads/main",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/main",
+          "before": "3882dd2f8dde33af131bb6ad52f050d80a810863",
+          "head": "1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:b5da97879ef91f21e176dfd147d0d33a4b14e3d5",
+        "timestamp": "2026-12-28T23:15:57Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:b5da97879ef91f21e176dfd147d0d33a4b14e3d5"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:b5da97879ef91f21e176dfd147d0d33a4b14e3d5"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/b5da97879ef91f21e176dfd147d0d33a4b14e3d5",
+        "subject": "refactor: split evidence and snapshot storage with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "b5da97879ef91f21e176dfd147d0d33a4b14e3d5"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:db40fd10a4982b79d1f55780559e76cae74dbe1d",
+        "timestamp": "2026-12-28T23:34:56Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:db40fd10a4982b79d1f55780559e76cae74dbe1d"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:db40fd10a4982b79d1f55780559e76cae74dbe1d"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/db40fd10a4982b79d1f55780559e76cae74dbe1d",
+        "subject": "refactor: simplify coverage merging with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "db40fd10a4982b79d1f55780559e76cae74dbe1d"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3",
+        "timestamp": "2026-12-28T23:53:37Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3",
+        "subject": "refactor: split snapshot updates and store with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:7a1fd845fe333433f6edea622625c9cd94a722e6",
+        "timestamp": "2026-12-29T00:22:32Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:7a1fd845fe333433f6edea622625c9cd94a722e6"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:7a1fd845fe333433f6edea622625c9cd94a722e6"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/7a1fd845fe333433f6edea622625c9cd94a722e6",
+        "subject": "refactor: split context capture and index with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "7a1fd845fe333433f6edea622625c9cd94a722e6"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:f73c93a7ef903af2da98adf5b4f17c9a281fbb34",
+        "timestamp": "2026-12-29T00:37:25Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:f73c93a7ef903af2da98adf5b4f17c9a281fbb34"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:f73c93a7ef903af2da98adf5b4f17c9a281fbb34"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/f73c93a7ef903af2da98adf5b4f17c9a281fbb34",
+        "subject": "refactor: split analysis export and its keys with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "f73c93a7ef903af2da98adf5b4f17c9a281fbb34"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:85c5dc36ab9072f61d89fdfb952c6178a1221e95",
+        "timestamp": "2026-12-29T00:51:46Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:85c5dc36ab9072f61d89fdfb952c6178a1221e95"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:85c5dc36ab9072f61d89fdfb952c6178a1221e95"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/85c5dc36ab9072f61d89fdfb952c6178a1221e95",
+        "subject": "refactor: split archive import and commands with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "85c5dc36ab9072f61d89fdfb952c6178a1221e95"
+        }
+      },
+      {
+        "id": "repo:1503935792:commit:1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f",
+        "timestamp": "2026-12-29T01:15:29Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f",
+        "subject": "Merge pull request #38 from renanfranca/refactor/21-storage-context-and-commands",
+        "type": "commit",
+        "resource": {
+          "sha": "1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f"
+        }
+      }
+    ],
+    "digest": "2a17229a4731ada989417c8f7d7e351a46547d71b378820a7443e099f6890bb6"
+  },
+  {
     "source": "rest-search",
     "identity": "/repos/avdev4j/seed4j-mcp",
     "day": "2026-12-23",
@@ -30245,6 +32503,15 @@
     "identity": "/repos/renanfranca/enois-blog",
     "day": "2026-12-28",
     "capturedAt": "2026-12-28T16:18:02.136Z",
+    "kind": "detail",
+    "events": [],
+    "digest": "258c04fdc68e1b0a48f2ba8f1e05ce0b1daf36eb637754625853f6a058cef77d"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/enois-blog",
+    "day": "2026-12-29",
+    "capturedAt": "2026-12-29T16:18:55.000Z",
     "kind": "detail",
     "events": [],
     "digest": "258c04fdc68e1b0a48f2ba8f1e05ce0b1daf36eb637754625853f6a058cef77d"
@@ -30972,6 +33239,385 @@
       }
     ],
     "digest": "0a67b91bb8b4dee92f86cdee6bd43fe472081be9a825e9680c77d91c1f460176"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/github-timeline",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:36.010Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:38",
+        "timestamp": "2026-12-29T00:58:17Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:38"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/38",
+        "subject": "Type and cover storage, context and commands",
+        "type": "pr_opened",
+        "resource": {
+          "number": 38
+        }
+      },
+      {
+        "id": "repo:1503935792:pr_opened:37",
+        "timestamp": "2026-12-28T22:42:07Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:37"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/37",
+        "subject": "Keep undated search hits pending instead of stopping synchronization",
+        "type": "pr_opened",
+        "resource": {
+          "number": 37
+        }
+      },
+      {
+        "id": "repo:1503935792:pr_opened:36",
+        "timestamp": "2026-12-28T19:28:39Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:36"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/36",
+        "subject": "Type and cover event normalization and acquisition",
+        "type": "pr_opened",
+        "resource": {
+          "number": 36
+        }
+      },
+      {
+        "id": "repo:1503935792:pr_opened:35",
+        "timestamp": "2026-12-28T17:41:42Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:35"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/35",
+        "subject": "Type and cover the GitHub client and archive reader",
+        "type": "pr_opened",
+        "resource": {
+          "number": 35
+        }
+      },
+      {
+        "id": "repo:1503935792:pr_opened:34",
+        "timestamp": "2026-12-28T16:08:32Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:34"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/34",
+        "subject": "Identify search repositories by their official ID",
+        "type": "pr_opened",
+        "resource": {
+          "number": 34
+        }
+      },
+      {
+        "id": "repo:1503935792:pr_opened:33",
+        "timestamp": "2026-12-28T14:55:49Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:33"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/33",
+        "subject": "Type and cover the collector foundation modules",
+        "type": "pr_opened",
+        "resource": {
+          "number": 33
+        }
+      },
+      {
+        "id": "repo:1503935792:pr_merged:38",
+        "timestamp": "2026-12-29T01:15:30Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:38"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/38",
+        "subject": "Type and cover storage, context and commands",
+        "type": "pr_merged",
+        "resource": {
+          "number": 38
+        }
+      },
+      {
+        "id": "repo:1503935792:pr_merged:37",
+        "timestamp": "2026-12-28T22:52:33Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:37"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/37",
+        "subject": "Keep undated search hits pending instead of stopping synchronization",
+        "type": "pr_merged",
+        "resource": {
+          "number": 37
+        }
+      },
+      {
+        "id": "repo:1503935792:pr_merged:36",
+        "timestamp": "2026-12-28T22:34:37Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:36"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/36",
+        "subject": "Type and cover event normalization and acquisition",
+        "type": "pr_merged",
+        "resource": {
+          "number": 36
+        }
+      },
+      {
+        "id": "repo:1503935792:pr_merged:35",
+        "timestamp": "2026-12-28T17:50:00Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:35"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/35",
+        "subject": "Type and cover the GitHub client and archive reader",
+        "type": "pr_merged",
+        "resource": {
+          "number": 35
+        }
+      },
+      {
+        "id": "repo:1503935792:pr_merged:34",
+        "timestamp": "2026-12-28T16:16:57Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:34"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/34",
+        "subject": "Identify search repositories by their official ID",
+        "type": "pr_merged",
+        "resource": {
+          "number": 34
+        }
+      },
+      {
+        "id": "repo:1503935792:pr_merged:33",
+        "timestamp": "2026-12-28T15:07:18Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:33"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/33",
+        "subject": "Type and cover the collector foundation modules",
+        "type": "pr_merged",
+        "resource": {
+          "number": 33
+        }
+      }
+    ],
+    "digest": "278a0b25ba8279967fe5d3a56088feed6035e73d43afe8e4d219ec77026e26be"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/github-timeline",
+    "day": "2026-12-29",
+    "capturedAt": "2026-12-29T16:18:36.010Z",
+    "kind": "detail",
+    "events": [],
+    "digest": "278a0b25ba8279967fe5d3a56088feed6035e73d43afe8e4d219ec77026e26be"
   },
   {
     "source": "rest-search",
@@ -31958,6 +34604,246 @@
       }
     ],
     "digest": "276691181e152fdbae3fef4ce5e9be51f8253727cae8aeba2d8886085f259e35"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/github-timeline/pulls/33",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:39.716Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_merged:33",
+        "timestamp": "2026-12-28T15:07:18Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:33"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/33",
+        "subject": "Type and cover the collector foundation modules",
+        "type": "pr_merged",
+        "resource": {
+          "number": 33
+        }
+      }
+    ],
+    "digest": "43fe7fb43f25e448638740d0357bb118d0973b5bb06128ea30802f7fc97521b9"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/github-timeline/pulls/34",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:37.995Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_merged:34",
+        "timestamp": "2026-12-28T16:16:57Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:34"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/34",
+        "subject": "Identify search repositories by their official ID",
+        "type": "pr_merged",
+        "resource": {
+          "number": 34
+        }
+      }
+    ],
+    "digest": "d2a147515cdefe546b229388011d8b144f73258b7884d0e4b04a03daeecb6160"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/github-timeline/pulls/35",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:37.636Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_merged:35",
+        "timestamp": "2026-12-28T17:50:00Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:35"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/35",
+        "subject": "Type and cover the GitHub client and archive reader",
+        "type": "pr_merged",
+        "resource": {
+          "number": 35
+        }
+      }
+    ],
+    "digest": "f4a3740bbab01abef03ee1f4b63ac9f55ef64750f8f9256a1f243825aeffb25c"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/github-timeline/pulls/36",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:37.454Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_merged:36",
+        "timestamp": "2026-12-28T22:34:37Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:36"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/36",
+        "subject": "Type and cover event normalization and acquisition",
+        "type": "pr_merged",
+        "resource": {
+          "number": 36
+        }
+      }
+    ],
+    "digest": "91adc186b11cb58aab82cbb010feafc6b0114ad81bd472a686afd714942f57d8"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/github-timeline/pulls/37",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:37.291Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_merged:37",
+        "timestamp": "2026-12-28T22:52:33Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:37"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/37",
+        "subject": "Keep undated search hits pending instead of stopping synchronization",
+        "type": "pr_merged",
+        "resource": {
+          "number": 37
+        }
+      }
+    ],
+    "digest": "9bfc86140cd074f118b0932e42c2200ff5703f902ce0e035e5d63a816c7d687f"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/github-timeline/pulls/38",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:37.099Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_merged:38",
+        "timestamp": "2026-12-29T01:15:30Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:38"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/38",
+        "subject": "Type and cover storage, context and commands",
+        "type": "pr_merged",
+        "resource": {
+          "number": 38
+        }
+      }
+    ],
+    "digest": "973edeeb7595b9173ba8679d2037732965076b382e70d1462d76874a204aea2d"
   },
   {
     "source": "rest-search",
@@ -35167,6 +38053,136 @@
     "kind": "detail",
     "events": [],
     "digest": "0502266c339707c800fd00913ded0051e2faa80273a61d90722ee357947ef5cd"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/kof-sifuture",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:36.434Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:1378454064:pr_opened:78",
+        "timestamp": "2026-12-28T16:55:35Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:78"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/78",
+        "subject": "feat: publish the ranking online",
+        "type": "pr_opened",
+        "resource": {
+          "number": 78
+        }
+      },
+      {
+        "id": "repo:1378454064:pr_opened:77",
+        "timestamp": "2026-12-28T14:56:10Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:77"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/77",
+        "subject": "feat: accept a name or an Énóis profile link of up to 80 characters in the ranking",
+        "type": "pr_opened",
+        "resource": {
+          "number": 77
+        }
+      },
+      {
+        "id": "repo:1378454064:pr_merged:78",
+        "timestamp": "2026-12-28T17:13:51Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:78"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/78",
+        "subject": "feat: publish the ranking online",
+        "type": "pr_merged",
+        "resource": {
+          "number": 78
+        }
+      },
+      {
+        "id": "repo:1378454064:pr_merged:77",
+        "timestamp": "2026-12-28T15:50:46Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:77"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/77",
+        "subject": "feat: accept a name or an Énóis profile link of up to 80 characters in the ranking",
+        "type": "pr_merged",
+        "resource": {
+          "number": 77
+        }
+      }
+    ],
+    "digest": "0a6b7b761c24f486e76e7e39eeb266222985c760c381cd8ebcd601e06b202330"
   },
   {
     "source": "rest-search",
@@ -39205,6 +42221,86 @@
   },
   {
     "source": "rest-search",
+    "identity": "/repos/renanfranca/kof-sifuture/pulls/77",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:39.558Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:1378454064:pr_merged:77",
+        "timestamp": "2026-12-28T15:50:46Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:77"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/77",
+        "subject": "feat: accept a name or an Énóis profile link of up to 80 characters in the ranking",
+        "type": "pr_merged",
+        "resource": {
+          "number": 77
+        }
+      }
+    ],
+    "digest": "d837fdac0af3f6f991c228050e94ccab0a708213f8bdab358a9201fade21c8e0"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/kof-sifuture/pulls/78",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:37.809Z",
+    "kind": "detail",
+    "events": [
+      {
+        "id": "repo:1378454064:pr_merged:78",
+        "timestamp": "2026-12-28T17:13:51Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:78"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/78",
+        "subject": "feat: publish the ranking online",
+        "type": "pr_merged",
+        "resource": {
+          "number": 78
+        }
+      }
+    ],
+    "digest": "17094a87ba4b464f74217e410bc84139ed6e6da9576679ff6fd4263e4ec64456"
+  },
+  {
+    "source": "rest-search",
     "identity": "/repos/renanfranca/renanfranca.github.io",
     "day": "2026-12-23",
     "capturedAt": "2026-12-23T19:52:09.102Z",
@@ -39801,6 +42897,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/enois-blog:06ce9fa0e394245d1e5008e2f6dc3d7e024b5461",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1510737093:commit:06ce9fa0e394245d1e5008e2f6dc3d7e024b5461",
+        "timestamp": "2026-12-28T03:22:14Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1510737093,
+          "name": "renanfranca/enois-blog"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:06ce9fa0e394245d1e5008e2f6dc3d7e024b5461"
+          }
+        ],
+        "url": "https://github.com/renanfranca/enois-blog/commit/06ce9fa0e394245d1e5008e2f6dc3d7e024b5461",
+        "subject": "feat: archive early adopter post and confirm KofScript on blog",
+        "type": "commit",
+        "resource": {
+          "sha": "06ce9fa0e394245d1e5008e2f6dc3d7e024b5461"
+        }
+      }
+    ],
+    "digest": "39ffc85f4266e0f5005293db2d83ca6059eb56d065517dfa3ac3d88b70d170a3"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/enois-blog:8df88d512a68fd961d4b032b109c4abb2a07a979",
     "day": "2026-12-25",
     "capturedAt": "2026-12-26T11:06:47.841Z",
@@ -39958,6 +43094,46 @@
       }
     ],
     "digest": "b2e4a80684e39c3c75885ce97c02315fd9b5cc16f61bd99a3664654b118c3105"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:03f1e273ddc2c5337f733fe3cde66fc110483924",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:03f1e273ddc2c5337f733fe3cde66fc110483924",
+        "timestamp": "2026-12-28T19:15:51Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:03f1e273ddc2c5337f733fe3cde66fc110483924"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/03f1e273ddc2c5337f733fe3cde66fc110483924",
+        "subject": "refactor: split acquisition and synchronization with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "03f1e273ddc2c5337f733fe3cde66fc110483924"
+        }
+      }
+    ],
+    "digest": "ffc68fe2b3b83951d7ee2f27e21ced051b40517e1018f82ebe7198c8506b1382"
   },
   {
     "source": "rest-search",
@@ -40484,6 +43660,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f",
+        "timestamp": "2026-12-29T01:15:29Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f",
+        "subject": "Merge pull request #38 from renanfranca/refactor/21-storage-context-and-commands",
+        "type": "commit",
+        "resource": {
+          "sha": "1c26f1b3adf40c7a89909d9dc569c6a5c7426b8f"
+        }
+      }
+    ],
+    "digest": "f1fe53a6b799363fbded75fbade68c47c2c62e198a3bf93ed785fd0ad616e63b"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:20549c93cc62de327b9c0e9abb7ce564ad6e771b",
     "day": "2026-12-20",
     "capturedAt": "2026-12-21T15:56:52.874Z",
@@ -40521,6 +43737,46 @@
       }
     ],
     "digest": "798b5ac29db73b85f4394bb52ed0823db8cae908df885ec0889922321098f5b1"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:2990fb8d92752fb1dfd26b78ceb9234ac3b7275f",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:2990fb8d92752fb1dfd26b78ceb9234ac3b7275f",
+        "timestamp": "2026-12-28T15:07:17Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:2990fb8d92752fb1dfd26b78ceb9234ac3b7275f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/2990fb8d92752fb1dfd26b78ceb9234ac3b7275f",
+        "subject": "Merge pull request #33 from renanfranca/refactor/21-collector-foundation",
+        "type": "commit",
+        "resource": {
+          "sha": "2990fb8d92752fb1dfd26b78ceb9234ac3b7275f"
+        }
+      }
+    ],
+    "digest": "5d8ec387485512034a383b52f7f03eb26feae38656b0c6975ed846e927d2ac57"
   },
   {
     "source": "rest-search",
@@ -40721,6 +43977,46 @@
       }
     ],
     "digest": "e31148808109bfe18afb22eeb214c76ef2cc6de028f9e0f97221304a99d267bb"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:3882dd2f8dde33af131bb6ad52f050d80a810863",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:3882dd2f8dde33af131bb6ad52f050d80a810863",
+        "timestamp": "2026-12-28T22:52:33Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:3882dd2f8dde33af131bb6ad52f050d80a810863"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/3882dd2f8dde33af131bb6ad52f050d80a810863",
+        "subject": "Merge pull request #37 from renanfranca/fix/undated-search-hit",
+        "type": "commit",
+        "resource": {
+          "sha": "3882dd2f8dde33af131bb6ad52f050d80a810863"
+        }
+      }
+    ],
+    "digest": "8cf5486b49286aeab7c201161f2d672a11ba1952b040f65f06599eefa478ae9f"
   },
   {
     "source": "rest-search",
@@ -40967,6 +44263,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:4560373d235f851ef47a4def24f262c8725d893e",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:4560373d235f851ef47a4def24f262c8725d893e",
+        "timestamp": "2026-12-28T17:39:21Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:4560373d235f851ef47a4def24f262c8725d893e"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/4560373d235f851ef47a4def24f262c8725d893e",
+        "subject": "refactor: split GitHub client and enforce strict archive and response typing",
+        "type": "commit",
+        "resource": {
+          "sha": "4560373d235f851ef47a4def24f262c8725d893e"
+        }
+      }
+    ],
+    "digest": "b7b5f5fcf79a0b63f12fbe505d1d928724ddd6d4a43d1cb7cb653f7758c6e150"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:46a197dc3a17778002b7a6c61058ba79496a62b5",
     "day": "2026-12-21",
     "capturedAt": "2026-12-22T18:01:46.590Z",
@@ -41044,6 +44380,46 @@
       }
     ],
     "digest": "da0dba44ff4d08e6c35a4978732067a4fc5670446ce08c0567ec206784214945"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:501473ba2743d2c349d92f3bd883c1d3e0c3f27b",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:501473ba2743d2c349d92f3bd883c1d3e0c3f27b",
+        "timestamp": "2026-12-29T02:37:30Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:501473ba2743d2c349d92f3bd883c1d3e0c3f27b"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/501473ba2743d2c349d92f3bd883c1d3e0c3f27b",
+        "subject": "test: give context, selection and calendar cases their own names",
+        "type": "commit",
+        "resource": {
+          "sha": "501473ba2743d2c349d92f3bd883c1d3e0c3f27b"
+        }
+      }
+    ],
+    "digest": "a7240b34fabf491d8a740e036a6c1c534dc4112e8079c0c97a4490022f36738c"
   },
   {
     "source": "rest-search",
@@ -41613,6 +44989,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3",
+        "timestamp": "2026-12-28T23:53:37Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3",
+        "subject": "refactor: split snapshot updates and store with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "6d2ae996a55e6e9d51c8f52d7d9dc9b22701a9e3"
+        }
+      }
+    ],
+    "digest": "f3559a3a58bdf4d4a8bbd334a496877b1d401876739922236a43e4f23368700f"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:6da012ed06ab678750d8e26716747a19499d293d",
     "day": "2026-12-23",
     "capturedAt": "2026-12-24T15:05:11.486Z",
@@ -41650,6 +45066,46 @@
       }
     ],
     "digest": "3ac8959e6ba07561bc60011cdcb2789a46e0d0df59f233d92c5c9c4760215950"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:6dfc3aa86efa879b01f4efc3589eb0279ec522fa",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:6dfc3aa86efa879b01f4efc3589eb0279ec522fa",
+        "timestamp": "2026-12-29T01:54:40Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:6dfc3aa86efa879b01f4efc3589eb0279ec522fa"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/6dfc3aa86efa879b01f4efc3589eb0279ec522fa",
+        "subject": "feat: add the six test design rules",
+        "type": "commit",
+        "resource": {
+          "sha": "6dfc3aa86efa879b01f4efc3589eb0279ec522fa"
+        }
+      }
+    ],
+    "digest": "c3f0997d00790dfb72ca38b7ff200b8b80853dba069f3c253cc47e6b137c4ec4"
   },
   {
     "source": "rest-search",
@@ -41853,6 +45309,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:77865ae327ef0c3d7eba69ad4b23b43c1436511a",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:77865ae327ef0c3d7eba69ad4b23b43c1436511a",
+        "timestamp": "2026-12-28T22:36:37Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:77865ae327ef0c3d7eba69ad4b23b43c1436511a"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/77865ae327ef0c3d7eba69ad4b23b43c1436511a",
+        "subject": "fix: keep undated search hits pending instead of stopping synchronization",
+        "type": "commit",
+        "resource": {
+          "sha": "77865ae327ef0c3d7eba69ad4b23b43c1436511a"
+        }
+      }
+    ],
+    "digest": "c54b8b677ea271735d9764799112b4241fff9bd0f50f3c027cdab0becff13e09"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:78be54fe89ec9b03889a4b210b217a34a004ae70",
     "day": "2026-12-24",
     "capturedAt": "2026-12-25T12:45:53.188Z",
@@ -41890,6 +45386,46 @@
       }
     ],
     "digest": "d4c915c06b5cf2e16068742b5a072e449688615d12acb2a77c900cc561e5cad4"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:7a1fd845fe333433f6edea622625c9cd94a722e6",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:7a1fd845fe333433f6edea622625c9cd94a722e6",
+        "timestamp": "2026-12-29T00:22:32Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:7a1fd845fe333433f6edea622625c9cd94a722e6"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/7a1fd845fe333433f6edea622625c9cd94a722e6",
+        "subject": "refactor: split context capture and index with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "7a1fd845fe333433f6edea622625c9cd94a722e6"
+        }
+      }
+    ],
+    "digest": "31a89e6a63725181f03e06024ee505afc3652ddcd663b3d43279f28000e4fe86"
   },
   {
     "source": "rest-search",
@@ -41973,6 +45509,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:80bee4843368de324c5c87a2c8547d65ecb3f557",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:80bee4843368de324c5c87a2c8547d65ecb3f557",
+        "timestamp": "2026-12-28T22:34:36Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:80bee4843368de324c5c87a2c8547d65ecb3f557"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/80bee4843368de324c5c87a2c8547d65ecb3f557",
+        "subject": "Merge pull request #36 from renanfranca/refactor/21-collection-and-normalization",
+        "type": "commit",
+        "resource": {
+          "sha": "80bee4843368de324c5c87a2c8547d65ecb3f557"
+        }
+      }
+    ],
+    "digest": "7cbb2ec770c47cc03251ac75dc14f44c568c7994294c0b8edbe201d3ee74d332"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:82af6c050b4644bd856f377a65173466286c1fdc",
     "day": "2026-12-23",
     "capturedAt": "2026-12-24T15:00:22.305Z",
@@ -42050,6 +45626,46 @@
       }
     ],
     "digest": "f9211f6e012c696e0ef72c5e936dd1629548ec6fb537cf7b5420ec1c38ee2a70"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:85c5dc36ab9072f61d89fdfb952c6178a1221e95",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:85c5dc36ab9072f61d89fdfb952c6178a1221e95",
+        "timestamp": "2026-12-29T00:51:46Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:85c5dc36ab9072f61d89fdfb952c6178a1221e95"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/85c5dc36ab9072f61d89fdfb952c6178a1221e95",
+        "subject": "refactor: split archive import and commands with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "85c5dc36ab9072f61d89fdfb952c6178a1221e95"
+        }
+      }
+    ],
+    "digest": "0ff6f42814a591c9af54cd8393715b194ab98589f05873513c6b7f3cdb9ff365"
   },
   {
     "source": "rest-search",
@@ -42296,6 +45912,86 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:9596293a73ed352f798c9d64985781522d4309c0",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:9596293a73ed352f798c9d64985781522d4309c0",
+        "timestamp": "2026-12-29T02:28:37Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:9596293a73ed352f798c9d64985781522d4309c0"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/9596293a73ed352f798c9d64985781522d4309c0",
+        "subject": "test: name the setup of storage, removal and import tests",
+        "type": "commit",
+        "resource": {
+          "sha": "9596293a73ed352f798c9d64985781522d4309c0"
+        }
+      }
+    ],
+    "digest": "b7f92aeff5599500c47fa19ccdd6a3a613eed58229d2a37683941aee1bdc0abf"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:96f98e181c37c8eeb88afc54d556156c38ec3bf5",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:96f98e181c37c8eeb88afc54d556156c38ec3bf5",
+        "timestamp": "2026-12-28T18:27:30Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:96f98e181c37c8eeb88afc54d556156c38ec3bf5"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/96f98e181c37c8eeb88afc54d556156c38ec3bf5",
+        "subject": "refactor: split known events and push normalization with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "96f98e181c37c8eeb88afc54d556156c38ec3bf5"
+        }
+      }
+    ],
+    "digest": "b32d6a2bf49935e14a27d6d42a28f1045fe7b3136082f531aa4726d0a65a1181"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:9901365b43108e43316df83cc8b52e674f42d2ef",
     "day": "2026-12-23",
     "capturedAt": "2026-12-24T15:00:22.305Z",
@@ -42496,6 +46192,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:b5da97879ef91f21e176dfd147d0d33a4b14e3d5",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:b5da97879ef91f21e176dfd147d0d33a4b14e3d5",
+        "timestamp": "2026-12-28T23:15:57Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:b5da97879ef91f21e176dfd147d0d33a4b14e3d5"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/b5da97879ef91f21e176dfd147d0d33a4b14e3d5",
+        "subject": "refactor: split evidence and snapshot storage with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "b5da97879ef91f21e176dfd147d0d33a4b14e3d5"
+        }
+      }
+    ],
+    "digest": "a5c7be4070c12603e437063c9628b60ffbf01e959f793b8bec4885182122de5f"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:b874ce7aafd2babecd36f51019cb8c328a9e4c6d",
     "day": "2026-12-27",
     "capturedAt": "2026-12-28T16:17:32.269Z",
@@ -42613,6 +46349,46 @@
       }
     ],
     "digest": "5e96cb36b5620691664b448d698f362351ad3cb33e272f54b85efd29532742f2"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:b985f74ac56e82923d7b26298927f3e0569890bc",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:b985f74ac56e82923d7b26298927f3e0569890bc",
+        "timestamp": "2026-12-28T16:16:56Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:b985f74ac56e82923d7b26298927f3e0569890bc"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/b985f74ac56e82923d7b26298927f3e0569890bc",
+        "subject": "Merge pull request #34 from renanfranca/fix/21-search-repository-identity",
+        "type": "commit",
+        "resource": {
+          "sha": "b985f74ac56e82923d7b26298927f3e0569890bc"
+        }
+      }
+    ],
+    "digest": "13e635c70a4263ee42307dc74dfd7183ac4bab3e3f4f4613d9cc2330c1c57881"
   },
   {
     "source": "rest-search",
@@ -43056,6 +46832,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:c588fb0e93872dbd158898466da496e41663c1d1",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:c588fb0e93872dbd158898466da496e41663c1d1",
+        "timestamp": "2026-12-29T02:12:42Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:c588fb0e93872dbd158898466da496e41663c1d1"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/c588fb0e93872dbd158898466da496e41663c1d1",
+        "subject": "test: answer GitHub requests from route tables",
+        "type": "commit",
+        "resource": {
+          "sha": "c588fb0e93872dbd158898466da496e41663c1d1"
+        }
+      }
+    ],
+    "digest": "78a0eb924deeb3310e599184e02466e16752972aa0e11e830dbf1fc556e0e51a"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:ce15c8846332de68bf684d942c36fe5f6104f29c",
     "day": "2026-12-26",
     "capturedAt": "2026-12-27T12:45:22.907Z",
@@ -43133,6 +46949,86 @@
       }
     ],
     "digest": "90b66e21bf7d0d57fe12f31d5f6a60aace897598d1cd61c8656ab4e41da2d1a4"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:d1d27d0e86752cd9afe76160040deff62a60042f",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:d1d27d0e86752cd9afe76160040deff62a60042f",
+        "timestamp": "2026-12-29T02:48:33Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:d1d27d0e86752cd9afe76160040deff62a60042f"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/d1d27d0e86752cd9afe76160040deff62a60042f",
+        "subject": "test: build each interface test from its own page and feed",
+        "type": "commit",
+        "resource": {
+          "sha": "d1d27d0e86752cd9afe76160040deff62a60042f"
+        }
+      }
+    ],
+    "digest": "054b3126986349eab9fabbd4bdaf33717b18629b98e837a3ec069dd158a76b00"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:d28ffa0ad7509d67092dfb03737391af9e93bde1",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:d28ffa0ad7509d67092dfb03737391af9e93bde1",
+        "timestamp": "2026-12-28T16:06:50Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:d28ffa0ad7509d67092dfb03737391af9e93bde1"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/d28ffa0ad7509d67092dfb03737391af9e93bde1",
+        "subject": "fix: identify search repositories by official id instead of a known name",
+        "type": "commit",
+        "resource": {
+          "sha": "d28ffa0ad7509d67092dfb03737391af9e93bde1"
+        }
+      }
+    ],
+    "digest": "9bd204a61bbea442daf74e43d538b4a114f1b733acf15eadd59642f45b1a02cf"
   },
   {
     "source": "rest-search",
@@ -43216,6 +47112,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:db40fd10a4982b79d1f55780559e76cae74dbe1d",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:db40fd10a4982b79d1f55780559e76cae74dbe1d",
+        "timestamp": "2026-12-28T23:34:56Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:db40fd10a4982b79d1f55780559e76cae74dbe1d"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/db40fd10a4982b79d1f55780559e76cae74dbe1d",
+        "subject": "refactor: simplify coverage merging with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "db40fd10a4982b79d1f55780559e76cae74dbe1d"
+        }
+      }
+    ],
+    "digest": "2a5bdd50fabd657839704a65228bf62fa20380d18c90fcbb8589aee4297fa14c"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:dc14781444b9cd8f2e0d3efe62df76378cb65c76",
     "day": "2026-12-21",
     "capturedAt": "2026-12-22T18:01:46.590Z",
@@ -43296,6 +47232,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:dd2afc651837d15e0bd9a3221c1f46c5e2ba5e6c",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:dd2afc651837d15e0bd9a3221c1f46c5e2ba5e6c",
+        "timestamp": "2026-12-28T17:49:59Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:dd2afc651837d15e0bd9a3221c1f46c5e2ba5e6c"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/dd2afc651837d15e0bd9a3221c1f46c5e2ba5e6c",
+        "subject": "Merge pull request #35 from renanfranca/refactor/21-github-client-and-archive",
+        "type": "commit",
+        "resource": {
+          "sha": "dd2afc651837d15e0bd9a3221c1f46c5e2ba5e6c"
+        }
+      }
+    ],
+    "digest": "586949a551faa4bdb69969e1f4ab054b88996ae10fa9c3df9a271b5092269b84"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:de54a6802eddb92eb6910e741254b003dbf6c5a2",
     "day": "2026-12-27",
     "capturedAt": "2026-12-28T16:17:32.269Z",
@@ -43373,6 +47349,46 @@
       }
     ],
     "digest": "59e30b097a3f63dfa88b46fcf980ee07a83bb6af9d851f38da7e1b751ea16a81"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:e25391f2f26780a3dca25e55943fe63f4bd27889",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:e25391f2f26780a3dca25e55943fe63f4bd27889",
+        "timestamp": "2026-12-28T14:51:22Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:e25391f2f26780a3dca25e55943fe63f4bd27889"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/e25391f2f26780a3dca25e55943fe63f4bd27889",
+        "subject": "refactor: split search normalization and enforce strict collector foundation typing",
+        "type": "commit",
+        "resource": {
+          "sha": "e25391f2f26780a3dca25e55943fe63f4bd27889"
+        }
+      }
+    ],
+    "digest": "55b4b95ba34c3ea6b599e42d7d083dbcf3854a2369dcdfa5b412c5536aac21b4"
   },
   {
     "source": "rest-search",
@@ -43656,6 +47672,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:f48b884dbd4b1977c19203e156e19cba555934e0",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:f48b884dbd4b1977c19203e156e19cba555934e0",
+        "timestamp": "2026-12-28T18:39:35Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:f48b884dbd4b1977c19203e156e19cba555934e0"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/f48b884dbd4b1977c19203e156e19cba555934e0",
+        "subject": "refactor: split feed event normalization with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "f48b884dbd4b1977c19203e156e19cba555934e0"
+        }
+      }
+    ],
+    "digest": "5b46a5632a934071f52f41d1e923a73d9a3dcae16cfe7ba25ef6e01156ef23db"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:f48c34ed9238b0ce88d0825418c0a72d40bf0059",
     "day": "2026-12-26",
     "capturedAt": "2026-12-27T12:45:22.907Z",
@@ -43736,6 +47792,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:f73c93a7ef903af2da98adf5b4f17c9a281fbb34",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:f73c93a7ef903af2da98adf5b4f17c9a281fbb34",
+        "timestamp": "2026-12-29T00:37:25Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:f73c93a7ef903af2da98adf5b4f17c9a281fbb34"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/f73c93a7ef903af2da98adf5b4f17c9a281fbb34",
+        "subject": "refactor: split analysis export and its keys with strict typing",
+        "type": "commit",
+        "resource": {
+          "sha": "f73c93a7ef903af2da98adf5b4f17c9a281fbb34"
+        }
+      }
+    ],
+    "digest": "60771a55fb9a9ddb6a7d1dd152b6717b02db0aa9bd73c4cb54f3acc87b0e8d42"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/github-timeline:f98b3c5c901ae9df741fc123bfea8bbf62785ad1",
     "day": "2026-12-24",
     "capturedAt": "2026-12-25T12:45:53.188Z",
@@ -43813,6 +47909,46 @@
       }
     ],
     "digest": "2731d72c17250098bbc601e924c1c614ff2f95dbcc599da401d58b1c9bec5437"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/github-timeline:fea7127b822e32418a7761623f4e20b3ec9231c5",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:commit:fea7127b822e32418a7761623f4e20b3ec9231c5",
+        "timestamp": "2026-12-28T16:07:59Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:fea7127b822e32418a7761623f4e20b3ec9231c5"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/commit/fea7127b822e32418a7761623f4e20b3ec9231c5",
+        "subject": "chore: revert timeline data collected without repository ids",
+        "type": "commit",
+        "resource": {
+          "sha": "fea7127b822e32418a7761623f4e20b3ec9231c5"
+        }
+      }
+    ],
+    "digest": "ebd6a0f2fc4aeafbed7b66011f73b74d71fa354760331e9dc4010340c1bc1a62"
   },
   {
     "source": "rest-search",
@@ -45025,6 +49161,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/kof-sifuture:3be428d21a03df5bcf162764143905be9bee5191",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:commit:3be428d21a03df5bcf162764143905be9bee5191",
+        "timestamp": "2026-12-28T17:13:51Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:3be428d21a03df5bcf162764143905be9bee5191"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/3be428d21a03df5bcf162764143905be9bee5191",
+        "subject": "Merge pull request #78 from renanfranca/feat/publish-ranking",
+        "type": "commit",
+        "resource": {
+          "sha": "3be428d21a03df5bcf162764143905be9bee5191"
+        }
+      }
+    ],
+    "digest": "f6b73bf8eeb6b8d47e6feff84c856b4d88b6356a68c1150c1a0dd66fa001a6f4"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/kof-sifuture:3e7a145aa844895b8ff2a5444520c5cc185bf839",
     "day": "2026-12-27",
     "capturedAt": "2026-12-28T16:17:32.269Z",
@@ -45625,6 +49801,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/kof-sifuture:7183b1ef91f25f7cf1c44f49eaf1849964d2bfe9",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:commit:7183b1ef91f25f7cf1c44f49eaf1849964d2bfe9",
+        "timestamp": "2026-12-28T14:34:55Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:7183b1ef91f25f7cf1c44f49eaf1849964d2bfe9"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/7183b1ef91f25f7cf1c44f49eaf1849964d2bfe9",
+        "subject": "test: cover an entry with both name and username",
+        "type": "commit",
+        "resource": {
+          "sha": "7183b1ef91f25f7cf1c44f49eaf1849964d2bfe9"
+        }
+      }
+    ],
+    "digest": "31b0ff9bc9d415532300195de2ca7619ef5da583982408edd729d6370a76a309"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/kof-sifuture:7a1969f289ba32e79924df391468e5c8d5c01215",
     "day": "2026-12-27",
     "capturedAt": "2026-12-28T16:17:32.269Z",
@@ -45748,6 +49964,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/kof-sifuture:823ab2f4f1f962b406e46bb93fd964f9a4be5bff",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:commit:823ab2f4f1f962b406e46bb93fd964f9a4be5bff",
+        "timestamp": "2026-12-28T15:34:10Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:823ab2f4f1f962b406e46bb93fd964f9a4be5bff"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/823ab2f4f1f962b406e46bb93fd964f9a4be5bff",
+        "subject": "feat: accept one ranking field that is a name or an Énóis profile",
+        "type": "commit",
+        "resource": {
+          "sha": "823ab2f4f1f962b406e46bb93fd964f9a4be5bff"
+        }
+      }
+    ],
+    "digest": "01a971fba316e870d9aeb76b9fcdc3c4ab6148f3663dcf01ee252137aa1c8616"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/kof-sifuture:882a98c25ea51eb73e1d71853f7a152be7f3bab9",
     "day": "2026-12-21",
     "capturedAt": "2026-12-22T18:01:46.590Z",
@@ -45828,6 +50084,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/kof-sifuture:8fcb8aed009570c3a99d24c82d92423fc460f5aa",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:commit:8fcb8aed009570c3a99d24c82d92423fc460f5aa",
+        "timestamp": "2026-12-28T16:52:43Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:8fcb8aed009570c3a99d24c82d92423fc460f5aa"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/8fcb8aed009570c3a99d24c82d92423fc460f5aa",
+        "subject": "feat: publish the ranking online with a send limit and an entry removal command",
+        "type": "commit",
+        "resource": {
+          "sha": "8fcb8aed009570c3a99d24c82d92423fc460f5aa"
+        }
+      }
+    ],
+    "digest": "99667cf764970346e74feb961edcfbb895816750dc3ea6cc078a50aab2e1a7bb"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/kof-sifuture:94ea99464301619768150c866929306fa09f3d07",
     "day": "2026-12-20",
     "capturedAt": "2026-12-21T15:56:52.874Z",
@@ -45871,6 +50167,46 @@
   },
   {
     "source": "rest-search",
+    "identity": "commit:renanfranca/kof-sifuture:95398d372284ab8ee87e7d4e39eb68f8ec643e29",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:commit:95398d372284ab8ee87e7d4e39eb68f8ec643e29",
+        "timestamp": "2026-12-28T14:44:51Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:95398d372284ab8ee87e7d4e39eb68f8ec643e29"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/95398d372284ab8ee87e7d4e39eb68f8ec643e29",
+        "subject": "test: keep the typed username after a failed send",
+        "type": "commit",
+        "resource": {
+          "sha": "95398d372284ab8ee87e7d4e39eb68f8ec643e29"
+        }
+      }
+    ],
+    "digest": "2dd05f7afceee9e154f9efe2ce06dd99e7d4daa18b7cd4d2371ca2cf819987a7"
+  },
+  {
+    "source": "rest-search",
     "identity": "commit:renanfranca/kof-sifuture:97fd694f01e23e47a5ce7efa8364191047b153ab",
     "day": "2026-12-24",
     "capturedAt": "2026-12-25T12:45:53.188Z",
@@ -45908,6 +50244,46 @@
       }
     ],
     "digest": "766cfad83ab4f4663bcf4101396edd9bb80d41fe0881ea2a70502fb42bfd21a9"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/kof-sifuture:a0a3f99e125bafa0145b5b5782672b6c37b926b6",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:commit:a0a3f99e125bafa0145b5b5782672b6c37b926b6",
+        "timestamp": "2026-12-28T15:50:45Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:a0a3f99e125bafa0145b5b5782672b6c37b926b6"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/a0a3f99e125bafa0145b5b5782672b6c37b926b6",
+        "subject": "Merge pull request #77 from renanfranca/feat/ranking-enois-profile",
+        "type": "commit",
+        "resource": {
+          "sha": "a0a3f99e125bafa0145b5b5782672b6c37b926b6"
+        }
+      }
+    ],
+    "digest": "537ba73387474dc9d31387dfca432bfe3bdbe2d3074532c5d7ff0e33b0a9e282"
   },
   {
     "source": "rest-search",
@@ -46551,6 +50927,46 @@
       }
     ],
     "digest": "2b940c8a16bd3b5875f9343ed4a8b02439a767ab756b063cdbf7515e2e2e17d0"
+  },
+  {
+    "source": "rest-search",
+    "identity": "commit:renanfranca/kof-sifuture:c5102eea52642a3dff933aab0cefa5396faa0678",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:40.429Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:commit:c5102eea52642a3dff933aab0cefa5396faa0678",
+        "timestamp": "2026-12-28T14:32:05Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "commit:c5102eea52642a3dff933aab0cefa5396faa0678"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/c5102eea52642a3dff933aab0cefa5396faa0678",
+        "subject": "feat: link ranking entries to Énóis profiles and allow 20 character names",
+        "type": "commit",
+        "resource": {
+          "sha": "c5102eea52642a3dff933aab0cefa5396faa0678"
+        }
+      }
+    ],
+    "digest": "23ea82a1d1f6aa1cb194be0ce6ef159d7a37b09ae86f75d8d481d77bea1c89a0"
   },
   {
     "source": "rest-search",
@@ -48829,6 +53245,246 @@
   },
   {
     "source": "rest-search",
+    "identity": "pr_merged:renanfranca/github-timeline:7335092512",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:36.905Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_merged:33",
+        "timestamp": "2026-12-28T15:07:18Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:33"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/33",
+        "subject": "Type and cover the collector foundation modules",
+        "type": "pr_merged",
+        "resource": {
+          "number": 33
+        }
+      }
+    ],
+    "digest": "c748f43ff9e970a2a0544ffe942a0bb67990191cc48f02130f97535080e86e82"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:renanfranca/github-timeline:7336680719",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:36.905Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_merged:34",
+        "timestamp": "2026-12-28T16:16:57Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:34"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/34",
+        "subject": "Identify search repositories by their official ID",
+        "type": "pr_merged",
+        "resource": {
+          "number": 34
+        }
+      }
+    ],
+    "digest": "524cb48304434ffdcb2485446fe9058b2f893aa038d2de78605fcf90854843bc"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:renanfranca/github-timeline:7338654475",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:36.905Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_merged:35",
+        "timestamp": "2026-12-28T17:50:00Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:35"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/35",
+        "subject": "Type and cover the GitHub client and archive reader",
+        "type": "pr_merged",
+        "resource": {
+          "number": 35
+        }
+      }
+    ],
+    "digest": "588a37d89d8082a0c3c30991d1a5a8aedcaff72d2a104438023edda2eddcf0c0"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:renanfranca/github-timeline:7340854945",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:36.905Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_merged:36",
+        "timestamp": "2026-12-28T22:34:37Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:36"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/36",
+        "subject": "Type and cover event normalization and acquisition",
+        "type": "pr_merged",
+        "resource": {
+          "number": 36
+        }
+      }
+    ],
+    "digest": "7d31e4a43353f4392eb09890b5394ed1cb0cd9b646cc5d3647b8c92dbd0edf6f"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:renanfranca/github-timeline:7344597866",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:36.905Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_merged:37",
+        "timestamp": "2026-12-28T22:52:33Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:37"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/37",
+        "subject": "Keep undated search hits pending instead of stopping synchronization",
+        "type": "pr_merged",
+        "resource": {
+          "number": 37
+        }
+      }
+    ],
+    "digest": "d8dde77598b7f201a7321effd9e7aae98056c24830b7f44da9dd74ff725a14df"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:renanfranca/github-timeline:7346840195",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:36.905Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_merged:38",
+        "timestamp": "2026-12-29T01:15:30Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:38"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/38",
+        "subject": "Type and cover storage, context and commands",
+        "type": "pr_merged",
+        "resource": {
+          "number": 38
+        }
+      }
+    ],
+    "digest": "da0786615941fbb4efeb4397b34cc6e12047f78245bb7141dd59ab891f582c5d"
+  },
+  {
+    "source": "rest-search",
     "identity": "pr_merged:renanfranca/kof-mut:7280492998",
     "day": "2026-12-25",
     "capturedAt": "2026-12-26T11:06:46.319Z",
@@ -49457,6 +54113,86 @@
       }
     ],
     "digest": "343243047f1f2027c4d7786d6dab1c966115e4dbbab35448d9f6f76389964982"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:renanfranca/kof-sifuture:7335100340",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:36.905Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:pr_merged:77",
+        "timestamp": "2026-12-28T15:50:46Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:77"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/77",
+        "subject": "feat: accept a name or an Énóis profile link of up to 80 characters in the ranking",
+        "type": "pr_merged",
+        "resource": {
+          "number": 77
+        }
+      }
+    ],
+    "digest": "d721dc50f48cd1bd3e37f5c5df3e6620a6222547e2cbac6e8900fb9871c66cde"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_merged:renanfranca/kof-sifuture:7337669822",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:36.905Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:pr_merged:78",
+        "timestamp": "2026-12-28T17:13:51Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_merged:78"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/78",
+        "subject": "feat: publish the ranking online",
+        "type": "pr_merged",
+        "resource": {
+          "number": 78
+        }
+      }
+    ],
+    "digest": "65fd27b5a2ae3f81ab6880b7aecaff6a02167dc2281512c80256f6d238182542"
   },
   {
     "source": "rest-search",
@@ -50700,6 +55436,246 @@
   },
   {
     "source": "rest-search",
+    "identity": "pr_opened:renanfranca/github-timeline:7335092512",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:35.511Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:33",
+        "timestamp": "2026-12-28T14:55:49Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:33"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/33",
+        "subject": "Type and cover the collector foundation modules",
+        "type": "pr_opened",
+        "resource": {
+          "number": 33
+        }
+      }
+    ],
+    "digest": "c748f43ff9e970a2a0544ffe942a0bb67990191cc48f02130f97535080e86e82"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:renanfranca/github-timeline:7336680719",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:35.511Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:34",
+        "timestamp": "2026-12-28T16:08:32Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:34"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/34",
+        "subject": "Identify search repositories by their official ID",
+        "type": "pr_opened",
+        "resource": {
+          "number": 34
+        }
+      }
+    ],
+    "digest": "524cb48304434ffdcb2485446fe9058b2f893aa038d2de78605fcf90854843bc"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:renanfranca/github-timeline:7338654475",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:35.511Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:35",
+        "timestamp": "2026-12-28T17:41:42Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:35"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/35",
+        "subject": "Type and cover the GitHub client and archive reader",
+        "type": "pr_opened",
+        "resource": {
+          "number": 35
+        }
+      }
+    ],
+    "digest": "588a37d89d8082a0c3c30991d1a5a8aedcaff72d2a104438023edda2eddcf0c0"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:renanfranca/github-timeline:7340854945",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:35.511Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:36",
+        "timestamp": "2026-12-28T19:28:39Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:36"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/36",
+        "subject": "Type and cover event normalization and acquisition",
+        "type": "pr_opened",
+        "resource": {
+          "number": 36
+        }
+      }
+    ],
+    "digest": "7d31e4a43353f4392eb09890b5394ed1cb0cd9b646cc5d3647b8c92dbd0edf6f"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:renanfranca/github-timeline:7344597866",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:35.511Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:37",
+        "timestamp": "2026-12-28T22:42:07Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:37"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/37",
+        "subject": "Keep undated search hits pending instead of stopping synchronization",
+        "type": "pr_opened",
+        "resource": {
+          "number": 37
+        }
+      }
+    ],
+    "digest": "d8dde77598b7f201a7321effd9e7aae98056c24830b7f44da9dd74ff725a14df"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:renanfranca/github-timeline:7346840195",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:35.511Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:pr_opened:38",
+        "timestamp": "2026-12-29T00:58:17Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:38"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/pull/38",
+        "subject": "Type and cover storage, context and commands",
+        "type": "pr_opened",
+        "resource": {
+          "number": 38
+        }
+      }
+    ],
+    "digest": "da0786615941fbb4efeb4397b34cc6e12047f78245bb7141dd59ab891f582c5d"
+  },
+  {
+    "source": "rest-search",
     "identity": "pr_opened:renanfranca/kof-mut:7280492998",
     "day": "2026-12-25",
     "capturedAt": "2026-12-26T11:06:45.952Z",
@@ -51337,5 +56313,85 @@
       }
     ],
     "digest": "343243047f1f2027c4d7786d6dab1c966115e4dbbab35448d9f6f76389964982"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:renanfranca/kof-sifuture:7335100340",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:35.511Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:pr_opened:77",
+        "timestamp": "2026-12-28T14:56:10Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:77"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/77",
+        "subject": "feat: accept a name or an Énóis profile link of up to 80 characters in the ranking",
+        "type": "pr_opened",
+        "resource": {
+          "number": 77
+        }
+      }
+    ],
+    "digest": "d721dc50f48cd1bd3e37f5c5df3e6620a6222547e2cbac6e8900fb9871c66cde"
+  },
+  {
+    "source": "rest-search",
+    "identity": "pr_opened:renanfranca/kof-sifuture:7337669822",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T16:18:35.511Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1378454064:pr_opened:78",
+        "timestamp": "2026-12-28T16:55:35Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-search",
+            "id": "pr_opened:78"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/pull/78",
+        "subject": "feat: publish the ranking online",
+        "type": "pr_opened",
+        "resource": {
+          "number": 78
+        }
+      }
+    ],
+    "digest": "65fd27b5a2ae3f81ab6880b7aecaff6a02167dc2281512c80256f6d238182542"
   }
 ]
