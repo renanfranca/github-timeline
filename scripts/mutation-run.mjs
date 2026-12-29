@@ -117,30 +117,28 @@ export function markReportStale(startedAt) {
   writeStamp({ ...stamp, current: false })
 }
 
+function abandonRun(outcome) {
+  rmSync(runRoot, { recursive: true, force: true })
+
+  return outcome
+}
+
+function crashOf(produced, output) {
+  return existsSync(produced)
+    ? `${output}\n\nThe mutation report was unreadable.`
+    : output
+}
+
 export function runMutation(files, run = node, budget = MUTATION_BUDGET) {
   sweepStaleRuns()
   const { output, timedOut } = run([strykerBin, 'run', writeRunConfig(files)], {}, budget)
   const produced = path.join(runRoot, 'mutation.json')
 
-  if (timedOut) {
-    rmSync(runRoot, { recursive: true, force: true })
-
-    return { tooSlow: budget / 1000 }
-  }
-
-  if (!existsSync(produced)) {
-    rmSync(runRoot, { recursive: true, force: true })
-
-    return { crashed: output }
-  }
+  if (timedOut) return abandonRun({ tooSlow: budget / 1000 })
 
   const report = readJsonOr(produced)
 
-  if (report === null) {
-    rmSync(runRoot, { recursive: true, force: true })
-
-    return { crashed: `${output}\n\nThe mutation report was unreadable.` }
-  }
+  if (report === null) return abandonRun({ crashed: crashOf(produced, output) })
 
   publishReport(files, new Date().toISOString())
 

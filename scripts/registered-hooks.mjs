@@ -37,12 +37,16 @@ function resolveRelative(relative, manifest) {
   return path.relative(projectRoot, resolved).split(path.sep).join('/')
 }
 
+function capture(command, pattern) {
+  return command.match(pattern)?.[1]
+}
+
 export function scriptNamedBy(command, manifest = '.claude/settings.json') {
-  const rooted = command.match(ROOTED)?.[1]
+  const rooted = capture(command, ROOTED)
 
   if (rooted) return rooted
 
-  const relative = command.match(RELATIVE)?.[1]
+  const relative = capture(command, RELATIVE)
 
   return relative ? resolveRelative(relative, manifest) : null
 }
