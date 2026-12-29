@@ -83,7 +83,7 @@ function isMisplaced(
   return (
     event.localDate.slice(0, 7) !== month ||
     earlierIds.has(event.id) ||
-    (index > 0 && compareEvents(events[index - 1], event) > 0)
+    (index > 0 && compareEvents(events[index - 1], event) === 1)
   )
 }
 

@@ -1,5 +1,6 @@
 import {
   actionIdentity,
+  disagree,
   logicalId,
   numericConflict,
   sameAction,
@@ -19,11 +20,8 @@ export function resourceConflicts(
   if (first.type !== second.type) return true
   const firstResource = first.resource as Record<string, unknown>
   const secondResource = second.resource ?? {}
-  return resourceConflictKeys.some(
-    (key) =>
-      firstResource[key] !== undefined &&
-      secondResource[key] !== undefined &&
-      firstResource[key] !== secondResource[key],
+  return resourceConflictKeys.some((key) =>
+    disagree(firstResource[key], secondResource[key]),
   )
 }
 
