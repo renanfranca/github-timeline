@@ -44,8 +44,7 @@ function matchesWord(
   return word.startsWith('page=') ? word === 'page=' + page : query.includes(word)
 }
 
-// A route is a path, where one * stands for any text, and the words that the request must
-// have: part of its search, its page or anonymous. For example '/search/issues is:pr page=2'.
+// A route is a path and the words of the request, as in '/search/issues is:pr page=2'; * is any text.
 function matches(route: string, call: RecordedCall): boolean {
   const [path, ...words] = route.split(' ')
   return matchesPath(path, call.path) && words.every((word) => matchesWord(word, call))
@@ -56,8 +55,7 @@ function response(answer: unknown, call: RecordedCall): Response {
   return body instanceof Response ? body.clone() : json(body)
 }
 
-// Answers with the first route that matches each request, and 404 when none does. A route
-// holds a JSON value, a response, or a function of the request that returns either.
+// The first matching route answers with a JSON value, a response or a function of the request.
 export function githubClient(
   tables: Routes | Routes[],
   options: ClientOptions = {},

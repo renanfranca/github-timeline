@@ -21,8 +21,7 @@ function sortedRecord(record: Dates): Dates {
 
 const keyOf = (event: TimelineEvent): string => logicalHash(event.id)
 
-// Context outcomes follow logical IDs; a capture or an
-// unavailable outcome settles a pending event.
+// Outcomes follow logical IDs: a capture or an unavailable outcome settles a pending event.
 class EventOutcomes {
   readonly pending: Set<string>
   readonly unavailable: Dates

@@ -25,8 +25,7 @@ function copyProject(repository: string): void {
   )
 }
 
-// A real Git checkout of this project with an empty store and its own remote, where the
-// publication script of the workflow can run.
+// A real Git checkout with its own remote, where the publication script of the workflow can run.
 export function publicationCheckout(root: string) {
   const repository = join(root, 'checkout')
   const remote = join(root, 'remote.git')

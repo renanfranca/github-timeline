@@ -2,8 +2,7 @@ import { summaryLine, type ContextSummary } from './context-outcomes'
 import type { ImportResult } from './import-history'
 import type { Synchronization } from './synchronize'
 
-// What a command tells about its result. The exit code of a failure tells the
-// scripts that run the command whether to stop or to try again.
+// The exit code tells the scripts that run the command whether to stop or to try again.
 export type Report = {
   output: string[]
   failure?: { exitCode: number; message: string }

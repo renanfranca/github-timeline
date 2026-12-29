@@ -23,8 +23,7 @@ function flush(path: string, sync: (descriptor: number) => void): void {
   }
 }
 
-// The contents reach the disk before the name does, so a crash never leaves a
-// complete name over incomplete contents.
+// The contents reach the disk before the name, so a crash never names incomplete contents.
 export function atomicWrite(file: string, contents: string, sync = fsyncSync): void {
   const directory = dirname(file)
   mkdirSync(directory, { recursive: true })

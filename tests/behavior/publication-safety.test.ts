@@ -99,8 +99,7 @@ it('reuses known Search and Events identities without details while verifying a 
   expect(ofType(snapshot.events, 'pr_merged')).toMatchObject([
     { actor: { id: 99 }, relationship: 'accepted_pr' },
   ])
-  // Acquisition identifies the repository once and verifies only the distinct merge, whose
-  // detail the inline context asks for again because this fixture has no description field.
+  // The inline context asks for the merge again, because this fixture has no description field.
   expect(repositoryPaths(calls)).toEqual([
     '/repos/example/project',
     '/repos/example/project/pulls/7',
