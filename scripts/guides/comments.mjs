@@ -2,7 +2,7 @@ export const comments = {
   'long-comment': [
     'A comment that needs more than a line is a document, and this is the worst place to keep one. Nothing links to it, no sensor reads it, and it goes stale the first time somebody changes the code beside it without scrolling up.',
     'First ask whether the code can say it. Nine times in ten the comment is a name nobody wrote — Extract Function until the call reads as the sentence, Rename until the parameter says what it is, Introduce Parameter Object until the clump has a noun. Delete the comment and see whether anything is actually missing.',
-    'What survives that is a **why**: a constraint from outside, an alternative rejected, a cost accepted on purpose. If it fits in one line, keep it. If it does not, write it in `context/` and leave a one-line comment pointing there — the doc can hold the reasoning, be linked to, and be found by someone who is not already reading this file.',
+    'What survives that is a **why**: a constraint from outside, an alternative rejected, a cost accepted on purpose. If it fits in one line, keep it. If it does not, write it in the document that owns the subject (`OPERATIONS.md`, `LLM_GUIDE.md` or a file in `.agent/specifications/`) and leave a one-line comment pointing there — the doc can hold the reasoning, be linked to, and be found by someone who is not already reading this file.',
     'Not this: splitting the paragraph into several one-line comments. The sensor counts consecutive lines, and even if it did not, six one-liners in a row is the same document with worse formatting.',
   ],
   'stale-comment': [

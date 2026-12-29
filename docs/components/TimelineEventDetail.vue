@@ -1,20 +1,13 @@
 <script setup lang="ts">
 import { computed, inject, ref, watch } from 'vue'
 
-import { detailKindOf, type Detail, type PublicEvent } from '../../src/timeline/dataset'
+import { detailKindOf, type Detail } from '../../src/timeline/dataset'
 import { renderMarkdown } from '../../src/timeline/markdown'
 
-import { inlineContextKey } from './timeline/inline-context'
-import { civilDate, messages, type Locale } from './timeline/messages'
+import { inlineContextKey, type InlinePanel, type Load } from './timeline/inline-context'
+import { civilDate, messages } from './timeline/messages'
 
-type Load<T> = { state: 'idle' | 'loading' | 'error' | 'ready'; value?: T }
-
-const props = defineProps<{
-  event: PublicEvent
-  locale: Locale
-  open: boolean
-  panelId: string
-}>()
+const props = defineProps<InlinePanel>()
 const context = inject(inlineContextKey, undefined)
 const copy = computed(() => messages[props.locale])
 const detail = ref<Load<Detail>>({ state: 'idle' })

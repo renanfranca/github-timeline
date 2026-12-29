@@ -27,6 +27,7 @@ const commentRules = {
   'sensors/no-commented-out-code': 'error',
   'sensors/no-stale-reference': 'error',
   'sensors/no-sensor-suppression': 'error',
+  'sensors/one-line-comment': 'error',
   'no-warning-comments': [
     'error',
     { terms: ['todo', 'fixme', 'xxx', 'hack'], location: 'anywhere' },
