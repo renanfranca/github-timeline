@@ -13,7 +13,7 @@ import {
 } from './acquisition'
 import type { GitHubRest } from './adapters/github-rest'
 import type { Snapshot, SnapshotStore } from './adapters/snapshot-store'
-import type { ContextSummary } from './context'
+import type { ContextSummary } from './context-outcomes'
 import { historyConfig, type DayRange } from './day-progress'
 import { captureInlineContext } from './inline-context'
 import { LaneRunner } from './lane-runner'

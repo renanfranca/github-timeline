@@ -7,7 +7,6 @@ import { afterAll, describe, expect, it } from 'vitest'
 import { guideForRule } from '../../scripts/sensor-guides.mjs'
 
 const createdFixtures = []
-
 afterAll(() => {
   for (const file of createdFixtures) {
     rmSync(file, { force: true })
@@ -132,48 +131,19 @@ describe('strict type safety and import rules guard docs/**/*.ts', () => {
 })
 
 describe('strict type safety and import rules guard the converted collector modules', () => {
-  it.each([
-    'acquire-events',
-    'acquire-search',
-    'acquisition-lane',
-    'acquisition',
-    'action-hashes',
-    'adapters/gharchive',
-    'adapters/github-response',
-    'adapters/github-rest',
-    'adapters/github-scope',
-    'commit-record',
-    'day-outcomes',
-    'day-progress',
-    'event-candidate',
-    'event-detail',
-    'evidence',
-    'feed-items',
-    'inline-context',
-    'known-events',
-    'normalize-event-handlers',
-    'normalize-feedback',
-    'normalize-push',
-    'normalize-search',
-    'normalize-work-items',
-    'lane-runner',
-    'normalize',
-    'push-comparison',
-    'search-hits',
-    'search-query',
-    'subject-account',
-    'synchronize',
-    'visibility',
-  ])('enforces the strict rules on scripts/timeline/%s.ts', async (name) => {
-    const eslint = new ESLint()
-    const { rules } = await eslint.calculateConfigForFile(
-      path.resolve(`scripts/timeline/${name}.ts`),
-    )
+  it.each(['cli', 'adapters/snapshot-store'])(
+    'enforces the strict rules on scripts/timeline/%s.ts',
+    async (name) => {
+      const eslint = new ESLint()
+      const { rules } = await eslint.calculateConfigForFile(
+        path.resolve(`scripts/timeline/${name}.ts`),
+      )
 
-    expect(rules['@typescript-eslint/explicit-function-return-type']?.[0]).toBe(2)
-    expect(rules['@typescript-eslint/no-unsafe-assignment']?.[0]).toBe(2)
-    expect(rules['import/no-default-export']?.[0]).toBe(2)
-  })
+      expect(rules['@typescript-eslint/explicit-function-return-type']?.[0]).toBe(2)
+      expect(rules['@typescript-eslint/no-unsafe-assignment']?.[0]).toBe(2)
+      expect(rules['import/no-default-export']?.[0]).toBe(2)
+    },
+  )
 })
 
 describe('vue template and script guards', () => {

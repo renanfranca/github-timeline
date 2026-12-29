@@ -15,7 +15,14 @@ const firstPublicDay = '2013-11-22'
 
 export const earlierDay = (first: string, second: string): string =>
   [first, second].sort()[0]
-const laterDay = (first: string, second: string): string => [first, second].sort()[1]
+export const laterDay = (first: string, second: string): string =>
+  [first, second].sort()[1]
+
+// Gives a reversed range when the two do not meet.
+export function clipRange({ from, to }: DayRange, limits: DayRange): DayRange {
+  return { from: laterDay(from, limits.from), to: earlierDay(to, limits.to) }
+}
+
 const byStart = (first: DayRange, second: DayRange): number =>
   first.from.localeCompare(second.from)
 

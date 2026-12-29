@@ -1,49 +1,55 @@
-import { randomUUID } from 'node:crypto'
-import { spawnSync } from 'node:child_process'
-import {
-  closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync,
-  renameSync, rmSync,
-} from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
+
 import { eligibleDay } from '../../../src/timeline/calendar'
 import { emptyManifest, serialize } from '../../../src/timeline/dataset'
 import { exportEvidence } from '../analysis-export'
+import type { DayRange } from '../day-progress'
+
+import { checkPublicFiles, replacePublicFiles } from './public-files'
+import { withLock } from './snapshot-lock'
 import { projectSnapshot } from './snapshot-project'
 import {
-  atomicWrite, digest, emptyCollector, readSnapshot, storageSchema,
-  type Snapshot, type StorageManifest, type Update,
-} from './snapshot-storage'
+  emptyCollector,
+  storageSchema,
+  type Snapshot,
+  type StorageManifest,
+  type Update,
+} from './snapshot-schema'
+import { checkUnreferenced, readSnapshot } from './snapshot-storage'
 import { prepareSnapshotUpdate } from './snapshot-update'
 import { SourceStore } from './source-store'
+import { atomicWrite, digest } from './stored-files'
 
-export { digest, type Snapshot, type Update }
+export { digest } from './stored-files'
+export type { Snapshot, Update } from './snapshot-schema'
+
+type Checkpoint = (phase: 'staged' | 'committed') => void
 
 export class SnapshotStore {
-  constructor(readonly root = 'timeline-data', private readonly clock = () => new Date().toISOString()) {}
+  private readonly sourceStore: SourceStore
+  private readonly manifestPath: string
+  private readonly objectsPath: string
 
-  private get sourceStore() { return new SourceStore(this.root, atomicWrite) }
-  private get manifestPath() { return join(this.root, 'manifest.json') }
-  private get objectsPath() { return join(this.root, 'objects') }
+  constructor(
+    readonly root: string,
+    private readonly clock = (): string => new Date().toISOString(),
+  ) {
+    this.sourceStore = new SourceStore(root, atomicWrite)
+    this.manifestPath = join(root, 'manifest.json')
+    this.objectsPath = join(root, 'objects')
+  }
 
   private locked<T>(operation: () => T): T {
-    mkdirSync(this.root, { recursive: true })
-    // The child acquires an OS lock on the inherited open file description.
-    // The parent holds it until closing the descriptor, including on process death.
-    const fd = openSync(join(this.root, '.lock'), 'a')
-    try {
-      const result = spawnSync('flock', ['-x', '-w', '15', '3'], { stdio: ['ignore', 'pipe', 'pipe', fd] })
-      if (result.status !== 0) throw new Error('Cannot acquire snapshot lock; retry when the writer exits (util-linux flock required)')
-      return operation()
-    } finally {
-      closeSync(fd)
-    }
+    return withLock(this.root, operation)
   }
 
   initialize(): void {
     this.locked(() => {
       mkdirSync(this.objectsPath, { recursive: true })
-      if (!existsSync(this.manifestPath)) {
-        atomicWrite(this.manifestPath, serialize(storageSchema.parse({
+      if (existsSync(this.manifestPath)) return
+      this.commit(
+        storageSchema.parse({
           ...emptyManifest,
           storageVersion: 5,
           sourceIndexes: {},
@@ -51,13 +57,29 @@ export class SnapshotStore {
           window: { from: null, through: eligibleDay(this.clock()) },
           recentThrough: null,
           collector: emptyCollector,
-        })))
-      }
+        }),
+      )
     })
   }
 
-  private readUnlocked(requireClean = false): Snapshot {
-    return readSnapshot(this.root, this.sourceStore, requireClean)
+  private commit(manifest: StorageManifest): void {
+    atomicWrite(this.manifestPath, serialize(manifest))
+  }
+
+  private readUnlocked(): Snapshot {
+    return readSnapshot(this.root, this.sourceStore)
+  }
+
+  private readClean(): Snapshot {
+    const snapshot = this.readUnlocked()
+    checkUnreferenced(this.root, this.sourceStore, snapshot)
+    return snapshot
+  }
+
+  private readPruned(): Snapshot {
+    const snapshot = this.readUnlocked()
+    this.prune(snapshot)
+    return snapshot
   }
 
   read(): Snapshot {
@@ -65,88 +87,62 @@ export class SnapshotStore {
   }
 
   validate(): Snapshot {
-    return this.locked(() => this.readUnlocked(true))
-  }
-
-  private prune(manifest: StorageManifest): void {
-    this.sourceStore.check(manifest.sourceIndexes, this.sourceStore.read(manifest.sourceIndexes), true)
-    mkdirSync(this.objectsPath, { recursive: true })
-    const active = new Set(manifest.months.map(entry => entry.digest + '.json'))
-    for (const entry of readdirSync(this.objectsPath)) {
-      if (!active.has(entry)) rmSync(join(this.objectsPath, entry), { force: true })
-    }
-    for (const entry of readdirSync(this.root)) {
-      if (entry.endsWith('.tmp')) rmSync(join(this.root, entry), { force: true })
-    }
+    return this.locked(() => this.readClean())
   }
 
   recover(): Snapshot {
-    return this.locked(() => {
-      const snapshot = this.readUnlocked()
-      this.prune(snapshot.manifest)
-      return snapshot
-    })
+    return this.locked(() => this.readPruned())
   }
 
-  remove(id: string, checkpoint?: (phase: 'staged' | 'committed') => void): Snapshot {
-    return this.update({ removeId: id }, checkpoint)
+  private prune({ manifest, sources }: Snapshot): void {
+    this.sourceStore.check(manifest.sourceIndexes, sources, true)
+    const active = new Set(manifest.months.map((entry) => entry.digest + '.json'))
+    mkdirSync(this.objectsPath, { recursive: true })
+    const objects = readdirSync(this.objectsPath).filter((name) => !active.has(name))
+    const leftovers = readdirSync(this.root).filter((name) => name.endsWith('.tmp'))
+    for (const name of objects) rmSync(join(this.objectsPath, name))
+    for (const name of leftovers) rmSync(join(this.root, name))
   }
 
-  update(update: Update, checkpoint?: (phase: 'staged' | 'committed') => void): Snapshot & { conflicts: string[] } {
+  update(update: Update, checkpoint?: Checkpoint): Snapshot & { conflicts: string[] } {
     return this.locked(() => {
-      const previous = this.readUnlocked()
-      this.prune(previous.manifest)
-      const prepared = prepareSnapshotUpdate({
-        previous, update, objectsPath: this.objectsPath, sourceStore: this.sourceStore, clock: this.clock,
-      })
-      if ('early' in prepared) return { ...previous, conflicts: [] }
+      const previous = this.readPruned()
+      const { objectsPath, sourceStore, clock } = this
+      const transition = { previous, update, objectsPath, sourceStore, clock }
+      const prepared = prepareSnapshotUpdate(transition)
+      if (!prepared) return { ...previous, conflicts: [] }
+      const { manifest, unchanged, conflicts } = prepared
       checkpoint?.('staged')
-      if (!prepared.unchanged) atomicWrite(this.manifestPath, serialize(prepared.manifest))
+      if (!unchanged) this.commit(manifest)
       checkpoint?.('committed')
-      this.prune(prepared.manifest)
-      return { ...this.readUnlocked(true), conflicts: prepared.conflicts }
+      return { ...this.readPruned(), conflicts }
     })
+  }
+
+  remove(id: string, checkpoint?: Checkpoint): Snapshot {
+    return this.update({ removeId: id }, checkpoint)
   }
 
   rebuild(): Snapshot {
     return this.update({ rebuild: true })
   }
 
-  export(period: { from: string; to: string }) {
-    return this.locked(() => exportEvidence(this.readUnlocked(true), period))
+  export(period: DayRange): ReturnType<typeof exportEvidence> {
+    return this.locked(() => exportEvidence(this.readClean(), period))
   }
 
-  validatePublic(target = 'docs/public/data'): string {
+  validatePublic(target: string): string {
     return this.locked(() => {
-      const files = projectSnapshot(this.readUnlocked(true), this.objectsPath)
-      const visit = (directory: string, prefix = '') => {
-        for (const entry of readdirSync(directory, { withFileTypes: true })) {
-          const name = prefix + entry.name
-          const path = join(directory, entry.name)
-          if (entry.isDirectory() && [...files.keys()].some(file => file.startsWith(name + '/'))) visit(path, name + '/')
-          else if (!entry.isFile() || !files.has(name)) throw new Error('Unexpected public data asset: ' + name)
-        }
-      }
-      visit(target)
-      for (const [name, bytes] of files) {
-        if (!readFileSync(join(target, name)).equals(Buffer.from(bytes))) throw new Error('Public data differs from active snapshot: ' + name)
-      }
+      const files = projectSnapshot(this.readClean(), this.objectsPath)
+      checkPublicFiles(target, files)
       return digest(files.get('manifest.json')!)
     })
   }
 
-  prepare(target = 'docs/public/data'): Snapshot {
+  prepare(target: string): Snapshot {
     return this.locked(() => {
-      const snapshot = this.readUnlocked()
-      this.prune(snapshot.manifest)
-      const staging = target + '.' + randomUUID() + '.tmp'
-      try {
-        for (const [name, bytes] of projectSnapshot(snapshot, this.objectsPath)) atomicWrite(join(staging, name), bytes)
-        rmSync(target, { recursive: true, force: true })
-        renameSync(staging, target)
-      } finally {
-        rmSync(staging, { recursive: true, force: true })
-      }
+      const snapshot = this.readPruned()
+      replacePublicFiles(target, projectSnapshot(snapshot, this.objectsPath))
       return snapshot
     })
   }
