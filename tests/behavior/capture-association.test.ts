@@ -99,19 +99,16 @@ it('gives stored records the official number their action received later', () =>
 it('leaves the stored files alone when an update does not concern them', () => {
   const root = temporaryRoot()
   const store = initializedStore(root)
-  const stored = store.update({
-    events: [both[0]],
-    captures: [evidence({ events: [both[0]] })],
-  })
-  rewriteIndex(root, stored, (entries) => entries)
+  const captures = [evidence({ events: [both[0]] })]
+  rewriteIndex(root, store.update({ events: [both[0]], captures }), (entries) => entries)
   patchManifest(root, (manifest) => manifest)
-  const before = readFileSync(join(root, 'manifest.json'), 'utf8')
+  const manifest = () => readFileSync(join(root, 'manifest.json'), 'utf8')
+  const before = manifest()
 
   store.update({ events: [both[0]] })
-  const unchanged = readFileSync(join(root, 'manifest.json'), 'utf8')
+  expect(manifest()).toBe(before)
   const later = store.update({ window: { from: '2026-11-01', through: null } })
 
-  expect(unchanged).toBe(before)
   expect(later.manifest.sourceIndexes).toEqual(
     (JSON.parse(before) as Snapshot['manifest']).sourceIndexes,
   )

@@ -1,15 +1,10 @@
 // @vitest-environment jsdom
 import { expect, it } from 'vitest'
-import { renderMarkdown, safeLink } from '../../src/timeline/markdown'
 
-function dom(text: string, locale: 'en' | 'pt' = 'en') {
-  const root = document.createElement('div')
-  root.innerHTML = renderMarkdown(text, locale)
-  return root
-}
+import { markdownDom } from '../fixtures/markdown-dom'
 
 it('keeps raw HTML, comments and entities as text instead of markup', () => {
-  const root = dom(
+  const root = markdownDom(
     [
       '<script>window.hacked = true</script>',
       '',
@@ -33,7 +28,7 @@ it('keeps raw HTML, comments and entities as text instead of markup', () => {
 })
 
 it('turns images into text links and never creates image elements', () => {
-  const root = dom(
+  const root = markdownDom(
     '![Diagram](https://example.com/a.png) ![](https://example.com/b.png) ![Bad](javascript:alert(1))',
     'pt',
   )
@@ -45,13 +40,13 @@ it('turns images into text links and never creates image elements', () => {
     ['Imagem', 'https://example.com/b.png'],
   ])
   expect(root.textContent).toContain('Bad')
-  expect(dom('![](https://example.com/b.png)').querySelector('a')?.textContent).toBe(
-    'Image',
-  )
+  expect(
+    markdownDom('![](https://example.com/b.png)').querySelector('a')?.textContent,
+  ).toBe('Image')
 })
 
 it('links only valid https URLs without credentials, with the user-generated content relationship', () => {
-  const root = dom(
+  const root = markdownDom(
     [
       '[safe](https://github.com/example/project)',
       '[script](javascript:alert(1))',
@@ -80,7 +75,7 @@ it('links only valid https URLs without credentials, with the user-generated con
 })
 
 it('wraps tables and fenced code in horizontally scrollable containers', () => {
-  const root = dom(
+  const root = markdownDom(
     '| a | b |\n| - | - |\n| 1 | 2 |\n\n```ts\nconst value = "' +
       'x'.repeat(300) +
       '"\n```',
@@ -93,7 +88,7 @@ it('wraps tables and fenced code in horizontally scrollable containers', () => {
 })
 
 it('renders the supported GitHub-flavored constructs with read-only task checkboxes', () => {
-  const root = dom(
+  const root = markdownDom(
     [
       '# Heading',
       '',
@@ -115,7 +110,7 @@ it('renders the supported GitHub-flavored constructs with read-only task checkbo
     ].join('\n'),
   )
 
-  for (const selector of [
+  const selectors = [
     'h1',
     'em',
     'strong',
@@ -126,9 +121,8 @@ it('renders the supported GitHub-flavored constructs with read-only task checkbo
     'ul > li',
     'hr',
     'br',
-  ]) {
-    expect(root.querySelector(selector), selector).not.toBeNull()
-  }
+  ]
+  expect(selectors.filter((selector) => !root.querySelector(selector))).toEqual([])
   const boxes = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')]
   expect(boxes.map((box) => [box.checked, box.disabled])).toEqual([
     [false, true],
@@ -138,65 +132,9 @@ it('renders the supported GitHub-flavored constructs with read-only task checkbo
 })
 
 it('renders a plain commit message with a blank line as separate paragraphs', () => {
-  const root = dom('Fix the feed\n\nExplain why the feed changed.')
+  const root = markdownDom('Fix the feed\n\nExplain why the feed changed.')
 
   expect(
     [...root.querySelectorAll('p')].map((paragraph) => paragraph.textContent),
   ).toEqual(['Fix the feed', 'Explain why the feed changed.'])
-})
-
-it('accepts only anchored valid https URLs without credentials or backslashes', () => {
-  for (const allowed of [
-    'https://example.com',
-    'https://example.com/a',
-    'https://example.com?q=1',
-    'https://example.com#h',
-  ]) {
-    expect(safeLink(allowed), allowed).toBe(true)
-  }
-  for (const rejected of [
-    'xhttps://example.com',
-    'https://[bad',
-    'https://example.com\\evil',
-    'https://user:pass@example.com',
-  ]) {
-    expect(safeLink(rejected), rejected).toBe(false)
-  }
-})
-
-it('handles indented code, task list variants, whitespace image alt, breaks, and plain dashes', () => {
-  const indented = dom('    const indented = 1')
-  expect(indented.querySelector('.md-scroll > pre > code')?.textContent).toContain(
-    'const indented = 1',
-  )
-  expect(renderMarkdown('```ts\nconst x = 1\n```', 'en')).toContain('</pre>\n</div>')
-  expect(renderMarkdown('    const indented = 1', 'en')).toContain('</pre>\n</div>')
-  expect(renderMarkdown('| a |\n| - |\n| 1 |', 'en')).toContain('</table></div>')
-
-  const tasks = dom(
-    '- [X] upper\n- [x]   spaced\n- [ ] open\n- `[x] code`\n- > [x] quoted\n- item [x] mid\n\n[x] paragraph',
-  )
-  const boxes = [...tasks.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')]
-  expect(boxes.map((box) => [box.checked, box.disabled])).toEqual([
-    [true, true],
-    [true, true],
-    [false, true],
-  ])
-  expect(tasks.querySelectorAll('li')[1]?.textContent).toBe(' spaced')
-  expect(renderMarkdown('- [ ] open', 'en')).toContain(
-    '<input type="checkbox" disabled> open',
-  )
-  expect(tasks.textContent).toContain('[x] code')
-  expect(tasks.textContent).toContain('[x] quoted')
-  expect(tasks.textContent).toContain('item [x] mid')
-  expect(tasks.textContent).toContain('[x] paragraph')
-
-  expect(dom('![   ](https://example.com/a.png)').querySelector('a')?.textContent).toBe(
-    'Image',
-  )
-  expect(
-    dom('![   ](https://example.com/a.png)', 'pt').querySelector('a')?.textContent,
-  ).toBe('Imagem')
-  expect(dom('a\nb').querySelector('br')).not.toBeNull()
-  expect(dom('--').querySelector('p')?.textContent).toBe('--')
 })

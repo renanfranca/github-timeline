@@ -109,11 +109,9 @@ it.each([
 })
 
 it.each([
-  ['2026-11-10', null],
-  [null, '2026-11-10'],
-])('leaves out a month that is empty from %s through %s', (from, through) => {
-  const day = from ? '2026-11-05' : '2026-11-15'
-
+  ['2026-11-10', null, '2026-11-05'],
+  [null, '2026-11-10', '2026-11-15'],
+])('leaves out a month that is empty from %s through %s', (from, through, day) => {
   const { manifest } = published({
     coverage: [consulted(day, day)],
     window: { from, through },

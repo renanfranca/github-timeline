@@ -1,28 +1,16 @@
-import { existsSync } from 'node:fs'
-import { join } from 'node:path'
-
 import { expect, it } from 'vitest'
 
 import type { Capture } from '../../scripts/timeline/adapters/source-store'
 import type { TimelineEvent } from '../../src/timeline/events'
 import { action, project } from '../fixtures/context-activity'
 import { capture, contextStores, details, renan } from '../fixtures/context-store'
+import { publishedDetails } from '../fixtures/published-details'
 
 const temporaryStore = contextStores()
 const sha = 'c'.repeat(40)
 const commit = action('commit', { sha })
 const issue = action('issue_opened', { number: 3 })
 const written = { user: renan, body: 'Text' }
-
-function publishedDetails(
-  events: TimelineEvent[],
-  captures: Capture[],
-): Record<string, unknown>[] {
-  const { store, target } = temporaryStore()
-  store.update({ events, captures })
-  store.prepare(target)
-  return existsSync(join(target, 'details')) ? details(target) : []
-}
 
 function textOf(event: TimelineEvent, record: Record<string, unknown>): unknown {
   return publishedDetails([event], [capture([event], record)])[0]?.text
@@ -134,7 +122,7 @@ it('chooses by content among records captured at the same time', () => {
     capture([issue], { number: 3, user: renan, body }, { identity: body }),
   )
   const { sources } = store.update({ events: [issue], captures })
-  const [first] = [...sources].sort((a, b) => (a.digest < b.digest ? -1 : 1))
+  const [first] = [...sources].sort((a, b) => a.digest.localeCompare(b.digest))
 
   store.prepare(target)
 

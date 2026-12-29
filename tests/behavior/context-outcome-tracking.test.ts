@@ -58,12 +58,11 @@ it('stores every context outcome in a stable order', () => {
     },
   })
 
-  expect(manifest.context?.pending).toEqual(keys.slice(0, 3).sort())
-  expect(Object.keys(manifest.context?.unavailable ?? {})).toEqual(keys.slice(3).sort())
-  expect(Object.keys(manifest.context?.repositories ?? {})).toEqual(
-    places.slice(3).sort(),
-  )
-  expect(manifest.context?.pendingRepositories).toEqual(places.slice(0, 3).sort())
+  const { pending, unavailable, repositories, pendingRepositories } = manifest.context!
+  expect(pending).toEqual(keys.slice(0, 3).sort())
+  expect(Object.keys(unavailable)).toEqual(keys.slice(3).sort())
+  expect(Object.keys(repositories)).toEqual(places.slice(3).sort())
+  expect(pendingRepositories).toEqual(places.slice(0, 3).sort())
 })
 
 it('keeps the earlier outcomes when an update adds others', () => {

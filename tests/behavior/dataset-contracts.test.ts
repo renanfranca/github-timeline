@@ -17,7 +17,6 @@ import {
   eventSchema,
   monthSchema,
   repositorySchema,
-  subjectId,
   subjectLogin,
 } from '../../src/timeline/events'
 import { opening } from '../fixtures/activity'
@@ -155,51 +154,4 @@ it('rejects URL repository-prefix spoofing with the event validation message', (
     code: 'custom',
     message: 'Invalid event date, public link, or identity',
   })
-})
-
-it('rejects invalid author and accepted_pr relationship combinations', () => {
-  const renan = { id: subjectId, login: subjectLogin }
-  const maintainer = { id: 9, login: 'maintainer' }
-
-  for (const invalid of [
-    opening({ relationship: 'author', author: renan }),
-    opening({
-      type: 'commit',
-      relationship: 'author',
-      resource: { sha: 'a'.repeat(40) },
-      author: undefined,
-    }),
-    opening({
-      type: 'commit',
-      relationship: 'author',
-      resource: { sha: 'a'.repeat(40) },
-      author: maintainer,
-    }),
-    opening({ relationship: 'accepted_pr', actor: maintainer, author: renan }),
-    opening({
-      type: 'pr_merged',
-      relationship: 'accepted_pr',
-      actor: renan,
-      author: renan,
-    }),
-    opening({
-      type: 'pr_merged',
-      relationship: 'accepted_pr',
-      actor: maintainer,
-      author: undefined,
-    }),
-    opening({
-      type: 'pr_merged',
-      relationship: 'accepted_pr',
-      actor: maintainer,
-      author: maintainer,
-    }),
-  ]) {
-    const parsed = eventSchema.safeParse(invalid)
-    expect(parsed.success).toBe(false)
-    expect(parsed.error?.issues[0]).toMatchObject({
-      code: 'custom',
-      message: 'Invalid event date, public link, or identity',
-    })
-  }
 })

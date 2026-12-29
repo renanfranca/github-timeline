@@ -1,54 +1,66 @@
-import { expect, it } from 'vitest'
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+
+import { expect, it } from 'vitest'
+
 import { opening } from '../fixtures/activity'
+import { observation } from '../fixtures/context-activity'
 import { capture, contextStores, details, read, renan } from '../fixtures/context-store'
 
 const temporaryStore = contextStores()
+const detailFile = 'details/2026/2026-11.json'
+const event = opening()
 
-it('rebuilds deterministic version 2 files and rejects altered, deleted and extra detail or repository files', () => {
-  const { store, target } = temporaryStore()
-  const event = opening()
-  store.update({
-    events: [event],
-    captures: [capture([event], { number: 7, user: renan, body: 'Text' })],
-  })
+function publishedText(record: Record<string, unknown> = {}) {
+  const fixture = temporaryStore()
+  const { store, target } = fixture
+  const described = { number: 7, user: renan, body: 'Text', ...record }
+  store.update({ events: [event], captures: [capture([event], described)] })
   store.rebuild()
   store.prepare(target)
-  const snapshot = (directory: string) =>
-    Object.fromEntries(
-      [
-        'manifest.json',
-        '2026/2026-11.json',
-        'details/2026/2026-11.json',
-        'repositories.json',
-      ].map((file) => [file, readFileSync(join(directory, file), 'utf8')]),
-    )
-  const first = snapshot(target)
+  const text = (file: string) => readFileSync(join(target, file), 'utf8')
+  const change = (file: string, from: string, to: string) =>
+    writeFileSync(join(target, file), text(file).replace(from, to))
+  return { ...fixture, text, change }
+}
+
+it('publishes the same bytes after rebuilding', () => {
+  const { store, target, text } = publishedText()
+  const files = ['manifest.json', '2026/2026-11.json', detailFile, 'repositories.json']
+  const first = files.map(text)
+
   store.rebuild()
   store.prepare(target)
-  expect(snapshot(target)).toEqual(first)
 
-  const detailPath = join(target, 'details/2026/2026-11.json')
-  writeFileSync(detailPath, first['details/2026/2026-11.json'].replace('Text', 'Fake'))
-  expect(() => store.validatePublic(target)).toThrow(/differs/)
-  rmSync(detailPath)
-  expect(() => store.validatePublic(target)).toThrow()
-  store.prepare(target)
-  writeFileSync(join(target, 'details/2026/2026-10.json'), '{}')
-  expect(() => store.validatePublic(target)).toThrow(/Unexpected/)
-  store.prepare(target)
-  writeFileSync(
-    join(target, 'repositories.json'),
-    first['repositories.json'].replace('example/project', 'example/forged'),
-  )
+  expect(files.map(text)).toEqual(first)
+  expect(store.validatePublic(target)).toMatch(/^[a-f0-9]{64}$/)
+})
+
+it.each([
+  ['text', detailFile, 'Text', 'Fake'],
+  ['repository', 'repositories.json', 'example/project', 'example/forged'],
+])('rejects an altered %s until it is published again', (_, file, from, to) => {
+  const { store, target, change } = publishedText()
+  change(file, from, to)
+
   expect(() => store.validatePublic(target)).toThrow(/differs/)
   store.prepare(target)
   expect(store.validatePublic(target)).toMatch(/^[a-f0-9]{64}$/)
 })
 
+it('rejects a deleted text file and one that nothing mentions', () => {
+  const { store, target } = publishedText()
+
+  rmSync(join(target, detailFile))
+  expect(() => store.validatePublic(target)).toThrow()
+
+  store.prepare(target)
+  writeFileSync(join(target, 'details/2026/2026-10.json'), '{}')
+  expect(() => store.validatePublic(target)).toThrow(/Unexpected/)
+})
+
 it('applies the display window to detail files and repository references', () => {
-  const { store, target } = temporaryStore()
+  const { store, target } = publishedText()
   const october = opening({
     id: 'repo:43:pr_opened:1',
     resource: { number: 1 },
@@ -57,65 +69,27 @@ it('applies the display window to detail files and repository references', () =>
     timestamp: '2026-10-15T12:00:00Z',
     localDate: '2026-10-15',
   })
-  const november = opening()
-  store.update({
-    events: [october, november],
-    captures: [
-      capture([october], { number: 1, user: renan, body: 'October text' }),
-      capture([november], { number: 7, user: renan, body: 'November text' }),
-    ],
-  })
+  const older = capture([october], { number: 1, user: renan, body: 'October text' })
+  store.update({ events: [october], captures: [older] })
   store.update({ window: { from: '2026-11-01', through: '2026-12-19' } })
 
   store.prepare(target)
 
-  const manifest = read(target, 'manifest.json')
-  expect(
-    manifest.months.map((entry: { month: string; details?: unknown }) => [
-      entry.month,
-      !!entry.details,
-    ]),
-  ).toEqual([['2026-11', true]])
+  const { months } = read(target, 'manifest.json')
+  expect(months).toMatchObject([{ month: '2026-11', details: { count: 1 } }])
   expect(existsSync(join(target, 'details/2026/2026-10.json'))).toBe(false)
-  expect(
-    read(target, 'repositories.json').repositories.map(
-      (entry: { names: string[] }) => entry.names[0],
-    ),
-  ).toEqual(['example/project'])
+  const { repositories } = read(target, 'repositories.json')
+  expect(repositories).toMatchObject([{ names: ['example/project'] }])
 })
 
-it('publishes only displayed fields in detail and repository files', () => {
-  const { store, target } = temporaryStore()
-  const event = opening()
-  store.update({
-    events: [event],
-    captures: [
-      capture([event], {
-        number: 7,
-        user: renan,
-        body: 'Text',
-        title: 'Secret title copy',
-        node_id: 'X',
-        head: { sha: 'c'.repeat(40) },
-      }),
-      capture(
-        [],
-        {
-          id: 42,
-          full_name: 'example/project',
-          private: false,
-          html_url: 'https://github.com/example/project',
-          description: 'D',
-          language: 'Go',
-          topics: ['a'],
-          stargazers_count: 1,
-          node_id: 'Y',
-          owner: { login: 'example' },
-        },
-        { identity: '/repos/example/project', kind: 'detail' },
-      ),
-    ],
+it('publishes only the displayed fields of a text and of a repository', () => {
+  const { store, target, text } = publishedText({
+    title: 'Secret title copy',
+    node_id: 'X',
+    head: { sha: 'c'.repeat(40) },
   })
+  const extra = { node_id: 'Y', owner: { login: 'example' } }
+  store.update({ captures: [observation(extra)] })
 
   store.prepare(target)
 
@@ -134,9 +108,7 @@ it('publishes only displayed fields in detail and repository files', () => {
     'topics',
     'url',
   ])
-  for (const file of ['details/2026/2026-11.json', 'repositories.json']) {
-    expect(readFileSync(join(target, file), 'utf8')).not.toMatch(
-      /node_id|owner|Secret title copy/,
-    )
-  }
+  expect(text(detailFile) + text('repositories.json')).not.toMatch(
+    /node_id|owner|Secret title copy/,
+  )
 })
