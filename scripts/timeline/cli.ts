@@ -1,182 +1,160 @@
 import { parseArgs } from 'node:util'
-import { parsePeriod } from '../../src/timeline/calendar'
-import { SnapshotStore } from './adapters/snapshot-store'
-import { GitHubRest } from './adapters/github-rest'
-import { readCollectorState, saveCollectorState } from './collector-state'
-import { synchronize } from './synchronize'
+
+import { parsePeriod, type Period } from '../../src/timeline/calendar'
+
 import { archiveQuery } from './adapters/gharchive'
-import { importHistory } from './import-history'
+import { GitHubRest } from './adapters/github-rest'
+import { SnapshotStore } from './adapters/snapshot-store'
+import { readCollectorState, saveCollectorState } from './collector-state'
+import {
+  contextReport,
+  importReport,
+  synchronizationReport,
+  type Report,
+} from './command-reports'
 import { backfillContext } from './context'
-import { summaryLine } from './context-outcomes'
+import { importHistory } from './import-history'
+import { synchronize, type CollectorState } from './synchronize'
+
+type Command = (args: string[]) => void | Promise<void>
+type Values<Name extends string> = Partial<Record<Name, string>>
 
 const publicData = 'docs/public/data'
-const [command, ...args] = process.argv.slice(2)
+const stateFile = '.timeline-state/state.json'
+const store = new SnapshotStore('timeline-data')
+
+function textOptions<Name extends string>(args: string[], names: Name[]): Values<Name> {
+  const text = { type: 'string' } as const
+  const options = Object.fromEntries(names.map((name) => [name, text]))
+  return parseArgs({ args, options }).values as Values<Name>
+}
+
+function periodOf(values: Values<'date' | 'month' | 'from' | 'to'>): Period {
+  return parsePeriod(new URLSearchParams(values), '')
+}
+
+function clientWith({ retryAt, publicRetryAt }: CollectorState = {}): GitHubRest {
+  const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN
+  return new GitHubRest({ token, retryAt, publicRetryAt })
+}
+
+function tell({ output, failure }: Report): void {
+  output.forEach((line) => console.log(line))
+  if (!failure) return
+  console.error(failure.message)
+  process.exitCode = failure.exitCode
+}
+
+function validate(args: string[]): void {
+  textOptions(args, [])
+  const { events, manifest } = store.validate()
+  console.log(
+    `Validated ${events.length} events across ${manifest.months.length} months.`,
+  )
+}
+
+function rebuild(): void {
+  const { events } = store.rebuild()
+  store.prepare(publicData)
+  console.log(`Rebuilt ${events.length} events from local evidence and retained facts.`)
+}
+
+function remove(args: string[]): void {
+  const { id } = textOptions(args, ['id'])
+  if (!id) throw new Error('Use --id LOGICAL_EVENT_ID')
+  const { events } = store.remove(id)
+  console.log(`Removal applied; active snapshot contains ${events.length} events.`)
+}
+
+function prepare(): void {
+  const { events } = store.prepare(publicData)
+  console.log(`Prepared the public projection from ${events.length} canonical events.`)
+}
+
+function query(args: string[]): void {
+  const { month } = textOptions(args, ['month'])
+  if (!month) throw new Error('Use --month YYYY-MM')
+  console.log(archiveQuery(month))
+}
+
+async function importArchive(args: string[]): Promise<void> {
+  const { file, source, month } = textOptions(args, ['file', 'source', 'month'])
+  if (!file || source !== 'gharchive') {
+    throw new Error('Use --file PATH --source gharchive [--month YYYY-MM]')
+  }
+  tell(importReport(await importHistory(store, clientWith(), file, month)))
+}
+
+function synchronizationPeriod(args: string[]): Period | 'recent' {
+  const text = { type: 'string' } as const
+  const options = { from: text, to: text, recent: { type: 'boolean' } } as const
+  const { from, to, recent } = parseArgs({ args, options }).values
+  if (recent && !from && !to) return 'recent'
+  if (recent || !from || !to) {
+    throw new Error('Use --recent or --from YYYY-MM-DD --to YYYY-MM-DD')
+  }
+  return periodOf({ from, to })
+}
+
+async function sync(args: string[]): Promise<void> {
+  const period = synchronizationPeriod(args)
+  const state = readCollectorState(stateFile)
+  const { TIMELINE_HISTORY_ENABLED: enabled, TIMELINE_HISTORY_FROM: from } = process.env
+  const options = { state, now: Date.now(), config: { enabled, from } }
+  const result = await synchronize(store, clientWith(state), period, options)
+  saveCollectorState(stateFile, result.state)
+  tell(synchronizationReport(result))
+}
+
+async function context(args: string[]): Promise<void> {
+  const { from, to } = textOptions(args, ['from', 'to'])
+  if (!from !== !to) throw new Error('Use [--from YYYY-MM-DD --to YYYY-MM-DD]')
+  const period = from && to ? periodOf({ from, to }) : undefined
+  const state = readCollectorState(stateFile)
+  const client = clientWith(state)
+  const { summary, exitCode } = await backfillContext(store, client, period, Date.now())
+  const retryAt = client.retryAt || undefined
+  const publicRetryAt = client.publicRetryAt || undefined
+  saveCollectorState(stateFile, { ...state, retryAt, publicRetryAt })
+  tell(contextReport(summary, exitCode))
+}
+
+function validatePublic(args: string[]): void {
+  const { target = publicData } = textOptions(args, ['target'])
+  console.log(store.validatePublic(target))
+}
+
+function exportPeriod(args: string[]): void {
+  const period = periodOf(textOptions(args, ['date', 'month', 'from', 'to']))
+  console.log(JSON.stringify(store.export(period), null, 2))
+}
+
+const commands = new Map<string, Command>([
+  ['validate', validate],
+  ['validate-public', validatePublic],
+  ['query', query],
+  ['import', importArchive],
+  ['sync', sync],
+  ['context', context],
+  ['export', exportPeriod],
+  ['remove', remove],
+])
+const commandsWithoutOptions = new Map<string, Command>([
+  ['prepare', prepare],
+  ['rebuild', rebuild],
+])
+
+const [name = '', ...args] = process.argv.slice(2)
 try {
-  const store = new SnapshotStore('timeline-data')
-  if (command === 'validate') {
-    parseArgs({ args, options: {} })
-    const snapshot = store.validate()
-    console.log(
-      `Validated ${snapshot.events.length} events across ${snapshot.manifest.months.length} months.`,
-    )
-  } else if (command === 'validate-public') {
-    const { values } = parseArgs({ args, options: { target: { type: 'string' } } })
-    console.log(store.validatePublic(values.target ?? publicData))
-  } else if (command === 'export') {
-    const { values } = parseArgs({
-      args,
-      options: {
-        date: { type: 'string' },
-        month: { type: 'string' },
-        from: { type: 'string' },
-        to: { type: 'string' },
-      },
-    })
-    const period = parsePeriod(
-      new URLSearchParams(
-        Object.entries(values).filter(
-          (entry): entry is [string, string] => typeof entry[1] === 'string',
-        ),
-      ),
-      '',
-    )
-    console.log(JSON.stringify(store.export(period), null, 2))
-  } else if (command === 'rebuild' && args.length === 0) {
-    const snapshot = store.rebuild()
-    store.prepare(publicData)
-    console.log(
-      `Rebuilt ${snapshot.events.length} events from local evidence and retained facts.`,
-    )
-  } else if (command === 'remove') {
-    const { values } = parseArgs({ args, options: { id: { type: 'string' } } })
-    if (!values.id) throw new Error('Use --id LOGICAL_EVENT_ID')
-    const snapshot = store.remove(values.id)
-    console.log(
-      'Removal applied; active snapshot contains ' + snapshot.events.length + ' events.',
-    )
-  } else if (command === 'prepare' && args.length === 0) {
-    const snapshot = store.prepare(publicData)
-    console.log(
-      `Prepared the public projection from ${snapshot.events.length} canonical events.`,
-    )
-  } else if (command === 'query') {
-    const { values } = parseArgs({ args, options: { month: { type: 'string' } } })
-    if (!values.month) throw new Error('Use --month YYYY-MM')
-    console.log(archiveQuery(values.month))
-  } else if (command === 'import') {
-    const { values } = parseArgs({
-      args,
-      options: {
-        file: { type: 'string' },
-        source: { type: 'string' },
-        month: { type: 'string' },
-      },
-    })
-    if (!values.file || values.source !== 'gharchive')
-      throw new Error('Use --file PATH --source gharchive [--month YYYY-MM]')
-    const client = new GitHubRest({
-      token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN,
-    })
-    const result = await importHistory(store, client, values.file, values.month)
-    console.log(
-      `Archive import: ${result.accepted} verified candidates, ${result.excluded} excluded records, ${result.snapshot.events.length} logical events.`,
-    )
-    if (result.failed) {
-      console.error(
-        'Archive import incomplete. Inspect manifest coverage and correct or retry the export.',
-      )
-      process.exitCode = 1
-    }
-  } else if (command === 'sync') {
-    const { values } = parseArgs({
-      args,
-      options: {
-        from: { type: 'string' },
-        to: { type: 'string' },
-        recent: { type: 'boolean' },
-      },
-    })
-    if (
-      (values.recent && (values.from || values.to)) ||
-      (!values.recent && (!values.from || !values.to))
-    )
-      throw new Error('Use --recent or --from YYYY-MM-DD --to YYYY-MM-DD')
-    const period = values.recent
-      ? 'recent'
-      : parsePeriod(new URLSearchParams({ from: values.from!, to: values.to! }), '')
-    const state = readCollectorState()
-    const client = new GitHubRest({
-      token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN,
-      retryAt: state.retryAt,
-      publicRetryAt: state.publicRetryAt,
-    })
-    const result = await synchronize(store, client, period, {
-      state,
-      now: Date.now(),
-      config: {
-        enabled: process.env.TIMELINE_HISTORY_ENABLED,
-        from: process.env.TIMELINE_HISTORY_FROM,
-      },
-    })
-    saveCollectorState(result.state)
-    console.log(
-      `Snapshot: ${result.snapshot.events.length} events, ${result.snapshot.manifest.months.length} months.`,
-    )
-    console.log(
-      result.context
-        ? summaryLine(result.context)
-        : 'Context: capture deferred to a later run.',
-    )
-    if (result.archiveManual)
-      console.log(
-        'Automatic GH Archive acquisition is unavailable. Historical Search continues; use the manual query/import procedure in OPERATIONS.md.',
-      )
-    if (result.configError) {
-      console.error(
-        result.configError +
-          '. Daily progress retained; publication is blocked until the settings are corrected.',
-      )
-      process.exitCode = 3
-    } else if (result.failed) {
-      console.error(
-        'Synchronization incomplete. Inspect manifest coverage; retry the affected source days.',
-      )
-      process.exitCode = 2
-    }
-  } else if (command === 'context') {
-    const { values } = parseArgs({
-      args,
-      options: { from: { type: 'string' }, to: { type: 'string' } },
-    })
-    if (!values.from !== !values.to)
-      throw new Error('Use [--from YYYY-MM-DD --to YYYY-MM-DD]')
-    const period = values.from
-      ? parsePeriod(new URLSearchParams({ from: values.from, to: values.to! }), '')
-      : undefined
-    const state = readCollectorState()
-    const client = new GitHubRest({
-      token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN,
-      retryAt: state.retryAt,
-      publicRetryAt: state.publicRetryAt,
-    })
-    const result = await backfillContext(store, client, period, Date.now())
-    saveCollectorState({
-      ...state,
-      retryAt: client.retryAt || undefined,
-      publicRetryAt: client.publicRetryAt || undefined,
-    })
-    console.log(summaryLine(result.summary))
-    if (result.exitCode)
-      console.error(
-        'Context capture incomplete because of rate limits or transient failures. Run the command again to continue.',
-      )
-    process.exitCode = result.exitCode
-  } else {
+  const plain = args.length ? undefined : commandsWithoutOptions.get(name)
+  const command = commands.get(name) ?? plain
+  if (!command) {
     throw new Error(
       'Expected validate, validate-public, prepare, query, import, sync, context, export, rebuild, or remove with valid arguments',
     )
   }
+  await command(args)
 } catch (error) {
-  console.error(error instanceof Error ? error.message : 'Timeline operation failed')
-  process.exitCode = 1
+  const message = error instanceof Error ? error.message : 'Timeline operation failed'
+  tell({ output: [], failure: { exitCode: 1, message } })
 }

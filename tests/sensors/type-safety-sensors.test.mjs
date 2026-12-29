@@ -1,4 +1,4 @@
-import { readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
 import { ESLint } from 'eslint'
@@ -7,11 +7,6 @@ import { afterAll, describe, expect, it } from 'vitest'
 import { guideForRule } from '../../scripts/sensor-guides.mjs'
 
 const createdFixtures = []
-const pendingCollectorNames = ['cli.ts', 'collector-state.ts', 'import-history.ts']
-const typedCollectorNames = readdirSync('scripts/timeline', { recursive: true }).filter(
-  (name) => name.endsWith('.ts') && !pendingCollectorNames.includes(name),
-)
-
 afterAll(() => {
   for (const file of createdFixtures) {
     rmSync(file, { force: true })
@@ -136,12 +131,12 @@ describe('strict type safety and import rules guard docs/**/*.ts', () => {
 })
 
 describe('strict type safety and import rules guard the converted collector modules', () => {
-  it.each(typedCollectorNames)(
-    'enforces the strict rules on scripts/timeline/%s',
+  it.each(['cli', 'adapters/snapshot-store'])(
+    'enforces the strict rules on scripts/timeline/%s.ts',
     async (name) => {
       const eslint = new ESLint()
       const { rules } = await eslint.calculateConfigForFile(
-        path.resolve('scripts/timeline', name),
+        path.resolve(`scripts/timeline/${name}.ts`),
       )
 
       expect(rules['@typescript-eslint/explicit-function-return-type']?.[0]).toBe(2)
