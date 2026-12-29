@@ -73,6 +73,20 @@ export const emptyManifest: StorageManifestBase = {
   gaps: [],
 }
 
+function isMisplaced(
+  events: TimelineEvent[],
+  index: number,
+  month: string,
+  earlierIds: Set<string>,
+): boolean {
+  const event = events[index]
+  return (
+    event.localDate.slice(0, 7) !== month ||
+    earlierIds.has(event.id) ||
+    (index > 0 && compareEvents(events[index - 1], event) > 0)
+  )
+}
+
 export function partition(
   events: TimelineEvent[],
   month: string,
@@ -80,11 +94,7 @@ export function partition(
 ): void {
   const ids = new Set<string>()
   for (const [index, event] of events.entries()) {
-    if (
-      event.localDate.slice(0, 7) !== month ||
-      ids.has(event.id) ||
-      (index > 0 && compareEvents(events[index - 1], event) > 0)
-    ) {
+    if (isMisplaced(events, index, month, ids)) {
       ctx.addIssue({
         code: 'custom',
         message: 'Invalid month partition, ordering, or duplicate ID',
@@ -107,6 +117,17 @@ export function serialize(value: unknown): string {
   return JSON.stringify(value, null, 2) + '\n'
 }
 
+function coversEveryDay(records: Coverage[], from: string, to: string): boolean {
+  const ordered = [...records].sort((a, b) => a.from.localeCompare(b.from))
+  let next = from
+  for (const record of ordered) {
+    if (record.from > next) return false
+    if (record.to >= next) next = civilDate(record.to).add({ days: 1 }).toString()
+    if (next > to) return true
+  }
+  return false
+}
+
 export function coverageForMonth(
   records: Coverage[],
   from: string,
@@ -115,12 +136,5 @@ export function coverageForMonth(
   const relevant = records.filter((record) => record.from <= to && record.to >= from)
   if (!relevant.length) return 'unimported'
   if (relevant.some((record) => record.status !== 'consulted')) return 'partial'
-  const ordered = [...relevant].sort((a, b) => a.from.localeCompare(b.from))
-  let next = from
-  for (const record of ordered) {
-    if (record.from > next) return 'partial'
-    if (record.to >= next) next = civilDate(record.to).add({ days: 1 }).toString()
-    if (next > to) return 'consulted'
-  }
-  return 'partial'
+  return coversEveryDay(relevant, from, to) ? 'consulted' : 'partial'
 }

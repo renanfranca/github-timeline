@@ -51,28 +51,31 @@ export type Selection = {
   q?: string
 }
 
+function checkFilters(params: URLSearchParams): void {
+  if (['type', 'repo', 'q'].some((key) => params.getAll(key).length > 1)) {
+    throw new Error('Repeated filter')
+  }
+  const lengthOf = (key: string): number => params.get(key)?.length ?? 0
+  if (lengthOf('repo') > 250 || lengthOf('q') > 1000) throw new Error('Filter too long')
+}
+
+function parseSelectedPeriod(params: URLSearchParams): Period | undefined {
+  const keys = ['date', 'month', 'year', 'from', 'to']
+  return keys.some((key) => params.has(key)) ? parsePeriod(params) : undefined
+}
+
+function parseType(type: string | null): ActivityFilter | undefined {
+  if (type === null) return undefined
+  return type === 'all' || isSubtype(type) ? type : eventTypeSchema.parse(type)
+}
+
 export function parseSelection(params: URLSearchParams): Selection {
-  for (const key of ['type', 'repo', 'q']) {
-    if (params.getAll(key).length > 1) throw new Error('Repeated filter')
-  }
-  const type = params.get('type')
-  const repo = params.get('repo') || undefined
-  const q = params.get('q') || undefined
-  if ((repo?.length ?? 0) > 250 || (q?.length ?? 0) > 1000) {
-    throw new Error('Filter too long')
-  }
+  checkFilters(params)
   return {
-    period: ['date', 'month', 'year', 'from', 'to'].some((key) => params.has(key))
-      ? parsePeriod(params)
-      : undefined,
-    type:
-      type === null
-        ? undefined
-        : type === 'all' || isSubtype(type)
-          ? type
-          : eventTypeSchema.parse(type),
-    repo,
-    q,
+    period: parseSelectedPeriod(params),
+    type: parseType(params.get('type')),
+    repo: params.get('repo') || undefined,
+    q: params.get('q') || undefined,
   }
 }
 
@@ -84,21 +87,35 @@ export function selectionParams(selection: Selection): URLSearchParams {
   return params
 }
 
+function inPeriod(event: TimelineEvent, period: Period | undefined): boolean {
+  return !period || (event.localDate >= period.from && event.localDate <= period.to)
+}
+
+function ofType(event: TimelineEvent, type: ActivityFilter | undefined): boolean {
+  if (!type) return event.type !== 'fork' && event.type !== 'star'
+  if (type === 'all') return true
+  return isSubtype(type) ? subtypeMatchers[type](event) : event.type === type
+}
+
+function inRepository(event: TimelineEvent, repo: string | undefined): boolean {
+  return !repo || event.repository.name.toLowerCase() === repo.toLowerCase()
+}
+
+function mentions(event: TimelineEvent, q: string | undefined): boolean {
+  return !q || event.subject.toLowerCase().includes(q.toLowerCase())
+}
+
 export function filterEvents(
   events: TimelineEvent[],
-  selection: Selection,
+  { period, type, repo, q }: Selection,
 ): TimelineEvent[] {
-  const { period, type, repo, q } = selection
   return events
     .filter(
       (event) =>
-        (!period || (event.localDate >= period.from && event.localDate <= period.to)) &&
-        (!type
-          ? event.type !== 'fork' && event.type !== 'star'
-          : type === 'all' ||
-            (isSubtype(type) ? subtypeMatchers[type](event) : event.type === type)) &&
-        (!repo || event.repository.name.toLowerCase() === repo.toLowerCase()) &&
-        (!q || event.subject.toLowerCase().includes(q.toLowerCase())),
+        inPeriod(event, period) &&
+        ofType(event, type) &&
+        inRepository(event, repo) &&
+        mentions(event, q),
     )
     .sort(compareEvents)
 }

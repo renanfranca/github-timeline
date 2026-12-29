@@ -63,21 +63,28 @@ function parseSinglePeriod(mode: string, value: string): Period {
   return parseMonth(value)
 }
 
-export function parsePeriod(params: URLSearchParams, defaultMonth?: string): Period {
-  const keys = ['date', 'month', 'year', 'from', 'to']
+const singleModes = ['date', 'month', 'year']
+
+function isInterval(params: URLSearchParams): boolean {
+  return params.has('from') || params.has('to')
+}
+
+function checkPeriodKeys(params: URLSearchParams): void {
+  const keys = [...singleModes, 'from', 'to']
   if (keys.some((key) => params.getAll(key).length > 1)) {
     throw new Error('Repeated period parameter')
   }
-  const modes = ['date', 'month', 'year'].filter((key) => params.has(key))
-  const interval = params.has('from') || params.has('to')
-  if (modes.length + Number(interval) > 1) throw new Error('Conflicting periods')
-  if (interval) return parseInterval(params)
-  const mode = modes[0]
-  if (mode === undefined) {
-    if (defaultMonth === undefined) throw new Error('Missing calendar period')
-    return parseMonth(defaultMonth)
-  }
-  return parseSinglePeriod(mode, params.get(mode)!)
+  const modes = singleModes.filter((key) => params.has(key)).length
+  if (modes + Number(isInterval(params)) > 1) throw new Error('Conflicting periods')
+}
+
+export function parsePeriod(params: URLSearchParams, defaultMonth?: string): Period {
+  checkPeriodKeys(params)
+  if (isInterval(params)) return parseInterval(params)
+  const mode = singleModes.find((key) => params.has(key))
+  if (mode !== undefined) return parseSinglePeriod(mode, params.get(mode)!)
+  if (defaultMonth === undefined) throw new Error('Missing calendar period')
+  return parseMonth(defaultMonth)
 }
 
 export function utcBounds(period: Pick<Period, 'from' | 'to'>): {
@@ -105,22 +112,28 @@ export function periodMonths(period: Period): string[] {
   return months
 }
 
+function moveCalendarPeriod(
+  { kind, from }: Period & { kind: 'month' | 'year' },
+  direction: -1 | 1,
+): Period {
+  const step = kind === 'year' ? { years: direction } : { months: direction }
+  const next = civilDate(from).add(step).toString()
+  return parsePeriod(
+    new URLSearchParams([[kind, next.slice(0, kind === 'year' ? 4 : 7)]]),
+  )
+}
+
 export function movePeriod(period: Period, direction: -1 | 1): Period {
+  const { kind } = period
+  if (kind === 'year' || kind === 'month') {
+    return moveCalendarPeriod({ ...period, kind }, direction)
+  }
   const from = civilDate(period.from)
   const to = civilDate(period.to)
-  if (period.kind === 'year' || period.kind === 'month') {
-    const next = from.add(
-      period.kind === 'year' ? { years: direction } : { months: direction },
-    )
-    const slice = period.kind === 'year' ? 4 : 7
-    return parsePeriod(
-      new URLSearchParams([[period.kind, next.toString().slice(0, slice)]]),
-    )
-  }
   const span = from.until(to).days + 1
   const days = direction === 1 ? span : -span
   return {
-    kind: period.kind,
+    kind,
     from: from.add({ days }).toString(),
     to: to.add({ days }).toString(),
   }
