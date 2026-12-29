@@ -49,7 +49,7 @@ export class ExclusionLedger {
     analysisHashes(event).forEach((hash) => this.analysis.add(hash))
   }
 
-  // A nameless removal stays removed in the only numbered repository that brings it.
+  // A removal without a repository number binds to the only numbered repository that brings it.
   bindToRepositories(incoming: TimelineEvent[]): void {
     for (const [hash, candidates] of this.unboundRemovals(incoming)) {
       const repositories = new Set(candidates.map((event) => event.repository.id))

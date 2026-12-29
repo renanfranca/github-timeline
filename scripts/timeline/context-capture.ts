@@ -12,7 +12,7 @@ import { resourcePath, resourceRecord, writtenBySubject } from './context-record
 import { ContextOutcomes, type ContextSummary } from './context-outcomes'
 import { logicalHash } from './known-events'
 import {
-  isExpected,
+  isConfirmedPublic,
   repositoryHash,
   repositoryKey,
   type Repository,
@@ -75,7 +75,7 @@ class ContextCapturer {
       const { key, repository } = work
       const identity = '/repos/' + repository.name
       const { record, capturedAt } = await this.client.observeDetail(identity, true)
-      if (!isExpected(repository, record)) throw new WithheldResource()
+      if (!isConfirmedPublic(repository, record)) throw new WithheldResource()
       const day = localDate(capturedAt)
       const details = { identity, day, capturedAt, kind: 'detail' as const, record }
       this.persist({
