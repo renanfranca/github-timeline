@@ -69,6 +69,28 @@ describe('what the report says about itself', () => {
   })
 })
 
+describe('the time that one mutant may take before it counts as a hang', () => {
+  const configSeenWith = (budget) => {
+    let config
+    const readConfig = ([, , file]) => {
+      config = readFileSync(file, 'utf8')
+      return crashed()
+    }
+
+    runMutation(['src/timeline/whatever.ts'], readConfig, budget)
+
+    return config
+  }
+
+  it('is long at the commit gate, so that a busy machine does not look like a hang', () => {
+    expect(configSeenWith(COMMIT_MUTATION_BUDGET)).toContain('"timeoutMS":40000')
+  })
+
+  it('stays short at the end of a turn, where the whole run has 90 seconds', () => {
+    expect(configSeenWith(MUTATION_BUDGET)).toContain('"timeoutMS":5000')
+  })
+})
+
 describe('separate mutation budgets for Stop and commit gate', () => {
   it('uses the 90s Stop budget by default and reports that budget on timeout', () => {
     let seenBudget

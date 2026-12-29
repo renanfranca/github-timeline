@@ -26,6 +26,9 @@ const strykerRoot = path.join(projectRoot, '.stryker-tmp')
 
 export const MUTATION_BUDGET = 90_000
 export const COMMIT_MUTATION_BUDGET = 600_000
+const MUTANT_ALLOWANCE = 5_000
+// A timeout counts as a kill, so slowness on a busy machine must not reach it.
+const COMMIT_MUTANT_ALLOWANCE = 40_000
 const runRoot = path.join(mutationRoot, String(process.pid))
 
 export const viewablePath = path.join(mutationRoot, 'mutation.html')
@@ -33,9 +36,11 @@ export const readablePath = path.join(mutationRoot, 'mutation.json')
 const stampPath = path.join(mutationRoot, 'mutation.stamp.json')
 
 // A fixed report path is how two concurrent runs read each other's answer.
-function runConfig(files) {
+function runConfig(files, budget) {
   const overrides = {
     mutate: files,
+    timeoutMS:
+      budget === COMMIT_MUTATION_BUDGET ? COMMIT_MUTANT_ALLOWANCE : MUTANT_ALLOWANCE,
     tempDirName: path.join('.stryker-tmp', String(process.pid)),
     jsonReporter: { fileName: `reports/mutation/${process.pid}/mutation.json` },
     htmlReporter: { fileName: `reports/mutation/${process.pid}/mutation.html` },
@@ -44,11 +49,11 @@ function runConfig(files) {
   return `import base from '../../../stryker.config.mjs'\n\nexport default { ...base, ...${JSON.stringify(overrides)} }\n`
 }
 
-function writeRunConfig(files) {
+function writeRunConfig(files, budget) {
   const file = path.join(runRoot, 'stryker.run.mjs')
 
   mkdirSync(runRoot, { recursive: true })
-  writeFileSync(file, runConfig(files))
+  writeFileSync(file, runConfig(files, budget))
 
   return file
 }
@@ -131,7 +136,8 @@ function crashOf(produced, output) {
 
 export function runMutation(files, run = node, budget = MUTATION_BUDGET) {
   sweepStaleRuns()
-  const { output, timedOut } = run([strykerBin, 'run', writeRunConfig(files)], {}, budget)
+  const config = writeRunConfig(files, budget)
+  const { output, timedOut } = run([strykerBin, 'run', config], {}, budget)
   const produced = path.join(runRoot, 'mutation.json')
 
   if (timedOut) return abandonRun({ tooSlow: budget / 1000 })
