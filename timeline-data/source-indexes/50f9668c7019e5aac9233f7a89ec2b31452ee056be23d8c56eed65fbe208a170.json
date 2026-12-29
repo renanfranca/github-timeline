@@ -4575,6 +4575,30 @@
   },
   {
     "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/pulls/33",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T18:56:14.875Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "d02af1e69a42e53e15ae0c65873bacd141c05b25a8262a5703fefeb6a7295879"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/pulls/34",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T18:56:14.645Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "87ac84f357c25e8bc802e3df425ab80ef8cc9c286bcd068af0a6e07de17b50ce"
+  },
+  {
+    "source": "rest-events",
     "identity": "/repos/renanfranca/github-timeline/pulls/34",
     "day": "2026-12-28",
     "capturedAt": "2026-12-29T16:18:37.995Z",
@@ -4584,6 +4608,18 @@
       "unsupported-action"
     ],
     "digest": "d2a147515cdefe546b229388011d8b144f73258b7884d0e4b04a03daeecb6160"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/pulls/35",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T18:56:14.370Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "2b454b4f776e70c1f60f016880e7939e15224560e9d0095e2686684cfd496fb1"
   },
   {
     "source": "rest-events",
@@ -4601,6 +4637,18 @@
     "source": "rest-events",
     "identity": "/repos/renanfranca/github-timeline/pulls/36",
     "day": "2026-12-28",
+    "capturedAt": "2026-12-29T18:56:13.859Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "564bcf48b5bef5e1ab40f234902c87e4bc63ed3db0c3dd59be42a939607d5a3e"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/pulls/36",
+    "day": "2026-12-28",
     "capturedAt": "2026-12-29T16:18:37.454Z",
     "kind": "detail",
     "events": [],
@@ -4613,6 +4661,18 @@
     "source": "rest-events",
     "identity": "/repos/renanfranca/github-timeline/pulls/37",
     "day": "2026-12-28",
+    "capturedAt": "2026-12-29T18:56:13.746Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "7164f2033a33449493b454b33310c4fa308a87ea45dba4f9b12759871bf08df8"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/pulls/37",
+    "day": "2026-12-28",
     "capturedAt": "2026-12-29T16:18:37.291Z",
     "kind": "detail",
     "events": [],
@@ -4620,6 +4680,18 @@
       "unsupported-action"
     ],
     "digest": "9bfc86140cd074f118b0932e42c2200ff5703f902ce0e035e5d63a816c7d687f"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/github-timeline/pulls/38",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T18:56:13.620Z",
+    "kind": "detail",
+    "events": [],
+    "gaps": [
+      "unsupported-action"
+    ],
+    "digest": "0d72bd1b932a3fc7c162f8309494257d4ff1db11d2b25c80007fe35a73ad2a18"
   },
   {
     "source": "rest-events",
@@ -8608,6 +8680,112 @@
       }
     ],
     "digest": "7907e320a31ce2822725835224df342ed528655807a56749cacc19fdbb09b25f"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-sifuture/compare/a0a3f99e125bafa0145b5b5782672b6c37b926b6...3be428d21a03df5bcf162764143905be9bee5191?page=1",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T18:56:14.199Z",
+    "kind": "comparison",
+    "events": [
+      {
+        "id": "event:31612303767",
+        "timestamp": "2026-12-28T17:13:52Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31612303767"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture",
+        "subject": "refs/heads/main",
+        "type": "push",
+        "resource": {
+          "ref": "refs/heads/main",
+          "before": "a0a3f99e125bafa0145b5b5782672b6c37b926b6",
+          "head": "3be428d21a03df5bcf162764143905be9bee5191"
+        }
+      },
+      {
+        "id": "repo:1378454064:commit:8fcb8aed009570c3a99d24c82d92423fc460f5aa",
+        "timestamp": "2026-12-28T16:52:43Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:8fcb8aed009570c3a99d24c82d92423fc460f5aa"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:8fcb8aed009570c3a99d24c82d92423fc460f5aa"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/8fcb8aed009570c3a99d24c82d92423fc460f5aa",
+        "subject": "feat: publish the ranking online with a send limit and an entry removal command",
+        "type": "commit",
+        "resource": {
+          "sha": "8fcb8aed009570c3a99d24c82d92423fc460f5aa"
+        }
+      },
+      {
+        "id": "repo:1378454064:commit:3be428d21a03df5bcf162764143905be9bee5191",
+        "timestamp": "2026-12-28T17:13:51Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:3be428d21a03df5bcf162764143905be9bee5191"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:3be428d21a03df5bcf162764143905be9bee5191"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/3be428d21a03df5bcf162764143905be9bee5191",
+        "subject": "Merge pull request #78 from renanfranca/feat/publish-ranking",
+        "type": "commit",
+        "resource": {
+          "sha": "3be428d21a03df5bcf162764143905be9bee5191"
+        }
+      }
+    ],
+    "digest": "f50d95d12820987b486d518c50f135c26465267193d0c0d657d6994f7f3dd98b"
   },
   {
     "source": "rest-events",
@@ -19431,6 +19609,43 @@
   },
   {
     "source": "rest-events",
+    "identity": "25182566398",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T18:56:13.463Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:issue_comment:8154954667",
+        "timestamp": "2026-12-28T15:20:15Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25182566398"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8154954667",
+        "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+        "type": "issue_comment",
+        "resource": {
+          "number": 21,
+          "id": 8154954667
+        }
+      }
+    ],
+    "digest": "c1544f3fdbbd67ed71826574457933dab9a8cb370a2bf77107d9c52be35d0703"
+  },
+  {
+    "source": "rest-events",
     "identity": "25186014121",
     "day": "2026-12-28",
     "capturedAt": "2026-12-29T16:18:43.822Z",
@@ -19533,6 +19748,80 @@
       }
     ],
     "digest": "8bda277bd70e080c87331c3d29953accd4bc982cd9e3a553eca39393eb97470d"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25190150313",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T18:56:13.463Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:issue_comment:8156840239",
+        "timestamp": "2026-12-28T16:26:59Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25190150313"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8156840239",
+        "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+        "type": "issue_comment",
+        "resource": {
+          "number": 21,
+          "id": 8156840239
+        }
+      }
+    ],
+    "digest": "e2e040382e52c44d7e18dd7083d41e9a9ea26a9f46a69f29a87184801ff2fd71"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25191479997",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T18:56:13.463Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:issue_comment:8157167692",
+        "timestamp": "2026-12-28T16:38:48Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25191479997"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8157167692",
+        "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+        "type": "issue_comment",
+        "resource": {
+          "number": 21,
+          "id": 8157167692
+        }
+      }
+    ],
+    "digest": "39c731802e5d28d2af8d7b5161969b1d6381cf3eba3813a937a240cbae19082a"
   },
   {
     "source": "rest-events",
@@ -19682,6 +19971,43 @@
       "unsupported-action"
     ],
     "digest": "c8fcec35a85e30a33c092a8387e56bce4d8ab420391d0d9895c1225d3b77560a"
+  },
+  {
+    "source": "rest-events",
+    "identity": "25200262833",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T18:56:13.463Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "repo:1503935792:issue_comment:8159328436",
+        "timestamp": "2026-12-28T17:57:39Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1503935792,
+          "name": "renanfranca/github-timeline"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "25200262833"
+          }
+        ],
+        "url": "https://github.com/renanfranca/github-timeline/issues/21#issuecomment-8159328436",
+        "subject": "Quality sensors adoption roadmap (Rungs 2–4)",
+        "type": "issue_comment",
+        "resource": {
+          "number": 21,
+          "id": 8159328436
+        }
+      }
+    ],
+    "digest": "49a8dada1f88829c8059477f8767d1520e6d03a0f2ffed0f9bcbf7709783adcc"
   },
   {
     "source": "rest-events",
@@ -31341,9 +31667,76 @@
           "before": "a0a3f99e125bafa0145b5b5782672b6c37b926b6",
           "head": "3be428d21a03df5bcf162764143905be9bee5191"
         }
+      },
+      {
+        "id": "repo:1378454064:commit:8fcb8aed009570c3a99d24c82d92423fc460f5aa",
+        "timestamp": "2026-12-28T16:52:43Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:8fcb8aed009570c3a99d24c82d92423fc460f5aa"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:8fcb8aed009570c3a99d24c82d92423fc460f5aa"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/8fcb8aed009570c3a99d24c82d92423fc460f5aa",
+        "subject": "feat: publish the ranking online with a send limit and an entry removal command",
+        "type": "commit",
+        "resource": {
+          "sha": "8fcb8aed009570c3a99d24c82d92423fc460f5aa"
+        }
+      },
+      {
+        "id": "repo:1378454064:commit:3be428d21a03df5bcf162764143905be9bee5191",
+        "timestamp": "2026-12-28T17:13:51Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "author": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "author",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "commit:3be428d21a03df5bcf162764143905be9bee5191"
+          },
+          {
+            "source": "rest-search",
+            "id": "commit:3be428d21a03df5bcf162764143905be9bee5191"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture/commit/3be428d21a03df5bcf162764143905be9bee5191",
+        "subject": "Merge pull request #78 from renanfranca/feat/publish-ranking",
+        "type": "commit",
+        "resource": {
+          "sha": "3be428d21a03df5bcf162764143905be9bee5191"
+        }
       }
     ],
-    "retryable": true,
     "gaps": [
       "unverified-commit-comparison"
     ],
@@ -31872,6 +32265,43 @@
       }
     ],
     "digest": "2a17229a4731ada989417c8f7d7e351a46547d71b378820a7443e099f6890bb6"
+  },
+  {
+    "source": "rest-events",
+    "identity": "31712425007",
+    "day": "2026-12-28",
+    "capturedAt": "2026-12-29T18:56:13.463Z",
+    "kind": "original",
+    "events": [
+      {
+        "id": "event:31712425007",
+        "timestamp": "2026-12-28T15:50:51Z",
+        "localDate": "2026-12-28",
+        "actor": {
+          "id": 6011616,
+          "login": "renanfranca"
+        },
+        "relationship": "actor",
+        "repository": {
+          "id": 1378454064,
+          "name": "renanfranca/kof-sifuture"
+        },
+        "sourceRefs": [
+          {
+            "source": "rest-events",
+            "id": "31712425007"
+          }
+        ],
+        "url": "https://github.com/renanfranca/kof-sifuture",
+        "subject": "feat/ranking-enois-profile",
+        "type": "ref_deleted",
+        "resource": {
+          "kind": "branch",
+          "ref": "feat/ranking-enois-profile"
+        }
+      }
+    ],
+    "digest": "5ac0a6d960ed6aa513f10ecb8c24c3aef11fdb72a45d9d3c89c7186ecbc4e517"
   },
   {
     "source": "rest-search",
@@ -33618,6 +34048,15 @@
     "kind": "detail",
     "events": [],
     "digest": "278a0b25ba8279967fe5d3a56088feed6035e73d43afe8e4d219ec77026e26be"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/github-timeline",
+    "day": "2026-12-29",
+    "capturedAt": "2026-12-29T18:56:18.888Z",
+    "kind": "detail",
+    "events": [],
+    "digest": "3d160bfd62e27dc60636cfc26a01fcb217b6288c75cedc4cc72194cb8c8c8eae"
   },
   {
     "source": "rest-search",

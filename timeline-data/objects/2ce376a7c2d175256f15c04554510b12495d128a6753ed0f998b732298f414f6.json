@@ -1113,6 +1113,10 @@
       },
       "sourceRefs": [
         {
+          "source": "rest-events",
+          "id": "commit:3be428d21a03df5bcf162764143905be9bee5191"
+        },
+        {
           "source": "rest-search",
           "id": "commit:3be428d21a03df5bcf162764143905be9bee5191"
         }
@@ -1233,6 +1237,10 @@
         "name": "renanfranca/kof-sifuture"
       },
       "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "commit:8fcb8aed009570c3a99d24c82d92423fc460f5aa"
+        },
         {
           "source": "rest-search",
           "id": "commit:8fcb8aed009570c3a99d24c82d92423fc460f5aa"
@@ -1505,6 +1513,33 @@
       "type": "commit",
       "resource": {
         "sha": "d28ffa0ad7509d67092dfb03737391af9e93bde1"
+      }
+    },
+    {
+      "id": "event:31712425007",
+      "timestamp": "2026-12-28T15:50:51Z",
+      "localDate": "2026-12-28",
+      "actor": {
+        "id": 6011616,
+        "login": "renanfranca"
+      },
+      "relationship": "actor",
+      "repository": {
+        "id": 1378454064,
+        "name": "renanfranca/kof-sifuture"
+      },
+      "sourceRefs": [
+        {
+          "source": "rest-events",
+          "id": "31712425007"
+        }
+      ],
+      "url": "https://github.com/renanfranca/kof-sifuture",
+      "subject": "feat/ranking-enois-profile",
+      "type": "ref_deleted",
+      "resource": {
+        "kind": "branch",
+        "ref": "feat/ranking-enois-profile"
       }
     },
     {
