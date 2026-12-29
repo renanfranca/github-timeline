@@ -1,192 +1,153 @@
-import { writeFileSync } from 'node:fs'
-import { join } from 'node:path'
-
 import { expect, it } from 'vitest'
 
-import { GitHubRest } from '../../scripts/timeline/adapters/github-rest'
-import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
-import { importHistory } from '../../scripts/timeline/import-history'
+import { archiveProject, archivedStar } from '../fixtures/archive-import'
 import { temporaryRoots } from '../fixtures/temporary-roots'
 
 const temporaryRoot = temporaryRoots('timeline-archive-import-')
-const archiveUser = {
-  login: 'renanfranca',
-  id: 6011616,
-  created_at: '2013-11-22T16:03:44Z',
-}
-const listedRepository = {
-  id: 42,
-  full_name: 'example/project',
-  private: false,
-  html_url: 'https://github.com/example/project',
-}
-const publicRepository = { ...listedRepository, visibility: 'public' }
+const month = '2026-11'
+const star = archivedStar()
+const lines = (...records: object[]) =>
+  records.map((record) => JSON.stringify(record) + '\n').join('')
+const broken = lines(star) + '{"truncated"\n'
 
-function archiveClient(repository: object, requests: string[] = []) {
-  return new GitHubRest({
-    transport: async (input) => {
-      const path = new URL(String(input)).pathname
-      requests.push(path)
-      if (path === '/users/renanfranca') return new Response(JSON.stringify(archiveUser))
-      if (path === '/repos/example/project')
-        return new Response(JSON.stringify(repository))
-      return new Response(null, { status: 404 })
-    },
-  })
-}
+type Imported = Awaited<
+  ReturnType<ReturnType<typeof archiveProject>['importText']>
+>['snapshot']
+const statusOf = ({ manifest }: Imported) => manifest.months[0].coverage[0].status
 
-function emptyArchiveStore() {
-  const directory = temporaryRoot()
-  const store = new SnapshotStore(join(directory, 'data'))
-  store.initialize()
-  return { directory, store }
-}
+it('covers only a part of the month with a sample and all of it with a declared month', async () => {
+  const { importText } = archiveProject(temporaryRoot())
+  const payload = JSON.stringify({ action: 'started' })
+  const text = lines(archivedStar({ created_at: '2026-11-01 03:00:00 UTC', payload }))
 
-it('imports bounded NDJSON with partial sample coverage, then replaces it with a declared month and stable output', async () => {
-  const { directory, store } = emptyArchiveStore()
-  const file = join(directory, 'events.ndjson')
-  const actor = { login: 'renanfranca', id: 6011616 }
-  const record = {
-    id: '100',
-    type: 'WatchEvent',
-    actor,
-    repo: { id: 42, name: 'example/project' },
-    created_at: '2026-11-01 03:00:00 UTC',
-    payload: JSON.stringify({ action: 'started' }),
-  }
-  writeFileSync(file, JSON.stringify(record) + '\n')
-  const client = archiveClient(publicRepository)
-  await importHistory(store, client, file)
-  expect(store.validate().manifest.months[0].coverage[0].status).toBe('partial')
-  const result = await importHistory(store, client, file, '2026-11')
-  expect(result.failed).toBe(false)
-  expect(result.snapshot.events.map((event) => [event.type, event.localDate])).toEqual([
+  const sample = await importText(text)
+  const declared = await importText(text, month)
+
+  expect([statusOf(sample.snapshot), statusOf(declared.snapshot)]).toEqual([
+    'partial',
+    'consulted',
+  ])
+  expect(declared.failed).toBe(false)
+  const { events } = declared.snapshot
+  expect(events.map(({ type, localDate }) => [type, localDate])).toEqual([
     ['star', '2026-11-01'],
   ])
-  expect(result.snapshot.manifest.months[0].coverage[0].status).toBe('consulted')
-  const before = result.snapshot.manifest
-  expect((await importHistory(store, client, file, '2026-11')).snapshot.manifest).toEqual(
-    before,
-  )
-  writeFileSync(file, JSON.stringify(record) + '\n{"truncated"\n')
-  expect((await importHistory(store, client, file, '2026-11')).failed).toBe(true)
-  expect(store.validate().events).toHaveLength(1)
-  expect(store.validate().manifest.months[0].coverage[0].status).toBe('consulted')
-  expect(
-    (await importHistory(store, client, file)).snapshot.manifest.months[0].coverage[0]
-      .status,
-  ).toBe('consulted')
 })
 
-it('excludes conflicting identity and out-of-period records, supports corroborated missing IDs and records an empty consulted month', async () => {
-  const { directory, store } = emptyArchiveStore()
-  const file = join(directory, 'events.json')
-  const client = archiveClient(publicRepository)
-  const record = {
-    id: '100',
-    type: 'WatchEvent',
-    actor: { login: 'renanfranca' },
-    repo: { id: '42', name: 'example/project' },
-    created_at: '2026-11-01T03:00:00Z',
-    payload: { action: 'started' },
-  }
-  writeFileSync(
-    file,
+it('changes nothing when a declared month is imported again', async () => {
+  const { importText } = archiveProject(temporaryRoot())
+  const { snapshot } = await importText(lines(star), month)
+
+  const again = await importText(lines(star), month)
+
+  expect(again.snapshot.manifest).toEqual(snapshot.manifest)
+})
+
+it('keeps a consulted month after a broken file or a sample', async () => {
+  const { store, importText } = archiveProject(temporaryRoot())
+  await importText(lines(star), month)
+
+  const failing = await importText(broken, month)
+  const { events } = store.validate()
+  const sample = await importText(broken)
+
+  expect(failing.failed).toBe(true)
+  expect(events).toHaveLength(1)
+  expect([statusOf(failing.snapshot), statusOf(sample.snapshot)]).toEqual([
+    'consulted',
+    'consulted',
+  ])
+})
+
+it('accepts the login without a number and excludes another person, period or schema', async () => {
+  const { importText } = archiveProject(temporaryRoot())
+  const actor = { login: 'renanfranca' }
+  const record = archivedStar({ actor, repo: { id: '42', name: 'example/project' } })
+
+  const result = await importText(
     JSON.stringify([
       record,
       { ...record, id: '101', actor: { login: 'renanfranca', id: 99 } },
       { ...record, id: '102', created_at: '2026-11-01T02:59:59Z' },
       { ...record, id: '103', version: 2 },
     ]),
+    month,
   )
-  const result = await importHistory(store, client, file, '2026-11')
+
   expect(result.failed).toBe(true)
   expect(result.snapshot.events.map((event) => event.id)).toEqual(['event:100'])
   expect(result.excluded).toBe(3)
-  writeFileSync(file, '[]')
-  const empty = await importHistory(store, client, file, '2026-10')
-  expect(
-    empty.snapshot.manifest.months.find((entry) => entry.month === '2026-10'),
-  ).toMatchObject({ count: 0, coverage: [{ status: 'consulted' }] })
-  writeFileSync(file, '[{"truncated":')
-  await expect(importHistory(store, client, file, '2026-10')).rejects.toThrow('Malformed')
+})
+
+it('records an empty declared month as consulted', async () => {
+  const { importText } = archiveProject(temporaryRoot())
+
+  const { snapshot } = await importText('[]', '2026-10')
+
+  expect(snapshot.manifest.months).toMatchObject([
+    { month: '2026-10', count: 0, coverage: [{ status: 'consulted' }] },
+  ])
+})
+
+it('refuses a malformed list and keeps what was imported before', async () => {
+  const { store, importText } = archiveProject(temporaryRoot())
+  await importText(lines(star), month)
+
+  await expect(importText('[{"truncated":', '2026-10')).rejects.toThrow('Malformed')
+
   expect(store.validate().events).toHaveLength(1)
 })
 
 it('excludes a removed archive action on replay without another resource detail request', async () => {
-  const { directory, store } = emptyArchiveStore()
-  const actor = { id: 6011616, login: 'renanfranca' }
-  const record = {
-    id: '900',
-    type: 'WatchEvent',
-    actor,
-    repo: { id: 42, name: 'example/project' },
-    created_at: '2026-11-01T03:00:00Z',
-    payload: { action: 'started' },
-  }
-  const file = join(directory, 'events.ndjson')
-  writeFileSync(file, JSON.stringify(record) + '\n')
-  const requests: string[] = []
-  const client = () => archiveClient(listedRepository, requests)
-  const imported = await importHistory(store, client(), file, '2026-11')
-  store.remove(imported.snapshot.events[0].id)
-  requests.length = 0
-  const replay = await importHistory(
-    new SnapshotStore(store.root),
-    client(),
-    file,
-    '2026-11',
-  )
+  const { store, importText, requests } = archiveProject(temporaryRoot())
+  const { snapshot } = await importText(lines(star), month)
+  store.remove(snapshot.events[0].id)
+  const before = requests().length
+
+  const replay = await importText(lines(star), month)
+
   expect(replay.snapshot.events).toEqual([])
   expect(replay.failed).toBe(false)
-  expect(requests).toEqual(['/users/renanfranca'])
+  expect(requests().slice(before)).toEqual(['/users/renanfranca'])
 })
 
-it('keeps full archive consultation with inherent limitations when later samples succeed or fail', async () => {
-  const { directory, store } = emptyArchiveStore()
-  const file = join(directory, 'events.ndjson')
-  const actor = { id: 6011616, login: 'renanfranca' }
-  const record = {
-    id: '900',
-    type: 'WatchEvent',
-    actor,
-    repo: { id: 42, name: 'example/project' },
-    created_at: '2026-11-01T03:00:00Z',
-    payload: { action: 'started' },
-  }
-  const client = () => archiveClient(listedRepository)
-  writeFileSync(
-    file,
-    [record, { ...record, id: '901', type: 'UnsupportedEvent' }]
-      .map((row) => JSON.stringify(row))
-      .join('\n'),
-  )
-  const full = await importHistory(store, client(), file, '2026-11')
-  expect(full.failed).toBe(false)
-  const evidence = full.snapshot.manifest.months[0].coverage[0]
-  expect(evidence).toMatchObject({
-    status: 'partial',
-    from: '2026-11-01',
-    to: '2026-11-30',
-    reasons: ['archive-declared-full', 'unsupported-event'],
-  })
-  expect(full.snapshot.manifest.collector.settled.gharchive).toEqual([
-    { from: '2026-11-01', to: '2026-11-30' },
-  ])
-  writeFileSync(file, JSON.stringify(record))
-  const sampled = await importHistory(store, client(), file)
-  expect(sampled.snapshot.manifest.months[0].coverage).toContainEqual(evidence)
-  writeFileSync(file, JSON.stringify(record) + '\n{"truncated"\n')
-  const failed = await importHistory(store, client(), file)
+const declaredCoverage = {
+  source: 'gharchive',
+  status: 'partial',
+  from: '2026-11-01',
+  to: '2026-11-30',
+  reasons: ['archive-declared-full', 'unsupported-event'],
+}
+const settledMonth = [{ from: '2026-11-01', to: '2026-11-30' }]
+
+async function declaredWithUnsupported() {
+  const { importText } = archiveProject(temporaryRoot())
+  const unsupported = archivedStar({ id: '901', type: 'UnsupportedEvent' })
+  const declared = await importText(lines(star, unsupported), month)
+  return { importText, declared }
+}
+
+it('settles a declared month and says what the archive could not tell', async () => {
+  const { declared } = await declaredWithUnsupported()
+
+  expect(declared.failed).toBe(false)
+  const { months, collector } = declared.snapshot.manifest
+  expect(months[0].coverage[0]).toEqual(declaredCoverage)
+  expect(collector.settled.gharchive).toEqual(settledMonth)
+})
+
+it('keeps a declared month when later samples succeed or fail', async () => {
+  const { importText } = await declaredWithUnsupported()
+
+  const sampled = await importText(lines(star))
+  const failed = await importText(broken)
+
+  expect(sampled.snapshot.manifest.months[0].coverage).toContainEqual(declaredCoverage)
   expect(failed.failed).toBe(true)
-  expect(failed.snapshot.manifest.months[0].coverage).toContainEqual(evidence)
-  expect(
-    failed.snapshot.manifest.months[0].coverage.some((coverage) =>
-      coverage.reasons.includes('archive-invalid-record'),
-    ),
-  ).toBe(true)
-  expect(failed.snapshot.events.map((row) => row.id)).toEqual(['event:900'])
-  expect(failed.snapshot.manifest.collector.settled.gharchive).toEqual([
-    { from: '2026-11-01', to: '2026-11-30' },
-  ])
+  const { events, manifest } = failed.snapshot
+  expect(manifest.months[0].coverage).toContainEqual(declaredCoverage)
+  const reasons = manifest.months[0].coverage.flatMap((coverage) => coverage.reasons)
+  expect(reasons).toContain('archive-invalid-record')
+  expect(events.map((row) => row.id)).toEqual(['event:100'])
+  expect(manifest.collector.settled.gharchive).toEqual(settledMonth)
 })

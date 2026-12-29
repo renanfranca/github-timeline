@@ -44,13 +44,16 @@ it('replaces the file at once instead of writing over it', () => {
   expect(readCollectorState(reader)).toEqual({ retryAt: 1 })
 })
 
-it('starts again from a missing, broken or unknown state', () => {
-  const file = join(temporaryRoot(), 'state.json')
-  const contents = ['{', '{"retryAt":-1}', '{"other":1}']
-
-  expect(readCollectorState(file)).toEqual({})
-  for (const content of contents) {
-    writeFileSync(file, content)
-    expect(readCollectorState(file)).toEqual({})
-  }
+it('starts without any state when there is no file', () => {
+  expect(readCollectorState(join(temporaryRoot(), 'state.json'))).toEqual({})
 })
+
+it.each(['{', '{"retryAt":-1}', '{"other":1}'])(
+  'starts again from the broken or unknown state %s',
+  (content) => {
+    const file = join(temporaryRoot(), 'state.json')
+    writeFileSync(file, content)
+
+    expect(readCollectorState(file)).toEqual({})
+  },
+)

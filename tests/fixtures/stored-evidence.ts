@@ -49,3 +49,8 @@ export function rewriteIndex(
   writeFileSync(join(directory, changed + '.json'), bytes)
   patchManifest(root, (current) => ({ ...current, sourceIndexes: { [month]: changed } }))
 }
+
+// A write that stops at the given phase, as when the process is killed.
+export const interruptedAt = (expected: string) => (phase: string) => {
+  if (phase === expected) throw new Error('interrupted')
+}
