@@ -5,7 +5,7 @@ import {
   withRepositoryId,
   type TimelineEvent,
 } from '../../../src/timeline/events'
-import { resourceConflicts } from '../../../src/timeline/reconcile'
+import { resourceConflicts } from '../../../src/timeline/reconcile-matches'
 
 import type { Snapshot, StorageManifest } from './snapshot-schema'
 import type { Capture, SourceStore } from './source-store'

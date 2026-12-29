@@ -9,7 +9,8 @@ import {
   type EventType,
   type TimelineEvent,
 } from '../../src/timeline/events'
-import { reconcile, resourceConflicts } from '../../src/timeline/reconcile'
+import { reconcile } from '../../src/timeline/reconcile'
+import { resourceConflicts } from '../../src/timeline/reconcile-matches'
 
 import { exactHashes, identityHashes } from './action-hashes'
 
@@ -77,8 +78,7 @@ export class KnownEvents {
 
   excluded(candidate: Candidate): boolean {
     const identity = candidateIdentity(candidate)
-    // A newly observed numeric identity must reach the atomic snapshot update
-    // before a provisional exclusion can become bound to that repository.
+    // A new repository number must reach the snapshot before a provisional exclusion binds to it.
     const hashesOf = candidate.repository.id === undefined ? identityHashes : exactHashes
     const hashes = hashesOf(identity, candidateId(candidate))
     const excluded = hashes.some((hash) => this.exclusions?.includes(hash))

@@ -47,6 +47,14 @@ function mergedSourceRefs(
   )
 }
 
+function preferred(
+  old: TimelineEvent | undefined,
+  event: TimelineEvent,
+  preserveExisting: boolean,
+): TimelineEvent {
+  return old && (preserveExisting || authority(old) > authority(event)) ? old : event
+}
+
 export class ReconciliationLedger {
   readonly events = new Map<string, TimelineEvent>()
   private readonly index = new Map<string, Set<string>>()
@@ -74,8 +82,7 @@ export class ReconciliationLedger {
     event: TimelineEvent,
     preserveExisting: boolean,
   ): void {
-    const keepOld = old && (preserveExisting || authority(old) > authority(event))
-    const chosen = keepOld ? old : event
+    const chosen = preferred(old, event, preserveExisting)
     const resolved = withRepositoryId(chosen, old?.repository.id ?? event.repository.id)
     const canonical = logicalId(resolved)
     if (old) this.detach(old)
