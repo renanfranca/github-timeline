@@ -94,18 +94,24 @@ function validateHistoryStart(from: string, through: string): void {
   }
 }
 
+function isEnabled(value: string | undefined): boolean {
+  if (value && value !== 'true' && value !== 'false') {
+    throw new Error('TIMELINE_HISTORY_ENABLED must be true or false')
+  }
+  return value === 'true'
+}
+
 export function historyConfig(
-  enabled: string | undefined,
+  value: string | undefined,
   from: string | undefined,
   through: string,
 ): { enabled: boolean; from: string | null } {
-  if (enabled && enabled !== 'true' && enabled !== 'false') {
-    throw new Error('TIMELINE_HISTORY_ENABLED must be true or false')
+  const enabled = isEnabled(value)
+  if (from) {
+    validateHistoryStart(from, through)
+    return { enabled, from }
   }
-  const active = enabled === 'true'
-  if (active && !from) {
+  if (enabled)
     throw new Error('TIMELINE_HISTORY_FROM is required when history is enabled')
-  }
-  if (from) validateHistoryStart(from, through)
-  return { enabled: active, from: from || null }
+  return { enabled, from: null }
 }

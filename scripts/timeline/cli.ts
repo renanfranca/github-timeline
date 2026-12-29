@@ -13,6 +13,7 @@ import {
   type Report,
 } from './command-reports'
 import { backfillContext } from './context'
+import type { DayRange } from './day-progress'
 import { importHistory } from './import-history'
 import { synchronize, type CollectorState } from './synchronize'
 
@@ -85,15 +86,24 @@ async function importArchive(args: string[]): Promise<void> {
   tell(importReport(await importHistory(store, clientWith(), file, month)))
 }
 
+function rangePeriod({ from, to }: Partial<DayRange>, usage: string): Period | undefined {
+  if (from && to) return periodOf({ from, to })
+  if (from || to) throw new Error(usage)
+  return undefined
+}
+
 function synchronizationPeriod(args: string[]): Period | 'recent' {
+  const usage = 'Use --recent or --from YYYY-MM-DD --to YYYY-MM-DD'
   const text = { type: 'string' } as const
   const options = { from: text, to: text, recent: { type: 'boolean' } } as const
   const { from, to, recent } = parseArgs({ args, options }).values
-  if (recent && !from && !to) return 'recent'
-  if (recent || !from || !to) {
-    throw new Error('Use --recent or --from YYYY-MM-DD --to YYYY-MM-DD')
+  if (recent) {
+    if (from || to) throw new Error(usage)
+    return 'recent'
   }
-  return periodOf({ from, to })
+  const period = rangePeriod({ from, to }, usage)
+  if (!period) throw new Error(usage)
+  return period
 }
 
 async function sync(args: string[]): Promise<void> {
@@ -107,9 +117,8 @@ async function sync(args: string[]): Promise<void> {
 }
 
 async function context(args: string[]): Promise<void> {
-  const { from, to } = textOptions(args, ['from', 'to'])
-  if (!from !== !to) throw new Error('Use [--from YYYY-MM-DD --to YYYY-MM-DD]')
-  const period = from && to ? periodOf({ from, to }) : undefined
+  const usage = 'Use [--from YYYY-MM-DD --to YYYY-MM-DD]'
+  const period = rangePeriod(textOptions(args, ['from', 'to']), usage)
   const state = readCollectorState(stateFile)
   const client = clientWith(state)
   const { summary, exitCode } = await backfillContext(store, client, period, Date.now())

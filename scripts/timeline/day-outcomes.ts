@@ -38,8 +38,7 @@ function addCoverage(coverage: Coverage[], next: Coverage): void {
   else coverage.push(next)
 }
 
-// Every selected civil day has independent coverage and settlement. A day may
-// be fully processed despite an inherent source limitation.
+// A day may be fully processed despite an inherent limitation of its source.
 export class DayOutcomes {
   private readonly days = new Map<string, Outcome>()
   private readonly source: RestSource
@@ -54,8 +53,8 @@ export class DayOutcomes {
   }
 
   note({ from, to }: DayRange, reason: string, failed = false): void {
-    for (const [day, outcome] of this.days) {
-      if (day < from || day > to) continue
+    const affected = [...this.days].filter(([day]) => day >= from && day <= to)
+    for (const [, outcome] of affected) {
       outcome.reasons.add(reason)
       outcome.failed ||= failed
     }
