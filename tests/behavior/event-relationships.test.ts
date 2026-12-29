@@ -14,6 +14,8 @@ const commit = { type: 'commit', resource: { sha: 'a'.repeat(40) } } as const
 const merge = { type: 'pr_merged', relationship: 'accepted_pr' } as const
 
 it.each<[string, Partial<TimelineEvent>]>([
+  ['an opening by someone else', { actor: maintainer }],
+  ['an opening dated on another day', { localDate: '2026-11-29' }],
   ['an opening said to be only authored', { relationship: 'author', author: renan }],
   ['a commit without an author', { ...commit, relationship: 'author' }],
   [

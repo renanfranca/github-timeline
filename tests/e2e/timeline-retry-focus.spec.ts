@@ -91,6 +91,21 @@ for (const text of languages) {
     expect(await scrollPosition(page)).toBe(position)
   })
 
+  test(`a successful retry does not scroll to a new row out of sight in ${text.locale}`, async ({
+    page,
+  }) => {
+    const { rows, third } = await retryTwice(page, text)
+    const added = page.getByRole('link', { name: november.subject })
+
+    await page.evaluate(() => window.scrollTo(0, 0))
+    third.release()
+
+    await expect(rows).toHaveText([...subjects, november.subject])
+    await expect(added).toBeFocused()
+    await expect(added).not.toBeInViewport()
+    expect(await scrollPosition(page)).toBe(0)
+  })
+
   test(`a successful retry leaves a focus that moved away in ${text.locale}`, async ({
     page,
   }) => {

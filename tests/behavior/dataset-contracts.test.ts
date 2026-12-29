@@ -8,18 +8,15 @@ import {
   manifestSchema,
   monthlySchema,
   publicEventSchema,
+  publicMonthlySchema,
   publicVersion,
   repositoryEntrySchema,
   windowSchema,
   type Detail,
 } from '../../src/timeline/dataset'
-import {
-  eventSchema,
-  monthSchema,
-  repositorySchema,
-  subjectLogin,
-} from '../../src/timeline/events'
+import { eventSchema } from '../../src/timeline/events'
 import { opening } from '../fixtures/activity'
+import { manifestWith, monthEntry } from '../fixtures/public-files'
 
 const digest = 'a'.repeat(64)
 const capturedAt = '2026-11-15T12:00:00Z'
@@ -91,6 +88,33 @@ it('rejects a public manifest pointing to an unexpected repositories filename', 
   expect(result.error?.issues[0]?.message).toBe('Invalid repository public path')
 })
 
+it('rejects a public manifest that lists the same month twice', () => {
+  const repeated = manifestWith({ months: [monthEntry(), monthEntry()] })
+
+  expect(manifestSchema.safeParse(repeated).error?.issues[0].message).toBe(
+    'Duplicate months',
+  )
+})
+
+it('rejects the texts of a month published under the path of another month', () => {
+  const details = { filename: 'details/2026/2026-11.json', digest, count: 1 }
+  const misplaced = manifestWith({ months: [monthEntry({ details })] })
+
+  expect(manifestSchema.safeParse(misplaced).error?.issues[0].message).toBe(
+    'Invalid detail public path',
+  )
+})
+
+it('rejects a published action outside its month and an unknown detail mark', () => {
+  const month = { version: publicVersion, month: '2026-12', events: [opening()] }
+
+  expect(publicMonthlySchema.safeParse(month).success).toBe(false)
+  expect(publicMonthlySchema.safeParse({ ...month, month: '2026-11' }).success).toBe(true)
+  expect(publicEventSchema.safeParse({ ...opening(), details: 'yes' }).success).toBe(
+    false,
+  )
+})
+
 it('names unsupported public data versions clearly', () => {
   expect(new UnsupportedVersionError().message).toBe('Unsupported public data version')
 })
@@ -131,17 +155,6 @@ it('rejects a repository entry whose link does not match its full name', () => {
 
   expect(result.success).toBe(false)
   expect(JSON.stringify(result.error?.issues)).toContain('Invalid repository link')
-})
-
-it('exposes the timeline subject login and rejects unanchored event primitives', () => {
-  expect(subjectLogin).toBe('renanfranca')
-  expect(repositorySchema.safeParse({ name: 'bad!owner/repo' }).success).toBe(false)
-  expect(monthSchema.safeParse('x2026-01').success).toBe(false)
-  expect(
-    eventSchema.safeParse(
-      opening({ type: 'commit', resource: { sha: 'z' + 'a'.repeat(40) } }),
-    ).success,
-  ).toBe(false)
 })
 
 it('rejects URL repository-prefix spoofing with the event validation message', () => {

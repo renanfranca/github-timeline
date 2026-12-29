@@ -4,6 +4,7 @@ import {
   sameAction,
   sameNamedResource,
   sameOfficial,
+  withRepositoryId,
   type ActionIdentity,
   type TimelineEvent,
 } from '../../src/timeline/events'
@@ -35,6 +36,25 @@ it('never treats actions on different resources as the same, even when they shar
 
   expect(sameAction(first, second)).toBe(false)
   expect(sameAction(first, first)).toBe(true)
+})
+
+it('never treats actions of different types or repositories as the same official action', () => {
+  const sourceRefs = [{ source: 'gharchive' as const, id: '100' }]
+  const opened = numeric({ sourceRefs })
+
+  expect(sameAction(opened, { ...opened, type: 'issue_opened' })).toBe(false)
+  expect(
+    sameAction(opened, { ...opened, repository: { ...opened.repository, id: 43 } }),
+  ).toBe(false)
+})
+
+it('does not name an author for a merge that tells none', () => {
+  expect(numeric({ type: 'pr_merged' }).authorId).toBeUndefined()
+  expect(numeric().authorId).toBe(6011616)
+})
+
+it('keeps the repository number of an action when no other number is known', () => {
+  expect(withRepositoryId(opening(), undefined)).toEqual(opening())
 })
 
 it('joins a named resource with a numeric one only when both name the same kind of participant', () => {
