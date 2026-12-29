@@ -16,6 +16,16 @@ import {
 
 const mostPages = 10
 
+type PagesOutcome = 'incomplete' | 'divisible' | undefined
+
+function outcomeOf(
+  next: string | undefined,
+  seen: number,
+  expected: number,
+): PagesOutcome {
+  return !next && seen >= expected ? undefined : 'incomplete'
+}
+
 class SearchCollector {
   private readonly outcomes: DayOutcomes
   private readonly hits: SearchHits
@@ -47,26 +57,30 @@ class SearchCollector {
     }
   }
 
-  private async readPages(
-    query: SearchQuery,
-    bounds: Bounds,
-  ): Promise<'incomplete' | 'divisible' | undefined> {
+  private async readPages(query: SearchQuery, bounds: Bounds): Promise<PagesOutcome> {
     const { from, to } = periodOf(bounds)
     let next: string | undefined = searchUrl(query, bounds)
     let expected = 0
     let seen = 0
     for (let page = 0; next && page < mostPages; page++) {
-      const response = await this.client.request(next)
-      const { total, saturated, items } = parseSearchPage(response.body)
+      const { headers, body, capturedAt } = await this.client.request(next)
+      const { total, saturated, items } = parseSearchPage(body)
       if (saturated && from < to) return 'divisible'
       seen += items.length
-      expected = Math.max(expected, saturated ? Infinity : total)
-      for (const item of items) {
-        await this.hits.process(item, query.action, bounds, response.capturedAt)
-      }
-      next = nextPage(response.headers, next)
+      expected = Math.max(expected, total)
+      await this.processAll(items, query, bounds, capturedAt)
+      next = nextPage(headers, next)
     }
-    return !next && seen >= expected ? undefined : 'incomplete'
+    return outcomeOf(next, seen, expected)
+  }
+
+  private async processAll(
+    items: unknown[],
+    { action }: SearchQuery,
+    bounds: Bounds,
+    capturedAt: string,
+  ): Promise<void> {
+    for (const item of items) await this.hits.process(item, action, bounds, capturedAt)
   }
 }
 

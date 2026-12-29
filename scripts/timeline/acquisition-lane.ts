@@ -5,6 +5,7 @@ import { acquireSearch } from './acquire-search'
 import type { Bounds, PolledAcquisition, PollState, RestSource } from './acquisition'
 import type { GitHubRest } from './adapters/github-rest'
 import type { Snapshot } from './adapters/snapshot-store'
+import type { StoredCapture } from './adapters/source-store'
 import type { DayRange } from './day-progress'
 import { KnownEvents } from './known-events'
 import { isSubjectAccount } from './subject-account'
@@ -16,13 +17,15 @@ type Lane = {
 }
 type Progress = { now: number; poll: PollState | undefined }
 
+function isCompletedPush({ source, kind, record, retryable }: StoredCapture): boolean {
+  const push = kind === 'original' && record.type === 'PushEvent'
+  return source === 'rest-events' && push && !retryable
+}
+
 function knownFor({ events, manifest, sources }: Snapshot): KnownEvents {
   const known = new KnownEvents(events, manifest.collector.exclusions)
-  for (const { source, kind, record, retryable, identity } of sources) {
-    const push = kind === 'original' && record.type === 'PushEvent'
-    if (source === 'rest-events' && push && !retryable) {
-      known.completedPushes.add(identity)
-    }
+  for (const { identity } of sources.filter(isCompletedPush)) {
+    known.completedPushes.add(identity)
   }
   return known
 }

@@ -24,6 +24,12 @@ export type EventsWindowOptions = {
 const mostPages = 3
 const mostEvents = 300
 
+type PagesOutcome = 'limited' | 'missing-page' | undefined
+
+function outcomeOf(count: number, next: string | undefined): PagesOutcome {
+  return count >= mostEvents || next ? 'limited' : undefined
+}
+
 class EventsCollector {
   private readonly outcomes: DayOutcomes
   private readonly items: FeedItems
@@ -48,8 +54,12 @@ class EventsCollector {
       return this.finish(previous)
     }
     await this.fetchPages()
+    return this.finish(this.nextPoll(previous))
+  }
+
+  private nextPoll(previous: PollState | undefined): PollState | undefined {
     const nextPollAt = Math.max(previous?.nextPollAt ?? 0, this.client.pollUntil)
-    return this.finish(nextPollAt ? { nextPollAt } : undefined)
+    return nextPollAt ? { nextPollAt } : undefined
   }
 
   private finish(state: PollState | undefined): PolledAcquisition {
@@ -82,18 +92,26 @@ class EventsCollector {
     this.outcomes.note({ from, to: this.items.oldest ?? to }, reason, failed)
   }
 
-  private async readPages(): Promise<'limited' | 'missing-page' | undefined> {
+  private async readPages(): Promise<PagesOutcome> {
     let count = 0
     let next: string | undefined = '/users/renanfranca/events/public?per_page=100'
     for (let page = 0; next && page < mostPages; page++) {
-      const response = await this.client.request(next)
-      const items = array(response.body)
-      if (page > 0 && !items.length) return 'missing-page'
-      for (const item of items) await this.items.process(item, response.capturedAt)
-      count += items.length
-      next = this.reachedStart() ? undefined : nextPage(response.headers, next)
+      const read = await this.readPage(next)
+      if (page > 0 && !read.count) return 'missing-page'
+      count += read.count
+      next = read.next
     }
-    return count >= mostEvents || next ? 'limited' : undefined
+    return outcomeOf(count, next)
+  }
+
+  private async readPage(
+    url: string,
+  ): Promise<{ count: number; next: string | undefined }> {
+    const response = await this.client.request(url)
+    const items = array(response.body)
+    for (const item of items) await this.items.process(item, response.capturedAt)
+    const next = this.reachedStart() ? undefined : nextPage(response.headers, url)
+    return { count: items.length, next }
   }
 
   private reachedStart(): boolean {
@@ -103,15 +121,24 @@ class EventsCollector {
   }
 }
 
+function windowOf(
+  period: DayRange,
+  {
+    known = new KnownEvents(),
+    bounds = utcBounds(period),
+    ranges = [periodOf(bounds)],
+  }: EventsWindowOptions,
+): EventsWindow {
+  return { period, known, bounds, ranges }
+}
+
 export async function acquireEventsWindow(
   client: GitHubRest,
   period: DayRange,
   options: EventsWindowOptions = {},
 ): Promise<PolledAcquisition> {
-  const { bounds = utcBounds(period), known = new KnownEvents() } = options
-  const { ranges = [periodOf(bounds)], previous, now = Date.now() } = options
-  const window = { period, known, bounds, ranges }
-  return new EventsCollector(client, window).collect(previous, now)
+  const { previous, now = Date.now() } = options
+  return new EventsCollector(client, windowOf(period, options)).collect(previous, now)
 }
 
 export async function acquireEvents(

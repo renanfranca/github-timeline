@@ -66,7 +66,11 @@ export function parseSearchPage(body: unknown): {
   saturated: boolean
   items: unknown[]
 } {
-  const page = searchPage.parse(body)
-  const total = page.total_count
-  return { total, saturated: total > 1000 || page.incomplete_results, items: page.items }
+  const {
+    total_count: count,
+    incomplete_results: partial,
+    items,
+  } = searchPage.parse(body)
+  const saturated = count > 1000 || partial
+  return { total: saturated ? Infinity : count, saturated, items }
 }
