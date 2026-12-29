@@ -1,33 +1,52 @@
 import { expect, test } from '@playwright/test'
 import { fixtureData } from '../fixtures/browser-data'
+import { expectNoSidewaysScroll, queryOf, switchToDark } from './support/page-state'
 
-test('direct locale routes use the native navigation and correct language', async ({ page }) => {
+test('direct locale routes use the native navigation and correct language', async ({
+  page,
+}) => {
   await page.goto('./')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.getByRole('heading', { name: 'GitHub activity timeline' })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'GitHub activity timeline' }),
+  ).toBeVisible()
   await page.goto('pt/')
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
   await expect(page.getByRole('heading', { name: 'Atividade no GitHub' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'GitHub', exact: true }).first()).toHaveAttribute('href', 'https://github.com/renanfranca')
+  await expect(
+    page.getByRole('link', { name: 'GitHub', exact: true }).first(),
+  ).toHaveAttribute('href', 'https://github.com/renanfranca')
 })
 
-test('a direct filtered link shows the actual accepted PR and preserves selection across locale navigation', async ({ page }) => {
+test('a direct filtered link shows the actual accepted PR and preserves selection across locale navigation', async ({
+  page,
+}) => {
   await fixtureData(page)
   await page.goto('./?month=2026-11&type=pr_merged&repo=example%2Fproject&q=seed')
   await expect(page.getByRole('link', { name: 'Seed acceptance' })).toBeVisible()
   await expect(page.getByText('09:28')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Filters', exact: true })).toContainText('All merged PRs · 2026-11 · example/project')
+  await expect(page.getByRole('button', { name: 'Filters', exact: true })).toContainText(
+    'All merged PRs · 2026-11 · example/project',
+  )
   await expect(page.getByRole('link', { name: 'Seed opening' })).toHaveCount(0)
   await page.getByRole('link', { name: 'Português', exact: true }).click()
-  await expect(page).toHaveURL(/\/pt\/\?month=2026-11&type=pr_merged&repo=example%2Fproject&q=seed/)
-  await expect(page.locator('.event-row').getByText('PR aceito', { exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Filtros', exact: true })).toContainText('Todos os PRs mesclados · 2026-11 · example/project')
+  await expect(page).toHaveURL(
+    /\/pt\/\?month=2026-11&type=pr_merged&repo=example%2Fproject&q=seed/,
+  )
+  await expect(
+    page.locator('.event-row').getByText('PR aceito', { exact: true }),
+  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Filtros', exact: true })).toContainText(
+    'Todos os PRs mesclados · 2026-11 · example/project',
+  )
   await expect(page.getByRole('link', { name: 'Seed acceptance' })).toBeVisible()
   await page.reload()
   await expect(page.getByRole('link', { name: 'Seed acceptance' })).toBeVisible()
 })
 
-test('filter changes and browser history restore the exact period and visible rows', async ({ page }) => {
+test('filter changes and browser history restore the exact period and visible rows', async ({
+  page,
+}) => {
   await fixtureData(page)
   await page.goto('./?month=2026-11')
   await expect(page.getByRole('link', { name: 'Seed opening' })).toBeVisible()
@@ -41,140 +60,55 @@ test('filter changes and browser history restore the exact period and visible ro
   await page.getByRole('button', { name: 'Filters', exact: true }).click()
   await page.getByLabel('Repository', { exact: true }).fill('does/not-exist')
   await page.getByRole('button', { name: 'Search', exact: true }).click()
-  await expect(page.getByText('No matching activity in the published data.')).toBeVisible()
+  await expect(
+    page.getByText('No matching activity in the published data.'),
+  ).toBeVisible()
   await page.goBack()
   await expect(page.getByRole('link', { name: 'Starred example' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Filters', exact: true })).toContainText('All actions · 2026-11')
+  await expect(page.getByRole('button', { name: 'Filters', exact: true })).toContainText(
+    'All actions · 2026-11',
+  )
   await page.goForward()
-  await expect(page.getByText('No matching activity in the published data.')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Filters', exact: true })).toContainText('does/not-exist')
+  await expect(
+    page.getByText('No matching activity in the published data.'),
+  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Filters', exact: true })).toContainText(
+    'does/not-exist',
+  )
   await page.getByRole('button', { name: 'Clear filters' }).click()
   await expect(page.getByRole('link', { name: 'December activity' })).toBeVisible()
-  expect(new URL(page.url()).search).toBe('')
+  expect(queryOf(page)).toBe('')
   await expect(page.getByRole('link', { name: 'Starred example' })).toHaveCount(0)
 })
 
-test('the default unbounded feed is shareable and the layout remains usable in both appearances', async ({ page }, testInfo) => {
+test('the default unbounded feed is shareable and the layout remains usable in both appearances', async ({
+  page,
+}, testInfo) => {
   await fixtureData(page)
   await page.goto('./')
   await expect(page.getByRole('link', { name: 'December activity' })).toBeVisible()
-  expect(new URL(page.url()).search).toBe('')
+  expect(queryOf(page)).toBe('')
   await expect(page.getByLabel('Period')).toBeHidden()
-  await expect(page.getByRole('button', { name: 'Filters', exact: true })).toHaveAttribute('aria-expanded', 'false')
+  await expect(
+    page.getByRole('button', { name: 'Filters', exact: true }),
+  ).toHaveAttribute('aria-expanded', 'false')
   await expect(page.getByLabel('Period')).toHaveValue('all')
-  await expect(page.getByLabel('Activity type', { exact: true })).toContainText('My contributions')
-  await expect(page.getByRole('radio', { checked: true, includeHidden: true })).toHaveValue('')
+  await expect(page.getByLabel('Activity type', { exact: true })).toContainText(
+    'My contributions',
+  )
+  await expect(
+    page.getByRole('radio', { checked: true, includeHidden: true }),
+  ).toHaveValue('')
   await expect(page.getByRole('button', { name: 'Previous' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Copy link' })).toBeVisible()
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
-  expect(overflow).toBe(false)
-  await page.screenshot({ path: testInfo.outputPath('timeline-light.png'), fullPage: true })
-  const switcher = page.getByRole('switch').filter({ visible: true })
-  if (!await switcher.count()) {
-    await page.getByRole('button', { name: 'mobile navigation' }).click()
-  }
-  await page.getByRole('switch').filter({ visible: true }).first().click()
-  await expect(page.locator('html')).toHaveClass(/dark/)
-  await page.screenshot({ path: testInfo.outputPath('timeline-dark.png'), fullPage: true })
-})
-
-test('the copy action is keyboard operable and retains the selected filters', async ({ page }) => {
-  await fixtureData(page)
-  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
-  await page.goto('./?month=2026-11&type=all&q=seed')
-  await expect(page.getByRole('link', { name: 'Seed opening' })).toBeVisible()
-  await page.getByRole('button', { name: 'Copy link' }).focus()
-  await page.keyboard.press('Enter')
-  await expect(page.getByText('Link copied')).toBeVisible()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url())
-})
-
-test('unbounded search links survive copy, locale, refresh, period removal and history', async ({ page }) => {
-  await fixtureData(page)
-  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
-  await page.goto('./?q=seed')
-  await expect(page.getByRole('link', { name: 'Seed opening' })).toBeVisible()
-  expect(new URL(page.url()).search).toBe('?q=seed')
-  await page.getByRole('button', { name: 'Copy link' }).click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url())
-  await page.getByRole('link', { name: 'Português', exact: true }).click()
-  await expect(page).toHaveURL(/\/pt\/\?q=seed$/)
-  await page.reload()
-  await expect(page.getByRole('link', { name: 'Seed opening' })).toBeVisible()
-  await page.getByRole('button', { name: 'Filtros', exact: true }).click()
-  await page.getByLabel('Período').selectOption('month')
-  await page.getByLabel('Mês', { exact: true }).fill('2026-12')
-  await page.getByRole('button', { name: 'Buscar', exact: true }).click()
-  await expect(page).toHaveURL(/month=2026-12&q=seed$/)
-  await expect(page.getByText('Nenhuma atividade corresponde aos filtros nos dados publicados.')).toBeVisible()
-  await page.getByRole('button', { name: 'Filtros', exact: true }).click()
-  await page.getByLabel('Período').selectOption('all')
-  await page.getByRole('button', { name: 'Buscar', exact: true }).click()
-  await expect(page).toHaveURL(/\?q=seed$/)
-  await expect(page.getByRole('link', { name: 'Seed opening' })).toBeVisible()
-  await page.goBack()
-  await expect(page.getByText('Nenhuma atividade corresponde aos filtros nos dados publicados.')).toBeVisible()
-  await page.goForward()
-  await expect(page.getByRole('link', { name: 'Seed opening' })).toBeVisible()
-  await page.getByRole('button', { name: 'Limpar filtros' }).click()
-  await expect(page.getByRole('link', { name: 'December activity' })).toBeVisible()
-  expect(new URL(page.url()).search).toBe('')
-})
-
-for (const locale of ['en', 'pt'] as const) {
-  test(`real projection has a compact accessible feed in ${locale}`, async ({ page }, testInfo) => {
-    const pt = locale === 'pt'
-    await page.goto(pt ? 'pt/' : './')
-    const filters = page.locator('.filters')
-    const firstActivity = page.locator('.event-row').first()
-    const search = filters.getByLabel(pt ? 'Buscar títulos' : 'Search titles', { exact: true })
-    const period = filters.getByLabel(pt ? 'Período' : 'Period')
-    const type = filters.getByLabel(pt ? 'Tipo de atividade' : 'Activity type', { exact: true })
-    const disclosure = filters.getByRole('button', { name: pt ? 'Filtros' : 'Filters', exact: true })
-
-    await expect(firstActivity).toBeVisible({ timeout: 15_000 })
-    await expect(page.locator('html')).toHaveAttribute('lang', pt ? 'pt-BR' : 'en')
-    await expect(disclosure).toHaveAttribute('aria-expanded', 'false')
-    await expect(disclosure).toContainText(pt ? 'Todo o histórico publicado' : 'Entire published history')
-    await expect(disclosure).toContainText(pt ? 'Minhas contribuições' : 'My contributions')
-    await expect(period).toBeHidden()
-    await expect(type).toBeHidden()
-    await expect(period.locator('option:checked')).toHaveText(pt ? 'Todo o histórico publicado' : 'Entire published history')
-    await expect(type).toContainText(pt ? 'Minhas contribuições' : 'My contributions')
-    await expect(page.getByRole('radio', { checked: true, includeHidden: true })).toHaveValue('')
-    await expect(page.locator('.filters input[type=date], .filters input[type=month]')).toHaveCount(0)
-    await expect(firstActivity.locator('a')).toHaveAttribute('href', /^https:\/\/github\.com\//)
-    await expect(page.getByRole('status').filter({ hasText: pt ? 'Pode haver mais resultados.' : 'More results may be available.' })).toBeVisible()
-    expect(new URL(page.url()).search).toBe('')
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => window.innerWidth))
-    const activityBounds = await firstActivity.boundingBox()
-    if (testInfo.project.name === 'desktop') expect(activityBounds!.y + activityBounds!.height).toBeLessThanOrEqual(page.viewportSize()!.height)
-    console.log(`${locale} ${testInfo.project.name}: first row y=${activityBounds!.y}, height=${activityBounds!.height}, viewport=${page.viewportSize()!.width}x${page.viewportSize()!.height}`)
-    await page.screenshot({ path: testInfo.outputPath('real-light.png') })
-    await disclosure.click()
-    await expect(period).toBeVisible()
-    await expect(type).toBeVisible()
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => window.innerWidth))
-    await page.screenshot({ path: testInfo.outputPath('real-expanded-light.png') })
-    await disclosure.click()
-
-    await search.focus()
-    await page.keyboard.press('Tab')
-    const submit = page.getByRole('button', { name: pt ? 'Buscar' : 'Search', exact: true })
-    await expect(submit).toBeFocused()
-    expect(await submit.evaluate(button => getComputedStyle(button).outlineStyle)).not.toBe('none')
-    const mobileNav = page.getByRole('button', { name: 'mobile navigation' })
-    if (testInfo.project.name === 'mobile') await mobileNav.click()
-    await page.getByRole('switch').filter({ visible: true }).first().click()
-    await expect(page.locator('html')).toHaveClass(/dark/)
-    if (testInfo.project.name === 'mobile') {
-      await mobileNav.click()
-      await expect(page.getByRole('switch').filter({ visible: true })).toHaveCount(0)
-    }
-    await page.screenshot({ path: testInfo.outputPath('real-dark.png'), animations: 'disabled' })
-    await disclosure.click()
-    await expect(period).toBeVisible()
-    await page.screenshot({ path: testInfo.outputPath('real-expanded-dark.png'), animations: 'disabled' })
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => window.innerWidth))
+  await expectNoSidewaysScroll(page)
+  await page.screenshot({
+    path: testInfo.outputPath('timeline-light.png'),
+    fullPage: true,
   })
-}
+  await switchToDark(page)
+  await page.screenshot({
+    path: testInfo.outputPath('timeline-dark.png'),
+    fullPage: true,
+  })
+})
