@@ -77,10 +77,18 @@ function placeOf({ path, line, original_line }: JsonObject): Found['place'] {
   }
 }
 
+function isBody(value: unknown): value is string | null {
+  return value === null || typeof value === 'string'
+}
+
+function authorOf({ type }: TimelineEvent, { author, user }: JsonObject): unknown {
+  return type === 'release' ? author : user
+}
+
 function matchBody(event: TimelineEvent, candidate: JsonObject): Found | undefined {
-  const { body, user } = candidate
-  const author = event.type === 'release' ? candidate.author : user
-  if (body !== null && typeof body !== 'string') return undefined
+  const { body } = candidate
+  const author = authorOf(event, candidate)
+  if (!isBody(body)) return undefined
   if (!isSourceObject(author) || !describes(candidate, event.resource)) return undefined
   const found = { text: body, authorId: author.id }
   return event.type === 'review_comment' ? { ...found, place: placeOf(candidate) } : found
@@ -91,8 +99,7 @@ function describes(candidate: JsonObject, resource: JsonObject): boolean {
   return String(candidate[field]) === String(resource[field])
 }
 
-// Returns the event's resource record held by a source record, when the record
-// carries the displayed text field.
+// Gives nothing for a record without the text that the page displays.
 export function resourceRecord(
   event: TimelineEvent,
   record: JsonObject,

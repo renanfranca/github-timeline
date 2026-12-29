@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { repositorySchema, type TimelineEvent } from '../../src/timeline/events'
 
 import type { JsonObject } from './adapters/json-values'
+import { explicitlyPrivate } from './visibility'
 
 export type Repository = TimelineEvent['repository']
 
@@ -35,4 +36,12 @@ export type PublicRepository = JsonObject & z.infer<typeof publicRepositorySchem
 
 export function isPublicRepository(record: JsonObject): record is PublicRepository {
   return publicRepositorySchema.safeParse(record).success
+}
+
+export function isExpected(
+  repository: Repository,
+  record: JsonObject,
+): record is PublicRepository {
+  const sameNumber = [undefined, record.id].includes(repository.id)
+  return sameNumber && isPublicRepository(record) && !explicitlyPrivate(record)
 }
