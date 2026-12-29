@@ -44,16 +44,16 @@ The row's action label, time, repository name text, title, and title link remain
 
 A row has details when the published data holds detail text for it under the following rules. The detail text MUST have been written by the subject; Section 6.1 defines how authorship is established.
 
-| Row type | Detail text |
-| --- | --- |
-| `pr_opened`, `pr_merged`, `pr_closed`, `pr_reopened` | The PR description, only when the subject authored the PR |
-| `issue_opened`, `issue_closed`, `issue_reopened` | The issue description, only when the subject authored the issue |
-| `issue_comment` | The subject's comment body |
-| `review_comment` | The subject's comment body, plus the commented file path and line when the source provides them |
-| `review` | The subject's review body, when the review has one |
-| `commit` | The full commit message |
-| `release` | The release notes, only when the subject authored the release |
-| `push`, `ref_created`, `ref_deleted`, `star`, `fork` | None |
+| Row type                                             | Detail text                                                                                     |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `pr_opened`, `pr_merged`, `pr_closed`, `pr_reopened` | The PR description, only when the subject authored the PR                                       |
+| `issue_opened`, `issue_closed`, `issue_reopened`     | The issue description, only when the subject authored the issue                                 |
+| `issue_comment`                                      | The subject's comment body                                                                      |
+| `review_comment`                                     | The subject's comment body, plus the commented file path and line when the source provides them |
+| `review`                                             | The subject's review body, when the review has one                                              |
+| `commit`                                             | The full commit message                                                                         |
+| `release`                                            | The release notes, only when the subject authored the release                                   |
+| `push`, `ref_created`, `ref_deleted`, `star`, `fork` | None                                                                                            |
 
 A `pr_merged` row whose actor is the subject but whose PR was authored by someone else MUST NOT show the PR description. The authorship rule applies to each row, not to each row type. An empty or whitespace-only body produces no details.
 
@@ -173,33 +173,33 @@ All new labels, states, dates, numbers, and accessible names exist in both local
 
 This document changes the following statements of [personal-github-timeline.md](personal-github-timeline.md). Implementation MUST update that document accordingly.
 
-| Main specification | Statement | Amendment |
-| --- | --- | --- |
-| Section 4.2 | "Ordinary synchronization and repeated imports MUST NOT re-enrich accepted historical events merely because they are encountered again." | Still holds for events, identity, and facts. Exceptions: the backfill command (Section 6.4) may capture missing detail text and repository metadata for accepted events, and synchronization retries pending captures and refreshes repository metadata (Section 6.2). Neither may change accepted event facts. |
-| Section 6.1 | "The public browser dataset contains normalized facts only." | The public dataset also contains the subject's detail text and repository metadata defined in Sections 3, 4, and 7 of this document, never full source JSON. |
-| Section 6.1 | "Link only to validated public GitHub resources." | Still holds for links the timeline itself creates. Links inside rendered detail text follow Section 5: any valid `https` URL, marked as user-generated content. |
+| Main specification | Statement                                                                                                                                | Amendment                                                                                                                                                                                                                                                                                                       |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Section 4.2        | "Ordinary synchronization and repeated imports MUST NOT re-enrich accepted historical events merely because they are encountered again." | Still holds for events, identity, and facts. Exceptions: the backfill command (Section 6.4) may capture missing detail text and repository metadata for accepted events, and synchronization retries pending captures and refreshes repository metadata (Section 6.2). Neither may change accepted event facts. |
+| Section 6.1        | "The public browser dataset contains normalized facts only."                                                                             | The public dataset also contains the subject's detail text and repository metadata defined in Sections 3, 4, and 7 of this document, never full source JSON.                                                                                                                                                    |
+| Section 6.1        | "Link only to validated public GitHub resources."                                                                                        | Still holds for links the timeline itself creates. Links inside rendered detail text follow Section 5: any valid `https` URL, marked as user-generated content.                                                                                                                                                 |
 
 ## 10. Acceptance scenarios
 
-| ID | Scenario | Expected result |
-| --- | --- | --- |
-| C01 | Open two rows' details in different months with the keyboard, then collapse one, in both locales and on a mobile viewport. | Each region opens below its row, focus stays on its button, the page does not scroll, the URL does not change, and each month's detail file is requested once. |
-| C02 | Expand a row while the next batch loads automatically. | Already open rows stay open, reading position and focus are preserved, and no duplicate requests occur. |
-| C03 | Fail the detail file request, then retry. | The row shows a localized, announced error and Retry; the rest of the timeline keeps working; Retry loads the details. |
-| C04 | Render a row with no captured detail, and a `push` row. | Neither shows a Details button. |
-| C05 | Render a `pr_merged` row whose PR was authored by another person and merged by the subject. | No Details button; the repository card still works. |
+| ID  | Scenario                                                                                                                                              | Expected result                                                                                                                                                                                             |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C01 | Open two rows' details in different months with the keyboard, then collapse one, in both locales and on a mobile viewport.                            | Each region opens below its row, focus stays on its button, the page does not scroll, the URL does not change, and each month's detail file is requested once.                                              |
+| C02 | Expand a row while the next batch loads automatically.                                                                                                | Already open rows stay open, reading position and focus are preserved, and no duplicate requests occur.                                                                                                     |
+| C03 | Fail the detail file request, then retry.                                                                                                             | The row shows a localized, announced error and Retry; the rest of the timeline keeps working; Retry loads the details.                                                                                      |
+| C04 | Render a row with no captured detail, and a `push` row.                                                                                               | Neither shows a Details button.                                                                                                                                                                             |
+| C05 | Render a `pr_merged` row whose PR was authored by another person and merged by the subject.                                                           | No Details button; the repository card still works.                                                                                                                                                         |
 | C06 | Render detail text containing raw HTML, a script tag, an image, an `https` link, a `javascript:` link, an `http` link, a table, and a long code line. | No markup or script from the text runs; the image becomes a text link; only the `https` link is a link, with the required `rel`; the table and code scroll inside the region; nothing widens a 360 px page. |
-| C07 | Render detail text of 25,000 characters, including multibyte characters near the limit. | The text is cut at or before 20,000 characters without a broken character, followed by the Continue reading link. |
-| C08 | Render a review comment with path and line. | The region label shows the file path and line; the link opens the comment anchor. |
-| C09 | Open repository cards for a repository with full metadata, one without description, one without metadata, and one known to be unavailable. | Each shows the content of Section 4.2 for its case, with collection date when applicable; Escape closes the card and returns focus. |
-| C10 | Use "Show only this repository" with a type filter and a search active. | The URL gains the repository filter, other filters remain, and the timeline shows only that repository. |
-| C11 | Run the backfill on a fixture, interrupt it by a rate limit, run it again to completion, then run it a third time. | The second run finishes the remaining items; the result equals an uninterrupted run; the third run makes no requests and leaves dataset bytes unchanged; no event fact changes. |
-| C12 | Backfill a deleted PR, a private repository, and a comment by another author. | Each is reported in the summary; none gets published detail; no text is fabricated. |
-| C13 | Synchronize a day with a new PR, then synchronize again after the PR description was edited on GitHub. | The first text and its capture date remain published; repository metadata for that day's repositories is refreshed with the new date. |
-| C14 | Remove an event with `timeline:remove`. | The event and its detail disappear from public files and analysis output; originals remain in the acervo. |
-| C15 | Rebuild offline and validate public files; then alter, delete, and add a detail file. | Rebuild is deterministic; each alteration is rejected by validation. |
-| C16 | Load public data with an unsupported version. | The unsupported-version diagnostic appears, no monthly data is requested, and published snapshots remain intact. |
-| C17 | Search for a word that appears only in a PR description. | No result, exactly as before this feature. |
+| C07 | Render detail text of 25,000 characters, including multibyte characters near the limit.                                                               | The text is cut at or before 20,000 characters without a broken character, followed by the Continue reading link.                                                                                           |
+| C08 | Render a review comment with path and line.                                                                                                           | The region label shows the file path and line; the link opens the comment anchor.                                                                                                                           |
+| C09 | Open repository cards for a repository with full metadata, one without description, one without metadata, and one known to be unavailable.            | Each shows the content of Section 4.2 for its case, with collection date when applicable; Escape closes the card and returns focus.                                                                         |
+| C10 | Use "Show only this repository" with a type filter and a search active.                                                                               | The URL gains the repository filter, other filters remain, and the timeline shows only that repository.                                                                                                     |
+| C11 | Run the backfill on a fixture, interrupt it by a rate limit, run it again to completion, then run it a third time.                                    | The second run finishes the remaining items; the result equals an uninterrupted run; the third run makes no requests and leaves dataset bytes unchanged; no event fact changes.                             |
+| C12 | Backfill a deleted PR, a private repository, and a comment by another author.                                                                         | Each is reported in the summary; none gets published detail; no text is fabricated.                                                                                                                         |
+| C13 | Synchronize a day with a new PR, then synchronize again after the PR description was edited on GitHub.                                                | The first text and its capture date remain published; repository metadata for that day's repositories is refreshed with the new date.                                                                       |
+| C14 | Remove an event with `timeline:remove`.                                                                                                               | The event and its detail disappear from public files and analysis output; originals remain in the acervo.                                                                                                   |
+| C15 | Rebuild offline and validate public files; then alter, delete, and add a detail file.                                                                 | Rebuild is deterministic; each alteration is rejected by validation.                                                                                                                                        |
+| C16 | Load public data with an unsupported version.                                                                                                         | The unsupported-version diagnostic appears, no monthly data is requested, and published snapshots remain intact.                                                                                            |
+| C17 | Search for a word that appears only in a PR description.                                                                                              | No result, exactly as before this feature.                                                                                                                                                                  |
 
 ## 11. Rejected alternatives
 

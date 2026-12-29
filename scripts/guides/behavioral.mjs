@@ -55,4 +55,4 @@ export const behavioral = {
     'Write the test that reaches it, and reach it through the public entry point rather than by exporting the private thing so a test can poke it. If the line is genuinely unreachable from outside, that is the finding — delete it, and git will remember.',
     'Not this: a smoke test that calls the function and asserts nothing. That converts a NoCoverage mutant into a Survived one and leaves you exactly as informed as you were.',
   ],
-};
+}

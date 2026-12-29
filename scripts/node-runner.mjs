@@ -1,7 +1,7 @@
-import { spawnSync } from 'node:child_process';
-import path from 'node:path';
+import { spawnSync } from 'node:child_process'
+import path from 'node:path'
 
-const projectRoot = path.resolve(import.meta.dirname, '..');
+const projectRoot = path.resolve(import.meta.dirname, '..')
 
 export function node(args, environment = {}, timeout = 0) {
   const result = spawnSync(process.execPath, args, {
@@ -9,11 +9,11 @@ export function node(args, environment = {}, timeout = 0) {
     encoding: 'utf8',
     env: { ...process.env, ...environment },
     ...(timeout > 0 ? { timeout, killSignal: 'SIGKILL' } : {}),
-  });
+  })
 
   return {
     output: [result.stdout, result.stderr].filter(Boolean).join('').trim(),
     status: result.status,
     timedOut: Boolean(result.signal),
-  };
+  }
 }

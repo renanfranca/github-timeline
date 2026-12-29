@@ -23,4 +23,4 @@ export const comments = {
     'If the note is really a warning about a constraint or a trap, rewrite it as one. A comment saying **why** the code is shaped this way earns its place; a comment saying what somebody ought to do later does not.',
     'Not this: relabelling it to a word the sensor does not scan. The work does not move because the label did.',
   ],
-};
+}

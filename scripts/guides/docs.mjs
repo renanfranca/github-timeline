@@ -5,4 +5,4 @@ export const docs = {
     'Prose is the one artifact nothing else here checks. A type error dies in milliseconds; a README that lies survives every other sensor in this repo and is copied by everyone who clones it.',
     'Not this: deleting the line so the sensor goes quiet. If the command ought to exist, silence only moves the failure downstream to the reader.',
   ],
-};
+}
