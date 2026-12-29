@@ -28,7 +28,6 @@ function ambiguityCheck(
   numericEvidence: Map<string, TimelineEvent[]>,
 ): (event: TimelineEvent) => boolean {
   return (event) => {
-    if (event.repository.id !== undefined) return false
     const identity = actionIdentity(event)
     const candidates = identityKeys(event)
       .flatMap((key) => numericEvidence.get(key) ?? [])

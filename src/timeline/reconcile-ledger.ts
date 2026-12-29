@@ -20,30 +20,26 @@ function authority(event: TimelineEvent): number {
   return event.sourceRefs.some((ref) => ref.source === 'rest-events') ? 2 : 1
 }
 
+// The keys only narrow the search: whoever looks up an event still compares the identities.
 export function identityKeys(event: TimelineEvent): string[] {
   const identity = actionIdentity(event)
-  const official = officialIds(identity).map((id) => 'official:' + id)
-  const named =
-    identity.resourceKey !== undefined
-      ? [
-          'name:' +
-            event.repository.name.toLowerCase() +
-            ':' +
-            event.type +
-            ':' +
-            identity.resourceKey,
-        ]
-      : []
-  return [logicalId(event), ...official, ...named]
+  const id = logicalId(event)
+  return [id, ...officialIds(identity), identity.resourceKey ?? id]
+}
+
+type SourceRef = TimelineEvent['sourceRefs'][number]
+
+function compareRefs(first: SourceRef, second: SourceRef): number {
+  return compareText(first.source, second.source) || compareText(first.id, second.id)
 }
 
 function mergedSourceRefs(
   old: TimelineEvent | undefined,
   event: TimelineEvent,
-): TimelineEvent['sourceRefs'] {
-  const refs = [...(old?.sourceRefs ?? []), ...event.sourceRefs]
-  return [...new Map(refs.map((ref) => [ref.source + ':' + ref.id, ref])).values()].sort(
-    (a, b) => compareText(a.source, b.source) || compareText(a.id, b.id),
+): SourceRef[] {
+  const refs = [...(old?.sourceRefs ?? []), ...event.sourceRefs].sort(compareRefs)
+  return refs.filter(
+    (ref, index) => index === 0 || compareRefs(refs[index - 1], ref) !== 0,
   )
 }
 
@@ -104,7 +100,7 @@ export class ReconciliationLedger {
 
   private detach(event: TimelineEvent): void {
     this.events.delete(event.id)
-    for (const key of identityKeys(event)) this.index.get(key)?.delete(event.id)
+    for (const key of identityKeys(event)) this.index.get(key)!.delete(event.id)
   }
 
   private attach(event: TimelineEvent): void {
