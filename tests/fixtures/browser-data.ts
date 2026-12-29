@@ -44,84 +44,88 @@ const defaultMonths: Record<string, TimelineEvent[]> = {
   '2026-11': events,
   '2026-10': [],
 }
+type View = { from: string; through: string; recentThrough: string; lastUpdated: string }
+type Files = Map<string, string>
+
+function addFile(files: Files, filename: string, data: object) {
+  const content = JSON.stringify(data)
+  files.set(filename, content)
+  return { filename, digest: sha256(content) }
+}
+
+// The first and the last day of a month that the view shows.
+function shownDays(month: string, view?: View): { from: string; to: string } {
+  const { from, to } = parsePeriod(new URLSearchParams({ month }), '')
+  if (!view) return { from, to }
+  return {
+    from: view.from > from ? view.from : from,
+    to: view.through < to ? view.through : to,
+  }
+}
+
+function addDetails(files: Files, month: string, details: Detail[]) {
+  if (!details.length) return {}
+  const filename = `details/${month.slice(0, 4)}/${month}.json`
+  const file = addFile(files, filename, { version: 2, month, details })
+  return { details: { ...file, count: details.length } }
+}
+
+function addMonth(
+  files: Files,
+  { month, rows, texts = [] }: { month: string; rows: TimelineEvent[]; texts?: Detail[] },
+  view?: View,
+) {
+  const { from, to } = shownDays(month, view)
+  if (from > to) return []
+  const shown = rows.filter((row) => row.localDate >= from && row.localDate <= to)
+  const details = texts.filter(({ id }) => shown.some((event) => event.id === id))
+  const described = new Set(details.map(({ id }) => id))
+  const events = shown.map((event) =>
+    described.has(event.id) ? { ...event, details: true } : event,
+  )
+  const filename = `${month.slice(0, 4)}/${month}.json`
+  const status = month === '2026-12' ? 'partial' : 'consulted'
+  return [
+    {
+      month,
+      count: events.length,
+      ...addFile(files, filename, { version: 2, month, events }),
+      coverage: [{ source: 'gharchive', from, to, status, reasons: [] }],
+      ...addDetails(files, month, details),
+    },
+  ]
+}
+
+function addRepositories(files: Files, repositories?: RepositoryEntry[]) {
+  if (!repositories) return null
+  return addFile(files, 'repositories.json', { version: 2, repositories })
+}
+
+const windowOf = (view?: View) =>
+  view && {
+    window: { from: view.from, through: view.through },
+    recentThrough: view.recentThrough,
+    lastUpdated: view.lastUpdated,
+  }
+
+// Answers the public data requests of a page with the given months, and returns the files.
 export async function fixtureData(
   page: Page,
-  view?: { from: string; through: string; recentThrough: string; lastUpdated: string },
+  view?: View,
   months = defaultMonths,
-  context: ContextData = {},
+  { details = {}, repositories, version = 2 }: ContextData = {},
 ) {
-  const files = new Map<string, string>()
-  const entries = Object.entries(months).flatMap(([month, rows]) => {
-    const from = month + '-01'
-    const to = parsePeriod(new URLSearchParams({ month }), '').to
-    if (view && (from > view.through || to < view.from)) return []
-    const events = view
-      ? rows.filter((row) => row.localDate >= view.from && row.localDate <= view.through)
-      : rows
-    const filename = month.slice(0, 4) + '/' + month + '.json'
-    const details = (context.details?.[month] ?? []).filter((detail) =>
-      events.some((event) => event.id === detail.id),
-    )
-    const flagged = new Set(details.map((detail) => detail.id))
-    const content = JSON.stringify({
-      version: 2,
-      month,
-      events: events.map((event) =>
-        flagged.has(event.id) ? { ...event, details: true } : event,
-      ),
-    })
-    files.set(filename, content)
-    let detailEntry: { filename: string; digest: string; count: number } | undefined
-    if (details.length) {
-      const detailContent = JSON.stringify({ version: 2, month, details })
-      detailEntry = {
-        filename: 'details/' + filename,
-        digest: sha256(detailContent),
-        count: details.length,
-      }
-      files.set(detailEntry.filename, detailContent)
-    }
-    return [
-      {
-        month,
-        filename,
-        count: events.length,
-        digest: sha256(content),
-        coverage: [
-          {
-            source: 'gharchive',
-            from: view && view.from > from ? view.from : from,
-            to: view && view.through < to ? view.through : to,
-            status: month === '2026-12' ? 'partial' : 'consulted',
-            reasons: [],
-          },
-        ],
-        ...(detailEntry ? { details: detailEntry } : {}),
-      },
-    ]
+  const files: Files = new Map()
+  addFile(files, 'manifest.json', {
+    version,
+    months: Object.entries(months).flatMap(([month, rows]) =>
+      addMonth(files, { month, rows, texts: details[month] }, view),
+    ),
+    lastUpdated: '2026-12-20T00:00:00Z',
+    gaps: [],
+    repositories: addRepositories(files, repositories),
+    ...windowOf(view),
   })
-  let repositories = null
-  if (context.repositories) {
-    const content = JSON.stringify({ version: 2, repositories: context.repositories })
-    files.set('repositories.json', content)
-    repositories = { filename: 'repositories.json', digest: sha256(content) }
-  }
-  files.set(
-    'manifest.json',
-    JSON.stringify({
-      version: context.version ?? 2,
-      months: entries,
-      lastUpdated: view?.lastUpdated ?? '2026-12-20T00:00:00Z',
-      gaps: [],
-      repositories,
-      ...(view
-        ? {
-            window: { from: view.from, through: view.through },
-            recentThrough: view.recentThrough,
-          }
-        : {}),
-    }),
-  )
   await page.route('**/github-timeline/data/**', async (route) => {
     const filename = new URL(route.request().url()).pathname.split('/data/')[1]
     const body = files.get(filename)

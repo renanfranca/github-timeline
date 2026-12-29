@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto'
 import { monthFilename, type Manifest } from '../../src/timeline/dataset'
 import type { TimelineEvent } from '../../src/timeline/events'
 
+import { requestUrl } from './request-url'
+
 type MonthQueue = Array<() => Promise<Response>>
 
 function sha256(content: string): string {
@@ -135,41 +137,21 @@ export class FakePublishedFetch {
     return body ? jsonResponse(body) : new Response('Not found', { status: 404 })
   }
 
-  private async handle(input: RequestInfo | URL): Promise<Response> {
-    const url =
-      typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
-    const filename = url.split('/data/')[1] ?? ''
+  // Counts the request and gives the answers prepared for its file.
+  private recorded(filename: string): MonthQueue | undefined {
     if (filename === 'manifest.json') {
       this.manifestRequests += 1
-      const next = this.manifestQueue.shift()
-      if (next) return next()
-
-      return this.storedResponse(filename)
+      return this.manifestQueue
     }
     const month = monthFromFile(filename)
-    if (month) {
-      this.requestedMonths.push(month)
-      const next = this.queues.get(month)?.shift()
-      if (next) return next()
-    }
-
-    return this.storedResponse(filename)
+    if (month) this.requestedMonths.push(month)
+    return this.queues.get(month ?? '')
   }
-}
 
-export function installTimelineDomStubs(): () => void {
-  const originalObserver = globalThis.IntersectionObserver
-  const originalBounds = HTMLElement.prototype.getBoundingClientRect
-  globalThis.IntersectionObserver = class {
-    observe(): void {}
-    unobserve(): void {}
-    disconnect(): void {}
-  } as unknown as typeof IntersectionObserver
-  HTMLElement.prototype.getBoundingClientRect = () => new DOMRect(0, 5000, 0, 0)
-
-  return () => {
-    globalThis.IntersectionObserver = originalObserver
-    HTMLElement.prototype.getBoundingClientRect = originalBounds
+  private async handle(input: RequestInfo | URL): Promise<Response> {
+    const filename = requestUrl(input).split('/data/')[1]
+    const queued = this.recorded(filename)?.shift()
+    return queued ? queued() : this.storedResponse(filename)
   }
 }
 

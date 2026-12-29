@@ -1,189 +1,125 @@
 // @vitest-environment jsdom
-import { createHash } from 'node:crypto'
+import { expect, it } from 'vitest'
 
-import { mount } from '@vue/test-utils'
-import { afterEach, beforeEach, expect, it } from 'vitest'
-import { defineComponent, h, inject, ref } from 'vue'
-
-import { provideInlineContext } from '../../docs/components/timeline/context-provider'
-import {
-  inlineContextKey,
-  type InlineContext,
-} from '../../docs/components/timeline/inline-context'
-import type { DetailFile, Manifest, RepositoryEntry } from '../../src/timeline/dataset'
+import type { RepositoryEntry } from '../../src/timeline/dataset'
+import { dataServers } from '../fakes/data-server'
+import { mountInlineContext } from '../fakes/inline-context'
 import { opening } from '../fixtures/activity'
+import {
+  describedRepository,
+  detailFile,
+  manifestWith,
+  monthEntry,
+} from '../fixtures/public-files'
 
-const originalFetch = globalThis.fetch
-let fetchCalls: string[] = []
-let files = new Map<string, string>()
-let nextFailure: string | undefined
+const dataServer = dataServers()
+const decemberFile = 'details/2026/2026-12.json'
+const decemberUrl = '/data/' + decemberFile
+const event = opening({ id: 'dec-1', localDate: '2026-12-15' })
+const first = detailFile('2026-12', 'dec-1', 'First text')
+const changed = detailFile('2026-12', 'dec-1', 'Changed text')
 
-function registerFile(
-  filename: string,
-  data: unknown,
-): { filename: string; digest: string } {
-  const body = JSON.stringify(data)
-  files.set('/data/' + filename, body)
-  return { filename, digest: createHash('sha256').update(body).digest('hex') }
-}
-
-function mountProvider(initial: Manifest | undefined): {
-  context: InlineContext
-  manifest: ReturnType<typeof ref<Manifest | undefined>>
-  unmount: () => void
-} {
-  const manifest = ref<Manifest | undefined>(initial)
-  const selection = ref(undefined)
-  let captured: InlineContext | undefined
-  const Child = defineComponent({
-    setup() {
-      captured = inject(inlineContextKey)
-      return () => null
-    },
-  })
-  const Parent = defineComponent({
-    setup() {
-      provideInlineContext(manifest, selection, () => {})
-      return () => h(Child)
-    },
-  })
-  const wrapper = mount(Parent)
-  expect(captured).toBeDefined()
-  return { context: captured!, manifest, unmount: () => wrapper.unmount() }
-}
-
-beforeEach(() => {
-  fetchCalls = []
-  files = new Map()
-  nextFailure = undefined
-  globalThis.fetch = async (input) => {
-    const url =
-      typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
-    fetchCalls.push(url)
-    if (nextFailure === url) {
-      nextFailure = undefined
-      return new Response('Unavailable', { status: 500 })
-    }
-    const body = files.get(url)
-    return body
-      ? new Response(body, {
-          status: 200,
-          headers: { 'Content-Type': 'application/json' },
-        })
-      : new Response('Not found', { status: 404 })
-  }
-})
-afterEach(() => {
-  globalThis.fetch = originalFetch
-})
-
-it('loads details for the event month, caches by digest, refreshes on change and retries on error', async () => {
-  const detailOf = (month: string, id: string, text: string): DetailFile => ({
-    version: 2,
-    month,
-    details: [{ id, kind: 'pr', text, capturedAt: `${month}-15T12:00:00Z` }],
-  })
-  const nov = registerFile(
+function pageWithDetails() {
+  const server = dataServer()
+  const november = server.publish(
     'details/2026/2026-11.json',
-    detailOf('2026-11', 'nov-1', 'Nov'),
+    detailFile('2026-11', 'nov-1', 'November text'),
   )
-  const decV1 = detailOf('2026-12', 'dec-1', 'Dec v1')
-  const decRef = registerFile('details/2026/2026-12.json', decV1)
-  const event = opening({ id: 'dec-1', localDate: '2026-12-15' })
-  const baseEntry = {
-    filename: '2026/2026-12.json',
-    digest: '0'.repeat(64),
-    count: 1,
-    coverage: [],
-  }
+  const december = server.publish(decemberFile, first)
+  const months = [
+    monthEntry({
+      month: '2026-11',
+      filename: '2026/2026-11.json',
+      details: { ...november, count: 1 },
+    }),
+    monthEntry({ details: { ...december, count: 1 } }),
+  ]
+  return { server, ...mountInlineContext(manifestWith({ months })) }
+}
 
-  const { context, manifest, unmount } = mountProvider({
-    version: 2,
-    lastUpdated: null,
-    gaps: [],
-    repositories: null,
-    months: [
-      {
-        ...baseEntry,
-        month: '2026-11',
-        filename: '2026/2026-11.json',
-        details: { ...nov, count: 1 },
-      },
-      { ...baseEntry, month: '2026-12', details: { ...decRef, count: 1 } },
-    ],
-  })
+it('loads the texts of the month of an action once', async () => {
+  const { server, context, unmount } = pageWithDetails()
 
-  expect(await context.details(event)).toEqual(decV1.details[0])
-  expect(await context.details(event)).toEqual(decV1.details[0])
-  expect(
-    await context.details(opening({ id: 'missing', localDate: '2026-12-15' })),
-  ).toBeUndefined()
-  expect(fetchCalls).toEqual(['/data/details/2026/2026-12.json'])
+  expect(await context.details(event)).toEqual(first.details[0])
+  expect(await context.details(event)).toEqual(first.details[0])
+  const missing = opening({ id: 'missing', localDate: '2026-12-15' })
+  expect(await context.details(missing)).toBeUndefined()
+  expect(server.urls()).toEqual([decemberUrl])
+  unmount()
+})
 
-  const decV2 = detailOf('2026-12', 'dec-1', 'Dec v2')
-  const updatedRef = registerFile('details/2026/2026-12.json', decV2)
-  manifest.value = {
-    ...manifest.value!,
-    months: [{ ...baseEntry, month: '2026-12', details: { ...updatedRef, count: 1 } }],
-  }
-  nextFailure = '/data/details/2026/2026-12.json'
+it('loads the texts again after a new publication, and after a failure', async () => {
+  const { server, context, manifest, unmount } = pageWithDetails()
+  await context.details(event)
+  const details = { ...server.publish(decemberFile, changed), count: 1 }
+  manifest.value = manifestWith({ months: [monthEntry({ details })] })
+  server.failNext()
+
   await expect(context.details(event)).rejects.toThrow('Data request failed')
-  expect(await context.details(event)).toEqual(decV2.details[0])
+  expect(await context.details(event)).toEqual(changed.details[0])
+  unmount()
+})
 
-  await expect(
-    context.details(opening({ id: 'oct', localDate: '2026-10-01' })),
-  ).rejects.toThrow('No published details')
-  manifest.value = { ...manifest.value!, months: [{ ...baseEntry, month: '2026-12' }] }
+it('refuses the texts of a month that publishes none', async () => {
+  const { context, manifest, unmount } = pageWithDetails()
+  const october = opening({ id: 'oct', localDate: '2026-10-01' })
+
+  await expect(context.details(october)).rejects.toThrow('No published details')
+  manifest.value = manifestWith({ months: [monthEntry()] })
   await expect(context.details(event)).rejects.toThrow('No published details')
   manifest.value = undefined
   await expect(context.details(event)).rejects.toThrow('No published details')
   unmount()
 })
 
-it('resolves repositories by id then case-insensitive name, handles missing manifests and caches by digest', async () => {
-  const renamed: RepositoryEntry = {
-    id: 10,
-    names: ['old/name', 'New/Name'],
-    fullName: 'New/Name',
-    description: null,
-    language: 'TypeScript',
-    topics: [],
-    stars: 3,
-    collectedAt: '2026-12-15T12:00:00Z',
-    url: 'https://github.com/New/Name',
-  }
-  const withoutId: RepositoryEntry = {
-    names: ['old/mixed', 'Mixed/Repo'],
-    unavailable: true,
-  }
-  const repoRef = registerFile('repositories.json', {
+const unnumbered: RepositoryEntry = {
+  names: ['old/mixed', 'Mixed/Repo'],
+  unavailable: true,
+}
+const ofRepository = (repository: { id?: number; name: string }) =>
+  opening({ repository })
+
+function pageWithRepositories() {
+  const server = dataServer()
+  const repositories = server.publish('repositories.json', {
     version: 2,
-    repositories: [withoutId, renamed],
+    repositories: [unnumbered, describedRepository],
   })
-  const { context, manifest, unmount } = mountProvider(undefined)
-  const event = opening({ repository: { id: 10, name: 'totally-different/name' } })
+  return { server, ...mountInlineContext(manifestWith({ repositories })) }
+}
 
-  await expect(context.repository(event)).rejects.toThrow('No manifest')
-  manifest.value = {
-    version: 2,
-    lastUpdated: null,
-    gaps: [],
-    months: [],
-    repositories: null,
-  }
-  expect(await context.repository(event)).toBeUndefined()
-  expect(fetchCalls).toEqual([])
+it('describes no repository before the manifest, or when none is published', async () => {
+  const server = dataServer()
+  const { context, manifest, unmount } = mountInlineContext()
+  const known = ofRepository({ id: 42, name: 'example/project' })
 
-  manifest.value = { ...manifest.value, repositories: repoRef }
-  nextFailure = '/data/repositories.json'
-  await expect(context.repository(event)).rejects.toThrow('Data request failed')
-  expect(await context.repository(event)).toEqual(renamed)
-  expect(
-    await context.repository(opening({ repository: { name: 'mixed/repo' } })),
-  ).toEqual(withoutId)
-  expect(
-    await context.repository(opening({ repository: { name: 'unknown/repo' } })),
-  ).toBeUndefined()
-  expect(fetchCalls).toEqual(['/data/repositories.json', '/data/repositories.json'])
+  await expect(context.repository(known)).rejects.toThrow('No manifest')
+  manifest.value = manifestWith()
+  expect(await context.repository(known)).toBeUndefined()
+  expect(server.urls()).toEqual([])
+  unmount()
+})
+
+it.each([
+  ['its number', { id: 42, name: 'totally-different/name' }, describedRepository],
+  ['its name in any letter case', { name: 'mixed/repo' }, unnumbered],
+  ['nothing', { name: 'unknown/repo' }, undefined],
+])('finds a repository by %s', async (_, repository, expected) => {
+  const { context, unmount } = pageWithRepositories()
+
+  expect(await context.repository(ofRepository(repository))).toEqual(expected)
+  unmount()
+})
+
+it('asks for the repositories again only after a failure', async () => {
+  const { server, context, unmount } = pageWithRepositories()
+  const known = ofRepository({ id: 42, name: 'example/project' })
+  server.failNext()
+
+  await expect(context.repository(known)).rejects.toThrow('Data request failed')
+  expect(await context.repository(known)).toEqual(describedRepository)
+  await context.repository(ofRepository({ name: 'mixed/repo' }))
+
+  expect(server.urls()).toEqual(['/data/repositories.json', '/data/repositories.json'])
   unmount()
 })

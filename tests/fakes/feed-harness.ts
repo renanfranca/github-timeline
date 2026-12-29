@@ -1,4 +1,5 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
+import { afterEach } from 'vitest'
 import { defineComponent, h, ref } from 'vue'
 
 import { usePublishedWindow } from '../../docs/components/timeline/published-window'
@@ -11,7 +12,7 @@ import { opening } from '../fixtures/activity'
 import { FakeIntersectionObserver } from './feed-observer'
 import { FakePublishedFetch, monthRows } from './published-fetch'
 
-export type FeedHarness = {
+type FeedHarness = {
   server: FakePublishedFetch
   observer: FakeIntersectionObserver
   mountFeed: () => ReturnType<typeof useFeed>
@@ -20,7 +21,7 @@ export type FeedHarness = {
   cleanup: () => void
 }
 
-export function createFeedHarness(): FeedHarness {
+function createFeedHarness(): FeedHarness {
   const server = new FakePublishedFetch()
   const observer = new FakeIntersectionObserver()
   let wrapper: VueWrapper | undefined
@@ -69,6 +70,19 @@ export function createFeedHarness(): FeedHarness {
   }
 }
 
+// A feed with its own published files and viewport, removed when the test ends.
+export function feedHarnesses(): () => FeedHarness {
+  const harnesses: FeedHarness[] = []
+  afterEach(() => {
+    for (const harness of harnesses.splice(0)) harness.cleanup()
+  })
+  return () => {
+    const harness = createFeedHarness()
+    harnesses.push(harness)
+    return harness
+  }
+}
+
 export function rowFor(id: string, month: string): TimelineEvent {
   return opening({
     id,
@@ -78,13 +92,17 @@ export function rowFor(id: string, month: string): TimelineEvent {
   })
 }
 
-export async function prepareRetryState(harness: FeedHarness): Promise<{
+// December is shown and November could not be loaded.
+export async function prepareRetryState(
+  harness: FeedHarness,
+  older = 1,
+): Promise<{
   feed: ReturnType<typeof useFeed>
   dec: TimelineEvent[]
   nov: TimelineEvent[]
 }> {
   const dec = monthRows('2026-12', 30, rowFor)
-  const nov = [rowFor('nov-1', '2026-11')]
+  const nov = monthRows('2026-11', older, rowFor)
   harness.server.publish({ '2026-12': dec, '2026-11': nov })
   harness.server.failMonthOnce('2026-11')
   const feed = harness.mountFeed()
