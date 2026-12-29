@@ -1,6 +1,12 @@
 import { expect, it } from 'vitest'
 
-import { scriptedGitHub, startedAt, status } from '../fixtures/scripted-github'
+import {
+  outcomeOf,
+  scriptedGitHub,
+  startedAt,
+  status,
+  thirdAttempt,
+} from '../fixtures/scripted-github'
 
 const ok = status(200, {}, '{"ok":true}')
 const oneMinute = 60_000
@@ -10,18 +16,12 @@ const secondaryLimit = 'You have exceeded a secondary rate limit.'
 const failureOf = (request: Promise<unknown>) => request.catch((error: unknown) => error)
 
 it.each([500, 503])('retries HTTP %i twice with growing pauses', async (code) => {
-  const recovering = scriptedGitHub([status(code), status(code), ok])
-  const broken = scriptedGitHub([status(code)])
+  const recovered = await outcomeOf([status(code), status(code), ok])
+  const broken = await outcomeOf([status(code)])
 
-  const recovered = await recovering.client.request('/repos/example/project')
-
-  expect(recovered.body).toEqual({ ok: true })
-  expect(recovering.pauses).toEqual([250, 500])
-  await expect(broken.client.request('/repos/example/project')).rejects.toThrow(
-    `HTTP ${code}`,
-  )
-  expect(broken.pauses).toEqual([250, 500])
-  expect(broken.calls).toHaveLength(3)
+  expect(recovered).toEqual({ ...thirdAttempt, body: { ok: true } })
+  expect(broken).toMatchObject(thirdAttempt)
+  expect(broken.failure).toContain(`HTTP ${code}`)
 })
 
 it('pauses in real time when no other pause is given', async () => {

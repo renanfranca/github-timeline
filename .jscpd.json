@@ -1,7 +1,7 @@
 {
   "path": ["src", "scripts", "docs/components", "tests"],
   "format": ["typescript", "javascript", "vue"],
-  "minTokens": 70,
+  "minTokens": 50,
   "minLines": 5,
   "reporters": ["json"],
   "output": "reports/jscpd",

@@ -1,5 +1,3 @@
-import { createHash } from 'node:crypto'
-
 import { expect, it } from 'vitest'
 
 import {
@@ -9,15 +7,7 @@ import {
 } from '../../scripts/timeline/known-events'
 import { opening } from '../fixtures/activity'
 import { renan } from '../fixtures/public-activity'
-
-const instant = '2026-11-30T12:09:08Z'
-
-const feedRef = { source: 'rest-events' as const, id: '800' }
-
-// Removals are stored as digests, so these texts are a published format.
-const digest = (value: string): string => createHash('sha256').update(value).digest('hex')
-
-const digestOf = (parts: unknown[]): string => digest(JSON.stringify(parts))
+import { digest, digestOf, feedRef, instant } from '../fixtures/removal-digests'
 
 const candidate = {
   repository: { id: 42, name: 'example/project' },

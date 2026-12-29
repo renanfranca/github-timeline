@@ -6,6 +6,7 @@ import {
   loadTwoMonthFeed,
   expectFirstBatch,
   expectEveryRowLoaded,
+  expectWholeFeed,
 } from './support/feed-rows'
 import { scrollToEnd } from './support/page-state'
 
@@ -88,10 +89,6 @@ test('continues automatic loading when the next batch still fits inside a tall v
   await fixtureData(page, undefined, { '2026-12': december, '2026-11': november })
   const requests = monthlyRequests(page)
   await page.goto('./')
-  await expect(page.locator('.event-row a')).toHaveText(
-    [...december, ...november].map((row) => row.subject),
-  )
-  await expect(page.getByText('End of available results.')).toBeVisible()
-  expect(requests).toEqual(['2026/2026-12.json', '2026/2026-11.json'])
+  await expectWholeFeed(page, requests, [...december, ...november])
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
 })

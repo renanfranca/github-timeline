@@ -35,3 +35,17 @@ export const status =
   (code: number, headers: Record<string, string> = {}, body: BodyInit | null = null) =>
   (): Response =>
     new Response(body, { status: code, headers })
+
+// The client gives up after its third attempt.
+export const thirdAttempt = { pauses: [250, 500], calls: 3 }
+
+type Outcome = { body?: unknown; failure?: string; pauses: number[]; calls: number }
+
+export async function outcomeOf(answers: Answer[]): Promise<Outcome> {
+  const { client, calls, pauses } = scriptedGitHub(answers)
+  const result = await client.request('/repos/example/project').then(
+    ({ body }) => ({ body }),
+    (error: unknown) => ({ failure: (error as Error).message }),
+  )
+  return { ...result, pauses, calls: calls.length }
+}

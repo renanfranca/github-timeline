@@ -1,6 +1,7 @@
 import type { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
 
 import { initializedStore } from './stored-evidence'
+import { temporaryRoots } from './temporary-roots'
 
 type Coverage = NonNullable<Parameters<SnapshotStore['update']>[0]['coverage']>[number]
 export type Row = [string, string, string, ...string[]]
@@ -20,7 +21,12 @@ export function coverageOf([source, days, status, ...reasons]: Row): Coverage {
   }
 }
 
-export function mergedRows(root: string, ...steps: Row[]): Row[] {
+export function rowMerger(): (...steps: Row[]) => Row[] {
+  const temporaryRoot = temporaryRoots('timeline-coverage-')
+  return (...steps) => mergedRows(temporaryRoot(), ...steps)
+}
+
+function mergedRows(root: string, ...steps: Row[]): Row[] {
   const store = initializedStore(root)
   for (const step of steps) store.update({ coverage: [coverageOf(step)] })
   const [month] = store.validate().manifest.months

@@ -1,10 +1,8 @@
 import { expect, it } from 'vitest'
 
-import { mergedRows, type Row } from '../fixtures/coverage-rows'
-import { temporaryRoots } from '../fixtures/temporary-roots'
+import { rowMerger, type Row } from '../fixtures/coverage-rows'
 
-const temporaryRoot = temporaryRoots('timeline-coverage-')
-const merged = (...steps: Row[]): Row[] => mergedRows(temporaryRoot(), ...steps)
+const merged = rowMerger()
 const expired = ['events-missed-window', 'events-retention-limit']
 
 it.each<[string, Row, Row, Row[]]>([

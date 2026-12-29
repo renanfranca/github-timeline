@@ -73,6 +73,12 @@ it.each([
   expect(paths).toEqual([])
 })
 
+async function publishedLink(link: string): Promise<string | undefined> {
+  const { client } = routedClient({ '/repos/example/project': repo })
+  const hit = { ...issueHit, html_url: link }
+  return (await normalizeSearch(client, hit, 'issue_opened'))?.url
+}
+
 it.each([
   ['the repository itself in another letter case', 'https://github.com/Example/PROJECT'],
   ['a page inside the repository', issuePath],
@@ -81,15 +87,7 @@ it.each([
     'https://github.com/Example/PROJECT/issues/8',
   ],
 ])('publishes a link to %s', async (_, link) => {
-  const { client } = routedClient({ '/repos/example/project': repo })
-
-  const event = await normalizeSearch(
-    client,
-    { ...issueHit, html_url: link },
-    'issue_opened',
-  )
-
-  expect(event?.url).toBe(link)
+  expect(await publishedLink(link)).toBe(link)
 })
 
 it.each([
@@ -100,13 +98,5 @@ it.each([
   ['another repository', 'https://github.com/example/other/issues/8'],
   ['a repository sharing the prefix', 'https://github.com/example/project-two/issues/8'],
 ])('replaces a link with %s by the repository address', async (_, link) => {
-  const { client } = routedClient({ '/repos/example/project': repo })
-
-  const event = await normalizeSearch(
-    client,
-    { ...issueHit, html_url: link },
-    'issue_opened',
-  )
-
-  expect(event?.url).toBe('https://github.com/example/project')
+  expect(await publishedLink(link)).toBe('https://github.com/example/project')
 })

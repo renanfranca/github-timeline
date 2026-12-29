@@ -1,22 +1,9 @@
-import { rmSync, writeFileSync } from 'node:fs'
-import path from 'node:path'
-
-import { ESLint } from 'eslint'
-import { afterAll, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import { guideForRule } from '../../scripts/sensor-guides.mjs'
+import { lintProbe } from './lint-probe.mjs'
 
-const fixture = path.resolve('src/timeline/__sensor-fixture__.ts')
-const eslint = new ESLint()
-
-afterAll(() => rmSync(fixture, { force: true }))
-
-async function rulesFiredOn(code) {
-  writeFileSync(fixture, code)
-  const [result] = await eslint.lintFiles([fixture])
-
-  return result.messages.map((message) => message.ruleId)
-}
+const rulesFiredOn = lintProbe('src/timeline/__sensor-fixture__.ts')
 
 describe('the timeline domain is fenced off from the outside world', () => {
   it('refuses an outer-layer import', async () => {

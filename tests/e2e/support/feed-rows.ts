@@ -71,3 +71,14 @@ export async function expectEveryRowLoaded(
   await expect(page.getByRole('button', { name: 'Load more' })).toHaveCount(0)
   expect(new URL(page.url()).search).toBe('')
 }
+
+export async function expectWholeFeed(
+  page: Page,
+  requests: string[],
+  rows: { subject: string }[],
+) {
+  const subjects = rows.map((row) => row.subject)
+  await expect(page.locator('.event-row a')).toHaveText(subjects)
+  await expect(page.getByText('End of available results.')).toBeVisible()
+  expect(requests).toEqual(['2026/2026-12.json', '2026/2026-11.json'])
+}

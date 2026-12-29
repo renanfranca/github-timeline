@@ -1,29 +1,17 @@
 import { expect, it } from 'vitest'
 
 import { KnownEvents, removalHashes } from '../../scripts/timeline/known-events'
-import { normalizeEvent, normalizeSearch } from '../../scripts/timeline/normalize'
-import type { NormalizedEvent } from '../../scripts/timeline/normalize'
-import type { TimelineEvent } from '../../src/timeline/events'
+import { normalizeEvent } from '../../scripts/timeline/normalize'
+import {
+  instant,
+  otherSha,
+  publishedCommit,
+  subjects,
+} from '../fixtures/normalized-commits'
 import { routedClient } from '../fixtures/routed-client'
 import { commitHit, pushEvent } from '../fixtures/sync-harness'
 
-const instant = '2026-12-19T12:00:00Z'
-
-const otherSha = 'ab'.repeat(20)
-
 const commitPath = '/repos/example/project/commits/'
-
-const subjects = (result: NormalizedEvent): string[] =>
-  result.events.map((event) => event.subject)
-
-async function publishedCommit(sha: string): Promise<TimelineEvent> {
-  const event = await normalizeSearch(
-    routedClient().client,
-    commitHit(sha, instant),
-    'commit',
-  )
-  return event!
-}
 
 it.each([
   ['its author', { author: undefined }],
