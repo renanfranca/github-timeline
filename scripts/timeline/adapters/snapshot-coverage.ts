@@ -111,22 +111,26 @@ function storedCoverages(previous: Snapshot, update: Update): Map<string, Covera
   return new Map(kept.map(({ month, coverage }) => [month, coverage]))
 }
 
+function byMonth(coverage: Coverage): [string, Coverage][] {
+  const { from, to } = coverage
+  const period = parsePeriod(new URLSearchParams({ from, to }))
+  return periodMonths(period).map((month) => {
+    const limits = parsePeriod(new URLSearchParams({ month }))
+    return [month, clipCoverage(coverage, limits)[0]]
+  })
+}
+
 export function mergeMonthCoverages(
   previous: Snapshot,
   update: Update,
   conflictSources: Set<Source>,
 ): Map<string, Coverage[]> {
   const coverages = storedCoverages(previous, update)
-  for (const item of update.coverage ?? []) {
-    const contested = conflictSources.has(item.source)
-    const coverage = coverageSchema.parse(contested ? withConflict(item) : item)
-    const { from, to } = coverage
-    const period = parsePeriod(new URLSearchParams({ from, to }))
-    for (const month of periodMonths(period)) {
-      const limits = parsePeriod(new URLSearchParams({ month }))
-      const [incoming] = clipCoverage(coverage, limits)
-      coverages.set(month, mergeCoverage(coverages.get(month) ?? [], incoming))
-    }
+  const incoming = (update.coverage ?? []).map((item) =>
+    coverageSchema.parse(conflictSources.has(item.source) ? withConflict(item) : item),
+  )
+  for (const [month, coverage] of incoming.flatMap(byMonth)) {
+    coverages.set(month, mergeCoverage(coverages.get(month) ?? [], coverage))
   }
   return coverages
 }

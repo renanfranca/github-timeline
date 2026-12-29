@@ -46,16 +46,16 @@ class RemovalGuard {
     return events.flatMap(exclusionHashes).some((key) => this.exclusions.has(key))
   }
 
-  // An unresolved payload may describe a removed action without a stable association.
-  // Exclude ambiguous payloads when removals exist; raw objects stay in the acervo.
-  private isAmbiguous(
-    { events, retryable }: StoredCapture,
-    repositories: string[],
-  ): boolean {
-    if (!this.exclusions.size || (events.length && !retryable)) return false
+  // With removals, a payload without a stable association may describe a removed action.
+  private isAmbiguous(capture: StoredCapture, repositories: string[]): boolean {
+    if (!this.exclusions.size || isResolved(capture)) return false
     const comparable = repositories.length && this.analysis.size
     return !comparable || this.isRemoved(repositories)
   }
+}
+
+function isResolved({ events, retryable }: StoredCapture): boolean {
+  return events.length > 0 && !retryable
 }
 
 function overlaps(range: DayRange, period: DayRange): boolean {
