@@ -1,13 +1,9 @@
 import type { Snapshot, SnapshotStore } from './adapters/snapshot-store'
 import type { GitHubRest } from './adapters/github-rest'
-import {
-  captureContext,
-  repositoryHash,
-  repositoryKey,
-  type CaptureContextOptions,
-} from './context'
+import { captureContext, type CaptureContextOptions } from './context-capture'
 import type { DayRange } from './day-progress'
 import { logicalHash } from './known-events'
+import { repositoryHash, repositoryKey } from './repository-identity'
 
 type Consultation = {
   now: number

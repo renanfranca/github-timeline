@@ -1,135 +1,117 @@
-import { detailKindOf, type Detail, type RepositoryEntry } from '../../src/timeline/dataset'
-import { compareText, subjectId, type TimelineEvent } from '../../src/timeline/events'
+import {
+  detailKindOf,
+  detailTextLimit,
+  type Detail,
+  type RepositoryEntry,
+} from '../../src/timeline/dataset'
+import { compareText, type TimelineEvent } from '../../src/timeline/events'
+
 import type { StoredCapture } from './adapters/source-store'
+import {
+  resourceGroup,
+  resourceRecord,
+  writtenBySubject,
+  type Found,
+} from './context-records'
 import { logicalHash } from './known-events'
 import {
-  detailTypes, publicRepositoryRecord, repositoryHash, resourceGroup, resourceRecord, truncate,
-  type ContextState, type Found, type JsonObject,
-} from './context-records'
+  repositoryCard,
+  repositoryNames,
+  type RepositoryObservation,
+} from './repository-cards'
+import {
+  caseless,
+  isPublicRepository,
+  repositoryHash,
+  type Repository,
+} from './repository-identity'
 
-export type Captures = Pick<StoredCapture, 'identity' | 'capturedAt' | 'digest' | 'record' | 'events'>[]
-export type RepositoryObservation = { record: JsonObject; capturedAt: string; digest: string }
+type Evidence = Pick<StoredCapture, 'capturedAt' | 'digest'>
+type FoundRecord = Evidence & { found: Found }
+type Unavailable = Record<'unavailable' | 'repositories', Record<string, string>>
 
-function eligibleText(event: TimelineEvent, found: Found): boolean {
-  if (!found.text || !found.text.trim()) return false
-  return event.type === 'commit' || found.authorId === subjectId
+const repositoryPath = /^\/repos\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/
+
+function compareEvidence(first: Evidence, second: Evidence): number {
+  return (
+    compareText(first.capturedAt, second.capturedAt) ||
+    compareText(first.digest, second.digest)
+  )
 }
 
-type RepositoryGroup = { id?: number; names: string[] }
-
-function groupRepositories(events: TimelineEvent[]): RepositoryGroup[] {
-  const byId = new Map<number, Set<string>>()
-  const named = new Map<string, Set<string>>()
-  for (const event of events) {
-    if (event.repository.id === undefined) continue
-    const names = byId.get(event.repository.id) ?? new Set<string>()
-    names.add(event.repository.name)
-    byId.set(event.repository.id, names)
-  }
-  for (const event of events) {
-    if (event.repository.id !== undefined) continue
-    const lower = event.repository.name.toLowerCase()
-    const owners = [...byId].filter(([, names]) => [...names].some(name => name.toLowerCase() === lower))
-    const names = owners.length === 1 ? owners[0][1] : named.get(lower) ?? new Set<string>()
-    names.add(event.repository.name)
-    if (owners.length !== 1) named.set(lower, names)
-  }
-  return [
-    ...[...byId].map(([id, names]) => ({ id, names: [...names].sort(compareText) })),
-    ...[...named.values()].map(names => ({ id: undefined, names: [...names].sort(compareText) })),
-  ]
-}
-
-const sanitizeText = (value: unknown, limit: number): string | null =>
-  typeof value === 'string' && value.trim() ? value.slice(0, limit) : null
-
-const sanitizeTopics = (value: unknown): string[] =>
-  Array.isArray(value)
-    ? value.filter((topic): topic is string => typeof topic === 'string' && topic.length > 0 && topic.length <= 200).slice(0, 100)
-    : []
-
-const sanitizeStars = (value: unknown): number =>
-  typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : 0
-
-function toRepositoryEntry(
-  group: RepositoryGroup,
-  observations: RepositoryObservation[],
-  unavailable: Record<string, string> | undefined,
-): RepositoryEntry {
-  const { id, names } = group
-  const lowered = names.map(name => name.toLowerCase())
-  const latest = observations
-    .filter(({ record }) => id !== undefined ? record.id === id : lowered.includes(String(record.full_name).toLowerCase()))
-    .sort((a, b) => compareText(b.capturedAt, a.capturedAt) || compareText(b.digest, a.digest))[0]
-  const marked = unavailable?.[repositoryHash({ id, name: names[0] })]
-  const base = { ...(id !== undefined ? { id } : {}), names }
-  if (!latest || (marked !== undefined && marked >= latest.capturedAt)) return { ...base, unavailable: true }
-  const { record } = latest
-  return {
-    ...base,
-    fullName: String(record.full_name),
-    description: sanitizeText(record.description, 5000),
-    language: sanitizeText(record.language, 200),
-    topics: sanitizeTopics(record.topics),
-    stars: sanitizeStars(record.stargazers_count),
-    collectedAt: latest.capturedAt,
-    url: 'https://github.com/' + String(record.full_name),
-  }
+function truncate(text: string): Pick<Detail, 'text' | 'truncated'> {
+  const points = Array.from(text)
+  if (points.length <= detailTextLimit) return { text }
+  return { text: points.slice(0, detailTextLimit).join(''), truncated: true }
 }
 
 export class ContextIndex {
-  private readonly groups = new Map<string, Captures>()
+  private readonly groups = new Map<string | undefined, StoredCapture[]>()
+  private readonly observations: (RepositoryObservation & Evidence)[]
 
-  constructor(private readonly captures: Captures, private readonly state?: ContextState) {
+  constructor(
+    captures: StoredCapture[],
+    private readonly state?: Unavailable,
+  ) {
     for (const capture of captures) {
-      for (const group of new Set(capture.events.flatMap(event => resourceGroup(event) ?? []))) {
-        const list = this.groups.get(group) ?? []
-        list.push(capture)
-        this.groups.set(group, list)
+      const groups = new Set(capture.events.map(resourceGroup))
+      for (const group of [...groups].filter((item) => item !== undefined)) {
+        this.groups.set(group, [...(this.groups.get(group) ?? []), capture])
       }
     }
+    this.observations = captures
+      .filter(({ identity }) => repositoryPath.test(identity))
+      .flatMap(({ record, capturedAt, digest }) =>
+        isPublicRepository(record) ? { record, capturedAt, digest } : [],
+      )
+      .sort(compareEvidence)
   }
 
-  records(event: TimelineEvent): { found: Found; capturedAt: string; digest: string }[] {
-    const group = resourceGroup(event)
-    if (!group) return []
-    return (this.groups.get(group) ?? []).flatMap(capture => {
-      const found = resourceRecord(event, capture.record)
-      return found ? [{ found, capturedAt: capture.capturedAt, digest: capture.digest }] : []
+  private records(event: TimelineEvent): FoundRecord[] {
+    const captures = this.groups.get(resourceGroup(event)) ?? []
+    return captures.flatMap(({ record, capturedAt, digest }) => {
+      const found = resourceRecord(event, record)
+      return found ? { found, capturedAt, digest } : []
     })
   }
 
-  unavailable(event: TimelineEvent): boolean {
-    return this.state?.unavailable[logicalHash(event.id)] !== undefined
-  }
-
-  settled(event: TimelineEvent): boolean {
-    return !detailTypes.has(event.type) || this.unavailable(event) || this.records(event).length > 0
+  // Gives the resource that still has to be consulted for the event's text.
+  missingResource(event: TimelineEvent): string | undefined {
+    const unavailable = this.state?.unavailable[logicalHash(event.id)] !== undefined
+    return unavailable || this.records(event).length ? undefined : resourceGroup(event)
   }
 
   // The earliest captured record that satisfies authorship provides the frozen text.
   detail(event: TimelineEvent): Detail | undefined {
-    if (!detailTypes.has(event.type)) return undefined
-    const selected = this.records(event).filter(item => eligibleText(event, item.found))
-      .sort((a, b) => compareText(a.capturedAt, b.capturedAt) || compareText(a.digest, b.digest))[0]
-    if (!selected) return undefined
-    const { path, line } = selected.found
-    return {
-      id: event.id, kind: detailKindOf(event.type), ...truncate(selected.found.text!), capturedAt: selected.capturedAt,
-      ...(path ? { path } : {}), ...(line ? { line } : {}),
-    }
+    const texts = this.records(event).flatMap(({ found, ...evidence }) =>
+      found.text?.trim() && writtenBySubject(event, found)
+        ? { ...evidence, text: found.text, place: found.place }
+        : [],
+    )
+    const [first] = texts.sort(compareEvidence)
+    if (!first) return undefined
+    const { text, place, capturedAt } = first
+    const kind = detailKindOf(event.type)
+    return { id: event.id, kind, ...truncate(text), capturedAt, ...place }
   }
 
-  repositoryObservations(): RepositoryObservation[] {
-    return this.captures
-      .filter(capture => /^\/repos\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(capture.identity) && publicRepositoryRecord(capture.record))
-      .map(capture => ({ record: capture.record, capturedAt: capture.capturedAt, digest: capture.digest }))
+  latestObservation({ id, name }: Repository): RepositoryObservation | undefined {
+    return this.observations.findLast(({ record }) =>
+      id === undefined ? caseless(record.full_name) === caseless(name) : record.id === id,
+    )
+  }
+
+  unavailableSince(repository: Repository): string | undefined {
+    return this.state?.repositories[repositoryHash(repository)]
   }
 
   repositories(events: TimelineEvent[]): RepositoryEntry[] {
-    const observations = this.repositoryObservations()
-    return groupRepositories(events)
-      .map(group => toRepositoryEntry(group, observations, this.state?.repositories))
-      .sort((a, b) => compareText(a.names[0].toLowerCase(), b.names[0].toLowerCase()) || (a.id ?? 0) - (b.id ?? 0))
+    return repositoryNames(events.map((event) => event.repository)).map((group) => {
+      const repository = { id: group.id, name: group.names[0] }
+      const observation = this.latestObservation(repository)
+      const since = this.unavailableSince(repository) ?? ''
+      const current = observation && since < observation.capturedAt
+      return repositoryCard(group, current ? observation : undefined)
+    })
   }
 }

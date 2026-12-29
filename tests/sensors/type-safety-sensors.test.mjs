@@ -11,9 +11,6 @@ const pendingCollectorNames = [
   'analysis-export.ts',
   'cli.ts',
   'collector-state.ts',
-  'context-index.ts',
-  'context-records.ts',
-  'context.ts',
   'import-history.ts',
 ]
 const typedCollectorNames = readdirSync('scripts/timeline', { recursive: true }).filter(

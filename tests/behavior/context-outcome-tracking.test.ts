@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 
 import type { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
-import { repositoryHash } from '../../scripts/timeline/context'
+import { repositoryHash } from '../../scripts/timeline/repository-identity'
 import { logicalHash } from '../../scripts/timeline/known-events'
 import type { TimelineEvent } from '../../src/timeline/events'
 import { opening } from '../fixtures/activity'

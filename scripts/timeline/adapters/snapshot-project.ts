@@ -18,7 +18,7 @@ import {
   type PublicEvent,
 } from '../../../src/timeline/dataset'
 import { compareText, type TimelineEvent } from '../../../src/timeline/events'
-import { ContextIndex } from '../context'
+import { ContextIndex } from '../context-index'
 import { clipRange } from '../day-progress'
 
 import type { Snapshot, StorageManifest } from './snapshot-schema'

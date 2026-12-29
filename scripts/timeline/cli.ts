@@ -6,7 +6,8 @@ import { readCollectorState, saveCollectorState } from './collector-state'
 import { synchronize } from './synchronize'
 import { archiveQuery } from './adapters/gharchive'
 import { importHistory } from './import-history'
-import { backfillContext, summaryLine } from './context'
+import { backfillContext } from './context'
+import { summaryLine } from './context-outcomes'
 
 const publicData = 'docs/public/data'
 const [command, ...args] = process.argv.slice(2)
