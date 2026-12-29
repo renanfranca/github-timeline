@@ -69,3 +69,15 @@ describe('the design findings are coached for this repository', () => {
     expect(guide).not.toContain('src/ports')
   })
 })
+
+describe('production code is kept under the structural limits', () => {
+  it.each([
+    ['max-lines', 'export const row = 1\n'.repeat(151)],
+    ['max-lines-per-function', `function go() {\n${'  step()\n'.repeat(24)}}\n`],
+    ['max-statements', `function go() {\n${'  step();'.repeat(16)}\n}\n`],
+    ['max-depth', 'if (a) {\n  if (b) {\n    if (c) go()\n  }\n}\n'],
+    ['complexity', 'const pick = (a) => a || b || c || d || e || f\n'],
+  ])('reports what goes past %s', async (rule, code) => {
+    expect(await rulesFiredOn(code)).toContain(rule)
+  })
+})
