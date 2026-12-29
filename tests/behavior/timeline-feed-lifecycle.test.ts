@@ -42,6 +42,7 @@ it('starts in a safe loading state', () => {
     invalid: { value: false },
     unsupported: { value: false },
     exhausted: { value: false },
+    hasMore: { value: false },
     hadEvents: { value: false },
     loaded: { value: [] },
     visible: { value: [] },
