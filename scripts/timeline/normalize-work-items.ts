@@ -79,22 +79,34 @@ function describedItem(
   }
 }
 
-export async function normalizePullRequest(
+async function pullRequestDetail(
   { evidence }: NormalizeContext,
+  { repository }: EventBase,
+  { action }: JsonObject,
+  { pull, number: expected }: { pull: JsonObject; number: number },
+): Promise<{ detail: JsonObject; gaps: string[] }> {
+  const gaps: string[] = []
+  const detail = await enrichDetail(evidence, gaps, {
+    record: pull,
+    path: `/repos/${repository.name}/pulls/${expected}`,
+    sufficient: describesPullRequest(action, pull),
+  })
+  if (detail.number !== undefined && number(detail.number) !== expected) {
+    throw new WithheldResource()
+  }
+  return { detail, gaps }
+}
+
+export async function normalizePullRequest(
+  context: NormalizeContext,
   base: EventBase,
   payload: JsonObject,
 ): Promise<NormalizedEvent> {
-  const gaps: string[] = []
   const { action } = payload
   const pull = object(payload.pull_request ?? {})
   const item = { label: 'PR', number: number(payload.number ?? pull.number) }
-  const detail = await enrichDetail(evidence, gaps, {
-    record: pull,
-    path: `/repos/${base.repository.name}/pulls/${item.number}`,
-    sufficient: describesPullRequest(action, pull),
-  })
-  const described = detail.number === undefined ? item.number : number(detail.number)
-  if (described !== item.number) throw new WithheldResource()
+  const found = { pull, number: item.number }
+  const { detail, gaps } = await pullRequestDetail(context, base, payload, found)
   const author = pullRequestAuthor(action, detail, base.actor)
   const transition = transitionOf(payload, detail, base.timestamp)
   if (typeof transition === 'string') return { events: [], gaps: [transition] }
