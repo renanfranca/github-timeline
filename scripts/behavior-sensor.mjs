@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { behaviorFindings, untestedSource } from './behavior-findings.mjs'
 import { scopeOf } from './behavior-scope.mjs'
 import { failing, passing, skipped, unavailable } from './behavior-verdict.mjs'
+import { enterOwnCpuGroup } from './cpu-group.mjs'
 import { dirtyPaths } from './git-changes.mjs'
 import { COMMIT_MUTATION_BUDGET, MUTATION_BUDGET, runMutation } from './mutation-run.mjs'
 import { node } from './node-runner.mjs'
@@ -177,6 +178,8 @@ export function requestedScope(argv, session) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  enterOwnCpuGroup()
+
   const { files, budget } = parseCli(process.argv.slice(2))
   const answer = examine(requestedScope(files, process.env.SENSOR_SESSION), budget)
 
