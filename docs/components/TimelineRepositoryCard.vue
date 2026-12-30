@@ -5,6 +5,7 @@ import type { RepositoryEntry } from '../../src/timeline/dataset'
 
 import { inlineContextKey, type InlinePanel, type Load } from './timeline/inline-context'
 import { civilDate, formatCount, messages } from './timeline/messages'
+import { isModifiedClick } from './timeline/modified-click'
 
 const props = defineProps<InlinePanel>()
 const emit = defineEmits<{ close: [] }>()
@@ -36,10 +37,6 @@ watch(
     if (isOpen) loadRepository().catch(() => {})
   },
 )
-
-function isModifiedClick(event: MouseEvent): boolean {
-  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
-}
 
 function showRepository(event: MouseEvent): void {
   if (!context || isModifiedClick(event)) return
