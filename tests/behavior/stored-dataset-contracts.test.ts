@@ -71,6 +71,15 @@ it('accepts the actions of a month only from the newest to the oldest', () => {
   expect(issuesOf(monthlySchema, november(older, newer))).toEqual([partitionIssue])
 })
 
+it('orders the actions of the same instant by their identity', () => {
+  const instant = '2026-11-30T12:00:00Z'
+  const month = november(instant, instant)
+  const reversed = { ...month, events: month.events.toReversed() }
+
+  expect(issuesOf(monthlySchema, month)).toBeUndefined()
+  expect(issuesOf(monthlySchema, reversed)).toEqual([partitionIssue])
+})
+
 it('refuses an action repeated in a month, even with another time', () => {
   const month = november('2026-11-30T13:00:00Z', '2026-11-30T12:00:00Z')
   const events = month.events.map((event) => ({ ...event, id: 'event:0' }))
