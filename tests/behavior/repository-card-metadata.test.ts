@@ -109,6 +109,7 @@ it('joins a name without a number to the only repository that ever had it', () =
   const repositories = [
     { id: 42, name: 'example/renamed' },
     { id: 42, name: 'example/project' },
+    { id: 60, name: 'example/unrelated' },
     { name: 'Example/Project' },
   ]
 
@@ -118,6 +119,7 @@ it('joins a name without a number to the only repository that ever had it', () =
       names: ['Example/Project', 'example/project', 'example/renamed'],
       unavailable: true,
     },
+    { id: 60, names: ['example/unrelated'], unavailable: true },
   ])
 })
 

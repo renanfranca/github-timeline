@@ -3,7 +3,16 @@ import { Temporal } from '@js-temporal/polyfill'
 import { timestampSchema, type EventType } from './event-primitives'
 import type { TimelineEvent } from './event-schema'
 
-const resourceKeyFields: Partial<Record<EventType, 'number' | 'id' | 'sha'>> = {
+type ResourceOf<Type extends EventType, Event = TimelineEvent> = Event extends {
+  type: infer Types
+  resource: infer Resource
+}
+  ? Type extends Types
+    ? Resource
+    : never
+  : never
+
+const resourceKeyFields: { [Type in EventType]?: keyof ResourceOf<Type> } = {
   pr_opened: 'number',
   pr_merged: 'number',
   issue_opened: 'number',
@@ -61,7 +70,7 @@ export function sameOfficial(first: ActionIdentity, second: ActionIdentity): boo
 }
 
 // Two values disagree only when both are known.
-function disagree<T>(first: T | undefined, second: T | undefined): boolean {
+export function disagree<T>(first: T | undefined, second: T | undefined): boolean {
   return first !== undefined && second !== undefined && first !== second
 }
 
@@ -144,7 +153,7 @@ export function withRepositoryId(
   event: TimelineEvent,
   id: number | undefined,
 ): TimelineEvent {
-  if (id === undefined || id === event.repository.id) return event
+  if (id === undefined) return event
   const resolved = { ...event, repository: { ...event.repository, id } }
   return { ...resolved, id: logicalId(resolved) }
 }

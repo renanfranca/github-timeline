@@ -43,6 +43,13 @@ it('observes sentinel with a 200px root margin and disconnects on unmount', () =
   expect(observer.disconnected).toBe(1)
 })
 
+it('accepts being removed before it was shown', () => {
+  const { observer, watcher } = createSentinel()
+
+  expect(() => watcher.unmount()).not.toThrow()
+  expect(observer.disconnected).toBe(0)
+})
+
 it('skips observing when sentinel element is missing', () => {
   const observer = newObserver()
   const watcher = new FeedSentinel(ref<HTMLElement | undefined>(), () => {})

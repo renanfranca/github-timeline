@@ -38,7 +38,7 @@ export function isPublicRepository(record: JsonObject): record is PublicReposito
   return publicRepositorySchema.safeParse(record).success
 }
 
-export function isExpected(
+export function isConfirmedPublic(
   repository: Repository,
   record: JsonObject,
 ): record is PublicRepository {

@@ -101,6 +101,21 @@ const provisional = (overrides: Partial<TimelineEvent> = {}) =>
     ...overrides,
   })
 
+it('keeps joining evidence after an action receives the number of its repository', () => {
+  const feed = opening({ sourceRefs: [{ source: 'rest-events', id: '900' }] })
+  const archive = opening({ sourceRefs: [{ source: 'gharchive', id: '901' }] })
+
+  const result = reconcile([provisional()], [feed, archive])
+
+  expect(result.conflicts).toEqual([])
+  expect(result.events.map((event) => event.id)).toEqual(['repo:42:pr_opened:7'])
+  expect(result.events[0].sourceRefs.map((ref) => ref.source)).toEqual([
+    'gharchive',
+    'rest-events',
+    'rest-search',
+  ])
+})
+
 it('compares action instants by time rather than by their written form', () => {
   const result = reconcile(
     [opening()],

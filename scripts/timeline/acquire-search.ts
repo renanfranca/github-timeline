@@ -62,13 +62,13 @@ class SearchCollector {
     let next: string | undefined = searchUrl(query, bounds)
     let expected = 0
     let seen = 0
-    for (let page = 0; next && page < mostPages; page++) {
+    for (let read = 0; next && read < mostPages; read++) {
       const { headers, body, capturedAt } = await this.client.request(next)
-      const { total, saturated, items } = parseSearchPage(body)
-      if (saturated && from < to) return 'divisible'
-      seen += items.length
-      expected = Math.max(expected, total)
-      await this.processAll(items, query, bounds, capturedAt)
+      const page = parseSearchPage(body)
+      if (page.saturated && from < to) return 'divisible'
+      seen += page.items.length
+      expected = Math.max(expected, page.expected)
+      await this.processAll(page.items, query, bounds, capturedAt)
       next = nextPage(headers, next)
     }
     return outcomeOf(next, seen, expected)

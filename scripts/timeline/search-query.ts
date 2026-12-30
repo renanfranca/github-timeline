@@ -62,7 +62,7 @@ export function halves(bounds: Bounds): Bounds[] {
 }
 
 export function parseSearchPage(body: unknown): {
-  total: number
+  expected: number
   saturated: boolean
   items: unknown[]
 } {
@@ -72,5 +72,5 @@ export function parseSearchPage(body: unknown): {
     items,
   } = searchPage.parse(body)
   const saturated = count > 1000 || partial
-  return { total: saturated ? Infinity : count, saturated, items }
+  return { expected: saturated ? Infinity : count, saturated, items }
 }

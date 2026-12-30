@@ -73,6 +73,10 @@ export const emptyManifest: StorageManifestBase = {
   gaps: [],
 }
 
+function comesBefore(event: TimelineEvent, previous: TimelineEvent): boolean {
+  return [previous, event].sort(compareEvents)[0] === event
+}
+
 function isMisplaced(
   events: TimelineEvent[],
   index: number,
@@ -83,7 +87,7 @@ function isMisplaced(
   return (
     event.localDate.slice(0, 7) !== month ||
     earlierIds.has(event.id) ||
-    (index > 0 && compareEvents(events[index - 1], event) > 0)
+    (index > 0 && comesBefore(event, events[index - 1]))
   )
 }
 

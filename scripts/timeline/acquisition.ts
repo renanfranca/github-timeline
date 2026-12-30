@@ -1,4 +1,4 @@
-import { localDate, type Period } from '../../src/timeline/calendar'
+import { localDate } from '../../src/timeline/calendar'
 import type { Coverage } from '../../src/timeline/dataset'
 import type { TimelineEvent } from '../../src/timeline/events'
 
@@ -24,9 +24,9 @@ export type PolledAcquisition = Acquisition & { state?: PollState }
 
 export const retentionMs = 30 * 86_400_000
 
-export function periodOf(bounds: Bounds): Period {
+export function periodOf(bounds: Bounds): DayRange {
   const last = new Date(Date.parse(bounds.end) - 1).toISOString()
-  return { kind: 'interval', from: localDate(bounds.start), to: localDate(last) }
+  return { from: localDate(bounds.start), to: localDate(last) }
 }
 
 export function dayOf(timestamp: string): DayRange {

@@ -74,7 +74,7 @@ for (const text of contextLanguages) {
     await button.click()
 
     await expect(card.getByRole('link', { name: text.onlyThisRepository })).toBeVisible()
-    await expect(card.getByRole('link', { name: text.openOnGithub })).toHaveCount(0)
+    await expect(card.getByText(text.openOnGithub)).toHaveCount(0)
   })
 
   test(`Escape closes only the card that has the focus in ${text.locale}`, async ({

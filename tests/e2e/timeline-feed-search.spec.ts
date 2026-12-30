@@ -94,6 +94,27 @@ for (const text of languages) {
     expect(queryOf(page)).toBe('?type=star&q=needle')
   })
 
+  test(`a search made further down returns to the top of the results in ${text.locale}`, async ({
+    page,
+  }) => {
+    // On a low screen even the empty page scrolls, so only the site can return to the top.
+    await page.setViewportSize({ width: 800, height: 300 })
+    await fixtureData(page, undefined, { '2026-12': monthRows('2026-12', 30) })
+    const { outer, picker, query, radio, submit } = filterControls(page, text)
+    await page.goto(text.home)
+    await query.fill('activity')
+    await outer.click()
+    await picker.click()
+    await radio('Fork').scrollIntoViewIfNeeded()
+    expect(await scrollPosition(page)).toBeGreaterThan(300)
+
+    await submit.click()
+
+    await expect(page.locator('.event-row a')).toHaveCount(30)
+    expect(queryOf(page)).toBe('?q=activity')
+    expect(await scrollPosition(page)).toBe(0)
+  })
+
   test(`keyboard loading and automatic demand share the displayed prefix in ${text.locale}`, async ({
     page,
   }) => {
