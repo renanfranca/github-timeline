@@ -10,7 +10,6 @@ import { syncRouteClient, watchEvent } from '../fixtures/sync-harness'
 import { temporaryRoots } from '../fixtures/temporary-roots'
 
 const temporaryRoot = temporaryRoots('timeline-workflow-')
-const timeout = 20_000
 const lastDay = { from: '2026-12-19', to: '2026-12-19' }
 const feed = { '*/events/public': [watchEvent('900', '2026-12-19T11:00:00Z')] }
 
@@ -38,129 +37,101 @@ async function partiallyPublished() {
   return { ...checkout, committed: checkout.head() }
 }
 
-it(
-  'publishes what an incomplete acquisition brought',
-  async () => {
-    const { acquisition, head, published, persist, git, raw, rawPath, output, summary } =
-      await partiallyAcquired()
-    const original = head()
+it('publishes what an incomplete acquisition brought', async () => {
+  const { acquisition, head, published, persist, git, raw, rawPath, output, summary } =
+    await partiallyAcquired()
+  const original = head()
 
-    persist(2)
+  persist(2)
 
-    expect(acquisition.failed).toBe(true)
-    expect(acquisition.snapshot.events).toHaveLength(1)
-    expect(head()).not.toBe(original)
-    expect(published()).toBe(head())
-    expect(JSON.parse(git('show', 'HEAD:' + rawPath))).toEqual(raw.record)
-    const files = git('ls-tree', '-r', '--name-only', 'HEAD')
-    expect(files).toContain('timeline-data/source-indexes/')
-    const manifest = JSON.parse(git('show', 'HEAD:timeline-data/manifest.json'))
-    expect(manifest.collector.settled['rest-events']).toEqual([lastDay])
-    expect(output()).toContain('eligible=true')
-    expect(output()).toContain('acquisition=2')
-    expect(summary()).toContain('Acquisition incomplete')
-  },
-  timeout,
-)
+  expect(acquisition.failed).toBe(true)
+  expect(acquisition.snapshot.events).toHaveLength(1)
+  expect(head()).not.toBe(original)
+  expect(published()).toBe(head())
+  expect(JSON.parse(git('show', 'HEAD:' + rawPath))).toEqual(raw.record)
+  const files = git('ls-tree', '-r', '--name-only', 'HEAD')
+  expect(files).toContain('timeline-data/source-indexes/')
+  const manifest = JSON.parse(git('show', 'HEAD:timeline-data/manifest.json'))
+  expect(manifest.collector.settled['rest-events']).toEqual([lastDay])
+  expect(output()).toContain('eligible=true')
+  expect(output()).toContain('acquisition=2')
+  expect(summary()).toContain('Acquisition incomplete')
+})
 
-it(
-  'refuses to publish altered or unknown evidence',
-  async () => {
-    const { repository, store, git, persist, published, rawPath, committed } =
-      await partiallyPublished()
+it('refuses to publish altered or unknown evidence', async () => {
+  const { repository, store, git, persist, published, rawPath, committed } =
+    await partiallyPublished()
 
-    writeFileSync(join(repository, rawPath), '{}')
-    expect(() => persist(2)).toThrow()
-    git('restore', rawPath)
-    const unknown = join(store.root, 'source-objects', 'unknown.json')
-    writeFileSync(unknown, '{}')
-    expect(() => persist(2)).toThrow()
-    rmSync(unknown)
+  writeFileSync(join(repository, rawPath), '{}')
+  expect(() => persist(2)).toThrow()
+  git('restore', rawPath)
+  const unknown = join(store.root, 'source-objects', 'unknown.json')
+  writeFileSync(unknown, '{}')
+  expect(() => persist(2)).toThrow()
+  rmSync(unknown)
 
-    expect(published()).toBe(committed)
-  },
-  timeout,
-)
+  expect(published()).toBe(committed)
+})
 
-it(
-  'publishes the recovery of a failed search and makes no commit without a change',
-  async () => {
-    const checkout = await partiallyPublished()
-    const { head, persist, summary, committed } = checkout
+it('publishes the recovery of a failed search and makes no commit without a change', async () => {
+  const checkout = await partiallyPublished()
+  const { head, persist, summary, committed } = checkout
 
-    const recovered = await acquire(checkout, '2026-12-20T18:00:00Z')
-    persist(0)
-    const recovery = head()
-    persist(0)
+  const recovered = await acquire(checkout, '2026-12-20T18:00:00Z')
+  persist(0)
+  const recovery = head()
+  persist(0)
 
-    expect(recovered.failed).toBe(false)
-    expect(recovered.snapshot.events).toHaveLength(1)
-    const { settled } = recovered.snapshot.manifest.collector
-    expect(settled['rest-search']).toEqual([lastDay])
-    expect(recovery).not.toBe(committed)
-    expect(head()).toBe(recovery)
-    expect(summary()).toContain('no material snapshot change')
-  },
-  timeout,
-)
+  expect(recovered.failed).toBe(false)
+  expect(recovered.snapshot.events).toHaveLength(1)
+  const { settled } = recovered.snapshot.manifest.collector
+  expect(settled['rest-search']).toEqual([lastDay])
+  expect(recovery).not.toBe(committed)
+  expect(head()).toBe(recovery)
+  expect(summary()).toContain('no material snapshot change')
+})
 
-it(
-  'keeps the published evidence of a removed action',
-  async () => {
-    const { store, git, persist, event, raw, rawPath } = await partiallyPublished()
+it('keeps the published evidence of a removed action', async () => {
+  const { store, git, persist, event, raw, rawPath } = await partiallyPublished()
 
-    store.remove(event.id)
-    persist(2)
+  store.remove(event.id)
+  persist(2)
 
-    expect(JSON.parse(git('show', 'HEAD:' + rawPath))).toEqual(raw.record)
-    expect(store.validate().events).toEqual([])
-  },
-  timeout,
-)
+  expect(JSON.parse(git('show', 'HEAD:' + rawPath))).toEqual(raw.record)
+  expect(store.validate().events).toEqual([])
+})
 
-it(
-  'stores what changed under an invalid configuration without publishing the site',
-  async () => {
-    const { store, head, published, persist, output, committed } =
-      await partiallyPublished()
-    store.update({ settled: { 'rest-search': [lastDay] } })
+it('stores what changed under an invalid configuration without publishing the site', async () => {
+  const { store, head, published, persist, output, committed } =
+    await partiallyPublished()
+  store.update({ settled: { 'rest-search': [lastDay] } })
 
-    persist(3)
+  persist(3)
 
-    expect(output()).toContain('eligible=false')
-    expect(output()).toContain('acquisition=3')
-    expect(head()).not.toBe(committed)
-    expect(published()).toBe(head())
-  },
-  timeout,
-)
+  expect(output()).toContain('eligible=false')
+  expect(output()).toContain('acquisition=3')
+  expect(head()).not.toBe(committed)
+  expect(published()).toBe(head())
+})
 
-it(
-  'refuses to publish a broken store',
-  async () => {
-    const { store, persist, published, committed } = await partiallyPublished()
-    writeFileSync(join(store.root, 'manifest.json'), '{}')
+it('refuses to publish a broken store', async () => {
+  const { store, persist, published, committed } = await partiallyPublished()
+  writeFileSync(join(store.root, 'manifest.json'), '{}')
 
-    expect(() => persist(2)).toThrow()
+  expect(() => persist(2)).toThrow()
 
-    expect(published()).toBe(committed)
-  },
-  timeout,
-)
+  expect(published()).toBe(committed)
+})
 
-it(
-  'does not publish the site when the remote refuses the commit',
-  async () => {
-    const { remote, store, persist, published, output, committed } =
-      await partiallyPublished()
-    store.update({ settled: { 'rest-search': [lastDay] } })
-    const hook = join(remote, 'hooks/pre-receive')
-    writeFileSync(hook, '#!/bin/sh\nexit 1\n', { mode: 0o755 })
+it('does not publish the site when the remote refuses the commit', async () => {
+  const { remote, store, persist, published, output, committed } =
+    await partiallyPublished()
+  store.update({ settled: { 'rest-search': [lastDay] } })
+  const hook = join(remote, 'hooks/pre-receive')
+  writeFileSync(hook, '#!/bin/sh\nexit 1\n', { mode: 0o755 })
 
-    expect(() => persist(2)).toThrow()
+  expect(() => persist(2)).toThrow()
 
-    expect(output()).not.toContain('eligible=')
-    expect(published()).toBe(committed)
-  },
-  timeout,
-)
+  expect(output()).not.toContain('eligible=')
+  expect(published()).toBe(committed)
+})

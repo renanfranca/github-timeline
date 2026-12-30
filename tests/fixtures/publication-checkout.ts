@@ -13,12 +13,17 @@ import { SnapshotStore } from '../../scripts/timeline/adapters/snapshot-store'
 
 const source = process.cwd()
 
-function copyProject(repository: string): void {
-  mkdirSync(repository)
+// What the timeline commands need to run from another directory.
+export function copySources(repository: string): void {
   for (const directory of ['scripts', 'src'])
     cpSync(join(source, directory), join(repository, directory), { recursive: true })
   copyFileSync(join(source, 'package.json'), join(repository, 'package.json'))
   symlinkSync(join(source, 'node_modules'), join(repository, 'node_modules'))
+}
+
+function copyProject(repository: string): void {
+  mkdirSync(repository)
+  copySources(repository)
   writeFileSync(
     join(repository, '.gitignore'),
     'node_modules\n.timeline-state\ntimeline-data/.lock\n',

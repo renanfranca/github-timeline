@@ -14,5 +14,6 @@ export default defineConfig({
     include: ['tests/behavior/**/*.test.ts'],
     exclude: ['tests/sensors/**', 'node_modules/**'],
     testTimeout: 30_000,
+    setupFiles: ['tests/sensors/yield-between-tests.mjs'],
   },
 })

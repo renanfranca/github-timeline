@@ -88,30 +88,30 @@ describe('what the Stop hook answers', () => {
 describe('the Claude Code Stop hook against a real turn', () => {
   afterEach(forget)
 
-  it('blocks when the turn left a mutant alive, and records completion', () => {
+  it('blocks when the turn left a mutant alive, and records completion', async () => {
     probe.plant(CAVE, WEAK)
     rmSync('reports/ledger/.last-stop', { force: true })
 
-    const answer = probe.stop()
+    const answer = await probe.stop()
 
     expect(answer.decision).toBe('block')
     expect(answer.reason).toContain('mutant-survived')
     expect(lastSeen('stop')).not.toBe(null)
   }, 120_000)
 
-  it('holds the expensive tier back while the cheap one still has findings', () => {
+  it('holds the expensive tier back while the cheap one still has findings', async () => {
     probe.plant(`${CAVE}\nconst unused = 1\n`, WEAK)
 
-    const answer = probe.stop()
+    const answer = await probe.stop()
 
     expect(answer.reason).toContain('cheap-tier-first')
     expect(answer.reason).not.toContain('mutant-survived')
   }, 120_000)
 
-  it('says nothing on stdout and explains on stderr under SENSORS=git', () => {
+  it('says nothing on stdout and explains on stderr under SENSORS=git', async () => {
     probe.plant(CAVE, WEAK)
 
-    const { out, err, status } = fireHook(
+    const { out, err, status } = await fireHook(
       'scripts/stop-sensor.mjs',
       { session_id: session, stop_hook_active: false },
       { SENSORS: 'git' },
@@ -126,10 +126,10 @@ describe('the Claude Code Stop hook against a real turn', () => {
 describe('the Antigravity Stop hook against a real turn', () => {
   afterEach(forget)
 
-  it('asks the loop to continue with strict protojson keys when a mutant survives', () => {
+  it('asks the loop to continue with strict protojson keys when a mutant survives', async () => {
     probe.plant(CAVE, WEAK)
 
-    const answer = probe.stopAntigravity()
+    const answer = await probe.stopAntigravity()
 
     expect(answer).toEqual({
       decision: 'continue',
@@ -137,26 +137,26 @@ describe('the Antigravity Stop hook against a real turn', () => {
     })
   }, 120_000)
 
-  it('allows stopping without extra keys when continuationActive is true', () => {
+  it('allows stopping without extra keys when continuationActive is true', async () => {
     probe.plant(`${CAVE}\nconst unused = 1\n`, WEAK)
 
-    const answer = probe.stopAntigravity({ continuationActive: true })
+    const answer = await probe.stopAntigravity({ continuationActive: true })
 
     expect(answer).toEqual({ decision: 'allow' })
   }, 120_000)
 
-  it('allows stopping immediately on USER_CANCELED without running Stryker', () => {
+  it('allows stopping immediately on USER_CANCELED without running Stryker', async () => {
     probe.plant(CAVE, WEAK)
     rmSync('reports/ledger/.last-stop', { force: true })
 
-    const answer = probe.stopAntigravity({ terminationReason: 'USER_CANCELED' })
+    const answer = await probe.stopAntigravity({ terminationReason: 'USER_CANCELED' })
 
     expect(answer).toEqual({ decision: 'allow' })
     expect(lastSeen('stop')).toBe(null)
   })
 
-  it('allows stopping and explains on stderr under SENSORS=git', () => {
-    const { out, err, status } = fireHook(
+  it('allows stopping and explains on stderr under SENSORS=git', async () => {
+    const { out, err, status } = await fireHook(
       '.agents/hooks/stop-sensor.mjs',
       { conversationId: session, terminationReason: 'NO_TOOL_CALL' },
       { SENSORS: 'git' },

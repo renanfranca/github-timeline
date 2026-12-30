@@ -39,35 +39,41 @@ export function runSensor(script, target) {
   return { output: result.stdout, status: result.status }
 }
 
+function finished(child) {
+  return new Promise((resolve) => {
+    let out = ''
+    let err = ''
+
+    child.stdout.on('data', (chunk) => {
+      out += chunk
+    })
+    child.stderr.on('data', (chunk) => {
+      err += chunk
+    })
+    child.on('close', (status) => resolve({ out, err, status }))
+  })
+}
+
 export function fireHook(hook, payload, environment = {}) {
-  const result = spawnSync(process.execPath, [hook], {
-    input: JSON.stringify(payload),
-    encoding: 'utf8',
+  const child = spawn(process.execPath, [hook], {
     env: { ...process.env, ...environment },
   })
 
-  return { out: result.stdout, err: result.stderr, status: result.status }
+  // A hook that stands down exits before it reads its input.
+  child.stdin.on('error', () => {})
+  child.stdin.end(JSON.stringify(payload))
+
+  return finished(child)
 }
 
 export function runSensorsAtOnce(runs) {
   return Promise.all(
-    runs.map(
-      ([script, target]) =>
-        new Promise((resolve) => {
-          const child = spawn(process.execPath, [script, target], {
-            cwd: path.resolve(),
-          })
-          let output = ''
+    runs.map(async ([script, target]) => {
+      const child = spawn(process.execPath, [script, target], { cwd: path.resolve() })
+      const { out, err, status } = await finished(child)
 
-          child.stdout.on('data', (chunk) => {
-            output += chunk
-          })
-          child.stderr.on('data', (chunk) => {
-            output += chunk
-          })
-          child.on('close', (status) => resolve({ output, status }))
-        }),
-    ),
+      return { output: `${out}${err}`, status }
+    }),
   )
 }
 
