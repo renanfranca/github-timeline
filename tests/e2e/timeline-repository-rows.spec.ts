@@ -17,6 +17,12 @@ const subjectsOf = (rows: { subject: string }[]) => rows.map(({ subject }) => su
 for (const text of contextLanguages) {
   const { clearFilters } = languages.find(({ locale }) => locale === text.locale)!
 
+  async function openRowsOfBoth(page: Page) {
+    await fixtureData(page, undefined, { '2026-12': project, '2026-11': other })
+    await page.goto(text.home)
+    return page.locator('.event-row .event-title a')
+  }
+
   async function showOnlyRepositoryOf(page: Page, { subject }: { subject: string }) {
     const row = rowOf(page, subject)
     await row.getByRole('button', { name: text.cardButton }).click()
@@ -26,9 +32,7 @@ for (const text of contextLanguages) {
   test(`each card in turn shows only the rows of its repository in ${text.locale}`, async ({
     page,
   }) => {
-    await fixtureData(page, undefined, { '2026-12': project, '2026-11': other })
-    const rows = page.locator('.event-row .event-title a')
-    await page.goto(text.home)
+    const rows = await openRowsOfBoth(page)
 
     await showOnlyRepositoryOf(page, other[0])
     await expect(rows).toHaveText(subjectsOf(other))
@@ -40,5 +44,18 @@ for (const text of contextLanguages) {
     await showOnlyRepositoryOf(page, project[0])
     await expect(rows).toHaveText(subjectsOf(project))
     expect(queryOf(page)).toBe('?repo=example%2Fproject')
+  })
+
+  test(`one Back after showing only a repository restores every row in ${text.locale}`, async ({
+    page,
+  }) => {
+    const rows = await openRowsOfBoth(page)
+    await showOnlyRepositoryOf(page, other[0])
+    await expect(rows).toHaveText(subjectsOf(other))
+
+    await page.goBack()
+
+    await expect(rows).toHaveText(subjectsOf([...project, ...other]))
+    expect(queryOf(page)).toBe('')
   })
 }

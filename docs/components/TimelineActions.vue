@@ -3,6 +3,7 @@ import { withBase } from 'vitepress'
 import { computed, ref, watch } from 'vue'
 
 import { messages, type Locale } from './timeline/messages'
+import { isModifiedClick } from './timeline/modified-click'
 
 const props = defineProps<{
   locale: Locale
@@ -32,12 +33,8 @@ async function copyLink(): Promise<void> {
   }
 }
 
-function hasModifier(event: MouseEvent): boolean {
-  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
-}
-
 function switchLocale(event: MouseEvent): void {
-  if (hasModifier(event)) return
+  if (isModifiedClick(event)) return
   event.preventDefault()
   event.stopPropagation()
   window.location.assign(otherLocale.value)
