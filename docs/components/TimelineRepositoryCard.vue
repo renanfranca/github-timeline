@@ -96,9 +96,13 @@ function showRepository(event: MouseEvent): void {
     </template>
     <p v-if="repository.state === 'ready'" class="card-links">
       <a v-if="available" :href="available.url">{{ copy.openRepository }}</a>
-      <a :href="context?.repositoryHref(event.repository.name)" @click="showRepository">{{
-        copy.onlyRepository
-      }}</a>
+      <!-- The VitePress router skips links with a target; without it, both would add a history entry. -->
+      <a
+        :href="context?.repositoryHref(event.repository.name)"
+        target="_self"
+        @click="showRepository"
+        >{{ copy.onlyRepository }}</a
+      >
     </p>
   </div>
 </template>
