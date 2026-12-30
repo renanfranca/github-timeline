@@ -17,8 +17,8 @@ export function turnProbe({ session, source, spec }) {
       writeFileSync(specFile, specText)
       record(session, [source])
     },
-    stop(payload = {}) {
-      const { out } = fireHook('scripts/stop-sensor.mjs', {
+    async stop(payload = {}) {
+      const { out } = await fireHook('scripts/stop-sensor.mjs', {
         session_id: session,
         stop_hook_active: false,
         ...payload,
@@ -26,8 +26,8 @@ export function turnProbe({ session, source, spec }) {
 
       return JSON.parse(out)
     },
-    stopAntigravity(payload = {}) {
-      const { out } = fireHook('.agents/hooks/stop-sensor.mjs', {
+    async stopAntigravity(payload = {}) {
+      const { out } = await fireHook('.agents/hooks/stop-sensor.mjs', {
         conversationId: session,
         continuationActive: false,
         terminationReason: 'NO_TOOL_CALL',

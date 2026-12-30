@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Stop for Antigravity: only run expensive checks on normal NO_TOOL_CALL completion.
 import { requestedScope } from '../../scripts/behavior-sensor.mjs'
+import { enterOwnCpuGroup } from '../../scripts/cpu-group.mjs'
 import { readHookPayload, sessionId } from '../../scripts/hook-io.mjs'
 import { stamp } from '../../scripts/sensor-liveness.mjs'
 import { agentTierFires } from '../../scripts/sensor-tier.mjs'
@@ -22,6 +23,8 @@ if (!agentTierFires()) {
   emit({ decision: 'allow' })
   process.exit(0)
 }
+
+enterOwnCpuGroup()
 
 const payload = await readHookPayload()
 

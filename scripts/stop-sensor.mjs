@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Stop for Claude Code: the cheap sensors, the tests, the mutants, then the design gate.
 import { requestedScope } from './behavior-sensor.mjs'
+import { enterOwnCpuGroup } from './cpu-group.mjs'
 import { readHookPayload, sessionId } from './hook-io.mjs'
 import { stamp } from './sensor-liveness.mjs'
 import { agentTierFires } from './sensor-tier.mjs'
@@ -17,6 +18,8 @@ if (!agentTierFires()) {
   process.stderr.write(DISABLED)
   process.exit(0)
 }
+
+enterOwnCpuGroup()
 
 const payload = await readHookPayload()
 const changed = requestedScope([], sessionId(payload))

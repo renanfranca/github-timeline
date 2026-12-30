@@ -45,27 +45,27 @@ function clearProbe() {
 describe('the Stop hooks against a turn the cheaper tiers cannot fault', () => {
   afterEach(clearProbe)
 
-  it('asks Claude Code for the design review the tests cannot give it', () => {
+  it('asks Claude Code for the design review the tests cannot give it', async () => {
     probe.plant(TORCH, PINNED)
 
-    const answer = probe.stop()
+    const answer = await probe.stop()
 
     expect(answer.decision).toBe('block')
     expect(answer.reason).toContain('SENSOR design: DUE')
     expect(answer.reason).toContain(source)
   }, 120_000)
 
-  it('asks Antigravity for the design review, then allows once recorded', () => {
+  it('asks Antigravity for the design review, then allows once recorded', async () => {
     probe.plant(TORCH, PINNED)
 
-    const first = probe.stopAntigravity()
+    const first = await probe.stopAntigravity()
 
     expect(Object.keys(first).sort()).toEqual(['decision', 'reason'])
     expect(first.decision).toBe('continue')
     expect(first.reason).toContain('SENSOR design: DUE')
 
     recordReview(session, { at: '2026-08-22T09:00:00.000Z', findings: 0 })
-    const { out, err } = fireHook('.agents/hooks/stop-sensor.mjs', {
+    const { out, err } = await fireHook('.agents/hooks/stop-sensor.mjs', {
       conversationId: session,
       continuationActive: false,
       terminationReason: 'NO_TOOL_CALL',
@@ -75,14 +75,14 @@ describe('the Stop hooks against a turn the cheaper tiers cannot fault', () => {
     expect(err).toContain('design: reviewed at')
   }, 120_000)
 
-  it('asks Antigravity to review a changed Vue component skipped by Stryker', () => {
+  it('asks Antigravity to review a changed Vue component skipped by Stryker', async () => {
     writeFileSync(
       path.resolve(vueProbe),
       '<script setup lang="ts">\nconst label = "ok"\n</script>\n<template><p>{{ label }}</p></template>\n',
     )
     record(session, [vueProbe])
 
-    const answer = probe.stopAntigravity()
+    const answer = await probe.stopAntigravity()
 
     expect(Object.keys(answer).sort()).toEqual(['decision', 'reason'])
     expect(answer.decision).toBe('continue')

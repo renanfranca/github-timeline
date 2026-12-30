@@ -13,9 +13,9 @@ const TANGLED = 'export const tangled = (a, b, c, d, e) => (a && b && c && d ? a
 afterAll(() => scratch.remove())
 
 describe('the Claude Code adapter', () => {
-  it('blocks the turn with coaching when a sensor fails', () => {
+  it('blocks the turn with coaching when a sensor fails', async () => {
     const file = scratch.file('claude-bad.mjs', TANGLED)
-    const { err, status } = fireHook(CLAUDE_HOOK, {
+    const { err, status } = await fireHook(CLAUDE_HOOK, {
       session_id: 'claude-block',
       tool_input: { file_path: file },
     })
@@ -25,10 +25,10 @@ describe('the Claude Code adapter', () => {
     expect(err).toContain('max-params')
   })
 
-  it('says nothing when the edit is clean', () => {
+  it('says nothing when the edit is clean', async () => {
     forgetSession('claude-quiet')
     const file = scratch.file('claude-good.mjs', "export const room = 'Vault'\n")
-    const { out, err, status } = fireHook(CLAUDE_HOOK, {
+    const { out, err, status } = await fireHook(CLAUDE_HOOK, {
       session_id: 'claude-quiet',
       tool_input: { file_path: file },
     })
@@ -37,11 +37,11 @@ describe('the Claude Code adapter', () => {
     expect(`${out}${err}`).toBe('')
   })
 
-  it('records what it saw for later sensors to read', () => {
+  it('records what it saw for later sensors to read', async () => {
     forgetSession('claude-ledger')
     const file = scratch.file('claude-noted.mjs', "export const noted = 'yes'\n")
 
-    fireHook(CLAUDE_HOOK, {
+    await fireHook(CLAUDE_HOOK, {
       session_id: 'claude-ledger',
       tool_input: { file_path: file },
     })
@@ -49,12 +49,15 @@ describe('the Claude Code adapter', () => {
     expect(changedThisSession('claude-ledger')).toContain(file)
   })
 
-  it('catches a file written by a shell command, which names no path', () => {
+  it('catches a file written by a shell command, which names no path', async () => {
     forgetSession('claude-shell')
-    fireHook(CLAUDE_HOOK, { session_id: 'claude-shell', tool_input: { command: 'ls' } })
+    await fireHook(CLAUDE_HOOK, {
+      session_id: 'claude-shell',
+      tool_input: { command: 'ls' },
+    })
 
     scratch.file('claude-shell-write.mjs', TANGLED)
-    const { err, status } = fireHook(CLAUDE_HOOK, {
+    const { err, status } = await fireHook(CLAUDE_HOOK, {
       session_id: 'claude-shell',
       tool_input: { command: 'python3 write_it.py' },
     })
@@ -63,17 +66,17 @@ describe('the Claude Code adapter', () => {
     expect(err).toContain('SENSOR eslint: FAIL')
   })
 
-  it("leaves the suite's own fixtures alone when a live session is the one editing", () => {
+  it("leaves the suite's own fixtures alone when a live session is the one editing", async () => {
     forgetSession('claude-live')
     const live = { VITEST: '' }
-    fireHook(
+    await fireHook(
       CLAUDE_HOOK,
       { session_id: 'claude-live', tool_input: { command: 'ls' } },
       live,
     )
 
     scratch.file('claude-live-fixture.mjs', TANGLED)
-    const { err, status } = fireHook(
+    const { err, status } = await fireHook(
       CLAUDE_HOOK,
       { session_id: 'claude-live', tool_input: { command: 'python3 write_it.py' } },
       live,
@@ -83,9 +86,9 @@ describe('the Claude Code adapter', () => {
     expect(err).toBe('')
   })
 
-  it('stands down when the maintainer has chosen the git tier', () => {
+  it('stands down when the maintainer has chosen the git tier', async () => {
     const file = scratch.file('claude-off.mjs', TANGLED)
-    const { err, status } = fireHook(
+    const { err, status } = await fireHook(
       CLAUDE_HOOK,
       { session_id: 'claude-off', tool_input: { file_path: file } },
       { SENSORS: 'git' },
@@ -97,9 +100,9 @@ describe('the Claude Code adapter', () => {
 })
 
 describe('the Antigravity adapters', () => {
-  it('returns overwriteResult with coaching on a failing edit tool call', () => {
+  it('returns overwriteResult with coaching on a failing edit tool call', async () => {
     const file = scratch.file('agy-bad.mjs', TANGLED)
-    const { out, status } = fireHook(AGY_POST_HOOK, {
+    const { out, status } = await fireHook(AGY_POST_HOOK, {
       conversationId: 'agy-block',
       toolCall: { name: 'edit_file', args: { Path: file } },
     })
@@ -110,10 +113,10 @@ describe('the Antigravity adapters', () => {
     expect(parsed.overwriteResult).toContain('max-params')
   })
 
-  it('returns an empty object when the edit is clean', () => {
+  it('returns an empty object when the edit is clean', async () => {
     forgetSession('agy-quiet')
     const file = scratch.file('agy-good.mjs', "export const room = 'Vault'\n")
-    const { out, status } = fireHook(AGY_POST_HOOK, {
+    const { out, status } = await fireHook(AGY_POST_HOOK, {
       conversationId: 'agy-quiet',
       toolCall: { name: 'write_file', args: { Path: file } },
     })
@@ -122,11 +125,11 @@ describe('the Antigravity adapters', () => {
     expect(JSON.parse(out)).toEqual({})
   })
 
-  it('records edited files in the ledger using conversationId', () => {
+  it('records edited files in the ledger using conversationId', async () => {
     forgetSession('agy-ledger')
     const file = scratch.file('agy-noted.mjs', "export const noted = 'yes'\n")
 
-    fireHook(AGY_POST_HOOK, {
+    await fireHook(AGY_POST_HOOK, {
       conversationId: 'agy-ledger',
       toolCall: { name: 'edit_file', args: { Path: file } },
     })
@@ -134,34 +137,34 @@ describe('the Antigravity adapters', () => {
     expect(changedThisSession('agy-ledger')).toContain(file)
   })
 
-  it('defers run_command findings and delivers them once on PreInvocation', () => {
+  it('defers run_command findings and delivers them once on PreInvocation', async () => {
     forgetSession('agy-shell')
-    fireHook(AGY_POST_HOOK, {
+    await fireHook(AGY_POST_HOOK, {
       conversationId: 'agy-shell',
       toolCall: { name: 'run_command', args: { CommandLine: 'ls' } },
     })
 
     scratch.file('agy-shell-write.mjs', TANGLED)
-    const post = fireHook(AGY_POST_HOOK, {
+    const post = await fireHook(AGY_POST_HOOK, {
       conversationId: 'agy-shell',
       toolCall: { name: 'run_command', args: { CommandLine: 'python3 write_it.py' } },
     })
 
     expect(JSON.parse(post.out)).toEqual({})
 
-    const firstPre = fireHook(AGY_PRE_HOOK, { conversationId: 'agy-shell' })
+    const firstPre = await fireHook(AGY_PRE_HOOK, { conversationId: 'agy-shell' })
     const message = JSON.parse(firstPre.out).injectSteps[0].systemMessage.systemMessage
 
     expect(message).toContain('SENSOR eslint: FAIL')
 
-    const secondPre = fireHook(AGY_PRE_HOOK, { conversationId: 'agy-shell' })
+    const secondPre = await fireHook(AGY_PRE_HOOK, { conversationId: 'agy-shell' })
 
     expect(JSON.parse(secondPre.out)).toEqual({})
   })
 
-  it('stands down when the maintainer has chosen the git tier', () => {
+  it('stands down when the maintainer has chosen the git tier', async () => {
     const file = scratch.file('agy-off.mjs', TANGLED)
-    const { out, status } = fireHook(
+    const { out, status } = await fireHook(
       AGY_POST_HOOK,
       {
         conversationId: 'agy-off',

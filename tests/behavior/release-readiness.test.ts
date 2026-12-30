@@ -6,14 +6,13 @@ import {
   readFileSync,
   writeFileSync,
   cpSync,
-  symlinkSync,
-  copyFileSync,
   existsSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { opening } from '../fixtures/activity'
+import { copySources } from '../fixtures/publication-checkout'
 
 it('publishes a coherent first snapshot without archive approval and validates the exact built data after removal', () => {
   const root = mkdtempSync(join(tmpdir(), 'timeline-release-'))
@@ -34,10 +33,7 @@ it('publishes a coherent first snapshot without archive approval and validates t
       ],
     })
     const source = process.cwd()
-    for (const directory of ['scripts', 'src'])
-      cpSync(join(source, directory), join(root, directory), { recursive: true })
-    copyFileSync(join(source, 'package.json'), join(root, 'package.json'))
-    symlinkSync(join(source, 'node_modules'), join(root, 'node_modules'))
+    copySources(root)
     writeFileSync(
       join(root, '.gitignore'),
       'node_modules\nremote.git\ndocs/public/data\nartifact\noutput\nsummary\ntimeline-data/.lock\n',
@@ -96,4 +92,4 @@ it('publishes a coherent first snapshot without archive approval and validates t
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
-}, 15000)
+})
