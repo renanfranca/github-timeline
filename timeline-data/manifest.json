@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-30T12:23:20.929Z",
+  "lastUpdated": "2026-12-31T01:02:32.147Z",
   "window": {
     "from": "2026-01-01",
     "through": "2026-12-29"
@@ -10,7 +10,7 @@
     {
       "month": "2026-12",
       "filename": "2026/2026-12.json",
-      "digest": "5c9c859350c4a291b6340fe097f528dfae96037b1775a5a412c61a1b66e9e481",
+      "digest": "5c507791ce39c6293d0b552e1f93efa24f940d7edc3ee682825597a933cb7a86",
       "count": 763,
       "coverage": [
         {
@@ -113,7 +113,7 @@
     {
       "month": "2026-10",
       "filename": "2026/2026-10.json",
-      "digest": "8cc5bbec1db12534c3fede18dee63fbd2b8090241447df356028998714492899",
+      "digest": "255403491baa1f9fbdf676de010224173335dd51f2a42bfb013167be0a2af9f9",
       "count": 265,
       "coverage": [
         {
@@ -140,7 +140,7 @@
     {
       "month": "2026-09",
       "filename": "2026/2026-09.json",
-      "digest": "15b35c1a6436a3fe1fcfceb8d0f73e2bd0b79bb2db44c65a0efc4cd8e805ff9c",
+      "digest": "876fb25f23b7002509de1e9e22cdafde0562e1fab387d8f3944703301cdbd7e9",
       "count": 402,
       "coverage": [
         {
@@ -186,7 +186,7 @@
     {
       "month": "2026-08",
       "filename": "2026/2026-08.json",
-      "digest": "2e99c579181d09fd7c8ec895745f13cd4a226c585ae6bc6aa300fe850f0c2ef2",
+      "digest": "dbb05d0d8ff1fff1fc4260d4953a13e0a1781c3d0237f1b0f201bbfda616d95a",
       "count": 363,
       "coverage": [
         {
@@ -213,7 +213,7 @@
     {
       "month": "2026-07",
       "filename": "2026/2026-07.json",
-      "digest": "7b5dce1e96bced2855a90c119003c4a48d4b6a244046c2d144dd206d6507035a",
+      "digest": "7cf62139ffee58ea631b2dcc3e9a397be9955d9a3e6b695980250b6cf0d2ea20",
       "count": 195,
       "coverage": [
         {
@@ -240,7 +240,7 @@
     {
       "month": "2026-06",
       "filename": "2026/2026-06.json",
-      "digest": "f512314f6c33700a68c1be4a2cc042a3088241d27f68f1d2a8e96706251db20f",
+      "digest": "70edb06a32f229277125e9ac4bddde90e99e6a921e70ffcf5bc55159458c72bb",
       "count": 229,
       "coverage": [
         {
@@ -267,7 +267,7 @@
     {
       "month": "2026-05",
       "filename": "2026/2026-05.json",
-      "digest": "c212147704c130e3c58436a85e9f5b4f99ff6f229ac7416934ef0993d6afe783",
+      "digest": "1b4d8853ddde7f0189ca32479416d3eee151dd9b5a5f6cb05e0d8999dbf78416",
       "count": 255,
       "coverage": [
         {
@@ -294,7 +294,7 @@
     {
       "month": "2026-04",
       "filename": "2026/2026-04.json",
-      "digest": "0492758f6502361e62195b6aa76a3d21d651f6aa2731bb293052b042574b8e2c",
+      "digest": "a85db5c026ab9a64cddca22e0d774f99eedaab059db40d71fddb72e3a4c88d3b",
       "count": 88,
       "coverage": [
         {
@@ -321,7 +321,7 @@
     {
       "month": "2026-03",
       "filename": "2026/2026-03.json",
-      "digest": "f26ff6073ab055132f2abdfe8dcb9953f58e9cae93de95e63caa4b76fd0d45a7",
+      "digest": "5d70629557931962e860d1e073cbba9e33ad2a3736af7f52795af148b773dfe9",
       "count": 104,
       "coverage": [
         {
@@ -426,16 +426,16 @@
   "storageVersion": 5,
   "sourceIndexes": {
     "2026-01": "0ed28f3def7d73c3b66258ec9580264a3d35d32c1c1b21e6d49d472a69dd86a2",
-    "2026-03": "006f00c9f94239184c6219140355d359350c05d409d60b4122dc51831a52bdef",
-    "2026-04": "777afdece60e111b1825aaa83271de16dac4b785a8c4c0214a311a74adecfc31",
-    "2026-05": "481e88d5357f03c67d0fefe7463bd30aae06686f7b3ca8734566b4c560cd4137",
-    "2026-06": "9aaa037a6213b61432124cecefc03816806236228c42dc026ae0334c65575c6b",
-    "2026-07": "ea780dc8d1bbbc08016d8d9393633628239ccdebc4d45d0b0c5c92b1e7188807",
-    "2026-08": "b8e58fdc28bf4deaf790448e9e3be01781725b1e9038f089d5476db8a5798f21",
-    "2026-09": "86b9365cb28ddae2876fc83d136145e6b1fb94455f2e6b6d6a5de3f079eecab6",
-    "2026-10": "c1a7ad52e4200a95e5b9f76126cdb6d0bbc1380ff27428e72d3ed5a6dd0b4e01",
+    "2026-03": "7289658e729d496d0e65b5ef3a55d32c7dc4b18206bac0b452694e1b8cb32301",
+    "2026-04": "87c93f6fa3a23bff142c184a2a39e1001b2d17d2ecd8361cec1f7902e47b608f",
+    "2026-05": "01260d3cdc8641ed4ccac90e36cf57c28610a230bd234345483660a4b667e727",
+    "2026-06": "afb8819fff0d4b1222a4cb3d986e4c8fe5462e3718e00d4b86cdb659b054767e",
+    "2026-07": "7f29bcf9fa13f45ff57d52a240070a95ada50306e899c5f9b4626203eb5a8f78",
+    "2026-08": "6455a3106c2d96470aa8ac4826aaa1f8d62917796deb8410088b2a93239bd96f",
+    "2026-09": "6fca6db4e3e8e7312c80cf5671460a221ae49898176f21aa3c943e9990c45199",
+    "2026-10": "a9618137278eb03b526d81a9a568ca8e202324fd106bb21549805d787d17ebd0",
     "2026-11": "cf144a5c1a6737e536290235378e5d0c59fe9c45e3cceb99c7f3bc352d4164c6",
-    "2026-12": "102d89ad5e543243200971ebc73edae16609fdf37d1268290fe8ff214f326136"
+    "2026-12": "bfe5d7ca62b3bdd80d434625a844a48184838061a84576ddc437484fb05a096d"
   },
   "analysisExclusions": [],
   "context": {

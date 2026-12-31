@@ -3,7 +3,7 @@
   "month": "2026-03",
   "events": [
     {
-      "id": "repo:seed4j/seed4j-cli:pr_merged:183",
+      "id": "repo:967390439:pr_merged:183",
       "timestamp": "2026-03-25T18:21:23Z",
       "localDate": "2026-03-25",
       "actor": {
@@ -16,6 +16,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 967390439,
         "name": "seed4j/seed4j-cli"
       },
       "sourceRefs": [
@@ -62,7 +63,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-cli:pr_opened:183",
+      "id": "repo:967390439:pr_opened:183",
       "timestamp": "2026-03-25T16:15:22Z",
       "localDate": "2026-03-25",
       "actor": {
@@ -75,6 +76,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 967390439,
         "name": "seed4j/seed4j-cli"
       },
       "sourceRefs": [
@@ -331,7 +333,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-cli:pr_merged:182",
+      "id": "repo:967390439:pr_merged:182",
       "timestamp": "2026-03-24T16:33:32Z",
       "localDate": "2026-03-24",
       "actor": {
@@ -344,6 +346,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 967390439,
         "name": "seed4j/seed4j-cli"
       },
       "sourceRefs": [
@@ -540,7 +543,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-cli:pr_opened:182",
+      "id": "repo:967390439:pr_opened:182",
       "timestamp": "2026-03-24T15:40:13Z",
       "localDate": "2026-03-24",
       "actor": {
@@ -553,6 +556,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 967390439,
         "name": "seed4j/seed4j-cli"
       },
       "sourceRefs": [
@@ -929,7 +933,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-cli:issue_opened:180",
+      "id": "repo:967390439:issue_opened:180",
       "timestamp": "2026-03-21T02:50:27Z",
       "localDate": "2026-03-20",
       "actor": {
@@ -942,6 +946,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 967390439,
         "name": "seed4j/seed4j-cli"
       },
       "sourceRefs": [
@@ -1108,7 +1113,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-sample-extension:pr_opened:237",
+      "id": "repo:811206556:pr_opened:237",
       "timestamp": "2026-03-20T17:47:54Z",
       "localDate": "2026-03-20",
       "actor": {
@@ -1121,6 +1126,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 811206556,
         "name": "seed4j/seed4j-sample-extension"
       },
       "sourceRefs": [
@@ -1137,7 +1143,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-sample-extension:pr_opened:236",
+      "id": "repo:811206556:pr_opened:236",
       "timestamp": "2026-03-20T17:45:12Z",
       "localDate": "2026-03-20",
       "actor": {
@@ -1150,6 +1156,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 811206556,
         "name": "seed4j/seed4j-sample-extension"
       },
       "sourceRefs": [
@@ -1226,7 +1233,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-sample-extension:pr_opened:235",
+      "id": "repo:811206556:pr_opened:235",
       "timestamp": "2026-03-20T15:00:59Z",
       "localDate": "2026-03-20",
       "actor": {
@@ -1239,6 +1246,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 811206556,
         "name": "seed4j/seed4j-sample-extension"
       },
       "sourceRefs": [
@@ -1345,7 +1353,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-sample-extension:pr_opened:234",
+      "id": "repo:811206556:pr_opened:234",
       "timestamp": "2026-03-20T13:48:49Z",
       "localDate": "2026-03-20",
       "actor": {
@@ -1358,6 +1366,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 811206556,
         "name": "seed4j/seed4j-sample-extension"
       },
       "sourceRefs": [
@@ -1434,7 +1443,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-cli:pr_merged:178",
+      "id": "repo:967390439:pr_merged:178",
       "timestamp": "2026-03-20T12:48:49Z",
       "localDate": "2026-03-20",
       "actor": {
@@ -1447,6 +1456,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 967390439,
         "name": "seed4j/seed4j-cli"
       },
       "sourceRefs": [
@@ -1463,7 +1473,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-cli:pr_opened:178",
+      "id": "repo:967390439:pr_opened:178",
       "timestamp": "2026-03-19T16:41:18Z",
       "localDate": "2026-03-19",
       "actor": {
@@ -1476,6 +1486,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 967390439,
         "name": "seed4j/seed4j-cli"
       },
       "sourceRefs": [
@@ -2812,7 +2823,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-cli:issue_opened:174",
+      "id": "repo:967390439:issue_opened:174",
       "timestamp": "2026-03-13T11:51:49Z",
       "localDate": "2026-03-13",
       "actor": {
@@ -2825,6 +2836,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 967390439,
         "name": "seed4j/seed4j-cli"
       },
       "sourceRefs": [
@@ -2871,7 +2883,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-cli:pr_merged:171",
+      "id": "repo:967390439:pr_merged:171",
       "timestamp": "2026-03-10T13:50:32Z",
       "localDate": "2026-03-10",
       "actor": {
@@ -2884,6 +2896,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 967390439,
         "name": "seed4j/seed4j-cli"
       },
       "sourceRefs": [
@@ -2900,7 +2913,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-cli:pr_opened:171",
+      "id": "repo:967390439:pr_opened:171",
       "timestamp": "2026-03-09T17:00:00Z",
       "localDate": "2026-03-09",
       "actor": {
@@ -2913,6 +2926,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 967390439,
         "name": "seed4j/seed4j-cli"
       },
       "sourceRefs": [
@@ -2959,7 +2973,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-cli:pr_merged:170",
+      "id": "repo:967390439:pr_merged:170",
       "timestamp": "2026-03-09T13:26:52Z",
       "localDate": "2026-03-09",
       "actor": {
@@ -2972,6 +2986,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 967390439,
         "name": "seed4j/seed4j-cli"
       },
       "sourceRefs": [
@@ -2988,7 +3003,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j-cli:pr_opened:170",
+      "id": "repo:967390439:pr_opened:170",
       "timestamp": "2026-03-09T11:52:58Z",
       "localDate": "2026-03-09",
       "actor": {
@@ -3001,6 +3016,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 967390439,
         "name": "seed4j/seed4j-cli"
       },
       "sourceRefs": [
@@ -3047,7 +3063,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j:pr_merged:14120",
+      "id": "repo:388727019:pr_merged:14120",
       "timestamp": "2026-03-03T20:22:45Z",
       "localDate": "2026-03-03",
       "actor": {
@@ -3060,6 +3076,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 388727019,
         "name": "seed4j/seed4j"
       },
       "sourceRefs": [
@@ -3076,7 +3093,7 @@
       }
     },
     {
-      "id": "repo:seed4j/seed4j:pr_opened:14120",
+      "id": "repo:388727019:pr_opened:14120",
       "timestamp": "2026-03-03T14:58:05Z",
       "localDate": "2026-03-03",
       "actor": {
@@ -3089,6 +3106,7 @@
       },
       "relationship": "actor",
       "repository": {
+        "id": 388727019,
         "name": "seed4j/seed4j"
       },
       "sourceRefs": [
