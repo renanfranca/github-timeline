@@ -3,7 +3,9 @@ import { mkdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
 
 import { describe, expect, it } from 'vitest'
 
+import { commitGateInstalled } from '../../scripts/commit-gate.mjs'
 import { agentTierRan } from '../../scripts/staged-evidence.mjs'
+import { scratchSpace } from './sensor-harness.mjs'
 
 const HOUR = 3_600_000
 // Anchored to a real mtime, because the code reads real mtimes.
@@ -73,6 +75,36 @@ describe('proving the agent tier actually ran', () => {
 
   it('ignores staged paths that no longer exist', () => {
     expect(agentTierRan(runtimes(stagedAt + 1), ['deleted-file.ts'], now).ok).toBe(true)
+  })
+})
+
+function givenHuskyRepo(name, hooksPath = null) {
+  const space = scratchSpace(name)
+  const root = space.directory('repo')
+  spawnSync('git', ['init', '-q'], { cwd: root })
+  mkdirSync(`${root}/.husky/_`, { recursive: true })
+  writeFileSync(`${root}/.husky/pre-commit`, '#!/bin/sh\n')
+  writeFileSync(`${root}/.husky/_/pre-commit`, '#!/bin/sh\n')
+  if (hooksPath) spawnSync('git', ['config', 'core.hooksPath', hooksPath], { cwd: root })
+
+  return { root, remove: () => space.remove() }
+}
+
+describe('checking the husky commit gate installation', () => {
+  it('reports missing when .husky/pre-commit exists without core.hooksPath', () => {
+    const repo = givenHuskyRepo('commit-gate-no-config')
+    const installed = commitGateInstalled(repo.root)
+    repo.remove()
+
+    expect(installed).toBe(false)
+  })
+
+  it('reports installed when core.hooksPath and both husky scripts exist', () => {
+    const repo = givenHuskyRepo('commit-gate-ready', '.husky/_')
+    const installed = commitGateInstalled(repo.root)
+    repo.remove()
+
+    expect(installed).toBe(true)
   })
 })
 

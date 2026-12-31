@@ -18,7 +18,5 @@ export function editedPaths(payload) {
   const input = payload.tool_input ?? {}
   const args = payload.toolCall?.args ?? {}
 
-  return [input.file_path, input.notebook_path, args.Path, args.TargetFile].filter(
-    Boolean,
-  )
+  return [input.file_path, input.notebook_path, args.Path].filter(Boolean)
 }

@@ -48,6 +48,8 @@ function remember(session, taken) {
 }
 
 export function baseline(session) {
+  if (existsSync(snapshotPath(session))) return
+
   remember(session, snapshot())
 }
 

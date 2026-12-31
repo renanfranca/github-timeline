@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { commitGateInstalled } from './commit-gate.mjs'
 import { STOP_BUDGET, tooTightToReport } from './hook-budgets.mjs'
 import { deadHooks, registeredHooks } from './registered-hooks.mjs'
 import { lastSeen } from './sensor-liveness.mjs'
@@ -99,7 +100,7 @@ function patience(tight) {
 }
 
 function reportOn(states, dead) {
-  const gateInstalled = existsSync(path.join(projectRoot, '.husky', 'pre-commit'))
+  const gateInstalled = commitGateInstalled(projectRoot)
   const tight = tooTightToReport()
   const broken = states.filter((state) => !state.wired || !state.installed)
   const body = [
