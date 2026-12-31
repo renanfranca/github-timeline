@@ -6,6 +6,7 @@ import { readHookPayload, sessionId } from './hook-io.mjs'
 import { stamp } from './sensor-liveness.mjs'
 import { agentTierFires } from './sensor-tier.mjs'
 import { stopAnswer } from './stop-answer.mjs'
+import { appendStopLog, elapsedSeconds } from './stop-log.mjs'
 import { verdictFor } from './stop-verdict.mjs'
 
 const DISABLED = [
@@ -21,11 +22,20 @@ if (!agentTierFires()) {
 
 enterOwnCpuGroup()
 
+const startedAt = performance.now()
 const payload = await readHookPayload()
-const changed = requestedScope([], sessionId(payload))
+const id = sessionId(payload)
+const changed = requestedScope([], id)
 const verdict = verdictFor(changed)
-
 const answer = stopAnswer(payload, changed, verdict)
+const header = [
+  'runtime=claude',
+  `stopHookActive=${Boolean(payload.stop_hook_active)}`,
+  `answer=${answer.decision ?? 'allow'}`,
+  `took=${elapsedSeconds(startedAt)}s`,
+].join(' ')
+
+appendStopLog(id, header, answer.reason ?? answer.systemMessage ?? verdict.report)
 
 // A Stop hook killed mid-run never reaches this line, which is how the doctor sees it.
 stamp('stop')

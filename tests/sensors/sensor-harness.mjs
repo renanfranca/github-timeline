@@ -54,8 +54,11 @@ function finished(child) {
   })
 }
 
-export function fireHook(hook, payload, environment = {}) {
-  const child = spawn(process.execPath, [hook], {
+export function fireHook(hook, payload, environment = {}, options = {}) {
+  const cwd = options.cwd ?? process.cwd()
+  const script = path.relative(cwd, path.resolve(hook))
+  const child = spawn(process.execPath, [script], {
+    cwd,
     env: { ...process.env, ...environment },
   })
 
@@ -83,4 +86,5 @@ export function forgetSession(session) {
   rmSync(`reports/ledger/${session}.pending-sensor.txt`, { force: true })
   rmSync(`reports/ledger/${session}.behavior.json`, { force: true })
   rmSync(`reports/ledger/${session}.design.json`, { force: true })
+  rmSync(`reports/ledger/${session}.stop.log`, { force: true })
 }

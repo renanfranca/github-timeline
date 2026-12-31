@@ -1,10 +1,11 @@
-import { existsSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { recordReview } from '../../scripts/design-ledger.mjs'
 import { ledgerPath, record } from '../../scripts/session-ledger.mjs'
+import { stopLogPath } from '../../scripts/stop-log.mjs'
 import { endOfTurn, forget, session } from './end-of-turn.mjs'
 import { fireHook } from './sensor-harness.mjs'
 import { turnProbe } from './turn-fixture.mjs'
@@ -40,6 +41,7 @@ function clearProbe() {
   probe.uproot()
   rmSync(path.resolve(vueProbe), { force: true })
   rmSync(ledgerPath(session), { force: true })
+  rmSync(stopLogPath(session), { force: true })
 }
 
 describe('the Stop hooks against a turn the cheaper tiers cannot fault', () => {
@@ -63,6 +65,7 @@ describe('the Stop hooks against a turn the cheaper tiers cannot fault', () => {
     expect(Object.keys(first).sort()).toEqual(['decision', 'reason'])
     expect(first.decision).toBe('continue')
     expect(first.reason).toContain('SENSOR design: DUE')
+    expect(readFileSync(stopLogPath(session), 'utf8')).toContain('SENSOR design: DUE')
 
     recordReview(session, { at: '2026-08-22T09:00:00.000Z', findings: 0 })
     const { out, err } = await fireHook('.agents/hooks/stop-sensor.mjs', {
@@ -73,6 +76,7 @@ describe('the Stop hooks against a turn the cheaper tiers cannot fault', () => {
 
     expect(JSON.parse(out)).toEqual({ decision: 'allow' })
     expect(err).toContain('design: reviewed at')
+    expect(readFileSync(stopLogPath(session), 'utf8')).toContain('design: reviewed at')
   }, 120_000)
 
   it('asks Antigravity to review a changed Vue component skipped by Stryker', async () => {

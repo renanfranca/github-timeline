@@ -27,12 +27,17 @@ export function turnProbe({ session, source, spec }) {
       return JSON.parse(out)
     },
     async stopAntigravity(payload = {}) {
-      const { out } = await fireHook('.agents/hooks/stop-sensor.mjs', {
-        conversationId: session,
-        continuationActive: false,
-        terminationReason: 'NO_TOOL_CALL',
-        ...payload,
-      })
+      const { out } = await fireHook(
+        '.agents/hooks/stop-sensor.mjs',
+        {
+          conversationId: session,
+          continuationActive: false,
+          terminationReason: 'NO_TOOL_CALL',
+          ...payload,
+        },
+        {},
+        { cwd: path.resolve('.agents') },
+      )
 
       return JSON.parse(out)
     },
