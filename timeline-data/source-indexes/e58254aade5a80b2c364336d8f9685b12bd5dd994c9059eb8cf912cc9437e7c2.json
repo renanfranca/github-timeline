@@ -1,0 +1,38 @@
+[
+  {
+    "source": "rest-events",
+    "identity": "/repos/renanfranca/kof-mut",
+    "day": "2027-01-01",
+    "capturedAt": "2027-01-01T18:54:31.827Z",
+    "kind": "detail",
+    "events": [],
+    "digest": "9c5278f711154928ed1926e090582641f73bfd641d65cee774e32dfd705cb544"
+  },
+  {
+    "source": "rest-events",
+    "identity": "/repos/seed4j/seed4j-cli",
+    "day": "2027-01-01",
+    "capturedAt": "2027-01-01T18:54:50.020Z",
+    "kind": "detail",
+    "events": [],
+    "digest": "9ebb820b6461c9c6e5cfcfa6cfa9d07a7e30900df972016812f6021fe4e50b59"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/github-timeline",
+    "day": "2027-01-01",
+    "capturedAt": "2027-01-01T18:54:32.042Z",
+    "kind": "detail",
+    "events": [],
+    "digest": "84ae625bb9e293d94b7f33392a2952e2f5a53392473f821f8742421022f5ef6c"
+  },
+  {
+    "source": "rest-search",
+    "identity": "/repos/renanfranca/kof-sifuture",
+    "day": "2027-01-01",
+    "capturedAt": "2027-01-01T18:54:31.641Z",
+    "kind": "detail",
+    "events": [],
+    "digest": "54773070936f914926f797d3a599784c572f4f3796fb6a0d4fa6dc6c02bc8652"
+  }
+]
